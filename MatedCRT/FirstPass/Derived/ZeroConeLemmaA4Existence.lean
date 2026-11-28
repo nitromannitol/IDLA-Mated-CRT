@@ -142,11 +142,11 @@ def ZeroConeNoAtomAtOrigin (γ : ℝ) (_hγ : γ ∈ Ioo (0 : ℝ) 2) : Prop :=
       ∀ᵐ h ∂P'.map (zeroConeFieldOf γ X₀' b b'), M h {0} = 0
 
 /-- **The law clause of Lemma A.4 of Gwynne–Miller–Sheffield** (arXiv:1705.11161, Lemma A.4, the printed source of
-this clause: "Let `z_m` be sampled uniformly from Lebesgue measure on `Ŝ_m`, normalized to be a probability
-measure. Then `(ℂ, h, z_m, ∞)` agrees in law with `(ℂ, h, 0, ∞)` as a quantum surface, i.e., there is a random
-constant `C_m > 0` such that `h(C_m · + z_m) + Q log C_m =d h`"). This is `ZeroConeUniformRootLemmaA4` without its
-first clause, the existence of the squares `Ŝ_m` of (A.2), which is proved separately
-(`ae_exists_isCappedSquare_zeroCone_of_infMass`). -/
+this clause: "For `m > 0`, let `Ŝ_m` be as in (A.2) and let `z_m` be sampled uniformly from Lebesgue measure on `Ŝ_m`,
+normalized to be a probability measure. Then `(ℂ, h, z_m, ∞)` agrees in law with `(ℂ, h, 0, ∞)` as a quantum surface,
+i.e., there is a random constant `C_m > 0` such that `h(C_m · + z_m) + Q log C_m =d h`"). This is
+`ZeroConeUniformRootLemmaA4` without its first clause, the existence of the squares `Ŝ_m` of (A.2), which is proved
+separately (`ae_exists_isCappedSquare_zeroCone_of_infMass`). -/
 def ZeroConeUniformRootLemmaA4Law (γ : ℝ) (_hγ : γ ∈ Ioo (0 : ℝ) 2) : Prop :=
   ∀ {Ω' : Type} [MeasurableSpace Ω'] (P' : Measure Ω') (X₀' : Ω' → Field) (b b' : ℝ≥0 → Ω' → ℝ),
     IsProbabilityMeasure P' → LQGMetric.IsWholePlaneGFF X₀' P' → IsBrownianReal b P' → IsBrownianReal b' P' →

@@ -6,7 +6,7 @@ import LatticeProb.Bonanno.MatedCRTHarmonic.IGLaw.OConeScale
 # Scale invariance of the `0`-quantum cone at its mass scales
 
 Duplantier–Miller–Sheffield (arXiv:1409.7055, Proposition 4.13 (i)): for the circle-average embedding `h` of the
-`0`-quantum cone and `b₀ ∈ ℝ`, the field `h_b = h(R_b ·) + Q log R_b − γ⁻¹ log b₀`, re-centred at the radius `R_b`
+`0`-quantum cone and `b₀ > 0`, the field `h_b = h(R_b ·) + Q log R_b − γ⁻¹ log b₀`, re-centred at the radius `R_b`
 where the radial process `s ↦ h_{e^s}(0) + Q s` last hits the level `γ⁻¹ log b₀`, has the law of `h`.
 
 The cone field splits into the lateral part of the whole-plane GFF and the radial function of the radial path `W`.

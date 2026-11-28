@@ -1,6 +1,15 @@
 import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 
+/-!
+# A variable dominating rescaled copies of a positive variable is infinite
+
+`ae_eq_top_of_forall_mul_le`: if, for every `n`, a random variable `F` with values in `[0, ∞]` almost surely dominates
+`(n + 1) G' n`, where `G' n` has the law of `G`, and `G > 0` almost surely, then `F = ∞` almost surely. This is the
+last step of the proof that the area measure of the `0`-quantum cone has infinite total mass
+(`zeroConeInfiniteMass_holds`).
+-/
+
 open MeasureTheory Filter Set
 open scoped ENNReal
 
