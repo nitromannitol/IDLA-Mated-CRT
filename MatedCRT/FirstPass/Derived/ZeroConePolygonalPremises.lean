@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ZeroConePolygonalConfig
 import MatedCRT.FirstPass.Derived.GMS21ZeroConeAnnulusRepair
-import MatedCRT.FirstPass.Derived.ZeroConeStandardBorelSteps
+import MatedCRT.FirstPass.Derived.ZeroConePolygonalQuarterTurnBase
 
 /-!
 # Three statements about the law of the zero-cone polygonal configuration
@@ -85,7 +85,7 @@ rotations about the origin", where `η` is the space-filling curve parametrized 
 cone `h` (p. 22). The boundary-length pair of the curve is not part of the statement. -/
 def ZeroConeCurveRotationLaw (_D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm)
     (_hγ : γ ∈ Ioo (0 : ℝ) 2) : Prop :=
-  P.map (fun ω => GMS310Transfer.quarterTurnCurve (η₀ ω)) = P.map η₀
+  P.map (fun ω => ZeroConePolygonal.quarterTurnCurve (η₀ ω)) = P.map η₀
 
 /-- **Arbitrarily small phase periods of the polygonal observables.** For every measurable version `G` of the
 boundary-length pair of the zero-cone curve and every bounded Borel function `Φ` on the GMS space with
