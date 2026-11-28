@@ -42,6 +42,7 @@ theorem map_coneRescaleField_zeroConeFieldOf {γ : ℝ} (hγ : 0 < γ) (hγ2 : �
       (zeroConeFieldOf γ X B B' ω)) P ∧
     P.map (fun ω => coneRescaleField γ (coneScale γ 0 (fun t => B t ω) (fun t => B' t ω) b₀) b₀
       (zeroConeFieldOf γ X B B' ω)) = P.map (zeroConeFieldOf γ X B B') := by
+  clear hγ2
   have hQ0 : (0 : ℝ) < CellScaling.lqgQ γ - 0 := by
     rw [sub_zero]; exact LQGCoord.lqgQ_pos hγ
   have hQpos : (0 : ℝ) < CellScaling.lqgQ γ := by linarith
@@ -62,7 +63,7 @@ theorem map_coneRescaleField_zeroConeFieldOf {γ : ℝ} (hγ : 0 < γ) (hγ2 : �
     simp only [ConeScaling.radialOf, hω, LQGCone.coneRadial_eq_Q_add_motConeRadial, hQ]
   set hh : Ω → Field := fun ω => ConeScaling.fieldOf (CellScaling.lateralPart (X ω)) (W ω) with hhh
   set hb : Ω → Field := fun ω => ConeScaling.fieldOf
-    (affineComp (Real.exp (ConeScaling.lastLevel (CellScaling.lqgQ γ) y (W ω))) 0
+    (LQGMetric.affineComp (Real.exp (ConeScaling.lastLevel (CellScaling.lqgQ γ) y (W ω))) 0
       (CellScaling.lateralPart (X ω))) (ConeScaling.radShift (CellScaling.lqgQ γ) y (W ω)) with hhb
   have hhm : Measurable hh :=
     ConeScaling.measurable_fieldOf.comp ((ConeScaling.measurable_lateralPart.comp hXm).prodMk hWm)
@@ -74,15 +75,18 @@ theorem map_coneRescaleField_zeroConeFieldOf {γ : ℝ} (hγ : 0 < γ) (hγ2 : �
         (ConeScaling.measurable_lateralPart.comp hXm))
   have ehh : zeroConeFieldOf γ X B B' =ᵐ[P] hh := by
     filter_upwards [hW] with ω hω
-    exact IGLaw.coneField_eq_fieldOf_alpha γ 0 (X ω) hω
+    exact IGLaw.coneField_eq_fieldOf_alpha (b := fun t => B t ω)
+        (b' := fun t => B' t ω) γ 0 (X ω) hω
   have ehb : (fun ω => coneRescaleField γ (coneScale γ 0 (fun t => B t ω) (fun t => B' t ω) b₀) b₀
       (zeroConeFieldOf γ X B B' ω)) =ᵐ[P] hb := by
     filter_upwards [hW, hli] with ω hω hl
     have e1 : coneScale γ 0 (fun t => B t ω) (fun t => B' t ω) b₀ =
         Real.exp (ConeScaling.lastLevel (CellScaling.lqgQ γ) y (W ω)) :=
-      IGLaw.coneScale_eq_exp_lastLevel_alpha γ 0 b₀ hω
+      IGLaw.coneScale_eq_exp_lastLevel_alpha (b := fun t => B t ω)
+        (b' := fun t => B' t ω) γ 0 b₀ hω
     have e2 : zeroConeFieldOf γ X B B' ω = ConeScaling.fieldOf (CellScaling.lateralPart (X ω)) (W ω) :=
-      IGLaw.coneField_eq_fieldOf_alpha γ 0 (X ω) hω
+      IGLaw.coneField_eq_fieldOf_alpha (b := fun t => B t ω)
+        (b' := fun t => B' t ω) γ 0 (X ω) hω
     rw [e1, e2]
     exact ConeScaling.coneRescaleField_fieldOf γ b₀ _ hl
   refine ⟨hbm.aemeasurable.congr ehb.symm, ?_⟩
