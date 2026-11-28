@@ -35,15 +35,17 @@ the coupling field `visitBound`). For a coordinate `X = L` or `R`, write a *weak
   (`LevelContactData.containsNondegenerateContinuum`: it varies continuously with the level by
   `Peanosphere.continuousOn_eta_ellMinus`, and is not a point since the fibres are finite).
 * The adjacency condition is a.s. strict (distinct heights of local minima and descent at the cell endpoints), the
-  minimizers of `L` and `R` on the intervening interval differ (named hypothesis `CorrelatedBMNoCommonLocalMin`), and
+  minimizers of `L` and `R` on the intervening interval differ (`CorrelatedBMNoCommonLocalMin`, proved by
+  `correlatedBMNoCommonLocalMin_holds`), and
   consecutive cells carry one edge.
 
-Named hypotheses (literature, on general objects; PENDING TRUTH CHECK):
-* `SpaceFillingSLETriplePointsNoContinuum 𝒮`: for whole-plane space-filling SLE_κ, `κ > 4`, almost surely the points
-  visited at least three times contain no continuum of positive diameter (Gwynne–Holden–Miller, arXiv:1512.01223,
-  Corollary 6.5; DMS (8.9) and Lemmas 8.12-8.13).
+Hypotheses (literature, on general objects):
+* `SpaceFillingSLETriplePointsNoContinuum 𝒮` (named hypothesis): for whole-plane space-filling SLE_κ, `κ > 4`, almost
+  surely the points visited at least three times contain no continuum of positive diameter (Gwynne–Holden–Miller,
+  arXiv:1512.01223, Corollary 6.5; DMS (8.9) and Lemmas 8.12-8.13).
 * `CorrelatedBMNoCommonLocalMin`: a correlated planar Brownian motion almost surely has no time which is a local
-  minimum of both coordinates (Le Gall, two-sided cone points, Chapter III, Theorem 3(i)).
+  minimum of both coordinates (Le Gall, two-sided cone points, Chapter III, Theorem 3(i)). Proved:
+  `correlatedBMNoCommonLocalMin_holds` (`PlanarBMConePoints/Holds.lean`).
 -/
 
 set_option autoImplicit false
@@ -62,8 +64,13 @@ namespace MatedCRT
 def curveTriplePoints (η : ℝ → ℂ) : Set ℂ :=
   {z | ∃ t₁ t₂ t₃ : ℝ, t₁ < t₂ ∧ t₂ < t₃ ∧ η t₁ = z ∧ η t₂ = z ∧ η t₃ = z}
 
-/-- **Named hypothesis: the multiple points of whole-plane space-filling SLE contain no continuum.** PENDING TRUTH
-CHECK.
+/-- **Named hypothesis: the multiple points of whole-plane space-filling SLE contain no continuum.** It holds for the
+genuine whole-plane space-filling SLE_κ, `κ > 4` (Gwynne–Holden–Miller, arXiv:1512.01223, Corollary 6.5; DMS (8.9) and
+Lemmas 8.12-8.13), and so for a model whose curves agree with it up to increasing time homeomorphisms, such as the
+canonical model. What the cell-side identity in a valid environment uses is `ValidEnvTriplePointsNoContinuum`
+(`MatingOfTreesCellSideIdentityValid.lean`, `matingOfTreesCellSideIdentity_of_valid`), which is derived from
+`CorrelatedBMPeanosphereTriplePointsNoContinuum` (`validEnvTriplePointsNoContinuum_of_peanosphere`; that statement is
+proved by `correlatedBMPeanosphereTriplePointsNoContinuum_holds`).
 
 For `κ > 4` and a whole-plane space-filling SLE_κ `η` (independent of `𝓕`, in the model `𝒮`), almost surely the set
 of points visited at least three times (`curveTriplePoints`) contains no continuum of positive diameter. The set is
@@ -76,8 +83,9 @@ def SpaceFillingSLETriplePointsNoContinuum (𝒮 : SpaceFillingSLEModel) : Prop 
     (η : Ω → ℝ → ℂ), 4 < κ → @SpaceFillingSLEModel.IsSLE 𝒮 Ω mΩ P 𝓕 κ η →
       ∀ᵐ ω ∂P, ¬ ContainsNondegenerateContinuum (curveTriplePoints (η ω))
 
-/-- **Named hypothesis: a correlated planar Brownian motion has no common local minimum of its coordinates.**
-PENDING TRUTH CHECK.
+/-- **A correlated planar Brownian motion has no common local minimum of its coordinates.** Proved:
+`correlatedBMNoCommonLocalMin_holds` (`PlanarBMConePoints/Holds.lean`), from Le Gall's theorem
+(`planarBMNoTwoSidedConePoints`, proved from `PlanarBMConePoints.noTwoSidedConePoints`).
 
 For `0 < γ < 2` and the law `μ` of a `γ`-correlated two-sided planar Brownian motion `(L, R)` (`IsCorrelatedBM2 γ μ`,
 correlation `-cos(πγ²/4)`), almost surely no time `u` is a local minimum of both `L` and `R`. Writing `(L, R) = A W`
