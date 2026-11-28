@@ -9,7 +9,9 @@ For the proof of Lemma A.1 of Gwynne–Miller–Sheffield (arXiv:1705.11161, App
 58, section 3, first paragraph), this file proves `ae_a1Sector_eq_top`: if the circle-average
 embedding `h` of the `0`-quantum cone has an area measure of infinite total mass which is finite on
 compacts, then almost surely the area measure of `h` of each of the eight open sectors `a1Sector j`
-is infinite.
+is infinite. This repairs Step 4 of the printed proof: the claim just before (A.13) that the roots whose mass ball
+meets a fixed disc form a set of finite Lebesgue measure is replaced by the infinite area of the eight sectors, which
+gives the radius bound `exists_massRadius_lt_norm_sub`.
 
 The event `E j` that the sector `a1Sector j` has infinite area is almost surely equal, for every
 `k`, to the event that the area of the sector outside the disc of radius `k + 2` is infinite

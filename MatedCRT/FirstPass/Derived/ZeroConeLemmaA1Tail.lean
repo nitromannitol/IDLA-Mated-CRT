@@ -14,7 +14,11 @@ infinity of the whole-plane GFF modulo additive constants is trivial: Miller–S
 arXiv:1302.4738, §2.2.1, (2.7)), and proves:
 
 * `exists_const_of_forall_extVersion`: if the exterior tail is trivial for a law `μ` and a function `F` has, for every
-  `k`, a version measurable with respect to `extSigma (k + 1)`, then `F` is `μ`-almost surely constant.
+  `k`, a version measurable with respect to `extSigma (k + 1)`, then `F` is `μ`-almost surely constant;
+* `isTrivialSigma_iInf_of_ae_le`: tail triviality passes along almost-everywhere inclusions of decreasing σ-algebras;
+* `isTrivialSigma_map_of_comap`: triviality of a pulled-back σ-algebra gives triviality for the image law;
+* `exists_stronglyMeasurable_version_of_approx`: a function approximated in `L¹` by `m`-measurable functions has an
+  `m`-measurable version.
 -/
 
 set_option autoImplicit false

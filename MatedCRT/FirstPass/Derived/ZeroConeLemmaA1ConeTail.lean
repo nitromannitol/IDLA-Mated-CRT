@@ -19,8 +19,8 @@ function `ψ` supported in `{|w| > k + 1}` is almost surely the sum of
   measurable for the σ-algebra `𝒜 k` of the mean-zero pairings of `X₀` supported in `{|w| > k + 1}`;
 * `∫ ψ(z) W(-log |z|) dz`, which is a function of the process `u ↦ W(-u) + Q u`, `u ≥ log (k + 1)`, because
   the circle at radius `|z|` is reached by `log |z|`: the integral is the limit of integrals of the process
-  evaluated at dyadic-type grid times above `log |z|` (`measurable_integral_radial`); this is measurable for the
-  σ-algebra `ℬ k` of that process.
+  evaluated at the grid times `⌈d log |z|⌉ / d` above `log |z|` (`measurable_integral_radial`); this is measurable
+  for the σ-algebra `ℬ k` of that process.
 
 The σ-algebras `𝒜 k` and `ℬ k` decrease, are independent at `k = 0` (the cone path `W` is independent of `X₀`), and
 have trivial intersections (`WholePlaneGFFExteriorTailTrivial` for `𝒜`; for `ℬ`, the process is almost surely

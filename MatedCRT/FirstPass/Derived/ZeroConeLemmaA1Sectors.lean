@@ -5,8 +5,8 @@ import MatedCRT.FirstPass.Derived.ZeroConeLemmaA4Proof
 
 For a measure `ν` on `ℂ` which is finite on compacts and has infinite mass in each of the eight open sectors
 `a1Sector j` of half-angle `π/6` around the directions `exp(2πij/8)`, the mass radius `r_{b₀}(z)` of `ν` at `z`
-is smaller than `‖z‖ - k` once `‖z‖` is large (Gwynne–Miller–Sheffield, arXiv:1705.11161, Appendix A; the written
-proof is the second paragraph of §3 of the written answer to the gap check of Lemma A.1).
+is smaller than `‖z‖ - k` once `‖z‖` is large (Gwynne–Miller–Sheffield, arXiv:1705.11161, Appendix A; written answer
+58, section 3, second paragraph).
 
 ## Main definitions and statements
 

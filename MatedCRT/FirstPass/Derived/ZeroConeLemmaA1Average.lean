@@ -13,7 +13,10 @@ independent uniform dyadic system approximates `F(h)` in `L¹` (hypothesis `hR3`
 The exterior versions of the area measure and of the local observation, which depend on the restriction of the field
 to `{|w| > k}` only, are taken as hypotheses (`hD`, `hG`). Removing the disc `{|w| ≤ k + 1}` from the area measure
 shifts the level of the capped square by the mass `d` of the disc, once the square contains the disc; the shift is
-absorbed by averaging over the levels `m ∈ [N, 2N]`.
+absorbed by averaging over the levels `m ∈ [N, 2N]`. This departs from the printed Step 4 (arXiv:1705.11161,
+Appendix A, around (A.13) and Lemma A.5): the capped squares are taken for the exterior mass, the level shift is
+absorbed by Cesàro averages over `[N, 2N]` instead of Lemma A.5, and the dyadic system is integrated out by Jensen's
+inequality.
 
 ## Main statement
 

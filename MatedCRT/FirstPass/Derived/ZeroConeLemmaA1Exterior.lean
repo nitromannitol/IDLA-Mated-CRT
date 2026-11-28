@@ -7,8 +7,8 @@ import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4c.LocalAreaMeasurable
 # Exterior versions of the area and of the local observation
 
 For the proof of Lemma A.1 of Gwynne–Miller–Sheffield (arXiv:1705.11161, Appendix A; written answer 58, section 3,
-third paragraph): at distance more than `k + 2` from the origin, the area measure on `{|w| > k + 1}` and the local
-observation at a point `z` are measurable functions of the restriction of the field to `{|w| > k}`.
+third paragraph): the area measure on `{|w| > k + 1}` is a measurable function of the restriction of the field to
+`{|w| > k}`, and so is the local observation at a point `z` whose mass radius satisfies `r_{b₀}(z) < |z| - (k + 2)`.
 
 ## Main statements
 
