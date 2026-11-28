@@ -24,8 +24,8 @@ uniformly from Lebesgue measure on `Ŝ_m`, and state that there is a random cons
   of mass at most `m`, and the point `corner + side · (u₁ + i u₂)` of that square; jointly measurable.
 * `ZeroConeUniformRootLemmaA4`: Lemma A.4 of Gwynne–Miller–Sheffield with the existence of the square (A.2), stated
   for every Borel area map which is almost surely the vague limit of the area approximations and with a measurable
-  constant for every prescribed sampler (a named printed input, which strengthens the printed statement in the three
-  respects listed in its docstring).
+  constant for every prescribed sampler (it strengthens the printed statement in the three respects listed in its
+  docstring; `zeroConeUniformRootLemmaA4_of_law` proves it from its law clause).
 
 ## Main statements
 
@@ -868,12 +868,12 @@ and Lemma A.4: "For `m > 0`, let `Ŝ_m` be as in (A.2) and let `z_m` be
 sampled uniformly from Lebesgue measure on `Ŝ_m`, normalized to be a probability measure. Then `(ℂ, h, z_m, ∞)`
 agrees in law with `(ℂ, h, 0, ∞)` as a quantum surface, i.e., there is a random constant `C_m > 0` such that
 `h(C_m · + z_m) + Q log C_m =d h`"; the Lean field is the circle-average embedding of the `0`-quantum cone,
-Duplantier–Miller–Sheffield, arXiv:1409.7055, Remark 4.4 and Definition 4.10). This form holds for every
-`0 < γ < 2`: the existence of `Ŝ_m` follows from local finiteness, infinite total mass and zero mass at the origin,
-and the measurable constant is obtained by sampling the conditional law of the scale given the field and the root
-with the independent variable `v`. Its law clause needs Duplantier–Miller–Sheffield, arXiv:1409.7055,
-Proposition 4.13(ii) (local total-variation convergence to the `0`-quantum cone), which is not formalized. Hence the
-statement is a named printed input of the theorems that use it; no Lean proof of it is claimed.
+Duplantier–Miller–Sheffield, arXiv:1409.7055, Remark 4.4 and Definition 4.10). `zeroConeUniformRootLemmaA4_of_law`
+(`ZeroConeLemmaA4Holds.lean`) proves this statement from its law clause `ZeroConeUniformRootLemmaA4Law`
+(`ZeroConeLemmaA4Existence.lean`), the existence of the squares `Ŝ_m` being proved (`zeroConeInfiniteMass_holds`).
+The law clause is the remaining printed input; it rests on Duplantier–Miller–Sheffield, arXiv:1409.7055,
+Proposition 4.13(ii) (local total-variation convergence to the `0`-quantum cone), which is not formalized.
+PENDING TRUTH CHECK.
 
 **Differences from the printed statement.** (A.2) only defines `Ŝ_m`; its existence for every `m ∈ (0, ∞)`
 simultaneously, almost surely, is included here (the first conjunct). GMS give a random constant `C_m` on some

@@ -34,7 +34,7 @@ of the sample space, a whole-plane space-filling SLE_κ, `κ = 16/γ²`, coupled
 `S.bm` (Duplantier–Miller–Sheffield, arXiv:1409.7055, Theorem 1.9; Gwynne–Holden–Miller–Sun, arXiv:1510.04687,
 Theorem 1.1) has the same time fibres as `S.η ω` (DMS Lemma 8.15), so the two curves differ by a homeomorphism of the
 plane, which carries the triple points of one curve to those of the other; for whole-plane space-filling SLE_κ,
-`κ > 4`, the triple points contain no continuum( DMS (8.9) and Lemmas 8.12-8.13; Gwynne–Holden–
+`κ > 4`, the triple points contain no continuum (DMS (8.9) and Lemmas 8.12-8.13; Gwynne–Holden–
 Miller, arXiv:1512.01223, Corollary 6.5 and the proof of Example 2.2). -/
 def ValidEnvTriplePointsNoContinuum (𝒮 : SpaceFillingSLEModel) : Prop :=
   ∀ γ : ℝ, 0 < γ → γ < 2 → ∀ (Ω : Type) [MeasurableSpace Ω] (S : MatedCRTEnv Ω), S.IsValid 𝒮 γ →

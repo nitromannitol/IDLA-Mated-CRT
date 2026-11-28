@@ -5,7 +5,7 @@ import MatedCRT.FirstPass.Derived.GMS21ZeroConeAnnulusRepair
 
 Gwynne–Miller–Sheffield (arXiv:1705.11161, proof of Lemma 3.5) deduce the uniform-start invariance
 principle at mesh `1/n` for the `0`-quantum cone from the invariance principle for the unit-mesh cells as the spatial
-scale tends to `0`, through the random change of scale `R_b`. The written argument  isolates the input this deduction needs at
+scale tends to `0`, through the random change of scale `R_b`. The written argument isolates the input this deduction needs at
 the level of the code of the weighted cell data: for `λ`-almost every unit-mesh weighted datum `w`, the weighted
 uniform Lévy–Prokhorov error `E_A(s, w)` on the annulus `A = closedBall 0 ρ \ B_b(0)` tends to `0` as `s ↓ 0`
 (line 47). With the scaling law of the weighted cell data and the measurability of the uniform errors for the
