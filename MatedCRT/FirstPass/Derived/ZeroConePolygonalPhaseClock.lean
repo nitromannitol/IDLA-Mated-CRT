@@ -3,7 +3,7 @@ import MatedCRT.FirstPass.Derived.ZeroConeEdgeCountCodeProof
 import MatedCRT.FirstPass.Derived.ZeroConeQuantumCurveCovarianceProof
 import LatticeProb.LQG.MassReparamBorel
 import LatticeProb.LQG.AreaParametrizedCurve
-import LatticeProb.Prob.FiniteOnCompactsPar
+import LatticeProb.Prob.FiniteOnCompactsPart
 
 /-!
 # Two quantum clocks of one curve
@@ -80,7 +80,7 @@ def IsTiltParam (g : ℂ → ℝ) (μ : Measure ℂ) (e : C(ℝ, ℂ)) (φ' : �
 
 /-- The image of a compact interval under a continuous curve is measurable. -/
 theorem measurableSet_image_Icc (e : C(ℝ, ℂ)) (a b : ℝ) : MeasurableSet (e '' Icc a b) :=
-  (isCompact_Icc.image e.continuous).measurableSe
+  (isCompact_Icc.image e.continuous).measurableSet
 
 /-- The image of the future half-line is measurable (a countable union of compact images). -/
 theorem measurableSet_image_Ici (e : C(ℝ, ℂ)) : MeasurableSet (e '' Ici 0) := by
@@ -117,23 +117,23 @@ theorem measurableSet_image_Iic (e : C(ℝ, ℂ)) : MeasurableSet (e '' Iic 0) :
 /-- **Properness in terms of times.** A proper curve avoids a compact set for all times of large modulus. -/
 theorem exists_radius_of_proper {e : C(ℝ, ℂ)} (he : Tendsto e (cocompact ℝ) (cocompact ℂ)) {K : Set ℂ}
     (hK : IsCompact K) : ∃ R : ℝ, 0 < R ∧ ∀ t : ℝ, R ≤ |t| → e t ∉ K := by
-  have h : ∀ᶠ t in cocompact ℝ, e t ∈ Kᶜ := he.eventually hK.compl_mem_cocompac
+  have h : ∀ᶠ t in cocompact ℝ, e t ∈ Kᶜ := he.eventually hK.compl_mem_cocompact
   rw [cocompact_eq_atBot_atTop, eventually_sup] at h
   obtain ⟨a, ha⟩ := eventually_atBot.1 h.1
   obtain ⟨b, hb⟩ := eventually_atTop.1 h.2
   refine ⟨max (max (-a) b) 1, lt_of_lt_of_le one_pos (le_max_right _ _), fun t ht => ?_⟩
   have h1 : -a ≤ max (max (-a) b) 1 := (le_max_left _ _).trans (le_max_left _ _)
   have h2 : b ≤ max (max (-a) b) 1 := (le_max_right _ _).trans (le_max_left _ _)
-  by_cases h0 : 0 ≤
-  · rw [abs_of_nonneg h0] at h
+  by_cases h0 : 0 ≤ t
+  · rw [abs_of_nonneg h0] at ht
     exact hb t (h2.trans ht)
-  · rw [abs_of_neg (not_le.1 h0)] at h
+  · rw [abs_of_neg (not_le.1 h0)] at ht
     exact ha t (by linarith)
 
 /-- The first hit of a point by a time-changed proper curve: the inverse time change of the first hit of `e`. -/
 theorem firstHit_timeChange {e : C(ℝ, ℂ)} (he : Tendsto e (cocompact ℝ) (cocompact ℂ)) (v : ℝ ≃o ℝ) {z : ℂ}
     (hz : z ∈ range e) : firstHit (timeChange e v) z = v.symm (firstHit e z) := by
-  have hclosed : IsClosed {t : ℝ | e t = z} := isClosed_eq e.continuous continuous_cons
+  have hclosed : IsClosed {t : ℝ | e t = z} := isClosed_eq e.continuous continuous_const
   obtain ⟨R, -, hR⟩ := exists_radius_of_proper he (isCompact_singleton (x := z))
   have hbdd : BddBelow {t : ℝ | e t = z} :=
     ⟨-R, fun t ht => not_lt.1 fun h => hR t (by linarith [neg_le_abs t]) ht⟩
@@ -146,13 +146,13 @@ theorem firstHit_timeChange {e : C(ℝ, ℂ)} (he : Tendsto e (cocompact ℝ) (c
       rw [v.apply_symm_apply]
       exact hmem
     · rw [v.symm_apply_le]
-      exact hleast.2 h
+      exact hleast.2 ht
   show sInf {t : ℝ | timeChange e v t = z} = v.symm (sInf {t : ℝ | e t = z})
   exact hleast'.csInf_eq
 
 /-! ### The tilted measure -/
 
-section Til
+section Tilt
 
 variable {g : ℂ → ℝ} {μ : Measure ℂ} {e : C(ℝ, ℂ)} {φ : ℝ ≃o ℝ}
 
@@ -185,7 +185,7 @@ theorem ClockDatum.exists_abs_le (H : ClockDatum g μ e φ) : ∃ M : ℝ, ∀ z
 /-- The tilted measure is finite on compact sets. -/
 theorem ClockDatum.isFiniteMeasureOnCompacts_tiltArea (H : ClockDatum g μ e φ) :
     IsFiniteMeasureOnCompacts (tiltArea g μ) := by
-  haveI := H.finiteOnCompacts
+  have := H.finiteOnCompacts
   obtain ⟨M, hM⟩ := H.exists_abs_le
   refine ⟨fun K hK => ?_⟩
   exact lt_of_le_of_lt (tiltArea_le (fun z => (le_abs_self _).trans (hM z)) hK.measurableSet)
@@ -230,13 +230,13 @@ theorem ClockDatum.massClock_sub (H : ClockDatum g μ e φ) {ρ : Measure ℂ} [
     massClock ρ e t - massClock ρ e s = (ρ (e '' Icc s t)).toReal := by
   unfold massClock
   by_cases hs : 0 ≤ s
-  · have ht : 0 ≤ t := hs.trans hs
+  · have ht : 0 ≤ t := hs.trans hst
     simp only [hs, ht, ↓reduceIte]
-    have := H.measure_Icc_add hρ hs hs
+    have := H.measure_Icc_add hρ hs hst
     linarith
-  · by_cases ht : 0 ≤
+  · by_cases ht : 0 ≤ t
     · simp only [hs, ht, ↓reduceIte]
-      have := H.measure_Icc_add hρ (not_le.1 hs).le h
+      have := H.measure_Icc_add hρ (not_le.1 hs).le ht
       linarith
     · simp only [hs, ht, ↓reduceIte]
       have := H.measure_Icc_add hρ hst (not_le.1 ht).le
@@ -248,7 +248,7 @@ theorem ClockDatum.massClock_zero (H : ClockDatum g μ e φ) {ρ : Measure ℂ} 
   have h0 : μ (e '' Icc 0 0) = 0 := by
     rw [H.mu_image_Icc le_rfl, sub_self, ENNReal.ofReal_zero]
   unfold massClock
-  rw [if_pos le_rfl, hρ h0]
+  rw [ite_eq_left le_rfl, hρ h0]
   exact ENNReal.toReal_zero
 
 /-- `φ⁻¹ 0 = 0`. -/
@@ -261,8 +261,8 @@ theorem ClockDatum.tilt_clock_bounds (H : ClockDatum g μ e φ) {M : ℝ} (hM : 
     (hab : a ≤ b) :
     Real.exp (-M) * (φ.symm b - φ.symm a) ≤ massClock (tiltArea g μ) e b - massClock (tiltArea g μ) e a ∧
       massClock (tiltArea g μ) e b - massClock (tiltArea g μ) e a ≤ Real.exp M * (φ.symm b - φ.symm a) := by
-  haveI := H.finiteOnCompacts
-  haveI := H.isFiniteMeasureOnCompacts_tiltArea
+  have := H.finiteOnCompacts
+  have := H.isFiniteMeasureOnCompacts_tiltArea
   rw [H.massClock_sub (tiltArea_absolutelyContinuous g μ) hab]
   have hS := measurableSet_image_Icc e a b
   have hΔ : 0 ≤ φ.symm b - φ.symm a := sub_nonneg.2 (φ.symm.monotone hab)
@@ -285,24 +285,24 @@ theorem massReparamCurve_eq_timeChange {ρ : Measure ℂ} {e : C(ℝ, ℂ)} {v :
     (harea : ∀ s t : ℝ, s ≤ t → ρ ((fun u => e (v u)) '' Icc s t) = ENNReal.ofReal (t - s)) :
     massReparamCurve ρ e = timeChange e v := by
   have hG : IsGoodMassClock ρ e := isGoodMassClock_of_massParam (η := fun u => e (v u)) v hv0 (fun _ => rfl) harea
-  ex
+  ext t
   rw [massReparamCurve_apply_of_good hG]
-  exact LatticeProb.LQG.massReparam_eq_of_massParam ρ e (fun u => e (v u)) v hv0 (fun _ => rfl) harea
+  exact LatticeProb.LQG.massReparam_eq_of_massParam ρ e (fun u => e (v u)) v hv0 (fun _ => rfl) harea t
 
 /-- **Target 1.** The tilted measure parametrizes `e` by mass through a time change `φ'`, and both mass
 reparametrizations are the time changes of `e`. -/
 theorem ClockDatum.exists_tilt_param (H : ClockDatum g μ e φ) :
     ∃ φ' : ℝ ≃o ℝ, IsTiltParam g μ e φ' ∧ massReparamCurve μ e = timeChange e φ ∧
       massReparamCurve (tiltArea g μ) e = timeChange e φ' := by
-  haveI := H.finiteOnCompacts
-  haveI := H.isFiniteMeasureOnCompacts_tiltArea
+  have := H.finiteOnCompacts
+  have := H.isFiniteMeasureOnCompacts_tiltArea
   obtain ⟨M, hM⟩ := H.exists_abs_le
   have hac := tiltArea_absolutelyContinuous g μ
   have hdiff : ∀ s t : ℝ, s ≤ t → massClock (tiltArea g μ) e t - massClock (tiltArea g μ) e s =
-      (tiltArea g μ (e '' Icc s t)).toReal := fun s t hst => H.massClock_sub hac hs
+      (tiltArea g μ (e '' Icc s t)).toReal := fun s t hst => H.massClock_sub hac hst
   have hF0 := H.massClock_zero hac
   have hsm : StrictMono (massClock (tiltArea g μ) e) := by
-    intro s t hs
+    intro s t hst
     have h := (H.tilt_clock_bounds hM hst.le).1
     have hpos : 0 < Real.exp (-M) * (φ.symm t - φ.symm s) :=
       mul_pos (Real.exp_pos _) (sub_pos.2 (φ.symm.strictMono hst))
@@ -338,7 +338,7 @@ theorem ClockDatum.exists_tilt_param (H : ClockDatum g μ e φ) :
     have hψ : Tendsto φ.symm atTop atTop :=
       φ.symm.monotone.tendsto_atTop_atTop fun b => ⟨φ b, by simp⟩
     refine tendsto_atTop_mono' _ ?_ (hψ.const_mul_atTop (Real.exp_pos (-M)))
-    filter_upwards [eventually_ge_atTop (0 : ℝ)] with t h
+    filter_upwards [eventually_ge_atTop (0 : ℝ)] with t ht
     have h := (H.tilt_clock_bounds hM ht).1
     rw [H.symm_zero, hF0] at h
     linarith
@@ -346,11 +346,11 @@ theorem ClockDatum.exists_tilt_param (H : ClockDatum g μ e φ) :
     have hψ : Tendsto φ.symm atBot atBot :=
       φ.symm.monotone.tendsto_atBot_atBot fun b => ⟨φ b, by simp⟩
     refine tendsto_atBot_mono' _ ?_ (hψ.const_mul_atBot (Real.exp_pos (-M)))
-    filter_upwards [eventually_le_atBot (0 : ℝ)] with t h
+    filter_upwards [eventually_le_atBot (0 : ℝ)] with t ht
     have h := (H.tilt_clock_bounds hM ht).1
     rw [H.symm_zero, hF0] at h
     linarith
-  have hsurj : Function.Surjective (massClock (tiltArea g μ) e) := hcont.surjective htop hbo
+  have hsurj : Function.Surjective (massClock (tiltArea g μ) e) := hcont.surjective htop hbot
   let Fiso : ℝ ≃o ℝ := StrictMono.orderIsoOfSurjective _ hsm hsurj
   have hFiso : ∀ x, Fiso x = massClock (tiltArea g μ) e x := fun x => rfl
   have hφ'0 : Fiso.symm 0 = 0 := by
@@ -364,7 +364,7 @@ theorem ClockDatum.exists_tilt_param (H : ClockDatum g μ e φ) :
       exact Fiso.apply_symm_apply s
     have e2 : massClock (tiltArea g μ) e (Fiso.symm t) = t := by
       rw [← hFiso]
-      exact Fiso.apply_symm_apply
+      exact Fiso.apply_symm_apply t
     have hfin : tiltArea g μ (e '' Icc (Fiso.symm s) (Fiso.symm t)) ≠ ⊤ :=
       (isCompact_Icc.image e.continuous).measure_lt_top.ne
     rw [← ENNReal.ofReal_toReal hfin]
@@ -378,7 +378,7 @@ theorem ClockDatum.exists_tilt_param (H : ClockDatum g μ e φ) :
 /-- The function `e^g - 1` is integrable for a measure finite on compact sets. -/
 theorem ClockDatum.integrable_tilt_sub (H : ClockDatum g μ e φ) :
     Integrable (fun z => Real.exp (g z) - 1) μ := by
-  haveI := H.finiteOnCompacts
+  have := H.finiteOnCompacts
   refine Continuous.integrable_of_hasCompactSupport (by have := H.continuous_g; fun_prop) ?_
   refine HasCompactSupport.intro (K := tsupport g) H.compactSupport_g fun x hx => ?_
   rw [image_eq_zero_of_notMem_tsupport hx]
@@ -442,19 +442,19 @@ theorem setIntegral_image_Icc_eq_Iic {R : ℝ} (hR : ∀ t : ℝ, R ≤ |t| → 
 theorem ClockDatum.massClock_tilt_sub_true (H : ClockDatum g μ e φ) {R : ℝ} (hR0 : 0 < R)
     (hR : ∀ t : ℝ, R ≤ |t| → g (e t) = 0) {u : ℝ} (hu : R ≤ u) :
     massClock (tiltArea g μ) e u - massClock μ e u = clockOffset g μ e true := by
-  haveI := H.finiteOnCompacts
+  have := H.finiteOnCompacts
   have hu0 : 0 ≤ u := (hR0.trans_le hu).le
   have hS := measurableSet_image_Icc e 0 u
   have hfin : μ (e '' Icc 0 u) ≠ ⊤ := (isCompact_Icc.image e.continuous).measure_lt_top.ne
   unfold massClock
-  rw [if_pos hu0, if_pos hu0, H.toReal_tilt_sub hS hfin]
+  rw [ite_eq_left hu0, ite_eq_left hu0, H.toReal_tilt_sub hS hfin]
   exact setIntegral_image_Icc_eq_Ici hR hu
 
 /-- On the past time tail the tilted clock is the old one plus `d_-`. -/
 theorem ClockDatum.massClock_tilt_sub_false (H : ClockDatum g μ e φ) {R : ℝ} (hR0 : 0 < R)
     (hR : ∀ t : ℝ, R ≤ |t| → g (e t) = 0) {u : ℝ} (hu : u ≤ -R) :
     massClock (tiltArea g μ) e u - massClock μ e u = clockOffset g μ e false := by
-  haveI := H.finiteOnCompacts
+  have := H.finiteOnCompacts
   have hu0 : ¬ 0 ≤ u := not_le.2 (by linarith)
   have hS := measurableSet_image_Icc e u 0
   have hfin : μ (e '' Icc u 0) ≠ ⊤ := (isCompact_Icc.image e.continuous).measure_lt_top.ne
@@ -462,7 +462,7 @@ theorem ClockDatum.massClock_tilt_sub_false (H : ClockDatum g μ e φ) {R : ℝ}
   have h2 := setIntegral_image_Icc_eq_Iic (μ := μ) hR hu
   have h3 : clockOffset g μ e false = -∫ z in e '' Iic 0, (Real.exp (g z) - 1) ∂μ := rfl
   unfold massClock
-  rw [if_neg hu0, if_neg hu0, h3]
+  rw [ite_eq_right hu0, ite_eq_right hu0, h3]
   linarith
 
 /-- The inverse of the tilted time change is the old one plus `d_+` on the future tail. -/
@@ -493,7 +493,7 @@ theorem ClockDatum.eventually_tilt_param_eq (H : ClockDatum g μ e φ) {φ' : �
       ∀ t : ℝ, t ≤ -T → φ' t = φ (t - clockOffset g μ e false) := by
   obtain ⟨R, hR0, hR⟩ := H.exists_radius
   refine ⟨max (φ'.symm R) (-φ'.symm (-R)), fun t ht => ?_, fun t ht => ?_⟩
-  · have h1 : φ'.symm R ≤ t := (le_max_left _ _).trans h
+  · have h1 : φ'.symm R ≤ t := (le_max_left _ _).trans ht
     have hu : R ≤ φ' t := by
       calc R = φ' (φ'.symm R) := (φ'.apply_symm_apply R).symm
         _ ≤ φ' t := φ'.monotone h1
@@ -503,8 +503,8 @@ theorem ClockDatum.eventually_tilt_param_eq (H : ClockDatum g μ e φ) {φ' : �
     calc φ' t = φ (φ.symm (φ' t)) := (φ.apply_symm_apply _).symm
       _ = φ (t - clockOffset g μ e true) := by rw [h3]
   · have h1 : t ≤ φ'.symm (-R) := by
-      have := neg_le_neg ((le_max_right (φ'.symm R) (-φ'.symm (-R))).trans' le_rfl |>.trans (le_refl _))
-      linarith [le_max_right (φ'.symm R) (-φ'.symm (-R))]
+      have := le_max_right (φ'.symm R) (-φ'.symm (-R))
+      linarith
     have hu : φ' t ≤ -R := by
       calc φ' t ≤ φ' (φ'.symm (-R)) := φ'.monotone h1
         _ = -R := φ'.apply_symm_apply _
@@ -518,7 +518,7 @@ theorem ClockDatum.eventually_tilt_param_eq (H : ClockDatum g μ e φ) {φ' : �
 cover `ℂ` and overlap in a null set. -/
 theorem ClockDatum.clockOffset_true_sub_false (H : ClockDatum g μ e φ) :
     clockOffset g μ e true - clockOffset g μ e false = ∫ z, (Real.exp (g z) - 1) ∂μ := by
-  haveI := H.finiteOnCompacts
+  have := H.finiteOnCompacts
   have hint := H.integrable_tilt_sub
   have hcover : e '' Ici 0 ∪ e '' Iic 0 = univ := by
     refine eq_univ_of_forall fun z => ?_
@@ -544,7 +544,7 @@ theorem ClockDatum.clockOffset_true_sub_false (H : ClockDatum g μ e φ) :
     hint.integrableOn]
   ring
 
-/-- **Target 5.** For every window half-length `L` there is a radius `R` such that, for a point `z` whose firs
+/-- **Target 5.** For every window half-length `L` there is a radius `R` such that, for a point `z` whose first
 visit by `e` is beyond `R` in the future (resp. in the past), the first hit of `z` by the tilted curve `q'` is the
 first hit by `q` shifted by `d_+` (resp. `d_-`), and the curves `q'` and `q` agree on the window of half-length `L`
 around their first hits of `z`. -/
@@ -560,7 +560,7 @@ theorem ClockDatum.eventually_window_eq (H : ClockDatum g μ e φ) {φ' : ℝ �
           ∀ t ∈ Icc (-L) L, timeChange e φ' (firstHit (timeChange e φ') z + t) =
             timeChange e φ (firstHit (timeChange e φ) z + t)) := by
   obtain ⟨R₀, hR0, hR⟩ := H.exists_radius
-  obtain ⟨T, hT₊, hT₋⟩ := H.eventually_tilt_param_eq hφ'
+  obtain ⟨T, hTp, hTm⟩ := H.eventually_tilt_param_eq hφ'
   refine ⟨max R₀ (max (φ (T + L - clockOffset g μ e true)) (-φ (-T - L - clockOffset g μ e false))),
     fun z => ?_⟩
   have hz : z ∈ range e := H.surjective z
@@ -575,7 +575,7 @@ theorem ClockDatum.eventually_window_eq (H : ClockDatum g μ e φ) {φ' : ℝ �
     have hsym := H.symm_tilt_eq_true hφ' hR0 hR h1
     refine ⟨hsym, fun t ht => ?_⟩
     simp only [timeChange_apply]
-    rw [hsym, hT₊ (φ.symm τ + clockOffset g μ e true + t) (by linarith [ht.1, ht.2])]
+    rw [hsym, hTp (φ.symm τ + clockOffset g μ e true + t) (by linarith [ht.1, ht.2])]
     congr 2
     ring
   · intro hτR
@@ -589,7 +589,7 @@ theorem ClockDatum.eventually_window_eq (H : ClockDatum g μ e φ) {φ' : ℝ �
     have hsym := H.symm_tilt_eq_false hφ' hR0 hR h1
     refine ⟨hsym, fun t ht => ?_⟩
     simp only [timeChange_apply]
-    rw [hsym, hT₋ (φ.symm τ + clockOffset g μ e false + t) (by linarith [ht.1, ht.2])]
+    rw [hsym, hTm (φ.symm τ + clockOffset g μ e false + t) (by linarith [ht.1, ht.2])]
     congr 2
     ring
 
@@ -621,7 +621,7 @@ theorem measurable_clockOffsetSeq {g : ℂ → ℝ} (hg : Measurable g) (b : Boo
   have hμ : Measurable fun p : Measure ℂ × C(ℝ, ℂ) => LatticeProb.finiteOnCompactsPart (tiltArea g p.1) :=
     LatticeProb.measurable_finiteOnCompactsPart_comp ((measurable_tiltArea hg).comp measurable_fst)
   have hμ' : Measurable fun p : Measure ℂ × C(ℝ, ℂ) => LatticeProb.finiteOnCompactsPart p.1 :=
-    LatticeProb.measurable_finiteOnCompactsPart_comp measurable_fs
+    LatticeProb.measurable_finiteOnCompactsPart_comp measurable_fst
   have hLm : ∀ t : ℝ, Measurable fun p : Measure ℂ × C(ℝ, ℂ) => p.2 t := fun t =>
     (continuous_eval_const t).measurable.comp measurable_snd
   unfold clockOffsetSeq
@@ -633,15 +633,15 @@ theorem measurable_clockOffsetSeq {g : ℂ → ℝ} (hg : Measurable g) (b : Boo
 /-- For a clock datum, the sequence `clockOffsetSeq` is eventually equal to the offset `d_±`. -/
 theorem ClockDatum.eventually_clockOffsetSeq (H : ClockDatum g μ e φ) (b : Bool) :
     ∀ᶠ n : ℕ in atTop, clockOffsetSeq g b n (μ, e) = clockOffset g μ e b := by
-  haveI := H.finiteOnCompacts
-  haveI := H.isFiniteMeasureOnCompacts_tiltArea
+  have := H.finiteOnCompacts
+  have := H.isFiniteMeasureOnCompacts_tiltArea
   obtain ⟨R, hR0, hR⟩ := H.exists_radius
   filter_upwards [eventually_ge_atTop ⌈R⌉₊] with n hn
   have hnR : R ≤ n := (Nat.le_ceil R).trans (by exact_mod_cast hn)
   unfold clockOffsetSeq
   simp only [LatticeProb.finiteOnCompactsPart_eq_self]
   cases b
-  · exact H.massClock_tilt_sub_false hR0 hR (by simp only [cond_false]; linarith)
+  · exact H.massClock_tilt_sub_false hR0 hR (by simp only [Bool.cond_false]; linarith)
   · exact H.massClock_tilt_sub_true hR0 hR hnR
 
 /-- **Target 6.** The offsets `d_±` are given on clock data by measurable functions of `(μ, e)`: the limits of the
@@ -656,6 +656,6 @@ theorem exists_measurable_clockOffset {g : ℂ → ℝ} (hg : Measurable g) :
   · show limsup (fun n : ℕ => clockOffsetSeq g b n (μ, e)) atTop = _
     rw [limsup_congr (H.eventually_clockOffsetSeq b), limsup_const]
 
-end Til
+end Tilt
 
 end MatedCRT.ZeroConePolygonal
