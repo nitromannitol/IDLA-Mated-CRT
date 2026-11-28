@@ -44,6 +44,9 @@ theorem ae_ofReal_mul_measure_ball_le_univ {γ : ℝ} (hγ : γ ∈ Set.Ioo (0 :
     ∀ᵐ ω ∂P', ENNReal.ofReal b₀ * M (coneRescaleField γ
         (coneScale γ 0 (fun t => b t ω) (fun t => b' t ω) b₀) b₀ (zeroConeFieldOf γ X₀' b b' ω))
         (Metric.ball 0 1) ≤ M (zeroConeFieldOf γ X₀' b b' ω) Set.univ := by
+  have _ := hXbb
+  have _ := hbb'
+  have _ := hM
   have hQ : (0 : ℝ) < MatedCRTHarmonic.CellScaling.lqgQ γ := MatedCRTHarmonic.LQGCoord.lqgQ_pos hγ.1
   have hZm : AEMeasurable (zeroConeFieldOf γ X₀' b b') P' :=
     ConeAreaCovariance.aemeasurable_coneField_alpha hQ hX hb hb'
