@@ -35,7 +35,8 @@ variable {γ : ℝ} {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
 
 /-- **Lemma A.1 of Gwynne–Miller–Sheffield, arXiv:1705.11161, with Remark A.2 in the form used for the
 space-filling SLE** (as used in the proof of Proposition 3.1).
-PENDING TRUTH CHECK.
+Proved: `zeroConeLemmaA1Pos` (`ZeroConeLemmaA1PosProof.lean`), from `ZeroConeCircleAverageLemmaA1` and
+`IGFieldDilationMixing`.
 
 1. (Lemma A.1.) Let `h` be the circle-average embedding of the `0`-quantum cone (the field
    `zeroConeFieldOf γ X₀ B₀ B₀'` of the coupling). Every bounded, non-negative, measurable functional `F` of `h` which
