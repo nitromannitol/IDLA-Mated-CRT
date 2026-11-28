@@ -139,7 +139,7 @@ theorem ae_tilt_law_abs
   have hf : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (fun z => -g z / γ) := (hg.neg).div_const γ
   have hfs : tsupport (fun z => -g z / γ) ⊆ Metric.ball (0 : ℂ) 1 \ {0} := by
     refine (closure_mono (fun z hz => ?_)).trans hs
-    simp only [mem_support, ne_eq, div_eq_zero_iff, neg_eq_zero, not_or] at hz
+    simp only [Function.mem_support, ne_eq, div_eq_zero_iff, neg_eq_zero, not_or] at hz
     exact hz.1
   have hT : P.map (fun ω => (ηL ω, quantumConeArea γ 0 X₀ B₀ B₀' ω)) ≪
       P.map (fun ω => (ηL ω, (quantumConeArea γ 0 X₀ B₀ B₀' ω).withDensity
@@ -355,10 +355,10 @@ theorem exists_tilt_transfer_of_measurable {Ω : Type*} [MeasurableSpace Ω] {P 
     rw [← Measure.map_map hΞ₀ hF, hFmap]
   have hA' : Q.map (Ξ ∘ F) = ((P.map f).prod (zeroConePhase.prod κ)).map Ξ := by
     rw [← Measure.map_map hΞ hF, hFmap]
-  haveI : IsProbabilityMeasure (Q.map (Ξ₀ ∘ F)) :=
-    Measure.isProbabilityMeasure_map (hΞ₀.comp hF).aemeasurable
-  haveI : IsProbabilityMeasure (Q.map (Ξ ∘ F)) :=
-    Measure.isProbabilityMeasure_map (hΞ.comp hF).aemeasurable
+  have : IsProbabilityMeasure (Q.map (Ξ₀ ∘ F)) :=
+    (Measure.isProbabilityMeasure_map_iff (hΞ₀.comp hF).aemeasurable).2 (by rw [hQ]; infer_instance)
+  have : IsProbabilityMeasure (Q.map (Ξ ∘ F)) :=
+    (Measure.isProbabilityMeasure_map_iff (hΞ.comp hF).aemeasurable).2 (by rw [hQ]; infer_instance)
   obtain ⟨δ, hδ0, hδ⟩ := exists_integral_le_of_absolutelyContinuous (ρ := Q.map (Ξ₀ ∘ F))
     (ρ' := Q.map (Ξ ∘ F)) (by rw [hA, hA']; exact hAC) hε
   refine ⟨δ, hδ0, fun G hG hG01 hint => ?_⟩
@@ -387,7 +387,7 @@ theorem exists_tilt_transfer_of_aemeasurable {Ω : Type*} [MeasurableSpace Ω] {
   have hac' : P.map (fun ω => (τ (hf.mk f ω).1, (hf.mk f ω).2)) ≪ P.map (hf.mk f) := by
     have e1 : P.map (fun ω => (τ (hf.mk f ω).1, (hf.mk f ω).2)) =
         P.map (fun ω => (τ (f ω).1, (f ω).2)) :=
-      Measure.map_congr (hfeq.mono fun ω hω => by rw [← hω])
+      Measure.map_congr (hfeq.mono fun ω hω => by dsimp only; rw [← hω])
     rw [e1, hmap]
     exact hac
   obtain ⟨δ, hδ0, hδ⟩ := exists_tilt_transfer_of_measurable hf.measurable_mk hτ hd hac' κ ε hε
@@ -397,12 +397,12 @@ theorem exists_tilt_transfer_of_aemeasurable {Ω : Type*} [MeasurableSpace Ω] {
       (ZeroConeRoot.ae_prod_fst_of_ae (p := fun ω => f ω = hf.mk f ω) hfeq)
   have i1 : ∫ x, G ((f x.1.1).1, (f x.1.1).2, x.1.2, x.2) ∂((P.prod zeroConePhase).prod κ) =
       ∫ x, G ((hf.mk f x.1.1).1, (hf.mk f x.1.1).2, x.1.2, x.2) ∂((P.prod zeroConePhase).prod κ) :=
-    integral_congr_ae (hae.mono fun x hx => by rw [← hx])
+    integral_congr_ae (hae.mono fun x hx => by dsimp only; rw [← hx])
   have i2 : ∫ x, G (τ (f x.1.1).1, (f x.1.1).2, toIcoMod (zero_lt_one' ℝ) 0 (x.1.2 + d (f x.1.1)), x.2)
         ∂((P.prod zeroConePhase).prod κ) =
       ∫ x, G (τ (hf.mk f x.1.1).1, (hf.mk f x.1.1).2,
         toIcoMod (zero_lt_one' ℝ) 0 (x.1.2 + d (hf.mk f x.1.1)), x.2) ∂((P.prod zeroConePhase).prod κ) :=
-    integral_congr_ae (hae.mono fun x hx => by rw [← hx])
+    integral_congr_ae (hae.mono fun x hx => by dsimp only; rw [← hx])
   rw [i2]
   exact hδ G hG hG01 (by rw [← i1]; exact hint)
 
