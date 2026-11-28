@@ -2,6 +2,7 @@ import MatedCRT.Assembly.Canonical
 import MatedCRT.FirstPass.Derived.CanonicalCountedFormsChartSteps
 import MatedCRT.Assembly.CanonicalWrappers
 import MatedCRT.FirstPass.Derived.CanonicalCountedFormsBrownianInputs
+import MatedCRT.FirstPass.Derived.CanonicalCountedFormsEnvelopePolygonal
 
 /-!
 # Axiom audit of Theorems 1.4 and 1.6 at the canonical model
@@ -26,3 +27,5 @@ Each line must print only `propext`, `Classical.choice` and `Quot.sound`.
 -- proved.
 #print axioms MatedCRT.FirstPass.Derived.closed_1_4_quantumConeScaling_coneDimension_canonical_of_coupling_tutteLP_genuineCurve
 #print axioms MatedCRT.FirstPass.Derived.closed_1_6_quantumConeScaling_coneDimension_canonical_of_coupling_tutteLP_genuineCurve
+#print axioms MatedCRT.FirstPass.Derived.closed_1_4_quantumConeScaling_coneDimension_canonical_of_coupling_envelope_polygonal
+#print axioms MatedCRT.FirstPass.Derived.closed_1_6_quantumConeScaling_coneDimension_canonical_of_coupling_envelope_polygonal
