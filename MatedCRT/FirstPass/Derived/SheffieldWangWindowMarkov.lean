@@ -6,7 +6,7 @@ import LatticeProb.Gauss.GFF
 # The window of smooth approximations at one point: its mean and its Markov property
 
 For a whole-plane Gaussian free field with pairings `hC` and circle averages `Hc`, a mollifier `f`, a point `z` and a
-scale `ε₀ > 0`, the window `envWindow` is the supremum (`b = true`) or infimum (`b = false`) over the scales
+scale `ε₀ > 0`, the window `envWindow` is the supremum (`b = true`) or infimum (otherwise) over the scales
 `ε ∈ [2^{-1/N} ε₀, ε₀]` of `exp(h̃_ε(z) − γ h_{ε₀}(z) − (γ²/2) log ε₀)`, where `h̃_ε` is the exponent of the smooth
 approximation of Sheffield–Wang (2016), §3.2. Two properties of the window are used in the proof of the envelope bounds
 (Sheffield–Wang (2016), proof of Theorem 1.2, p. 11), and are stated here as the interface of that proof:
@@ -38,7 +38,7 @@ def RadialPairing {Ω : Type*} [MeasurableSpace Ω] (f : ℂ → ℝ) (hC : Ω �
     hC ω (fun x => mollScale f ε (z - x)) =
       2 * Real.pi * ∫ s in (0 : ℝ)..ε, Hc ω s z * mollScale f ε (s : ℂ) * s
 
-/-- **The window at `z` of scale `ε₀`**: the supremum (`b = true`) or infimum (`b = false`) over
+/-- **The window at `z` of scale `ε₀`**: the supremum (`b = true`) or infimum (otherwise) over
 `ε ∈ [2^{-1/N} ε₀, ε₀]` of `exp(h̃_ε(z) − γ h_{ε₀}(z) − (γ²/2) log ε₀)`. -/
 noncomputable def envWindow (γ : ℝ) (f : ℂ → ℝ) (G : (ℂ → ℝ) → ℝ) (Hc : ℝ → ℂ → ℝ) (N : ℕ) (b : Bool)
     (ε₀ : ℝ) (z : ℂ) : ℝ≥0∞ :=
