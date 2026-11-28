@@ -54,29 +54,36 @@ Each line must print only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms MatedCRT.LIClosed68Y.firstPass_6_8_derivedInputs
 #print axioms MatedCRT.LIClosed68Y.firstPass_6_9_derivedInputs
 
--- Proved inputs of the counted forms: the coordinate change of the area measure of the zero cone and Lemma A.4 at
--- uniform roots (Sheffield–Wang, arXiv:1605.06171; Gwynne–Miller–Sheffield, arXiv:1705.11161).
+-- Results of the counted forms (some take named hypotheses, listed in their statements): the coordinate change of
+-- the area measure of the zero cone, with no hypothesis (Sheffield–Wang, arXiv:1605.06171), and Lemma A.4 of
+-- Gwynne–Miller–Sheffield (arXiv:1705.11161) from the open hypothesis `ZeroConeUniformRootLemmaA4` (Lemma A.4 at
+-- uniform roots of dyadic squares).
 #print axioms MatedCRT.zeroConeAreaCoordinateChange
 #print axioms MatedCRT.zeroConeLemmaA4
 
--- Proved inputs of the counted forms: the frozen window law comparison (Berestycki–Gwynne, arXiv:2003.10320).
+-- The frozen window law comparison (Berestycki–Gwynne, arXiv:2003.10320), under the hypotheses listed in its
+-- statement.
 #print axioms MatedCRT.bg20FrozenWindowLawComparison
 
--- Proved inputs of the counted forms: the Brownian inputs of the cell-side identity.
+-- The Brownian inputs of the cell-side identity, from the named hypotheses `PlanarBMNoTwoSidedConePoints` and
+-- `CorrelatedBMTraversalTriplePointsNoContinuum`.
 #print axioms MatedCRT.correlatedBMNoCommonLocalMin
 #print axioms MatedCRT.validEnvTriplePointsNoContinuum
 #print axioms MatedCRT.matingOfTreesCellSideIdentity_of_literature
 
--- Proved inputs of the counted forms: the premise `tutteLP` from the quenched unit-scale convergence of the zero cone.
+-- Forms of the premise `tutteLP` from the quenched unit-scale convergence of the zero cone; they take the named
+-- hypotheses listed in their statements.
 #print axioms MatedCRT.tutteLP_canonical_of_theorem310_quenchedZeroCone_edgeCountCode
 #print axioms MatedCRT.tutteLP_canonical_of_theorem310_quenchedZeroCone
 #print axioms MatedCRT.tutteLP_canonical_of_theorem310_quenchedZeroCone_literature
 
--- Proved inputs of the counted forms: the Jordan frontier of the windows from one curve per correlated pair.
+-- The Jordan frontier of the windows from the named hypothesis `WindowFrontierJordanGenuineCurve` (one curve per
+-- correlated pair).
 #print axioms MatedCRT.windowFrontierJordanInput_of_genuineCurve
 
--- Proved inputs of the counted forms: planar Brownian motion has no two-sided cone points of angle less than `π`
--- (Le Gall, Saint-Flour XX, Chapter III, Theorem 3(i)).
+-- Planar Brownian motion has no two-sided cone points of angle less than `π` (Le Gall, Saint-Flour XX, Chapter III,
+-- Theorem 3(i)) and the correlated pair has no common local minimum, with no named hypothesis; and the cell-side
+-- identity from the named hypothesis `CorrelatedBMTraversalTriplePointsNoContinuum`.
 #print axioms MatedCRT.PlanarBMConePoints.noTwoSidedConePoints
 #print axioms MatedCRT.planarBMNoTwoSidedConePoints
 #print axioms MatedCRT.correlatedBMNoCommonLocalMin_holds
@@ -85,7 +92,10 @@ Each line must print only `propext`, `Classical.choice` and `Quot.sound`.
 -- Proved inputs of the counted forms: the Beurling estimate for planar Brownian motion (Lawler, Theorem 3.76).
 #print axioms MatedCRT.BrownianBeurling.brownianBeurlingEstimate
 
--- Proved inputs of the counted forms: the cell-side identity from the triple points of Peanosphere curves.
+-- The cell-side identity from the hypotheses `PlanarBMNoTwoSidedConePoints` and
+-- `CorrelatedBMPeanosphereTriplePointsNoContinuum` (triple points of Peanosphere curves), both proved by declarations
+-- audited in this file (`planarBMNoTwoSidedConePoints` above, `correlatedBMPeanosphereTriplePointsNoContinuum_holds`
+-- below); and a covering lemma for continua.
 #print axioms MatedCRT.validEnvTriplePointsNoContinuum_of_peanosphere
 #print axioms MatedCRT.matingOfTreesCellSideIdentity_of_peanosphere
 #print axioms MatedCRT.PeanosphereTriplePoints.not_containsNondegenerateContinuum_of_subset_biUnion

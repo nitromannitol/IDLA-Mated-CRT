@@ -1125,7 +1125,7 @@ Paths relative to `MatedCRT/FirstPass/Derived/`. Sheffield-Wang = arXiv:1605.061
 
 Paths relative to `MatedCRT/FirstPass/Derived/`. GMS21 = Gwynne-Miller-Sheffield, arXiv:1705.11161.
 - `ZeroConeLemmaA4Proof.lean`: `zeroConeLemmaA4 (γ) (hγ : γ ∈ Ioo 0 2) (hA4 : ZeroConeUniformRootLemmaA4 γ hγ) :
-  ZeroConeLemmaA4 γ hγ` (:911). `ZeroConeLemmaA4` (`ZeroConeJointStepsProof.lean:724`) says that for the circle-average
+  ZeroConeLemmaA4 γ hγ` (:911). `ZeroConeLemmaA4` (`ZeroConeJointStepsProof.lean:728`) says that for the circle-average
   embedding `h` of the `0`-quantum cone there are an auxiliary probability space, measurable random constants `C_m > 0`
   and measurable points `z_m` such that `h(C_m · + z_m) + Q log C_m` has the law of `h` for every `m` and
   `P(|z_m| ≤ R) → 0` for every `R`. `ZeroConeUniformRootLemmaA4` (:882) is GMS21, (A.2) and Lemma A.4, for the largest
@@ -1137,9 +1137,14 @@ Paths relative to `MatedCRT/FirstPass/Derived/`. GMS21 = Gwynne-Miller-Sheffield
   the square is the capped square (`rootGen_spec`, :499); the generation tends to infinity because every fixed square of
   the chain has finite mass, so the conditional probability that `z_m` lies in a fixed disc tends to `0`
   (`tendsto_nearMass`, :570), and `P(|z_m| ≤ R) → 0` follows by dominated convergence.
-- It reduces the premise `hA4 : ZeroConeLemmaA4 γ hγ` of `zeroConeJointLemmaA1` (`ZeroConeJointStepsProof.lean:932`),
-  and so the premise `ZeroConeJointLemmaA1` of `tutteLP_canonical_of_theorem310_zeroConeSteps`, to the literature input
-  `ZeroConeUniformRootLemmaA4`, which remains open.
+- It reduces the premise `hA4 : ZeroConeLemmaA4 γ hγ` of `zeroConeJointLemmaA1` (`ZeroConeJointStepsProof.lean:936`) to
+  the literature input `ZeroConeUniformRootLemmaA4`, which remains open. `zeroConeJointLemmaA1` proves
+  `ZeroConeJointLemmaA1 D hγ`, a conjunct of the premise `hP31` of `tutteLP_canonical_of_theorem310_zeroConeSteps`, from
+  four premises: `hA1 : ZeroConeCircleAverageLemmaA1 γ hγ`, `hlaw : SpaceFillingSLESimilarityLaw D hγ`,
+  `hmix : IGFieldDistantCentreMixing γ hγ` and `hA4`. Of these, `hmix` is proved with no hypothesis
+  (`igFieldDistantCentreMixing`, `IGFieldDistantCentreMixingProof.lean:1060`), `hA4` reduces to
+  `ZeroConeUniformRootLemmaA4` as above, and `hA1` and `hlaw` remain open; both also appear among the premises of
+  `tutteLP_canonical_of_theorem310_zeroConeSteps` (in `hA1` and in `hP31`).
 - `#print axioms MatedCRT.zeroConeLemmaA4` (`MatedCRT/Audit/DerivedCountedAxioms.lean`): the audit requires propext,
   Classical.choice, Quot.sound.
 
@@ -1147,7 +1152,7 @@ Paths relative to `MatedCRT/FirstPass/Derived/`. GMS21 = Gwynne-Miller-Sheffield
 
 Paths relative to `MatedCRT/FirstPass/Derived/`. BG20 = Berestycki-Gwynne (2020), arXiv:2003.10320.
 - `BG20FrozenWindowLawComparisonProof.lean`: `bg20FrozenWindowLawComparison : BG20FrozenWindowLawComparison 𝒮` (:295;
-  the statement is `WindowChartBGDiscreteLawIntrinsic.lean:545`), BG20, proof of Lemma 7.21. In a valid environment,
+  the statement is `WindowChartBGDiscreteLawIntrinsic.lean:547`), BG20, proof of Lemma 7.21. In a valid environment,
   for every sequence of cell sizes tending to `0`, every window `a < u < b` with retained times `p < a`, `b < q` and
   every bounded continuous path functional `g`, the integral of `g` against the frozen window law of the
   multiplicities of the map is close in probability to its integral against the chart law of the window for the
@@ -1160,7 +1165,7 @@ Paths relative to `MatedCRT/FirstPass/Derived/`. BG20 = Berestycki-Gwynne (2020)
   window by the time-change half and the exterior regularity of Jordan domains; the extended continuous mapping theorem
   in probability then applies, with the bad environments of vanishing probability.
 - It discharges the premise `hcmp : BG20FrozenWindowLawComparison 𝒮` of
-  `bg20DiscreteWindowLawIntrinsicInput_of_cellSideIdentity` (`WindowChartBGDiscreteLawIntrinsic.lean:592`) under the
+  `bg20DiscreteWindowLawIntrinsicInput_of_cellSideIdentity` (`WindowChartBGDiscreteLawIntrinsic.lean:594`) under the
   hypotheses above; at the canonical model they are supplied in the section on the chart input below.
 - `#print axioms MatedCRT.bg20FrozenWindowLawComparison` (`MatedCRT/Audit/DerivedCountedAxioms.lean`): the audit requires
   propext, Classical.choice, Quot.sound.
@@ -1189,7 +1194,7 @@ Paths relative to `MatedCRT/FirstPass/Derived/`.
     of the other.
   - `matingOfTreesCellSideIdentity_of_literature (hLG) (hA) : MatingOfTreesCellSideIdentity 𝒮` (:218) for every model
     `𝒮`. It discharges the premise `hcell` of `bg20DiscreteWindowLawIntrinsicInput_of_cellSideIdentity`
-    (`WindowChartBGDiscreteLawIntrinsic.lean:592`) from `hLG` and `hA`; `hLG` is proved in the section on cone points
+    (`WindowChartBGDiscreteLawIntrinsic.lean:594`) from `hLG` and `hA`; `hLG` is proved in the section on cone points
     below.
 - `#print axioms MatedCRT.correlatedBMNoCommonLocalMin`, `MatedCRT.validEnvTriplePointsNoContinuum` and
   `MatedCRT.matingOfTreesCellSideIdentity_of_literature` (`MatedCRT/Audit/DerivedCountedAxioms.lean`): the audit
@@ -1216,9 +1221,9 @@ cited is that of arXiv:1807.07515.
   `tutteLP_canonical_of_theorem310_zeroConeSteps`, with the premises just listed in place of those of that form.
 - `tutteLP_canonical_of_theorem310_quenchedZeroCone` (:99): the same, with `hcode` replaced by
   `hcone : CorrelatedBMNoCommonLocalMin` and `htriple : CorrelatedBMPeanosphereTriplePointsNoContinuum`
-  (`ZeroConeEdgeCountCodeProof.lean:66`: for almost every correlated Brownian pair the points visited three times by
+  (`ZeroConeEdgeCountCodeProof.lean:69`: for almost every correlated Brownian pair the points visited three times by
   every Peanosphere curve of the pair contain no continuum), through `zeroConeEdgeCountCode`
-  (`ZeroConeEdgeCountCodeProof.lean:489`).
+  (`ZeroConeEdgeCountCodeProof.lean:492`).
 - `GMS21CanonicalTutteLPQuenchedLiterature.lean`: `tutteLP_canonical_of_theorem310_quenchedZeroCone_literature` (:49):
   the same, with `hcone` and `htriple` replaced by `hLG : PlanarBMNoTwoSidedConePoints` and
   `hA : CorrelatedBMTraversalTriplePointsNoContinuum` (previous section), through `correlatedBMNoCommonLocalMin` and
@@ -1259,7 +1264,9 @@ Paths relative to `MatedCRT/FirstPass/Derived/`.
   `closed_1_6_quantumConeScaling_coneDimension_canonical_of_coupling_tutteLP_chartSteps` (:179) conclude
   `ConvergenceOfIDLAStmt (ProbeMi.canonicalSLEModel ν)` and `ConvergenceOfDivSandpileStmt (ProbeMi.canonicalSLEModel ν)`
   from `hcpl`, `hTutteLP`, `hLQG` for `0 < γ < 2`, `hG`, `hDMS`, `hLG`, `hA` and `hB`. They replace the premise `hC`
-  of the earlier forms by these five premises; `hG`, `hLG` and `hB` are discharged in the sections below.
+  of the earlier forms by the six premises `hLQG`, `hG`, `hDMS`, `hLG`, `hA` and `hB`. In the sections below `hLG` and
+  `hB` are proved (`planarBMNoTwoSidedConePoints`, `brownianBeurlingEstimate`), and `hG` is reduced to the named input
+  `WindowFrontierJordanGenuineCurve` by `windowFrontierJordanInput_of_genuineCurve`.
 - `#print axioms MatedCRT.FirstPass.Derived.bg20ChartFieldInput_canonical_of_chartSteps` and the two closed forms
   (`MatedCRT/Audit/CanonicalAxioms.lean`): their axioms: propext, Classical.choice, Quot.sound.
 
@@ -1280,7 +1287,7 @@ Paths relative to `MatedCRT/FirstPass/Derived/`. BG20 = Berestycki-Gwynne (2020)
   is a Jordan domain (Kerékjártó, in the form of Bonino, Proc. Amer. Math. Soc., Section 3, before Proposition 3.1).
 - `WindowFrontierJordanTransfer.lean`: `windowFrontierJordanInput_of_genuineCurve (hJ : WindowFrontierJordanGenuineCurve)
   (𝒮) : WindowFrontierJordanInput 𝒮` (:61), for every model `𝒮` (`WindowFrontierJordanInput`,
-  `WindowInverseChartJointLimit.lean:46`: in a valid environment, for fixed times `a < u < b`, almost surely the
+  `WindowInverseChartJointLimit.lean:49`: in a valid environment, for fixed times `a < u < b`, almost surely the
   frontier of the window domain of the curve is a Jordan curve). In a valid environment the curve is almost surely a
   Peanosphere curve of its boundary-length pair, the curve of `hJ` for that pair is another one, and the homeomorphism
   of the plane between them (`LatticeProb.Peanosphere.exists_homeomorph`) carries the window component and its frontier
@@ -1322,7 +1329,7 @@ Paths relative to `MatedCRT/FirstPass/Derived/`.
 - `BrownianBeurling/BrownianBeurlingEstimateProof.lean`: `MatedCRT.BrownianBeurling.brownianBeurlingEstimate :
   BrownianBeurlingEstimate` (:127), with no hypothesis (Lawler, *Conformally Invariant Processes in the Plane*, AMS 2005,
   Theorem 3.76; Lawler-Limic, arXiv:math/0403309, Section 1). `BrownianBeurlingEstimate`
-  (`JordanDomainExteriorRegularityProof.lean:54`): there is `C ≥ 0` such that for every curve `γ` from `w = γ 0` to a
+  (`JordanDomainExteriorRegularityProof.lean:56`): there is `C ≥ 0` such that for every curve `γ` from `w = γ 0` to a
   point at distance at least `R` from `w`, planar Brownian motion started at `y` with `|y - w| < R` leaves `B(w, R)`
   before hitting `γ` with probability at most `C (|y - w| / R)^{1/2}`. The proof applies the analytic Beurling estimate
   for harmonic majorants of Lattice-Probability (`QuantumZipper.Thm18Asm.LWFar.beurlingHarmStmt_holds`, by Carleman's
@@ -1335,7 +1342,7 @@ Paths relative to `MatedCRT/FirstPass/Derived/`.
   point of the boundary of the thickening that has an exterior disc (`exists_avoidanceProb_le_of_exterior_disc`,
   `BrownianBeurling/ThickeningBarrier.lean:124`).
 - It discharges the premise `hB : BrownianBeurlingEstimate` of `jordanDomainExteriorRegularity`
-  (`JordanDomainExteriorRegularityProof.lean:206`), of `bg20WindowJointConvergenceInput_proved` (:213) and of
+  (`JordanDomainExteriorRegularityProof.lean:208`), of `bg20WindowJointConvergenceInput_proved` (:215) and of
   `bg20ChartFieldInput_canonical_of_chartSteps` and the two closed forms `..._chartSteps`.
 - `#print axioms MatedCRT.BrownianBeurling.brownianBeurlingEstimate` (`MatedCRT/Audit/DerivedCountedAxioms.lean`): the
   audit requires propext, Classical.choice, Quot.sound.
@@ -1347,7 +1354,7 @@ Paths relative to `MatedCRT/FirstPass/Derived/PeanosphereTriplePoints/`.
   GMS310Transfer.CorrelatedBMPeanosphereTriplePointsNoContinuum) : ValidEnvTriplePointsNoContinuum 𝒮` (:31) and
   `matingOfTreesCellSideIdentity_of_peanosphere (hLG : PlanarBMNoTwoSidedConePoints) (hT) :
   MatingOfTreesCellSideIdentity 𝒮` (:45). They replace `CorrelatedBMTraversalTriplePointsNoContinuum` by the statement
-  `CorrelatedBMPeanosphereTriplePointsNoContinuum` (`ZeroConeEdgeCountCodeProof.lean:66`) in the inputs of the cell-side
+  `CorrelatedBMPeanosphereTriplePointsNoContinuum` (`ZeroConeEdgeCountCodeProof.lean:69`) in the inputs of the cell-side
   identity: the proofs of `validEnvTriplePointsNoContinuum` and `matingOfTreesCellSideIdentity_of_literature` use the
   traversal statement only through the transfer to every Peanosphere curve of the pair. The same statement `hT` is the
   premise `htriple` of `tutteLP_canonical_of_theorem310_quenchedZeroCone`.
@@ -1357,7 +1364,9 @@ Paths relative to `MatedCRT/FirstPass/Derived/PeanosphereTriplePoints/`.
   member cuts out a proper clopen subset of the continuum). With `isTotallyDisconnected_of_interior_eq_empty` (:26: a
   subset of the line with empty interior is totally disconnected) and `isTotallyDisconnected_image_of_injOn` (:42: a
   continuous injective image of a compact totally disconnected subset of the line is totally disconnected), it is a
-  step towards `CorrelatedBMPeanosphereTriplePointsNoContinuum`, which remains open.
+  step of the proof of `CorrelatedBMPeanosphereTriplePointsNoContinuum` (`PeanosphereTriplePointsProof.lean`), which
+  holds with no hypothesis by `correlatedBMPeanosphereTriplePointsNoContinuum_holds`
+  (`PeanosphereTriplePointsHolds.lean:24`; section on the triple points of the Peanosphere curves below).
 - `#print axioms MatedCRT.validEnvTriplePointsNoContinuum_of_peanosphere`,
   `MatedCRT.matingOfTreesCellSideIdentity_of_peanosphere` and
   `MatedCRT.PeanosphereTriplePoints.not_containsNondegenerateContinuum_of_subset_biUnion`
@@ -1413,12 +1422,14 @@ Paths relative to `MatedCRT/FirstPass/Derived/`. GMS21 = Gwynne–Miller–Sheff
   `tutteLP_canonical_of_theorem310_quenchedZeroCone` and of its `_literature` form.
 - `#print axioms MatedCRT.coneAnnulusAreaLawEquivalence` (`MatedCRT/Audit/DerivedCountedAxioms.lean`): the audit
   requires propext, Classical.choice, Quot.sound.
+
 ### Theorem 3.10 of Gwynne–Miller–Sheffield (2026-11-28)
 
+Paths relative to `MatedCRT/FirstPass/Derived/`.
 - `GMS21Theorem310Bridge.lean`: `gmsTheorem310 : GMSTheorem310` with no hypothesis (arXiv:1807.07515, Theorem 3.10,
   the invariance principle uniform in the starting point). It is `ReflectedGMS.GMS.theorem3_10` of Lattice-Probability
   (`LatticeProb/Bonanno/ReflectedGMS/GMS/Theorem310.lean:413`, in the pinned version d6a62a31 of the `idla/phase2`
-  line); `GMSTheorem310` (`GMS21Theorem310Form.lean:112`) copies its statement file `Theorem310Statement.lean`, which
+  line); `GMSTheorem310` (`GMS21Theorem310Form.lean:113`) copies its statement file `Theorem310Statement.lean`, which
   is unchanged there, so the two statements agree by unfolding. This discharges the premise `h310` of
   `tutteLP_canonical_of_theorem310_zeroConeSteps`, `tutteLP_canonical_of_theorem310_quenchedZeroCone`,
   `tutteLP_canonical_of_theorem310_quenchedZeroCone_literature` and of the zero-cone annulus forms that take it.

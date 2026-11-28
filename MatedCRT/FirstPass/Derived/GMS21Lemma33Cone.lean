@@ -25,14 +25,18 @@ two random offsets. Write `μ` for the `γ`-LQG area measure of the cone field. 
   outside `[-a, a]` sit at relative clock values determined by the residues `fract(n C_± - θ)`
   (`offsetResidues`).
 
-Three inputs, each a named hypothesis of this file with its source (all PENDING TRUTH CHECK):
+Three inputs, each a statement of this file with its source, each proved in a later file:
 
 * `ConeAnnulusAreaLawEquivalence`: the laws of the outer data of the two cones are mutually absolutely
-  continuous;
-* `ConeOffsetDensity`: given the outer data, the two offsets have a joint Lebesgue density;
+  continuous (`coneAnnulusAreaLawEquivalence`, `ConeAnnulusAreaLawEquivalenceHolds.lean`);
+* `ConeOffsetDensity`: given the outer data, the two offsets have a joint Lebesgue density
+  (`coneOffsetDensity_of_bumpTilt` with `coneAreaBumpTilt`, `ConeOffsetDensityProof.lean`,
+  `ConeAreaBumpTiltProof.lean`);
 * `ConeConfigReconstruction`: for every `ε > 0` there are cutoffs and an event of the curve of probability at least
   `1 - ε` on which, with probability tending to one, the local configuration of either cone at mesh `1/n` is the
-  same Borel function of the outer data and the residues.
+  same Borel function of the outer data and the residues (`coneConfigReconstruction_of_peanosphereTriplePoints`
+  with `PeanosphereTriplePoints.correlatedBMPeanosphereTriplePointsNoContinuum_holds`,
+  `ConeConfigReconstructionHolds.lean`).
 
 From these, `couplingLocalConfigUMAC_of_lemma33Inputs` proves `CouplingLocalConfigUMAC D hγ` through the general
 form of Lemma 3.3 (`localConfigUniformlyMutuallyAbsolutelyContinuous_of_isApproxPhaseReconstruction`): the
@@ -358,7 +362,8 @@ in `B_δ(0) \ {0}`, visited by `ηL` only during `(-a, 0)` and `(0, a)` respecti
 field splits as `h_* + ξ₋ f₋ + ξ₊ f₊` with independent standard normal coefficients independent of `h_*` and of
 `ηL` (Miller–Sheffield, Imaginary geometry IV (arXiv:1302.4738), §2.2.1); the outer data are a function of `h_*`
 and `ηL`, and by Weyl scaling (Bou-Rabee–Gwynne, arXiv:2211.04891, Fact 2.2(III)) the mass of each gap is a `C¹`
-strictly increasing function of its own coefficient. PENDING TRUTH CHECK. -/
+strictly increasing function of its own coefficient. It is proved by `coneOffsetDensity_of_bumpTilt` applied to
+`coneAreaBumpTilt` (`ConeOffsetDensityProof.lean`, `ConeAreaBumpTiltProof.lean`). -/
 def ConeOffsetDensity (γ : ℝ) : Prop :=
   ∀ {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} {X X₀ hIG₀ : Ω → Field} {B B' B₀ B₀' : ℝ≥0 → Ω → ℝ}
     {U : Ω → ℝ} {ηL η η₀ : Ω → C(ℝ, ℂ)} {bm : Ω → Path2},
@@ -414,7 +419,9 @@ Gwynne–Miller–Sheffield §§2.2, 2.5) and "Recovering the formal configurati
 each time block, time order with the negative block first, edge counts by the frontier description in the proof of
 Gwynne–Miller–Sheffield Proposition 2.2 (arXiv:1705.11161, p. 18-19, Figure 7) and the conductances (3.1); no
 equality-only edges almost surely: Berestycki–Gwynne (arXiv:2003.10320) §2.3, (2.3)-(2.4)); Gwynne–Miller–Sheffield,
-proof of Lemma 3.3 (p. 24-25). PENDING TRUTH CHECK. -/
+proof of Lemma 3.3 (p. 24-25). It is proved by `coneConfigReconstruction_of_peanosphereTriplePoints` applied to
+`PeanosphereTriplePoints.correlatedBMPeanosphereTriplePointsNoContinuum_holds`
+(`ConeConfigReconstructionHolds.lean`). -/
 def ConeConfigReconstruction (γ : ℝ) : Prop :=
   ∀ {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} {X X₀ hIG₀ : Ω → Field} {B B' B₀ B₀' : ℝ≥0 → Ω → ℝ}
     {U : Ω → ℝ} {ηL η η₀ : Ω → C(ℝ, ℂ)} {bm : Ω → Path2}
