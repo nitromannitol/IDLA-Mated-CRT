@@ -13,7 +13,7 @@ The proof has three steps.
 * The potentials are uniformly Hölder on the closed disc (`abs_greenPotential_ball_sub_le`, from the Hölder estimate
   of the harmonic-balls formalization, `HarmonicBalls.greenPotential_ball_holder_of_upper`, whose constant is
   monotone in the mass).
-* At a fixed point `x` the kernel is split by the cutoff `φ_s` (`annulusCutoff`, `0` on `B(x, s/2)`, `1` off
+* At a fixed point `x` the kernel is split by the cutoff `φ_s` (`discAnnulusCutoff`, `0` on `B(x, s/2)`, `1` off
   `B(x, s)`): `G(x, ·) φ_s` is continuous with support in the closed disc, so its integrals converge, and the rest
   is at most `C s^{α/2}` uniformly, by the logarithmic bound `G_{B_R}(x, y) ≤ (2π a)⁻¹ (2R)^a |x - y|^{-a}`
   (`greenFunction_ball_le_rpow`) and the Riesz potential bound of `|x - y|^{-α}` under the power growth.
@@ -173,45 +173,45 @@ theorem lintegral_ball_rpow_neg_le (hR : 0 < R) (hr₀ : 0 < r₀) (hβ : 0 < β
 /-! ### The cutoff -/
 
 /-- The cutoff `φ_s(y) = min(1, max(0, 2|y - x|/s - 1))`: `0` on `B(x, s/2)`, `1` off `B(x, s)`. -/
-noncomputable def annulusCutoff (x : ℂ) (s : ℝ) (y : ℂ) : ℝ :=
+noncomputable def discAnnulusCutoff (x : ℂ) (s : ℝ) (y : ℂ) : ℝ :=
   min 1 (max 0 (2 * ‖y - x‖ / s - 1))
 
-theorem continuous_annulusCutoff (x : ℂ) (s : ℝ) : Continuous (annulusCutoff x s) := by
-  unfold annulusCutoff
+theorem continuous_discAnnulusCutoff (x : ℂ) (s : ℝ) : Continuous (discAnnulusCutoff x s) := by
+  unfold discAnnulusCutoff
   exact continuous_const.min (continuous_const.max
     (((continuous_const.mul (continuous_sub_right x).norm).div_const s).sub continuous_const))
 
-theorem annulusCutoff_nonneg (x : ℂ) (s : ℝ) (y : ℂ) : 0 ≤ annulusCutoff x s y :=
+theorem discAnnulusCutoff_nonneg (x : ℂ) (s : ℝ) (y : ℂ) : 0 ≤ discAnnulusCutoff x s y :=
   le_min zero_le_one (le_max_left _ _)
 
-theorem annulusCutoff_le_one (x : ℂ) (s : ℝ) (y : ℂ) : annulusCutoff x s y ≤ 1 :=
+theorem discAnnulusCutoff_le_one (x : ℂ) (s : ℝ) (y : ℂ) : discAnnulusCutoff x s y ≤ 1 :=
   min_le_left _ _
 
-theorem annulusCutoff_eq_zero_of_lt {x y : ℂ} {s : ℝ} (hs : 0 < s) (h : ‖y - x‖ < s / 2) :
-    annulusCutoff x s y = 0 := by
+theorem discAnnulusCutoff_eq_zero_of_lt {x y : ℂ} {s : ℝ} (hs : 0 < s) (h : ‖y - x‖ < s / 2) :
+    discAnnulusCutoff x s y = 0 := by
   have h1 : 2 * ‖y - x‖ / s - 1 ≤ 0 := by
     rw [sub_nonpos, div_le_one hs]
     linarith
-  rw [annulusCutoff, max_eq_left h1, min_eq_right zero_le_one]
+  rw [discAnnulusCutoff, max_eq_left h1, min_eq_right zero_le_one]
 
-theorem annulusCutoff_eq_one_of_le {x y : ℂ} {s : ℝ} (hs : 0 < s) (h : s ≤ ‖y - x‖) :
-    annulusCutoff x s y = 1 := by
+theorem discAnnulusCutoff_eq_one_of_le {x y : ℂ} {s : ℝ} (hs : 0 < s) (h : s ≤ ‖y - x‖) :
+    discAnnulusCutoff x s y = 1 := by
   have h1 : 1 ≤ 2 * ‖y - x‖ / s - 1 := by
     rw [le_sub_iff_add_le, le_div_iff₀ hs]
     linarith
-  rw [annulusCutoff, max_eq_right (zero_le_one.trans h1), min_eq_left h1]
+  rw [discAnnulusCutoff, max_eq_right (zero_le_one.trans h1), min_eq_left h1]
 
-theorem continuous_greenFunction_mul_annulusCutoff {x : ℂ} (hx : x ∈ ball (0 : ℂ) R) {s : ℝ} (hs : 0 < s) :
-    Continuous fun y => greenFunction (ball 0 R) x y * annulusCutoff x s y := by
+theorem continuous_greenFunction_mul_discAnnulusCutoff {x : ℂ} (hx : x ∈ ball (0 : ℂ) R) {s : ℝ} (hs : 0 < s) :
+    Continuous fun y => greenFunction (ball 0 R) x y * discAnnulusCutoff x s y := by
   refine continuous_iff_continuousAt.2 fun y => ?_
   by_cases hyx : y = x
   · rw [hyx]
-    have h0 : (fun y => greenFunction (ball 0 R) x y * annulusCutoff x s y) =ᶠ[𝓝 x] fun _ => 0 := by
+    have h0 : (fun y => greenFunction (ball 0 R) x y * discAnnulusCutoff x s y) =ᶠ[𝓝 x] fun _ => 0 := by
       filter_upwards [ball_mem_nhds x (half_pos hs)] with z hz
-      rw [annulusCutoff_eq_zero_of_lt hs (by rw [← dist_eq_norm]; exact mem_ball.1 hz), mul_zero]
+      rw [discAnnulusCutoff_eq_zero_of_lt hs (by rw [← dist_eq_norm]; exact mem_ball.1 hz), mul_zero]
     exact continuousAt_const.congr h0.symm
   · exact ((continuousOn_greenFunction_ball hx).continuousAt (isOpen_compl_singleton.mem_nhds hyx)).mul
-      (continuous_annulusCutoff x s).continuousAt
+      (continuous_discAnnulusCutoff x s).continuousAt
 
 theorem tsupport_greenFunction_mul_subset (x : ℂ) (φ : ℂ → ℝ) :
     tsupport (fun y => greenFunction (ball 0 R) x y * φ y) ⊆ closedBall 0 R := by
@@ -225,28 +225,28 @@ theorem integrable_and_abs_greenPotential_ball_sub_cutoff_le (hR : 0 < R) (hr₀
     (hm : 0 ≤ m) {μ : Measure ℂ}
     (hup : ∀ r, 0 < r → r < r₀ → ∀ z ∈ ball (0 : ℂ) R, μ (ball z r) ≤ ENNReal.ofReal (r ^ β))
     (hmass : μ (ball 0 R) ≤ ENNReal.ofReal m) {x : ℂ} (hx : x ∈ ball (0 : ℂ) R) {s : ℝ} (hs : 0 < s) :
-    Integrable (fun y => greenFunction (ball 0 R) x y * annulusCutoff x s y) μ ∧
-    |greenPotential (ball 0 R) μ x - ∫ y, greenFunction (ball 0 R) x y * annulusCutoff x s y ∂μ| ≤
+    Integrable (fun y => greenFunction (ball 0 R) x y * discAnnulusCutoff x s y) μ ∧
+    |greenPotential (ball 0 R) μ x - ∫ y, greenFunction (ball 0 R) x y * discAnnulusCutoff x s y ∂μ| ≤
       greenCutoffConstant R r₀ β m * s ^ (greenPotentialHolderExponent β / 2) := by
   have hα := greenPotentialHolderExponent_pos hβ
   have ha : 0 < greenPotentialHolderExponent β / 2 := half_pos hα
   have hGi : Integrable (greenFunction (ball 0 R) x) μ :=
     (abs_greenPotential_ball_sub_le hR hr₀ hβ hm hup hmass).1 x
   have hG0 : ∀ y, 0 ≤ greenFunction (ball (0 : ℂ) R) x y := greenFunction_nonneg isBounded_ball x
-  have hFi : Integrable (fun y => greenFunction (ball 0 R) x y * annulusCutoff x s y) μ := by
+  have hFi : Integrable (fun y => greenFunction (ball 0 R) x y * discAnnulusCutoff x s y) μ := by
     refine hGi.mono ((measurable_greenFunction_ball R x).mul
-      (continuous_annulusCutoff x s).measurable).aestronglyMeasurable (ae_of_all _ fun y => ?_)
+      (continuous_discAnnulusCutoff x s).measurable).aestronglyMeasurable (ae_of_all _ fun y => ?_)
     rw [norm_mul]
     refine mul_le_of_le_one_right (norm_nonneg _) ?_
-    rw [Real.norm_of_nonneg (annulusCutoff_nonneg x s y)]
-    exact annulusCutoff_le_one x s y
+    rw [Real.norm_of_nonneg (discAnnulusCutoff_nonneg x s y)]
+    exact discAnnulusCutoff_le_one x s y
   refine ⟨hFi, ?_⟩
-  have hD0 : ∀ y, 0 ≤ greenFunction (ball 0 R) x y - greenFunction (ball 0 R) x y * annulusCutoff x s y :=
+  have hD0 : ∀ y, 0 ≤ greenFunction (ball 0 R) x y - greenFunction (ball 0 R) x y * discAnnulusCutoff x s y :=
     fun y => by
-      have := mul_le_of_le_one_right (hG0 y) (annulusCutoff_le_one x s y)
+      have := mul_le_of_le_one_right (hG0 y) (discAnnulusCutoff_le_one x s y)
       linarith
-  have hsub : greenPotential (ball 0 R) μ x - ∫ y, greenFunction (ball 0 R) x y * annulusCutoff x s y ∂μ =
-      ∫ y, (greenFunction (ball 0 R) x y - greenFunction (ball 0 R) x y * annulusCutoff x s y) ∂μ :=
+  have hsub : greenPotential (ball 0 R) μ x - ∫ y, greenFunction (ball 0 R) x y * discAnnulusCutoff x s y ∂μ =
+      ∫ y, (greenFunction (ball 0 R) x y - greenFunction (ball 0 R) x y * discAnnulusCutoff x s y) ∂μ :=
     (integral_sub hGi hFi).symm
   rw [hsub, abs_of_nonneg (integral_nonneg hD0)]
   have hc0 : 0 ≤ (2 * Real.pi * (greenPotentialHolderExponent β / 2))⁻¹ *
@@ -257,7 +257,7 @@ theorem integrable_and_abs_greenPotential_ball_sub_cutoff_le (hR : 0 < R) (hr₀
       (2 * R) ^ (greenPotentialHolderExponent β / 2) * s ^ (greenPotentialHolderExponent β / 2) :=
     mul_nonneg hc0 (Real.rpow_nonneg hs.le _)
   have hpt : ∀ y, ENNReal.ofReal (greenFunction (ball 0 R) x y -
-      greenFunction (ball 0 R) x y * annulusCutoff x s y) ≤
+      greenFunction (ball 0 R) x y * discAnnulusCutoff x s y) ≤
       (ball (0 : ℂ) R).indicator (fun y => ENNReal.ofReal ((2 * Real.pi * (greenPotentialHolderExponent β / 2))⁻¹ *
         (2 * R) ^ (greenPotentialHolderExponent β / 2) * s ^ (greenPotentialHolderExponent β / 2) *
           ‖x - y‖ ^ (-greenPotentialHolderExponent β))) y := by
@@ -269,7 +269,7 @@ theorem integrable_and_abs_greenPotential_ball_sub_cutoff_le (hR : 0 < R) (hr₀
       · rw [greenFunction_self, zero_mul, sub_zero]
         exact mul_nonneg hcs (Real.rpow_nonneg (norm_nonneg _) _)
       by_cases hys : s ≤ ‖y - x‖
-      · rw [annulusCutoff_eq_one_of_le hs hys, mul_one, sub_self]
+      · rw [discAnnulusCutoff_eq_one_of_le hs hys, mul_one, sub_self]
         exact mul_nonneg hcs (Real.rpow_nonneg (norm_nonneg _) _)
       rw [not_le] at hys
       have hd : 0 < ‖x - y‖ := norm_pos_iff.2 (sub_ne_zero.2 (Ne.symm hyx))
@@ -284,7 +284,7 @@ theorem integrable_and_abs_greenPotential_ball_sub_cutoff_le (hR : 0 < R) (hr₀
         ring
       have hpow : ‖x - y‖ ^ (greenPotentialHolderExponent β / 2) ≤ s ^ (greenPotentialHolderExponent β / 2) :=
         Real.rpow_le_rpow hd.le hds ha.le
-      have hφ := mul_nonneg (hG0 y) (annulusCutoff_nonneg x s y)
+      have hφ := mul_nonneg (hG0 y) (discAnnulusCutoff_nonneg x s y)
       rw [hsplit] at hGle
       have hmono := mul_le_mul_of_nonneg_left
         (mul_le_mul_of_nonneg_right hpow (Real.rpow_nonneg hd.le (-greenPotentialHolderExponent β))) hc0
@@ -293,13 +293,13 @@ theorem integrable_and_abs_greenPotential_ball_sub_cutoff_le (hR : 0 < R) (hr₀
         ENNReal.ofReal_zero]
   have hmeas : Measurable fun y : ℂ => ‖x - y‖ ^ (-greenPotentialHolderExponent β) := by fun_prop
   have hle : ENNReal.ofReal (∫ y, (greenFunction (ball 0 R) x y -
-      greenFunction (ball 0 R) x y * annulusCutoff x s y) ∂μ) ≤
+      greenFunction (ball 0 R) x y * discAnnulusCutoff x s y) ∂μ) ≤
       ENNReal.ofReal (greenCutoffConstant R r₀ β m * s ^ (greenPotentialHolderExponent β / 2)) := by
     have hDi : Integrable (fun y => greenFunction (ball 0 R) x y -
-        greenFunction (ball 0 R) x y * annulusCutoff x s y) μ := hGi.sub hFi
+        greenFunction (ball 0 R) x y * discAnnulusCutoff x s y) μ := hGi.sub hFi
     rw [ofReal_integral_eq_lintegral_ofReal hDi (ae_of_all _ hD0)]
     calc ∫⁻ y, ENNReal.ofReal (greenFunction (ball 0 R) x y -
-          greenFunction (ball 0 R) x y * annulusCutoff x s y) ∂μ
+          greenFunction (ball 0 R) x y * discAnnulusCutoff x s y) ∂μ
         ≤ ∫⁻ y, (ball (0 : ℂ) R).indicator (fun y => ENNReal.ofReal
             ((2 * Real.pi * (greenPotentialHolderExponent β / 2))⁻¹ *
               (2 * R) ^ (greenPotentialHolderExponent β / 2) * s ^ (greenPotentialHolderExponent β / 2) *
@@ -355,8 +355,8 @@ theorem tendsto_greenPotential_ball (hR : 0 < R) (hr₀ : 0 < r₀) (hβ : 0 < �
   have hnear₀ := (integrable_and_abs_greenPotential_ball_sub_cutoff_le hR hr₀ hβ hm hup₀ hmass₀ hxR hs).2
   have hnear := fun n =>
     (integrable_and_abs_greenPotential_ball_sub_cutoff_le hR hr₀ hβ hm (hup n) (hmass n) hxR hs).2
-  have hF := hvague _ (continuous_greenFunction_mul_annulusCutoff hxR hs)
-    (tsupport_greenFunction_mul_subset x (annulusCutoff x s))
+  have hF := hvague _ (continuous_greenFunction_mul_discAnnulusCutoff hxR hs)
+    (tsupport_greenFunction_mul_subset x (discAnnulusCutoff x s))
   filter_upwards [Metric.tendsto_nhds.1 hF (ε / 3) (by linarith)] with n hn
   rw [Real.dist_eq] at hn ⊢
   obtain ⟨h1a, h1b⟩ := abs_le.1 (hnear n)
