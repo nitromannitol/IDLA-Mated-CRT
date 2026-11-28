@@ -18,17 +18,17 @@ open scoped NNReal
 namespace MatedCRT
 
 /-- The dyadic floor `⌊2ⁿ t⌋ / 2ⁿ` of a time `t`. -/
-noncomputable def dyadicFloor (n : ℕ) (t : ℝ≥0) : ℝ≥0 := ((⌊(t : ℝ) * 2 ^ n⌋₊ : ℕ) : ℝ≥0) / 2 ^ n
+private noncomputable def dyadicFloor (n : ℕ) (t : ℝ≥0) : ℝ≥0 := ((⌊(t : ℝ) * 2 ^ n⌋₊ : ℕ) : ℝ≥0) / 2 ^ n
 
-theorem coe_dyadicFloor (n : ℕ) (t : ℝ≥0) :
+private theorem coe_dyadicFloor (n : ℕ) (t : ℝ≥0) :
     (dyadicFloor n t : ℝ) = (⌊(t : ℝ) * 2 ^ n⌋₊ : ℝ) / 2 ^ n := by
   simp [dyadicFloor]
 
-theorem dyadicFloor_le (n : ℕ) (t : ℝ≥0) : (dyadicFloor n t : ℝ) ≤ t := by
+private theorem dyadicFloor_le (n : ℕ) (t : ℝ≥0) : (dyadicFloor n t : ℝ) ≤ t := by
   rw [coe_dyadicFloor, div_le_iff₀ (by positivity)]
   exact Nat.floor_le (by positivity)
 
-theorem sub_le_dyadicFloor (n : ℕ) (t : ℝ≥0) : (t : ℝ) - (1 / 2) ^ n ≤ dyadicFloor n t := by
+private theorem sub_le_dyadicFloor (n : ℕ) (t : ℝ≥0) : (t : ℝ) - (1 / 2) ^ n ≤ dyadicFloor n t := by
   rw [coe_dyadicFloor, le_div_iff₀ (by positivity)]
   have h := Nat.lt_floor_add_one ((t : ℝ) * 2 ^ n)
   have e : ((t : ℝ) - (1 / 2) ^ n) * 2 ^ n = (t : ℝ) * 2 ^ n - 1 := by
@@ -36,7 +36,7 @@ theorem sub_le_dyadicFloor (n : ℕ) (t : ℝ≥0) : (t : ℝ) - (1 / 2) ^ n ≤
   rw [e]
   linarith
 
-theorem tendsto_dyadicFloor (t : ℝ≥0) : Tendsto (fun n => dyadicFloor n t) atTop (𝓝 t) := by
+private theorem tendsto_dyadicFloor (t : ℝ≥0) : Tendsto (fun n => dyadicFloor n t) atTop (𝓝 t) := by
   rw [← NNReal.tendsto_coe]
   have h0 : Tendsto (fun n : ℕ => (t : ℝ) - (1 / 2) ^ n) atTop (𝓝 ((t : ℝ) - 0)) :=
     tendsto_const_nhds.sub (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num))
@@ -54,7 +54,7 @@ theorem regPath_eq_of_continuousAt {p : ℝ≥0 → ℝ} {t : ℝ≥0} (hp : Con
 theorem regPath_eq_of_continuous {p : ℝ≥0 → ℝ} (hp : Continuous p) : regPath p = p :=
   funext fun _ => regPath_eq_of_continuousAt hp.continuousAt
 
-theorem measurable_dyadicFloor_eval (n : ℕ) :
+private theorem measurable_dyadicFloor_eval (n : ℕ) :
     Measurable fun q : (ℝ≥0 → ℝ) × ℝ≥0 => q.1 (dyadicFloor n q.2) := by
   have h1 : Measurable fun r : (ℝ≥0 → ℝ) × ℕ => r.1 ((r.2 : ℝ≥0) / 2 ^ n) :=
     measurable_from_prod_countable_left fun m => measurable_pi_apply ((m : ℝ≥0) / 2 ^ n)
