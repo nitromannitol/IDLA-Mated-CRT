@@ -1261,7 +1261,7 @@ Paths relative to `MatedCRT/FirstPass/Derived/`.
   from `hcpl`, `hTutteLP`, `hLQG` for `0 < γ < 2`, `hG`, `hDMS`, `hLG`, `hA` and `hB`. They replace the premise `hC`
   of the earlier forms by these five premises; `hG`, `hLG` and `hB` are discharged in the sections below.
 - `#print axioms MatedCRT.FirstPass.Derived.bg20ChartFieldInput_canonical_of_chartSteps` and the two closed forms
-  (`MatedCRT/Audit/CanonicalAxioms.lean`): the audit requires propext, Classical.choice, Quot.sound.
+  (`MatedCRT/Audit/CanonicalAxioms.lean`): their axioms: propext, Classical.choice, Quot.sound.
 
 ### The Jordan frontier of the windows from one curve per pair (2026-11-28)
 
@@ -1314,7 +1314,7 @@ Paths relative to `MatedCRT/FirstPass/Derived/PlanarBMConePoints/`.
   `tutteLP_canonical_of_theorem310_quenchedZeroCone`.
 - `#print axioms MatedCRT.PlanarBMConePoints.noTwoSidedConePoints`, `MatedCRT.planarBMNoTwoSidedConePoints`,
   `MatedCRT.correlatedBMNoCommonLocalMin_holds` and `MatedCRT.matingOfTreesCellSideIdentity_of_triplePoints`
-  (`MatedCRT/Audit/DerivedCountedAxioms.lean`): the audit requires propext, Classical.choice, Quot.sound.
+  (`MatedCRT/Audit/DerivedCountedAxioms.lean`): their axioms: propext, Classical.choice, Quot.sound.
 
 ### The Beurling estimate for planar Brownian motion (2026-11-27)
 
@@ -1361,7 +1361,7 @@ Paths relative to `MatedCRT/FirstPass/Derived/PeanosphereTriplePoints/`.
 - `#print axioms MatedCRT.validEnvTriplePointsNoContinuum_of_peanosphere`,
   `MatedCRT.matingOfTreesCellSideIdentity_of_peanosphere` and
   `MatedCRT.PeanosphereTriplePoints.not_containsNondegenerateContinuum_of_subset_biUnion`
-  (`MatedCRT/Audit/DerivedCountedAxioms.lean`): the audit requires propext, Classical.choice, Quot.sound.
+  (`MatedCRT/Audit/DerivedCountedAxioms.lean`): their axioms: propext, Classical.choice, Quot.sound.
 
 ### Lemmas 5.4, 7.2 and 7.4 at the canonical model (2026-11-28)
 
@@ -1462,7 +1462,7 @@ Paths relative to `MatedCRT/FirstPass/Derived/PeanosphereTriplePoints/`.
   `matingOfTreesCellSideIdentity_of_peanosphere` (`CellSideOfPeanosphere.lean`), so that with
   `planarBMNoTwoSidedConePoints` the cell-side identity holds for every space-filling SLE model.
 - `#print axioms MatedCRT.PeanosphereTriplePoints.correlatedBMPeanosphereTriplePointsNoContinuum_holds`
-  (`MatedCRT/Audit/DerivedCountedAxioms.lean`): the audit requires propext, Classical.choice, Quot.sound.
+  (`MatedCRT/Audit/DerivedCountedAxioms.lean`): their axioms: propext, Classical.choice, Quot.sound.
 
 ### Theorems 1.4 and 1.6 at the canonical model with the Brownian inputs proved (2026-11-28)
 
