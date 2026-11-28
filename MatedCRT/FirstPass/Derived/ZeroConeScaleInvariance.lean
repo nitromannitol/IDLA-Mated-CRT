@@ -33,7 +33,7 @@ open scoped NNReal ENNReal
 and independent standard Brownian motions `B, B'` independent of `X`, the re-centred field
 `coneRescaleField γ R_b b₀ h = h(R_b ·) + Q log R_b − γ⁻¹ log b₀`, `R_b = coneScale γ 0 B B' b₀`, of the cone field
 `h = zeroConeFieldOf γ X B B'` is almost everywhere measurable and has the law of `h`. -/
-theorem map_coneRescaleField_zeroConeFieldOf {γ : ℝ} (hγ : 0 < γ) (hγ2 : γ < 2) {Ω : Type}
+theorem map_coneRescaleField_zeroConeFieldOf {γ : ℝ} (hγ : 0 < γ) {Ω : Type}
     [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {X : Ω → Field} {B B' : ℝ≥0 → Ω → ℝ}
     (hX : LQGMetric.IsWholePlaneGFF X P) (hB : IsBrownianReal B P) (hB' : IsBrownianReal B' P)
     (hind : IndepFun X (fun ω => ((fun t => B t ω), (fun t => B' t ω))) P ∧
@@ -42,7 +42,6 @@ theorem map_coneRescaleField_zeroConeFieldOf {γ : ℝ} (hγ : 0 < γ) (hγ2 : �
       (zeroConeFieldOf γ X B B' ω)) P ∧
     P.map (fun ω => coneRescaleField γ (coneScale γ 0 (fun t => B t ω) (fun t => B' t ω) b₀) b₀
       (zeroConeFieldOf γ X B B' ω)) = P.map (zeroConeFieldOf γ X B B') := by
-  have _ := hγ2
   have hQ0 : (0 : ℝ) < CellScaling.lqgQ γ - 0 := by
     rw [sub_zero]; exact LQGCoord.lqgQ_pos hγ
   have hQpos : (0 : ℝ) < CellScaling.lqgQ γ := by linarith

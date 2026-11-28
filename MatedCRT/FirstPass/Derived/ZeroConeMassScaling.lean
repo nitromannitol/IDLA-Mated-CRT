@@ -30,10 +30,7 @@ If the rescaled field `h_{b₀} = h(R_{b₀} ·) + Q log R_{b₀} - γ⁻¹ log 
 theorem ae_ofReal_mul_measure_ball_le_univ {γ : ℝ} (hγ : γ ∈ Set.Ioo (0 : ℝ) 2) {Ω' : Type}
     [MeasurableSpace Ω'] {P' : Measure Ω'} [IsProbabilityMeasure P'] {X₀' : Ω' → Field}
     {b b' : ℝ≥0 → Ω' → ℝ} (hX : LQGMetric.IsWholePlaneGFF X₀' P') (hb : IsBrownianReal b P')
-    (hb' : IsBrownianReal b' P')
-    (hXbb : IndepFun X₀' (fun ω => ((fun t => b t ω), (fun t => b' t ω))) P')
-    (hbb' : IndepFun (fun ω t => b t ω) (fun ω t => b' t ω) P') (M : Field → Measure ℂ)
-    (hM : Measurable M)
+    (hb' : IsBrownianReal b' P') (M : Field → Measure ℂ)
     (hMv : ∀ᵐ h ∂P'.map (zeroConeFieldOf γ X₀' b b'), IsVagueLimitC (lqgAreaApprox γ h) (M h))
     {b₀ : ℝ} (hb₀ : 0 < b₀)
     (hlaw : AEMeasurable (fun ω => coneRescaleField γ
@@ -44,9 +41,6 @@ theorem ae_ofReal_mul_measure_ball_le_univ {γ : ℝ} (hγ : γ ∈ Set.Ioo (0 :
     ∀ᵐ ω ∂P', ENNReal.ofReal b₀ * M (coneRescaleField γ
         (coneScale γ 0 (fun t => b t ω) (fun t => b' t ω) b₀) b₀ (zeroConeFieldOf γ X₀' b b' ω))
         (Metric.ball 0 1) ≤ M (zeroConeFieldOf γ X₀' b b' ω) Set.univ := by
-  have _ := hXbb
-  have _ := hbb'
-  have _ := hM
   have hQ : (0 : ℝ) < MatedCRTHarmonic.CellScaling.lqgQ γ := MatedCRTHarmonic.LQGCoord.lqgQ_pos hγ.1
   have hZm : AEMeasurable (zeroConeFieldOf γ X₀' b b') P' :=
     ConeAreaCovariance.aemeasurable_coneField_alpha hQ hX hb hb'
