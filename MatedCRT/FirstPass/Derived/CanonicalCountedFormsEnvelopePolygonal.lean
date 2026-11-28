@@ -46,6 +46,8 @@ open MeasureTheory ProbabilityTheory Filter Topology Set Metric MarkovProcess
 open _root_.HarmonicBalls _root_.LQGMetric _root_.MatedCRTHarmonic _root_.MatedCRTHarmonic.MatedCRT
 open scoped NNReal ENNReal BoundedContinuousFunction
 
+open MatedCRT.GMS310Transfer
+
 namespace MatedCRT.FirstPass.Derived
 
 /-- **Theorem 1.4 at the canonical space-filling SLE model** from `hcpl`, `hpoly`, `hE`, `hJ` and `hDMS`. -/
