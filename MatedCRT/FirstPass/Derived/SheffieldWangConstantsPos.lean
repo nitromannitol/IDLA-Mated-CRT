@@ -2,6 +2,29 @@
 import MatedCRT.FirstPass.Derived.SheffieldWangConstants
 import MatedCRT.FirstPass.Derived.SheffieldWangDoob
 
+/-!
+# Positivity of the Brownian constants of the envelope and their limit `1`
+
+Source: S. Sheffield, M. Wang, *Field-measure correspondence in Liouville quantum gravity almost
+surely commutes with all conformal maps simultaneously*, arXiv:1605.06171v2, pp. 10-11.
+
+For a continuous compactly supported `f` and `γ : ℝ`, the envelope constant `envConst γ f N b` is the ratio
+of the numerator `envNum γ f = E exp(2πγ ∫₀^∞ B_t w(t) dt)` and the denominator `envDen γ f N b`, the
+expectation of the supremum (`b = true`) or infimum (otherwise) of
+`exp(2πγ ∫₀^∞ (B_{t+Δ} − γΔ/2) w(t) dt)` over the rational `Δ ∈ [0, log 2 / N]`, where
+`w(t) = f(e^{-t}) e^{-2t}` and `B` is the fixed Wiener motion.
+
+The integrals are controlled by Jensen's inequality for the probability measure `e^{-t} dt` on `(0, ∞)`:
+the supremum over the window of the exponent is dominated by an `e^{-t} dt`-average of suprema of the
+exponentials of a Brownian motion with drift (`envVMom`, bounded in `lintegral_envVMom_le`), and these have a
+finite first moment; the infimum is bounded below in the same way with the sign of the exponent reversed.
+
+* `envNum_bounds`, `envDen_bounds`: the numerator and the denominator lie in `(0, ∞)`.
+* `envConst_pos`: `0 < envConst γ f N b` for every `N` and `b`.
+* `tendsto_envDen`, `tendsto_envConst`: as `N → ∞` the window `[0, log 2 / N]` shrinks to `{0}`, the denominator
+  tends to the numerator, and `envConst γ f N b → 1` (Sheffield–Wang (2016), p. 10-11, the limit `C(N) → 1`).
+-/
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -29,12 +52,13 @@ theorem aemeasurable_swBMAt (ν : Measure ℝ) [SFinite ν] :
   have hG : ∀ n, Measurable (G n) := by
     intro n
     have h1 : Measurable fun p : ℕ × (ℕ → ℝ) => B' (((p.1 : ℕ) : ℝ≥0) / ((n : ℝ≥0) + 1)) p.2 :=
-      measurable_from_prod_countable_left fun k => hBm _
+      measurable_from_prod_countable_right fun k => hBm (((k : ℕ) : ℝ≥0) / ((n : ℝ≥0) + 1))
     have h2 : Measurable fun p : ℝ × (ℕ → ℝ) => (⌊((n : ℝ) + 1) * p.1⌋₊, p.2) :=
       ((measurable_const.mul measurable_fst).nat_floor).prodMk measurable_snd
-    exact h1.comp h2
-  refine aemeasurable_of_tendsto_metrizable_ae (u := atTop) (f := G) (fun n => (hG n).aemeasurable)
-    ?_
+    have h3 := h1.comp h2
+    simpa only [Function.comp_def, G, grid] using h3
+  refine aemeasurable_of_tendsto_metrizable_ae' (μ := ν.prod stdP) (f := G)
+    (g := fun p : ℝ × (ℕ → ℝ) => swBMAt p.1 p.2) (fun n => (hG n).aemeasurable) ?_
   have hae : ∀ᵐ ω ∂stdP, Continuous (fun t : ℝ => swBMAt t ω) ∧
       ∀ n k : ℕ, B' (((k : ℕ) : ℝ≥0) / ((n : ℝ≥0) + 1)) ω =
         swBM (((k : ℕ) : ℝ≥0) / ((n : ℝ≥0) + 1)) ω := by
@@ -93,7 +117,7 @@ theorem abs_envWeight_le {f : ℂ → ℝ} {F : ℝ} (hF : ∀ x, |f x| ≤ F) (
   exact mul_le_mul_of_nonneg_right (hF _) (Real.exp_pos _).le
 
 theorem envDeltaSet_countable (N : ℕ) : (envDeltaSet N).Countable :=
-  (Set.countable_range ((↑) : ℚ → ℝ)).mono fun Δ h => h.2.2
+  (Set.countable_range ((↑) : ℚ → ℝ)).mono fun _ h => h.2.2
 
 theorem zero_mem_envDeltaSet (N : ℕ) : (0 : ℝ) ∈ envDeltaSet N :=
   ⟨le_rfl, div_nonneg (Real.log_nonneg (by norm_num)) (Nat.cast_nonneg N), 0, by simp⟩
@@ -187,7 +211,7 @@ theorem lintegral_envJSup_le {f : ℂ → ℝ} {F : ℝ} (hF : ∀ x, |f x| ≤ 
       linarith
     have h3 : -(κ * (θ * Δ)) ≤ C * |θ| * σ := by
       calc -(κ * (θ * Δ)) ≤ |κ * (θ * Δ)| := neg_le_abs _
-        _ = |κ| * (|θ| * Δ) := by rw [abs_mul, abs_mul, abs_of_nonneg hΔ0]
+        _ = |κ| * (|θ| * Δ) := by rw [abs_mul κ (θ * Δ), abs_mul θ Δ, abs_of_nonneg hΔ0]
         _ ≤ C * (|θ| * σ) := by gcongr
         _ = C * |θ| * σ := by ring
     calc ENNReal.ofReal (Real.exp (envPhi f c θ Δ ω t * Real.exp t))
@@ -213,10 +237,13 @@ theorem lintegral_envJSup_le {f : ℂ → ℝ} {F : ℝ} (hF : ∀ x, |f x| ≤ 
     _ ≤ envMomConst C θ σ := by
         unfold envMomConst
         rw [← hK0]
-        gcongr
-        rw [Real.coe_toNNReal _ (by linarith)]
-        have : Real.exp (κ ^ 2 * (t + σ)) ≤ Real.exp (C ^ 2 * (1 + σ)) := Real.exp_le_exp.2 hκ2
-        gcongr
+        have h1 : κ ^ 2 * (((t + σ).toNNReal : ℝ≥0) : ℝ) ≤ C ^ 2 * (1 + σ) := by
+          rw [Real.coe_toNNReal _ (by linarith)]
+          exact hκ2
+        have h2 : Real.exp (κ ^ 2 * (((t + σ).toNNReal : ℝ≥0) : ℝ)) - 1 ≤
+            Real.exp (C ^ 2 * (1 + σ)) - 1 := sub_le_sub_right (Real.exp_le_exp.2 h1) 1
+        exact mul_le_mul_right (add_le_add le_rfl (mul_le_mul_right
+          (ENNReal.ofReal_le_ofReal (Real.sqrt_le_sqrt h2)) 2)) K0
 
 theorem aemeasurable_swBMAt_shift (Δ : ℝ) :
     AEMeasurable (fun q : (ℕ → ℝ) × ℝ => swBMAt (q.2 + Δ) q.1)
@@ -226,12 +253,12 @@ theorem aemeasurable_swBMAt_shift (Δ : ℝ) :
       ((volume : Measure ℝ).prod stdP) ((volume : Measure ℝ).prod stdP) :=
     (measurePreserving_add_right (volume : Measure ℝ) Δ).prod (MeasurePreserving.id stdP)
   have h1 : AEMeasurable (fun p : ℝ × (ℕ → ℝ) => swBMAt (p.1 + Δ) p.2)
-      ((volume : Measure ℝ).prod stdP) := h0.comp_measurePreserving hT
+      ((volume : Measure ℝ).prod stdP) := AEMeasurable.comp_quasiMeasurePreserving h0 hT.quasiMeasurePreserving
   have h2 : AEMeasurable (fun p : ℝ × (ℕ → ℝ) => swBMAt (p.1 + Δ) p.2)
       ((volume.restrict (Ioi (0 : ℝ))).prod stdP) :=
     h1.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
-  exact h2.comp_measurePreserving (Measure.measurePreserving_swap (μ := stdP)
-    (ν := volume.restrict (Ioi (0 : ℝ))))
+  exact AEMeasurable.comp_quasiMeasurePreserving h2 (Measure.measurePreserving_swap (μ := stdP)
+    (ν := volume.restrict (Ioi (0 : ℝ)))).quasiMeasurePreserving
 
 theorem aemeasurable_jfun {f : ℂ → ℝ} (hf : Continuous f) (c θ : ℝ) {S : Set ℝ}
     (hS : S.Countable) :
@@ -267,7 +294,7 @@ theorem lintegral_envVMom_le {f : ℂ → ℝ} {F : ℝ} (hf : Continuous f) (hF
         lintegral_congr fun t => lintegral_mul_const' _ _ ENNReal.ofReal_ne_top
     _ ≤ ∫⁻ t in Ioi (0 : ℝ), envMomConst (|c| * F) θ σ * ENNReal.ofReal (Real.exp (-t)) :=
         setLIntegral_mono' measurableSet_Ioi fun t ht =>
-          mul_le_mul_left' (lintegral_envJSup_le hF c θ σ hσ hS hS0 ht) _
+          mul_le_mul_left (lintegral_envJSup_le hF c θ σ hσ hS hS0 ht) _
     _ = envMomConst (|c| * F) θ σ := by
         rw [lintegral_const_mul' _ _ (envMomConst_lt_top _ _ _).ne, lintegral_ofReal_exp_neg_Ioi_zero, mul_one]
 
@@ -366,7 +393,7 @@ theorem integrableOn_envPhi {f : ℂ → ℝ} (hf : Continuous f) (c θ Δ : ℝ
       · rw [abs_of_nonpos h0]
         linarith [Real.add_one_le_exp (-x), Real.exp_pos x]
     simp only [hgp, hgm, hx2]
-    rw [← ENNReal.add_mul, ← ENNReal.ofReal_add (Real.exp_pos _).le (Real.exp_pos _).le,
+    rw [← add_mul, ← ENNReal.ofReal_add (Real.exp_pos _).le (Real.exp_pos _).le,
       ← ENNReal.ofReal_mul (by positivity), Real.enorm_eq_ofReal_abs, h4]
     exact ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right h5 (Real.exp_pos _).le)
   calc ∫⁻ t in Ioi (0 : ℝ), ‖envPhi f c θ Δ ω t‖ₑ ≤ ∫⁻ t in Ioi (0 : ℝ), (gp t + gm t) :=
@@ -375,10 +402,10 @@ theorem integrableOn_envPhi {f : ℂ → ℝ} (hf : Continuous f) (c θ Δ : ℝ
     _ < ⊤ := by
         refine ENNReal.add_lt_top.2 ⟨lt_of_le_of_lt ?_ h1, lt_of_le_of_lt ?_ h2⟩
         · refine lintegral_mono fun t => ?_
-          exact mul_le_mul_left' (le_iSup₂_of_le (f := fun Δ (_ : Δ ∈ S) =>
+          exact mul_le_mul_left (le_iSup₂_of_le (f := fun Δ (_ : Δ ∈ S) =>
             ENNReal.ofReal (Real.exp (envPhi f c θ Δ ω t * Real.exp t))) Δ hΔ le_rfl) _
         · refine lintegral_mono fun t => ?_
-          exact mul_le_mul_left' (le_iSup₂_of_le (f := fun Δ (_ : Δ ∈ S) =>
+          exact mul_le_mul_left (le_iSup₂_of_le (f := fun Δ (_ : Δ ∈ S) =>
             ENNReal.ofReal (Real.exp (envPhi f (-c) θ Δ ω t * Real.exp t))) Δ hΔ le_rfl) _
 
 theorem ae_sup_le {f : ℂ → ℝ} {F : ℝ} (hf : Continuous f) (hF : ∀ x, |f x| ≤ F)
@@ -389,7 +416,7 @@ theorem ae_sup_le {f : ℂ → ℝ} {F : ℝ} (hf : Continuous f) (hF : ∀ x, |
     ae_envVMom_lt_top hf hF (-c) θ σ hσ hS hS0] with ω hc h1 h2
   refine iSup₂_le fun Δ hΔ => ?_
   refine (ofReal_exp_integral_le _ (integrableOn_envPhi hf c θ Δ ω hc hΔ h1 h2)).trans ?_
-  refine lintegral_mono fun t => mul_le_mul_left' ?_ _
+  refine lintegral_mono fun t => mul_le_mul_left ?_ _
   exact le_iSup₂_of_le (f := fun Δ (_ : Δ ∈ S) =>
     ENNReal.ofReal (Real.exp (envPhi f c θ Δ ω t * Real.exp t))) Δ hΔ le_rfl
 
@@ -400,10 +427,10 @@ theorem ae_inv_le {f : ℂ → ℝ} {F : ℝ} (hf : Continuous f) (hF : ∀ x, |
   filter_upwards [continuous_swBMAt_ae, ae_envVMom_lt_top hf hF c θ σ hσ hS hS0,
     ae_envVMom_lt_top hf hF (-c) θ σ hσ hS hS0] with ω hc h1 h2
   refine le_iInf₂ fun Δ hΔ => ?_
-  have hJ := ofReal_exp_integral_le _ (integrableOn_envPhi hf (-c) θ Δ ω hc hΔ h2 h1)
+  have hJ := ofReal_exp_integral_le _ (integrableOn_envPhi hf (-c) θ Δ ω hc hΔ h2 (by simpa only [neg_neg] using h1))
   have hJ' : ENNReal.ofReal (Real.exp (∫ t in Ioi (0 : ℝ), envPhi f (-c) θ Δ ω t)) ≤
       envVMom f (-c) θ S ω := by
-    refine hJ.trans (lintegral_mono fun t => mul_le_mul_left' ?_ _)
+    refine hJ.trans (lintegral_mono fun t => mul_le_mul_left ?_ _)
     exact le_iSup₂_of_le (f := fun Δ (_ : Δ ∈ S) =>
       ENNReal.ofReal (Real.exp (envPhi f (-c) θ Δ ω t * Real.exp t))) Δ hΔ le_rfl
   have hneg : ∫ t in Ioi (0 : ℝ), envPhi f (-c) θ Δ ω t = -∫ t in Ioi (0 : ℝ), envPhi f c θ Δ ω t := by
@@ -419,8 +446,8 @@ theorem lintegral_inv_pos {V : (ℕ → ℝ) → ℝ≥0∞} (hV : AEMeasurable 
     (hlt : ∀ᵐ ω ∂stdP, V ω < ⊤) : 0 < ∫⁻ ω, (V ω)⁻¹ ∂stdP := by
   rw [pos_iff_ne_zero]
   intro h
-  rw [lintegral_eq_zero_iff' hV.inv] at h
-  obtain ⟨ω, h1, h2⟩ := (h.and hlt).exists
+  have h' := (lintegral_eq_zero_iff' hV.inv).1 h
+  obtain ⟨ω, h1, h2⟩ := (h'.and hlt).exists
   have : (V ω)⁻¹ = 0 := h1
   exact h2.ne (ENNReal.inv_eq_zero.1 this)
 
@@ -455,8 +482,9 @@ theorem envNum_bounds {f : ℂ → ℝ} (hfc : Continuous f) (hfk : HasCompactSu
     rw [integral_envPhi_zero]
   rw [hnum]
   constructor
-  · refine lt_of_lt_of_le (lintegral_inv_pos (aemeasurable_envVMom hfc _ _ hS)
-      (ae_envVMom_lt_top hfc hF _ _ 0 le_rfl hS hS0)) ?_
+  · refine lt_of_lt_of_le (lintegral_inv_pos
+      (aemeasurable_envVMom hfc (-(2 * π * γ)) (γ / 2) hS)
+      (ae_envVMom_lt_top hfc hF (-(2 * π * γ)) (γ / 2) 0 le_rfl hS hS0)) ?_
     refine lintegral_mono_ae ?_
     filter_upwards [ae_inv_le hfc hF (2 * π * γ) (γ / 2) 0 le_rfl hS hS0] with ω hω
     exact hω.trans (iInf₂_le_of_le 0 (mem_singleton 0) le_rfl)
@@ -487,10 +515,11 @@ theorem envDen_bounds {f : ℂ → ℝ} (hfc : Continuous f) (hfk : HasCompactSu
     simp only [envFun_eq]
   rw [hden]
   cases b
-  · simp only [Bool.false_eq_true, if_false]
+  · simp only [Bool.false_eq_true, ite_false]
     constructor
-    · refine lt_of_lt_of_le (lintegral_inv_pos (aemeasurable_envVMom hfc _ _ hS)
-        (ae_envVMom_lt_top hfc hF _ _ _ hσ hS hS0)) ?_
+    · refine lt_of_lt_of_le (lintegral_inv_pos
+        (aemeasurable_envVMom hfc (-(2 * π * γ)) (γ / 2) hS)
+        (ae_envVMom_lt_top hfc hF (-(2 * π * γ)) (γ / 2) (Real.log 2 / N) hσ hS hS0)) ?_
       refine lintegral_mono_ae ?_
       filter_upwards [ae_inv_le hfc hF (2 * π * γ) (γ / 2) _ hσ hS hS0] with ω hω
       exact hω
@@ -498,7 +527,7 @@ theorem envDen_bounds {f : ℂ → ℝ} (hfc : Continuous f) (hfk : HasCompactSu
       rw [hnum]
       refine lintegral_mono fun ω => ?_
       exact iInf₂_le_of_le 0 (zero_mem_envDeltaSet N) le_rfl
-  · simp only [if_true]
+  · simp only [ite_true]
     have hle : envNum γ f ≤ ∫⁻ ω, ⨆ Δ ∈ envDeltaSet N, ENNReal.ofReal (Real.exp
         (∫ t in Ioi (0 : ℝ), envPhi f (2 * π * γ) (γ / 2) Δ ω t)) ∂stdP := by
       rw [hnum]
@@ -553,7 +582,7 @@ theorem enorm_envPhi_le (f : ℂ → ℝ) (c θ Δ : ℝ) (ω : ℕ → ℝ) (t 
     rw [← ENNReal.ofReal_add (Real.exp_pos _).le (Real.exp_pos _).le,
       ← ENNReal.ofReal_mul (by positivity), Real.enorm_eq_ofReal_abs, h4]
     exact ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right h5 (Real.exp_pos _).le)
-  refine h6.trans (mul_le_mul_left' (add_le_add ?_ ?_) _)
+  refine h6.trans (mul_le_mul_left (add_le_add ?_ ?_) _)
   · exact le_iSup₂_of_le (f := fun Δ (_ : Δ ∈ S) =>
       ENNReal.ofReal (Real.exp (envPhi f c θ Δ ω t * Real.exp t))) Δ hΔ le_rfl
   · have := le_iSup₂_of_le (f := fun Δ (_ : Δ ∈ S) =>
@@ -650,7 +679,9 @@ theorem tendsto_biSup_biInf (Y : ℝ → ℝ) (hY : Tendsto Y (𝓝[envDeltaSet 
     have : Continuous fun ε : ℝ => ENNReal.ofReal (Real.exp (Y 0 + s * ε)) :=
       ENNReal.continuous_ofReal.comp (Real.continuous_exp.comp
         (continuous_const.add (continuous_const.mul continuous_id)))
-    simpa using this.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+    have h := (this.continuousAt (x := 0)).tendsto.mono_left
+      (nhdsWithin_le_nhds (s := Set.Ioi (0 : ℝ)))
+    simpa using h
   constructor
   · refine tendsto_order.2 ⟨fun a ha => Eventually.of_forall fun N => lt_of_lt_of_le ha
       (le_iSup₂_of_le 0 (zero_mem_envDeltaSet N) le_rfl), fun a ha => ?_⟩
@@ -715,14 +746,14 @@ theorem tendsto_envDen {f : ℂ → ℝ} (hfc : Continuous f) (hfk : HasCompactS
   simp only [hden]
   rw [envNum_eq]
   cases b
-  · simp only [Bool.false_eq_true, if_false]
+  · simp only [Bool.false_eq_true, ite_false]
     refine tendsto_lintegral_of_dominated_convergence' (fun ω => ENNReal.ofReal (Real.exp
       (∫ t in Ioi (0 : ℝ), envPhi f (2 * π * γ) (γ / 2) 0 ω t)))
       (fun N => AEMeasurable.biInf _ (envDeltaSet_countable N) fun Δ _ => hmeas Δ)
       (fun N => ae_of_all _ fun ω => iInf₂_le_of_le 0 (zero_mem_envDeltaSet N) le_rfl) ?_
       (hlim.mono fun ω h => h.2)
     rw [← envNum_eq]; exact hnt.ne
-  · simp only [if_true]
+  · simp only [ite_true]
     refine tendsto_lintegral_of_dominated_convergence' (fun ω => ⨆ Δ ∈ envDeltaSet 1,
       ENNReal.ofReal (Real.exp (∫ t in Ioi (0 : ℝ), envPhi f (2 * π * γ) (γ / 2) Δ ω t)))
       (fun N => AEMeasurable.biSup _ (envDeltaSet_countable N) fun Δ _ => hmeas Δ)
@@ -731,7 +762,7 @@ theorem tendsto_envDen {f : ℂ → ℝ} (hfc : Continuous f) (hfk : HasCompactS
     refine ne_of_lt (lt_of_le_of_lt (lintegral_mono_ae
       (ae_sup_le hfc hF (2 * π * γ) (γ / 2) _ hσ hS hS0))
       ((lintegral_envVMom_le hfc hF (2 * π * γ) (γ / 2) _ hσ hS hS0).trans_lt
-        (enenvVMomConst_lt_top _ _ _)))
+        (envMomConst_lt_top _ _ _)))
 
 /-- The envelope constants tend to `1`. -/
 theorem tendsto_envConst {γ : ℝ} {f : ℂ → ℝ} (hfc : Continuous f) (hfk : HasCompactSupport f)
