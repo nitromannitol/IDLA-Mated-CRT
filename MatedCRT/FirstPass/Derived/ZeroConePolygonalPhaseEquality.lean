@@ -1237,4 +1237,196 @@ theorem lintegral_rootErr_le (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B
 
 end BoundH2
 
+section BoundH2Tilt
+
+/-- The approximation error as a function of the area measure, the curve, the phase and the grid data, with the
+measure replaced by its finite-on-compacts part so that it is defined and measurable on all measures. -/
+def rootErrFun (Φ : GMSSpace → ℝ) (H₀ : GMSSpace) (L : ℕ) (F : (Icc (-(L : ℝ)) L → ℂ) × ℝ → ℝ) (m : ℝ)
+    (y : Measure ℂ × C(ℝ, ℂ) × ℝ × (ZeroConeRoot.DyCoord × (ℝ × ℝ))) : ℝ :=
+  rootErr Φ H₀ L F (ZeroConeRoot.rootSample (LatticeProb.finiteOnCompactsPart y.1) y.2.2.2.1 (ENNReal.ofReal m)
+    y.2.2.2.2) (massReparamCurve (LatticeProb.finiteOnCompactsPart y.1) y.2.1) y.2.2.1
+
+theorem measurable_rootErrFun {Φ : GMSSpace → ℝ} (hΦ : Measurable Φ) {H₀ : GMSSpace}
+    (hK : Measurable (polygonalConfig H₀)) (L : ℕ) {F : (Icc (-(L : ℝ)) L → ℂ) × ℝ → ℝ} (hF : Measurable F)
+    (m : ℝ) : Measurable (rootErrFun Φ H₀ L F m) := by
+  have hfcp : Measurable fun y : Measure ℂ × C(ℝ, ℂ) × ℝ × (ZeroConeRoot.DyCoord × (ℝ × ℝ)) =>
+      LatticeProb.finiteOnCompactsPart y.1 :=
+    LatticeProb.measurable_finiteOnCompactsPart_comp measurable_fst
+  have hZ : Measurable fun y : Measure ℂ × C(ℝ, ℂ) × ℝ × (ZeroConeRoot.DyCoord × (ℝ × ℝ)) =>
+      ZeroConeRoot.rootSample (LatticeProb.finiteOnCompactsPart y.1) y.2.2.2.1 (ENNReal.ofReal m) y.2.2.2.2 :=
+    measurable_rootSample_joint (N := fun y : Measure ℂ × C(ℝ, ℂ) × ℝ × (ZeroConeRoot.DyCoord × (ℝ × ℝ)) =>
+      LatticeProb.finiteOnCompactsPart y.1) (q := fun y => y.2.2.2.1) (u := fun y => y.2.2.2.2)
+      (M := fun _ => ENNReal.ofReal m) hfcp (measurable_fst.comp (measurable_snd.comp (measurable_snd.comp
+        measurable_snd))) (measurable_snd.comp (measurable_snd.comp (measurable_snd.comp measurable_snd)))
+      measurable_const
+  have hQ : Measurable fun y : Measure ℂ × C(ℝ, ℂ) × ℝ × (ZeroConeRoot.DyCoord × (ℝ × ℝ)) =>
+      massReparamCurve (LatticeProb.finiteOnCompactsPart y.1) y.2.1 :=
+    measurable_massReparamCurve (μ := fun y : Measure ℂ × C(ℝ, ℂ) × ℝ × (ZeroConeRoot.DyCoord × (ℝ × ℝ)) =>
+      LatticeProb.finiteOnCompactsPart y.1) hfcp (fun _ => inferInstance) (L := fun y => y.2.1)
+      (measurable_fst.comp measurable_snd)
+  exact (measurable_rootErr hΦ hK L hF).comp
+    (f := fun y : Measure ℂ × C(ℝ, ℂ) × ℝ × (ZeroConeRoot.DyCoord × (ℝ × ℝ)) => (_, _, _))
+    (hZ.prodMk (hQ.prodMk (measurable_fst.comp (measurable_snd.comp measurable_snd))))
+
+end BoundH2Tilt
+
+section TiltBound
+
+variable {γ : ℝ} {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
+  {X X₀ hIG₀ : Ω → Field} {B B' B₀ B₀' : ℝ≥0 → Ω → ℝ} {U : Ω → ℝ}
+  {ηL η η₀ : Ω → C(ℝ, ℂ)} {bm : Ω → Path2}
+
+theorem rootErr_nonneg (Φ : GMSSpace → ℝ) (H₀ : GMSSpace) (L : ℕ) (F : (Icc (-(L : ℝ)) L → ℂ) × ℝ → ℝ) (z : ℂ)
+    (q : C(ℝ, ℂ)) (θ : ℝ) : 0 ≤ rootErr Φ H₀ L F z q θ := abs_nonneg _
+
+theorem rootErr_le_two_mul {Φ : GMSSpace → ℝ} {H₀ : GMSSpace} {L : ℕ} {F : (Icc (-(L : ℝ)) L → ℂ) × ℝ → ℝ}
+    {M : ℝ} (hFb : ∀ y, |F y| ≤ M) (hΦb : ∀ H, |Φ H| ≤ M) (z : ℂ) (q : C(ℝ, ℂ)) (θ : ℝ) :
+    rootErr Φ H₀ L F z q θ ≤ 2 * M := by
+  unfold rootErr
+  refine (abs_sub _ _).trans ?_
+  have h1 := hFb (curveWindow (L : ℝ) (curveNormalize (recenterAt z q)),
+    toIcoMod (zero_lt_one' ℝ) 0 (θ - firstHit q z))
+  have h2 := hΦb (curveConfig H₀ (curveTimeTranslate θ q))
+  have h3 : |phaseObs Φ H₀ q θ| ≤ M := h2
+  linarith
+
+/-- The Bochner integral of a bounded nonnegative measurable function on a probability space is at most `c` iff its
+lower integral is at most `ofReal c`. -/
+theorem lintegral_ofReal_le_iff {α : Type*} [MeasurableSpace α] {μ : Measure α} [IsProbabilityMeasure μ]
+    {f : α → ℝ} (hf : Measurable f) (h0 : ∀ x, 0 ≤ f x) {C : ℝ} (hC : ∀ x, f x ≤ C) {c : ℝ} (hc : 0 ≤ c) :
+    ∫⁻ x, ENNReal.ofReal (f x) ∂μ ≤ ENNReal.ofReal c ↔ ∫ x, f x ∂μ ≤ c := by
+  have hint : Integrable f μ :=
+    Integrable.of_bound hf.aestronglyMeasurable C (Eventually.of_forall fun x => by
+      rw [Real.norm_eq_abs, abs_of_nonneg (h0 x)]; exact hC x)
+  rw [← ofReal_integral_eq_lintegral_ofReal hint (Eventually.of_forall h0)]
+  exact ENNReal.ofReal_le_ofReal_iff hc
+
+end TiltBound
+
+section TiltTransfer
+
+variable {γ : ℝ} {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
+  {X X₀ hIG₀ : Ω → Field} {B B' B₀ B₀' : ℝ≥0 → Ω → ℝ} {U : Ω → ℝ}
+  {ηL η η₀ : Ω → C(ℝ, ℂ)} {bm : Ω → Path2}
+
+/-- **The tilted approximation error is small if the untilted one is**, by the absolute continuity of the tilted area
+law with respect to the area law. For every `ε' > 0` there is `δ' > 0` such that, at every level `m > 0`, if the mean
+error at the uniform root of the area measure is at most `δ'`, then the mean error at the uniform root of the tilted
+area measure, with the curve read at the shifted phase `(θ + d (μ, ηL)) mod 1`, is at most `ε'`. -/
+theorem lintegral_rootErr_tilt_le (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm)
+    (hγ : γ ∈ Ioo (0 : ℝ) 2) {g : ℂ → ℝ} (hg : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) g)
+    (hs : tsupport g ⊆ Metric.ball (0 : ℂ) 1 \ {0}) (hgcs : HasCompactSupport g)
+    {Φ : GMSSpace → ℝ} (hΦm : Measurable Φ) {H₀ : GMSSpace} (hK : Measurable (polygonalConfig H₀)) {M : ℝ}
+    (hM : 0 < M) (hΦb : ∀ H, |Φ H| ≤ M) (L : ℕ) {F : (Icc (-(L : ℝ)) L → ℂ) × ℝ → ℝ} (hFm : Measurable F)
+    (hFb : ∀ y, |F y| ≤ M) {μh : Ω → Measure ℂ} (hμh : Measurable μh)
+    (hfin : ∀ ω, IsFiniteMeasureOnCompacts (μh ω)) (hae : ∀ᵐ ω ∂P, μh ω = zeroConeArea γ X₀ B₀ B₀' ω)
+    {d : Measure ℂ × C(ℝ, ℂ) → ℝ} (hd : Measurable d) :
+    ∀ ε' : ℝ, 0 < ε' → ∃ δ' : ℝ, 0 < δ' ∧ ∀ m : ℝ, 0 < m →
+      ∫⁻ x, ENNReal.ofReal (rootErr Φ H₀ L F
+          (ZeroConeRoot.rootSample (μh x.1.1) x.2.1 (ENNReal.ofReal m) x.2.2)
+          (massReparamCurve (μh x.1.1) (ηL x.1.1)) x.1.2)
+        ∂((P.prod zeroConePhase).prod (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)) ≤
+        ENNReal.ofReal δ' →
+      ∫⁻ x, ENNReal.ofReal (rootErr Φ H₀ L F
+          (ZeroConeRoot.rootSample (tiltArea g (μh x.1.1)) x.2.1 (ENNReal.ofReal m) x.2.2)
+          (massReparamCurve (tiltArea g (μh x.1.1)) (ηL x.1.1))
+          (toIcoMod (zero_lt_one' ℝ) 0 (x.1.2 + d (μh x.1.1, ηL x.1.1))))
+        ∂((P.prod zeroConePhase).prod (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)) ≤
+        ENNReal.ofReal ε' := by
+  intro ε' hε'
+  have hP : IsProbabilityMeasure P := D.isProbabilityMeasure
+  have hηLm : Measurable ηL := D.measurable_curves.1
+  have h2M : 0 < 2 * M := by positivity
+  obtain ⟨δ, hδ, hT⟩ := exists_tilt_transfer D hγ hg hs hd
+    (E := ZeroConeRoot.DyCoord × (ℝ × ℝ)) (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)
+    (ε' / (2 * M)) (by positivity)
+  refine ⟨2 * M * δ, by positivity, fun m hm hprem => ?_⟩
+  -- finiteness of the tilted measures
+  obtain ⟨C, hC⟩ := hgcs.exists_bound_of_continuous hg.continuous
+  have hgC : ∀ z, g z ≤ C := fun z => (le_abs_self _).trans (by simpa only [Real.norm_eq_abs] using hC z)
+  have hfcp : ∀ ω, LatticeProb.finiteOnCompactsPart (μh ω) = μh ω := fun ω => by
+    have := hfin ω
+    exact LatticeProb.finiteOnCompactsPart_eq_self _
+  have hfcp' : ∀ ω, LatticeProb.finiteOnCompactsPart (tiltArea g (μh ω)) = tiltArea g (μh ω) := fun ω => by
+    have := hfin ω
+    have : IsFiniteMeasureOnCompacts (tiltArea g (μh ω)) := ⟨fun K hK => tiltArea_lt_top hgC hK⟩
+    exact LatticeProb.finiteOnCompactsPart_eq_self _
+  set G : Measure ℂ × C(ℝ, ℂ) × ℝ × (ZeroConeRoot.DyCoord × (ℝ × ℝ)) → ℝ :=
+    fun y => rootErrFun Φ H₀ L F m y / (2 * M) with hG
+  have hGm : Measurable G := (measurable_rootErrFun hΦm hK L hFm m).div_const _
+  have hG01 : ∀ y, 0 ≤ G y ∧ G y ≤ 1 := fun y => by
+    refine ⟨div_nonneg (rootErr_nonneg _ _ _ _ _ _ _) h2M.le, ?_⟩
+    exact div_le_one_of_le₀ (rootErr_le_two_mul hFb hΦb _ _ _) h2M.le
+  have hrb : ∀ y, rootErrFun Φ H₀ L F m y ≤ 2 * M := fun y => rootErr_le_two_mul hFb hΦb _ _ _
+  have hlift : ∀ᵐ x ∂((P.prod zeroConePhase).prod
+      (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)),
+      μh x.1.1 = zeroConeArea γ X₀ B₀ B₀' x.1.1 :=
+    ZeroConeRoot.ae_prod_fst_of_ae (p := fun s : Ω × ℝ => μh s.1 = zeroConeArea γ X₀ B₀ B₀' s.1)
+      (ZeroConeRoot.ae_prod_fst_of_ae (p := fun ω => μh ω = zeroConeArea γ X₀ B₀ B₀' ω) hae)
+  -- the unprimed integral
+  have hfm : Measurable fun x : (Ω × ℝ) × (ZeroConeRoot.DyCoord × (ℝ × ℝ)) =>
+      rootErrFun Φ H₀ L F m (μh x.1.1, ηL x.1.1, x.1.2, x.2) :=
+    (measurable_rootErrFun hΦm hK L hFm m).comp
+      (f := fun x : (Ω × ℝ) × (ZeroConeRoot.DyCoord × (ℝ × ℝ)) => (μh x.1.1, ηL x.1.1, x.1.2, x.2))
+      ((hμh.comp (measurable_fst.comp measurable_fst)).prodMk
+        ((hηLm.comp (measurable_fst.comp measurable_fst)).prodMk
+          ((measurable_snd.comp measurable_fst).prodMk measurable_snd)))
+  have hup : ∫ x, G (zeroConeArea γ X₀ B₀ B₀' x.1.1, ηL x.1.1, x.1.2, x.2)
+      ∂((P.prod zeroConePhase).prod (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)) ≤ δ := by
+    have e1 : ∫ x, G (zeroConeArea γ X₀ B₀ B₀' x.1.1, ηL x.1.1, x.1.2, x.2)
+        ∂((P.prod zeroConePhase).prod (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)) =
+        ∫ x, rootErrFun Φ H₀ L F m (μh x.1.1, ηL x.1.1, x.1.2, x.2) / (2 * M)
+          ∂((P.prod zeroConePhase).prod (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)) := by
+      refine integral_congr_ae (hlift.mono fun x hx => ?_)
+      simp only [hG]
+      rw [hx]
+    rw [e1, integral_div, div_le_iff₀ h2M]
+    have hexp : ∀ x : (Ω × ℝ) × (ZeroConeRoot.DyCoord × (ℝ × ℝ)),
+        rootErrFun Φ H₀ L F m (μh x.1.1, ηL x.1.1, x.1.2, x.2) =
+          rootErr Φ H₀ L F (ZeroConeRoot.rootSample (μh x.1.1) x.2.1 (ENNReal.ofReal m) x.2.2)
+            (massReparamCurve (μh x.1.1) (ηL x.1.1)) x.1.2 := fun x => by
+      simp only [rootErrFun, hfcp]
+    simp only [hexp] at hfm ⊢
+    have := (lintegral_ofReal_le_iff (μ := (P.prod zeroConePhase).prod
+      (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)) hfm
+      (fun x => rootErr_nonneg _ _ _ _ _ _ _) (fun x => rootErr_le_two_mul hFb hΦb _ _ _)
+      (by positivity : 0 ≤ 2 * M * δ)).1 hprem
+    linarith
+  have h := hT G hGm hG01 hup
+  -- the primed integral
+  have hpm : Measurable fun x : (Ω × ℝ) × (ZeroConeRoot.DyCoord × (ℝ × ℝ)) =>
+      rootErrFun Φ H₀ L F m (tiltArea g (μh x.1.1), ηL x.1.1,
+        toIcoMod (zero_lt_one' ℝ) 0 (x.1.2 + d (μh x.1.1, ηL x.1.1)), x.2) :=
+    (measurable_rootErrFun hΦm hK L hFm m).comp
+      (f := fun x : (Ω × ℝ) × (ZeroConeRoot.DyCoord × (ℝ × ℝ)) => (tiltArea g (μh x.1.1), ηL x.1.1,
+        toIcoMod (zero_lt_one' ℝ) 0 (x.1.2 + d (μh x.1.1, ηL x.1.1)), x.2))
+      ((((measurable_tiltArea hg.continuous.measurable).comp (hμh.comp (measurable_fst.comp measurable_fst)))).prodMk
+        ((hηLm.comp (measurable_fst.comp measurable_fst)).prodMk
+          (((LatticeProb.DyadicOffset.measurable_toIcoMod (zero_lt_one' ℝ)).comp
+            ((measurable_snd.comp measurable_fst).add (hd.comp
+              ((hμh.comp (measurable_fst.comp measurable_fst)).prodMk
+                (hηLm.comp (measurable_fst.comp measurable_fst)))))).prodMk measurable_snd)))
+  have e2 : ∫ x, G (tiltArea g (zeroConeArea γ X₀ B₀ B₀' x.1.1), ηL x.1.1,
+      toIcoMod (zero_lt_one' ℝ) 0 (x.1.2 + d (zeroConeArea γ X₀ B₀ B₀' x.1.1, ηL x.1.1)), x.2)
+      ∂((P.prod zeroConePhase).prod (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)) =
+      ∫ x, rootErrFun Φ H₀ L F m (tiltArea g (μh x.1.1), ηL x.1.1,
+        toIcoMod (zero_lt_one' ℝ) 0 (x.1.2 + d (μh x.1.1, ηL x.1.1)), x.2) / (2 * M)
+      ∂((P.prod zeroConePhase).prod (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)) := by
+    refine integral_congr_ae (hlift.mono fun x hx => ?_)
+    simp only [hG]
+    rw [hx]
+  rw [e2, integral_div, div_le_div_iff_of_pos_right h2M] at h
+  have hexp' : ∀ x : (Ω × ℝ) × (ZeroConeRoot.DyCoord × (ℝ × ℝ)),
+      rootErrFun Φ H₀ L F m (tiltArea g (μh x.1.1), ηL x.1.1,
+        toIcoMod (zero_lt_one' ℝ) 0 (x.1.2 + d (μh x.1.1, ηL x.1.1)), x.2) =
+      rootErr Φ H₀ L F (ZeroConeRoot.rootSample (tiltArea g (μh x.1.1)) x.2.1 (ENNReal.ofReal m) x.2.2)
+        (massReparamCurve (tiltArea g (μh x.1.1)) (ηL x.1.1))
+        (toIcoMod (zero_lt_one' ℝ) 0 (x.1.2 + d (μh x.1.1, ηL x.1.1))) := fun x => by
+    simp only [rootErrFun, hfcp']
+  simp only [hexp'] at hpm h ⊢
+  exact (lintegral_ofReal_le_iff hpm (fun x => rootErr_nonneg _ _ _ _ _ _ _)
+    (fun x => rootErr_le_two_mul hFb hΦb _ _ _) hε'.le).2 h
+
+end TiltTransfer
+
 end MatedCRT.ZeroConePolygonal
