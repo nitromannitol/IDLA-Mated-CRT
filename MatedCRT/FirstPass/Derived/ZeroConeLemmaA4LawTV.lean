@@ -167,11 +167,16 @@ theorem tvDist_map_prod_shift_le {α β : Type*} [MeasurableSpace α] [Measurabl
   have hG₂ : Measurable fun p : α × ℝ => F (p.1, A * (1 + p.2)) :=
     hF.comp (f := fun p : α × ℝ => (p.1, A * (1 + p.2)))
       (measurable_fst.prodMk (measurable_const.mul (measurable_const.add measurable_snd)))
-  have hsec : ∀ (G : α × ℝ → β), Measurable G → ∀ (x : α) (S : Set β), MeasurableSet S →
-      unifIco 1 (Prod.mk x ⁻¹' (G ⁻¹' S)) = ((unifIco 1).map fun v => G (x, v)) S := by
-    intro G hG x S hS
-    rw [Measure.map_apply (hG.comp measurable_prodMk_left : Measurable fun v => G (x, v)) hS]
-    rfl
+  have hsec₁ : ∀ (x : α) (S : Set β), MeasurableSet S →
+      unifIco 1 (Prod.mk x ⁻¹' ((fun p : α × ℝ => F (p.1, A * (1 + p.2) + g p.1)) ⁻¹' S)) =
+        ((unifIco 1).map fun v => F (x, A * (1 + v) + g x)) S := fun x S hS =>
+    (Measure.map_apply (hG₁.comp measurable_prodMk_left :
+      Measurable fun v => F (x, A * (1 + v) + g x)) hS).symm
+  have hsec₂ : ∀ (x : α) (S : Set β), MeasurableSet S →
+      unifIco 1 (Prod.mk x ⁻¹' ((fun p : α × ℝ => F (p.1, A * (1 + p.2))) ⁻¹' S)) =
+        ((unifIco 1).map fun v => F (x, A * (1 + v))) S := fun x S hS =>
+    (Measure.map_apply (hG₂.comp measurable_prodMk_left :
+      Measurable fun v => F (x, A * (1 + v))) hS).symm
   have hpt : ∀ x, QuantumZipper.TV.tvDist ((unifIco 1).map fun v => F (x, A * (1 + v) + g x))
       ((unifIco 1).map fun v => F (x, A * (1 + v))) ≤ min 1 (ENNReal.ofReal (|g x| / A)) := by
     intro x
@@ -186,17 +191,19 @@ theorem tvDist_map_prod_shift_le {α β : Type*} [MeasurableSpace α] [Measurabl
     exact (QuantumZipper.TV.tvDist_map_le hFx).trans (tvDist_map_affine_unifIco_le hA (g x))
   refine iSup_le fun S => iSup_le fun hS => sup_le ?_ ?_
   · rw [tsub_le_iff_left, Measure.map_apply hG₁ hS, Measure.map_apply hG₂ hS,
-      Measure.prod_apply (hG₁ hS), Measure.prod_apply (hG₂ hS),
-      ← lintegral_add_left (measurable_measure_prodMk_left (hG₂ hS))]
-    refine lintegral_mono fun x => ?_
-    rw [hsec _ hG₁ x S hS, hsec _ hG₂ x S hS]
-    exact tsub_le_iff_left.1 ((QuantumZipper.TV.le_tvDist hS).trans (hpt x))
+      Measure.prod_apply (hG₁ hS), Measure.prod_apply (hG₂ hS)]
+    refine le_trans (lintegral_mono fun x => ?_)
+      (le_of_eq (lintegral_add_left (measurable_measure_prodMk_left (hG₂ hS)) _))
+    have key := tsub_le_iff_left.1 ((QuantumZipper.TV.le_tvDist hS).trans (hpt x))
+    rw [← hsec₁ x S hS, ← hsec₂ x S hS] at key
+    exact key
   · rw [tsub_le_iff_left, Measure.map_apply hG₁ hS, Measure.map_apply hG₂ hS,
-      Measure.prod_apply (hG₁ hS), Measure.prod_apply (hG₂ hS),
-      ← lintegral_add_left (measurable_measure_prodMk_left (hG₁ hS))]
-    refine lintegral_mono fun x => ?_
-    rw [hsec _ hG₁ x S hS, hsec _ hG₂ x S hS]
-    exact tsub_le_iff_left.1 ((QuantumZipper.TV.le_tvDist' hS).trans (hpt x))
+      Measure.prod_apply (hG₁ hS), Measure.prod_apply (hG₂ hS)]
+    refine le_trans (lintegral_mono fun x => ?_)
+      (le_of_eq (lintegral_add_left (measurable_measure_prodMk_left (hG₁ hS)) _))
+    have key := tsub_le_iff_left.1 ((QuantumZipper.TV.le_tvDist' hS).trans (hpt x))
+    rw [← hsec₁ x S hS, ← hsec₂ x S hS] at key
+    exact key
 
 /-- **Mixtures.** If almost every section `μ.map (H (·, v))` is within `c` of `κ` in total
 variation, so is the mixture `(μ ⊗ ν).map H`. -/
@@ -206,23 +213,23 @@ theorem tvDist_map_prod_le_of_ae {α β : Type*} [MeasurableSpace α] [Measurabl
     (hc : ∀ᵐ v ∂ν, QuantumZipper.TV.tvDist (μ.map fun a => H (a, v)) κ ≤ c) :
     QuantumZipper.TV.tvDist ((μ.prod ν).map H) κ ≤ c := by
   have hsec : ∀ (v : ℝ) (S : Set β), MeasurableSet S →
-      μ ((fun a => (a, v)) ⁻¹' (H ⁻¹' S)) = (μ.map fun a => H (a, v)) S := by
-    intro v S hS
-    rw [Measure.map_apply (hH.comp measurable_prodMk_right : Measurable fun a => H (a, v)) hS]
-    rfl
+      μ ((fun a => (a, v)) ⁻¹' (H ⁻¹' S)) = (μ.map fun a => H (a, v)) S := fun v S hS =>
+    (Measure.map_apply (hH.comp measurable_prodMk_right : Measurable fun a => H (a, v)) hS).symm
   refine iSup_le fun S => iSup_le fun hS => sup_le ?_ ?_
   · rw [tsub_le_iff_left, Measure.map_apply hH hS, Measure.prod_apply_symm (hH hS)]
     calc ∫⁻ v, μ ((fun a => (a, v)) ⁻¹' (H ⁻¹' S)) ∂ν ≤ ∫⁻ _, (κ S + c) ∂ν := by
           refine lintegral_mono_ae (hc.mono fun v hv => ?_)
-          rw [hsec v S hS]
-          exact tsub_le_iff_left.1 ((QuantumZipper.TV.le_tvDist hS).trans hv)
+          have key := tsub_le_iff_left.1 ((QuantumZipper.TV.le_tvDist hS).trans hv)
+          rw [← hsec v S hS] at key
+          exact key
       _ = κ S + c := by rw [lintegral_const, measure_univ, mul_one]
   · rw [tsub_le_iff_left, Measure.map_apply hH hS, Measure.prod_apply_symm (hH hS)]
     calc κ S = ∫⁻ _, κ S ∂ν := by rw [lintegral_const, measure_univ, mul_one]
       _ ≤ ∫⁻ v, (μ ((fun a => (a, v)) ⁻¹' (H ⁻¹' S)) + c) ∂ν := by
           refine lintegral_mono_ae (hc.mono fun v hv => ?_)
-          rw [hsec v S hS]
-          exact tsub_le_iff_left.1 ((QuantumZipper.TV.le_tvDist' hS).trans hv)
+          have key := tsub_le_iff_left.1 ((QuantumZipper.TV.le_tvDist' hS).trans hv)
+          rw [← hsec v S hS] at key
+          exact key
       _ = ∫⁻ v, μ ((fun a => (a, v)) ⁻¹' (H ⁻¹' S)) ∂ν + c := by
           rw [lintegral_add_right _ measurable_const, lintegral_const, measure_univ, mul_one]
 
@@ -292,8 +299,8 @@ theorem measurable_circPath_zero : Measurable fun Y : Field => circPath Y 0 :=
 theorem radialOf_circPath_ae {h : Field} (hh : ConeAreaCovariance.ScaleRegular h) :
     ConeScaling.radialOf (circPath h 0) =ᵐ[volume] CellScaling.radialAvg h := by
   filter_upwards [ae_ne_zero_complex] with z hz
+  show ConeScaling.radialOf (circPath h 0) z = LQGMetric.circleAvg h ‖z‖ 0
   rw [ConeScaling.radialOf, circPath_apply hh, neg_neg, Real.exp_log (norm_pos_iff.2 hz)]
-  rfl
 
 /-- A scale regular field is the field with its lateral part and its radial path at `0`. -/
 theorem fieldOf_lateralPart_circPath {h : Field} (hh : ConeAreaCovariance.ScaleRegular h) :
@@ -511,13 +518,13 @@ a locally integrable radial profile. -/
 theorem ae_wpLaw [IsProbabilityMeasure P'] (hX : LQGMetric.IsWholePlaneGFF X₀' P') :
     ∀ᵐ Y ∂(wpLaw P' X₀'), ConeAreaCovariance.ScaleRegular Y ∧ LQGMetric.circleAvg Y 1 0 = 0 ∧
       LocallyIntegrable (CellScaling.radialAvg Y) volume := by
-  haveI := isProbabilityMeasure_wpLaw (P' := P') (X₀' := X₀')
+  have := isProbabilityMeasure_wpLaw (P' := P') (X₀' := X₀')
   have hid := isWholePlaneGFF_id_wpLaw hX
   have h0 : ∀ᵐ Y ∂(wpLaw P' X₀'), LQGMetric.circleAvg Y 1 0 = 0 := by
-    rw [wpLaw, ae_map_iff (isWholePlaneGFF_pin hX).measurable.aemeasurable
-      (measurableSet_eq_fun (LQGMetric.measurable_circleAvg_left 1 0) measurable_const)]
-    filter_upwards [ConeAreaCovariance.ae_scaleRegular_wp hX] with ω hω
-    rw [circleAvg_addConst_of_scaleRegular hω one_pos, add_neg_cancel]
+    refine (ae_map_iff (isWholePlaneGFF_pin hX).measurable.aemeasurable ?_).2 ?_
+    · exact measurableSet_eq_fun (LQGMetric.measurable_circleAvg_left 1 0) measurable_const
+    · filter_upwards [ConeAreaCovariance.ae_scaleRegular_wp hX] with ω hω
+      rw [circleAvg_addConst_of_scaleRegular hω one_pos, add_neg_cancel]
   filter_upwards [ConeAreaCovariance.ae_scaleRegular_wp hid, h0,
     MoTPort.ConeArea4.ae_radial_R2 hid] with Y h1 h2 h3
   obtain ⟨R, -, -, hRe, hRl⟩ := h3
@@ -627,7 +634,8 @@ theorem tvDist_approx_le (γ : ℝ) {μ : Measure Field} [IsProbabilityMeasure �
         (reroot γ (LQGMetric.addConst (transField q.1.1 (boxPoint q.1.2)) (A * (1 + q.2))) 0) := by
     have e : μ.prod (unifIco 1) = ((μ.prod unifSquareLaw).prod (unifIco 1)).map
         (Prod.map (fun p : Field × (ℝ × ℝ) => transField p.1 (boxPoint p.2)) id) := by
-      rw [← Measure.map_prod_map _ _ hτ measurable_id, htr, Measure.map_id]
+      rw [← Measure.map_prod_map (μ.prod unifSquareLaw) (unifIco 1) hτ measurable_id, htr,
+        Measure.map_id]
     rw [e]
     exact Measure.map_map hΦ (hτ.prodMap measurable_id)
   rw [h1, h2]
@@ -722,10 +730,10 @@ theorem map_restrict_reroot_eq (γ : ℝ) {μ : Measure Field} [IsProbabilityMea
       ((μ.prod (unifIco 1)).map fun p => (circPath p.1 0, p.2)).prod
         (μ.map CellScaling.lateralPart) := by
     refine QuantumZipper.F1.map_prod_mk_dep _ _ hg1 _ fun q => ?_
-    rw [Measure.map_map (hg1.comp measurable_prodMk_left) ConeScaling.measurable_lateralPart]
-    exact ConeScaling.map_affineComp_lateralPart hid
-      (r := Real.exp (ConeScaling.lastLevel (MatedCRTHarmonic.MatedCRT.lqgQ γ) 0 (levelPath A q)))
-      (Real.exp_pos _)
+    exact (Measure.map_map (hg1.comp measurable_prodMk_left)
+      ConeScaling.measurable_lateralPart).trans (ConeScaling.map_affineComp_lateralPart hid
+        (r := Real.exp (ConeScaling.lastLevel (MatedCRTHarmonic.MatedCRT.lqgQ γ) 0 (levelPath A q)))
+        (Real.exp_pos _))
   -- assembly, freezing the radial path below `−T`
   rw [Measure.map_congr hpt]
   calc _ = ((((μ.prod (unifIco 1)).map
@@ -753,7 +761,8 @@ theorem map_restrict_reroot_eq (γ : ℝ) {μ : Measure Field} [IsProbabilityMea
           (ConeScaling.radShift (MatedCRTHarmonic.MatedCRT.lqgQ γ) 0 (levelPath A q))) ∘
             fun p => (circPath p.1 0, p.2))).prod (μ.map CellScaling.lateralPart)).map
           (restrictField r)) := by
-        rw [← Measure.map_prod_map _ _ hF measurable_id, Measure.map_id, Measure.map_map hF hN]
+        rw [← Measure.map_prod_map ((μ.prod (unifIco 1)).map fun p => (circPath p.1 0, p.2))
+          (μ.map CellScaling.lateralPart) hF measurable_id, Measure.map_id, Measure.map_map hF hN]
 
 /-- **The cone on `B_r(0)`.** The circle-average embedding of the `0`-quantum cone restricted to
 `B_r(0)` has the law of the field with the frozen cone radial path and an independent lateral part
@@ -821,8 +830,8 @@ theorem tendsto_tvDist_restrict_reroot (γ : ℝ) (hγ : γ ∈ Ioo (0 : ℝ) 2)
   obtain ⟨T, hT, hrT⟩ : ∃ T : ℝ, 0 ≤ T ∧ Real.log r ≤ T :=
     ⟨max 0 (Real.log r), le_max_left _ _, le_max_right _ _⟩
   -- the normalized field
-  haveI : IsProbabilityMeasure (wpLaw P' X₀') := isProbabilityMeasure_wpLaw
-  haveI : IsProbabilityMeasure (approxLaw P' X₀') := by
+  have : IsProbabilityMeasure (wpLaw P' X₀') := isProbabilityMeasure_wpLaw
+  have : IsProbabilityMeasure (approxLaw P' X₀') := by
     unfold approxLaw
     infer_instance
   have hid := isWholePlaneGFF_id_wpLaw hX
@@ -841,8 +850,8 @@ theorem tendsto_tvDist_restrict_reroot (γ : ℝ) (hγ : γ ∈ Ioo (0 : ℝ) 2)
   have hρρ₀ : ∀ t, (fun Y : Field => ρ₀ Y t) =ᵐ[wpLaw P' X₀'] fun Y => circPath Y 0 t := by
     intro t
     filter_upwards [hρ₀ t, hgood] with Y h1 h2
-    rw [h1, circPath_apply h2.1]
-    simp only [id_eq, h2.2.1, sub_zero]
+    rw [circPath_apply h2.1]
+    exact h1.trans (sub_eq_self.2 h2.2.1)
   have hM1a := tendsto_tvDist_freezePath_radShift hγ.1 measurable_circPath_zero
     (hρ₀g.congr hρρ₀) (fun t => (integral_congr_ae (hρρ₀ t)).symm.trans (hρ₀0 t))
     (fun s t => (LQGMetric.CircleAvg.covariance_congr_ae (hρρ₀ s) (hρρ₀ t)).symm.trans
