@@ -8,7 +8,7 @@ import MatedCRT.Proofs.Sec6.ConstantOrderLowerBound.OfSteps
 /-!
 # Lemma 6.8 bridge, section 5: local sparsity gives the sparsity clause (15)
 
-Write-up (14)-(15) of Lemma 6.8 (Admissible, clause (15)): for every nonempty `B ⊆ A`, `x ≤ c_B` or `t_B < x`.
+Lemma 6.8 (Admissible, clause (15)): for every nonempty `B ⊆ A`, `x ≤ c_B` or `t_B < x`.
 The printed Lemma 6.8 hypothesis is the local sparsity `|A ∩ V^ε(B_r(z))| < s₁ r^{2β⁻} ε⁻¹` for all `z ∈ ℂ`
 (lemma:constant-order-lower-bound-div). This file shows that local sparsity at scale `r` gives (15) at `x = r`:
 if `c_B < r` then `B` lies in one ball `B_r(z)` (capacity radius, `capRadius_eq_iInf_complex`), so `|B|` is below the
@@ -95,7 +95,7 @@ theorem cellDistMax_ne_top {η : ℝ → ℂ} (hη : Continuous η) {ε : ℝ} (
   have hd := Metric.mem_closedBall.1 (hR hu)
   exact (Metric.infEDist_le_edist_of_mem hk₀).trans ((edist_le_ofReal (dist_nonneg.trans hd)).2 hd)
 
-/-- Frontier cells of the middle thickening: `dd_b ≤ r/2 ≤ M_b` (write-up (4)-(5), middle boundary of Lemma 6.8). -/
+/-- Frontier cells of the middle thickening: `dd_b ≤ r/2 ≤ M_b` (middle boundary of Lemma 6.8). -/
 theorem dd_bounds_of_frontier {η : ℝ → ℂ} (hη : Continuous η) {ε : ℝ} (hε : 0 < ε) {Θ : Finset ℤ}
     (hK : (fillCells ε η (↑Θ : Set ℤ)).Nonempty) {r : ℝ} (hr : 0 < r) {b : ℤ}
     (hb : b ∈ cellVertices ε η (frontier (thickening (r / 2) (fillCells ε η (↑Θ : Set ℤ))))) :
@@ -161,9 +161,9 @@ inequality that the choice of `s₁` must satisfy. -/
 def S1CoveringSmall (c0 βm s₁ : ℝ) : Prop :=
   0 < s₁ ∧ 10 * s₁ ≤ (1 / 4) * (c0 / 2) ^ βm
 
-/-- **Admissibility at a middle-boundary start (write-up (12), (14)-(15) at `x = r`).** For a frontier vertex `b` of
+/-- **Admissibility at a middle-boundary start (at `x = r`).** For a frontier vertex `b` of
 `∂(Θ̄ + B_{r/2})`, with the killed set frozen at `F0 ⊇ V^ε(Θ̄ + B_r)` and the local sparsity of `A`, the
-configuration `(b, Θ, F0, A)` is admissible at radius `r` with the sparsity parameter `s₁` (write-up `s₁`, not fixed
+configuration `(b, Θ, F0, A)` is admissible at radius `r` with the sparsity parameter `s₁` (not fixed
 to `1/4`: see `S1CoveringSmall`). -/
 theorem admissible_of_frontier {η : ℝ → ℂ} (hη : Continuous η) {ε : ℝ} (hε : 0 < ε) {Θ F0 A : Finset ℤ}
     {βm r s₁ : ℝ} {b : ℤ} (hK : (fillCells ε η (↑Θ : Set ℤ)).Nonempty) (hr : 0 < r) (hβ : 0 < βm) (hs₁ : 0 < s₁)

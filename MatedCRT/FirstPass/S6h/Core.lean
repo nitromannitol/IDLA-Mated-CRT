@@ -9,8 +9,7 @@ import MatedCRT.Proofs.IDLA.Measurable
 # FIRST PASS: the configuration bound of Lemma 6.8
 
 Sources: the bridge argument §1 (`exitQ`), §2.1 (`FullAdm`; the zero extension is `Lemma68Final.guardedExit`), §3 Steps A–F
-(`configuration_le_pow`), §4 (`hpt`); the test schedule of Steps B–C is the write-up's C1–C3
-(the Lemma 6.8 open-parts write-up, lines 657–741).
+(`configuration_le_pow`), §4 (`hpt`).
 
 The quenched exit probability `exitQ` is `P^a(exitEvent U A)` for the walk killed off `U` (Walk.lean's `exitEvent`).
 The configuration bound is the composition (C12) ∘ (C17): `exitEvent U A ⊆ᵐ H_N` (C12, Step D) and
@@ -68,7 +67,7 @@ def FullAdmAt (s₁ : ℝ) {Ω : Type} [MeasurableSpace Ω] (S : MatedCRTEnv Ω)
   ConfigOK S ρ s₀ ε ω i ∧
     Lemma68Admissible.Admissible ε (S.η ω) i.Θ i.F0 i.A i.a s₁ ((2 + γ) ^ 2 / 2 + 1) r
 
-/-- LEGACY guard (write-up coefficient `1/4` hardcoded). NOT used by the shell chain (`hU_top`): the chain uses
+/-- LEGACY guard (coefficient `1/4` hardcoded). NOT used by the shell chain (`hU_top`): the chain uses
 `FullAdmAt (sparsityS1 γ)`. Kept only so that legacy modules (S6e/Guard, S6h, S6h/Schedule, S6m, ShellOrderFullAdm,
 ShellHde68, B1Assembly68) still compile; they should be rewired to `FullAdmAt` and this declaration retired. -/
 def FullAdm {Ω : Type} [MeasurableSpace Ω] (S : MatedCRTEnv Ω) (ρ s₀ γ ε : ℝ) (ω : Ω) (r : ℝ) (i : Config68) : Prop :=
@@ -107,12 +106,12 @@ theorem mem_testFail_iff (A : Set ℤ) (T : ℕ → (ℕ → ℤ) → ℕ∞) (x
     · intro h
       exact ⟨fun j hj => h j (by omega), h N (by omega)⟩
 
-/-- The cutoff `rAmp` is at most one (it is a minimum with `1`, write-up D3). -/
+/-- The cutoff `rAmp` is at most one (it is a minimum with `1`). -/
 theorem rAmp_le_one (q0 ζ : ℝ) : Lemma68Cutoff.rAmp q0 ζ ≤ 1 := by
   unfold Lemma68Cutoff.rAmp
   exact min_le_left _ _
 
-/-- The concrete test schedule of one configuration (bridge argument §3 Steps B–C; write-up C1–C3): the test count `N`,
+/-- The concrete test schedule of one configuration (bridge argument §3 Steps B–C): the test count `N`,
 the test times `T j`, the radii `R j` and the stopping σ-algebras `m j = F_{T_j}`. Its properties are in `Valid`. -/
 structure TestSchedule where
   N : ℕ
@@ -125,7 +124,7 @@ target `A`, exponent `p`, constant `qStar` (C15) and cutoff exponent `ζ`:
 * the C3 structure: `m` monotone and below the product σ-algebra, `T j ≤ T (j+1)`, the test events measurable and
   `G_j` `F_{T_{j+1}}`-measurable, and the radii in `(r^p/2, 1]` almost surely;
 * `hcount`: the count of Step B, `r^(-ζ)/200 ≤ N`;
-* `hC12`: the almost-sure containment `T_N < τ_U` (write-up C12);
+* `hC12`: the almost-sure containment `T_N < τ_U`;
 * `hstep`: the conditional test bound of C15 on `H_j`, in the form of `C17_le_pow` (proved in S6j.lean). -/
 structure TestSchedule.Valid (sc : TestSchedule) (ν : Measure (ℕ → ℤ)) (U A : Set ℤ) (r p qStar ζ : ℝ) :
     Prop where

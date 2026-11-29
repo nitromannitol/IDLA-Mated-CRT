@@ -5,8 +5,8 @@ import Mathlib
 
 Parts N1 ( `q₀ ≤ 1` from the definition of `q*`) and N2 ( the
 dyadic scale `Δ(r) = 2^{-n(r)}`, `n(r) = min {n : 2^{-n} ≤ r^p}`, with `r^p/2 < Δ(r) ≤ r^p` and
-`s(r) = √Δ(r) ≤ r^{1+ζ}`, `ζ = p/2 - 1`; equations (19)-(20)). The name `Δ(r)` replaces the overloaded `δ` of the
-write-up (C1 uses `s = √δ`, D4 the boxed `δ`); the final cutoff of §8.3 is `r_cut`, not defined here.
+`s(r) = √Δ(r) ≤ r^{1+ζ}`, `ζ = p/2 - 1`; equations (19)-(20)). The name `Δ(r)` replaces the overloaded `δ`; the final
+cutoff is `r_cut`, not defined here.
 -/
 
 open Real
@@ -17,10 +17,10 @@ namespace Lemma68Scales
 
 /-! ### N1: the constant `q₀` -/
 
-/-- `q* = min {1/2, (16 C₂)⁻¹}` (write-up, C16; `C₂ > 0`). -/
+/-- `q* = min {1/2, (16 C₂)⁻¹}` (`C₂ > 0`). -/
 noncomputable def qStar (C2 : ℝ) : ℝ := min (1 / 2 : ℝ) ((16 * C2)⁻¹)
 
-/-- `q₀ = q*/9` (write-up, §7). -/
+/-- `q₀ = q*/9`. -/
 noncomputable def q0Of (C2 : ℝ) : ℝ := qStar C2 / 9
 
 lemma qStar_le_half (C2 : ℝ) : qStar C2 ≤ 1 / 2 := min_le_left _ _
@@ -47,13 +47,13 @@ lemma q_le_q0 {C2 r : ℝ} (hC2 : 0 < C2) (hr0 : 0 < r) (hr1 : r ≤ 1) :
 
 /-! ### N2: the dyadic scale `Δ(r)` -/
 
-/-- `n(r) = min {n : 2^{-n} ≤ r^p}` (write-up (19)); the set is nonempty for `r > 0`. -/
+/-- `n(r) = min {n: 2^{-n} ≤ r^p}`; the set is nonempty for `r > 0`. -/
 noncomputable def dyadicIndex (p r : ℝ) : ℕ := sInf {n : ℕ | (1 / 2 : ℝ) ^ n ≤ r ^ p}
 
-/-- `Δ(r) = 2^{-n(r)}` (write-up (19)). -/
+/-- `Δ(r) = 2^{-n(r)}`. -/
 noncomputable def Delta (p r : ℝ) : ℝ := (1 / 2 : ℝ) ^ dyadicIndex p r
 
-/-- `s(r) = √Δ(r)` (write-up (19)). -/
+/-- `s(r) = √Δ(r)`. -/
 noncomputable def sScale (p r : ℝ) : ℝ := Real.sqrt (Delta p r)
 
 /-- (N2, (20)) Minimality and the defining property of `n(r)`: `r^p/2 < Δ(r) ≤ r^p` for `0 < r < 1`, `p > 0`. -/

@@ -6,7 +6,7 @@ import MatedCRT.FirstPass.S6e.Admissible
 /-!
 # FIRST PASS: the final event of Lemma 6.8
 
-Sources: the D2 step of the Lemma 6.8 open parts (lines 957-989 of that write-up), and the bridge argument
+Sources: the final-event step of the proof of Lemma 6.8, and the bridge argument
 §2.1 (admissibility guard, lines 95-135) and §2.2 (mesh argument,
 lines 136-177). The configuration quantity `exitF ε ω r i` (the quenched exit probability `exitQ` of bridge §1) and
 its admissibility guard `Adm ε ω r i` are parameters: they are instantiated in `FirstPass/S6h.lean`.
@@ -95,7 +95,7 @@ lemma ofReal_half : ENNReal.ofReal (1 / 2) = 1 / 2 := by
   rw [ENNReal.ofReal_div_of_pos (by norm_num)]
   simp
 
-/-- (write-up (11), bridge §5) For a finite measure, a real bound `P.real s ≤ 1/2` gives the extended bound
+/-- For a finite measure, a real bound `P.real s ≤ 1/2` gives the extended bound
 `P s ≤ 1/2`; finiteness is what makes `P s = ENNReal.ofReal (P.real s)`. -/
 lemma measure_le_half_of_real_le {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsFiniteMeasure P] {s : Set Ω}
     (h : P.real s ≤ 1 / 2) : P s ≤ 1 / 2 := by
@@ -105,7 +105,7 @@ lemma measure_le_half_of_real_le {Ω : Type*} [MeasurableSpace Ω] {P : Measure 
     _ = 1 / 2 := ofReal_half
 
 /-- (bridge §5, `s₂ = 1/2`) The predicate `Phi` of `Lemma68Admissible` holds as soon as the real quenched exit
-probability `P.real (exitEvent (killed ε η Θ F0 x) A)` is at most `1/2` (write-up §6 Step 2, B1 exit event). -/
+probability `P.real (exitEvent (killed ε η Θ F0 x) A)` is at most `1/2`. -/
 theorem phi_of_real_le {ε : ℝ} {η : ℝ → ℂ} {Θ F0 A : Finset ℤ} {a : ℤ} {s1 βm x : ℝ} {P : Measure (ℕ → ℤ)}
     [IsFiniteMeasure P]
     (h : P.real (Lemma68Walk.exitEvent (Lemma68Admissible.killed ε η Θ F0 x) (↑A : Set ℤ)) ≤ 1 / 2) :

@@ -46,7 +46,7 @@ theorem probTendsToOne_lemma68_guarded {Ω : Type} [MeasurableSpace Ω] {P : Mea
     (fun ε ω r i => FullAdm S ρ s₀ γ ε ω r i) (exitQ S)
     (configuration_le_pow S ρ s₀ γ E G α dd R ζ p qStar q0 hq0def hq hq9 hp hα hdd hR sc hsch)
 
-/-- Elementary inclusion for write-up C12: if `closure (fillCells Θ) ⊆ B(0, ρ/2)` and `r ≤ ρ/4`, then the
+/-- Elementary inclusion for the containment `hC12`: if `closure (fillCells Θ) ⊆ B(0, ρ/2)` and `r ≤ ρ/4`, then the
 `r`-thickening of `fillCells Θ` lies in `B(0, ρ)` (so its cell vertices lie in `F0 = V^ε(B_ρ)`). -/
 lemma thickening_fill_subset_ball_c12 {ε ρ r : ℝ} {η : ℝ → ℂ} (hρ : 0 < ρ) (hr : r ≤ ρ / 4) {Θ : Set ℤ}
     (hcl : closure (fillCells ε η Θ) ⊆ Metric.ball 0 (ρ / 2)) :
@@ -58,18 +58,18 @@ lemma thickening_fill_subset_ball_c12 {ε ρ r : ℝ} {η : ℝ → ℂ} (hρ : 
   rw [Metric.mem_ball]
   linarith
 
-/-- Monotonicity of the cell vertices of a set of the plane (write-up C12). -/
+/-- Monotonicity of the cell vertices of a set of the plane. -/
 lemma cellVertices_mono_c12 {ε : ℝ} {η : ℝ → ℂ} {D D' : Set ℂ} (h : D ⊆ D') :
     cellVertices ε η D ⊆ cellVertices ε η D' :=
   fun _ hk => Set.Nonempty.mono (Set.inter_subset_inter_right _ h) hk
 
 /-- (Lemma 6.8, the concrete bridge: the guarded probability statement with the concrete test schedule `cfgSchedule`.)
 The guarded uniform exit bound `probTendsToOne_lemma68_guarded` with the schedule chosen as in
-`configuration_le_pow_concrete`. The containment `hC12` (write-up C12) is DISCHARGED here by `Lemma68C12.concreteC12_killed`
+`configuration_le_pow_concrete`. The containment `hC12` is DISCHARGED here by `Lemma68C12.concreteC12_killed`
  (`S6m.lean`). Named inputs: the environment `hEnv` (η continuous and proper), the local finiteness `hlf`, the cell
 adjacency `hadj` of the multiplicity, the cell-size input `hmesh` (the diameters of the cells meeting `B_ρ` are at most
 `min (Δ(p,r)/100) (c0 Δ(p,r))` for `r ∈ [α ε, dd ω]`, the scale `c0 Δ` being the one of `stateHdiam`; the cell-size estimate Draft `CellSizeEstimateStmt`, Draft/Section2.lean:131, with
-the exponent comparison on `ω₀`), the per-state inputs `hstate` (write-up C4, `StateTestInputs`), the cutoffs `hRρ`
+the exponent comparison on `ω₀`), the per-state inputs `hstate` (`StateTestInputs`), the cutoffs `hRρ`
 (`R ≤ ρ/100`) and `hR1000` (`R ≤ 1000^(-1/ζ)`; implied by `R ≤ r0Min` via `Cutoff.r0Min_le_zeta`), and `0 < s₀`, `0 < ρ`,
 `c0 < 1/8`. -/
 theorem probTendsToOne_lemma68_concrete {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} (S : MatedCRTEnv Ω)

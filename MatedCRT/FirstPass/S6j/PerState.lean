@@ -14,7 +14,7 @@ inclusion of the local windows in `W y0`.
 * `hit_isWalkRandomTime`: the first hitting time `vHitTime M` of a set `M ⊆ ℤ` is a walk random time.
 * `stayIn_le_of_hit`: the abstract per-state bound. Hypotheses: `hincl` (the local windows of the vertices of `M` lie in
   `W y0`), `hloc` (the local bound at each vertex of `M`), `hS2` (almost surely the hitting time precedes the exit from
-  `W y0`; write-up C15).
+  `W y0`).
 -/
 
 namespace MatedCRT
@@ -148,12 +148,12 @@ theorem stayIn_le_of_hit (m : ℤ → ℤ → ℕ) (y0 : ℤ) (W D : ℤ → Set
   exact compl_le_ofReal_of_le (measurableSet_testEvent W A y0) hq0 hq1 (hP.trans hsub)
 
 
-/-- The middle-sphere vertices: the cells meeting the sphere `∂B_{4R/3}(z)` (write-up Step C, the local test vertices). -/
+/-- The middle-sphere vertices: the cells meeting the sphere `∂B_{4R/3}(z)` (the local test vertices). -/
 def middleVertices (ε : ℝ) (η : ℝ → ℂ) (z : ℂ) (R : ℝ) : Set ℤ :=
   {v | (cell ε η v ∩ Metric.sphere z (4 * R / 3)).Nonempty}
 
 /-- For a middle vertex `v`, the window of its local test lies in the window `I(B_{2R}(z))` of the state
-(write-up C3; `R/4`-ball around the vertex, cells of diameter at most `c₀R`, `c₀ < 1/8`). -/
+(`R/4`-ball around the vertex, cells of diameter at most `c₀R`, `c₀ < 1/8`). -/
 lemma interiorCellVertices_vertex_ball_sub {η : ℝ → ℂ} (hη : Continuous η) {ε R c0 : ℝ} {z : ℂ} {v : ℤ}
     (hε : 0 < ε) (hR : 0 < R) (hc0 : c0 < 1 / 8)
     (hv : (cell ε η v ∩ Metric.sphere z (4 * R / 3)).Nonempty)
@@ -192,7 +192,7 @@ lemma interiorCellVertices_vertex_ball_sub {η : ℝ → ℂ} (hη : Continuous 
 /-- **Per-state outer test bound (the concrete window).** For the state `y0` with centre `z` and radius `R`, the
 walk from `y0` leaves `A` before its exit from `I(B_{2R}(z))` with probability at least `min q0 1/(1+log(1/R))²`.
 Inputs: the local bound `hloc` at the middle-sphere vertices (printed_test_bound at the local window `I(B_{R/4}(v))`
-with scale `r := R`), the local diameter inputs `hdy`, `hdiam` (write-up B11, C3), and `hS2`. -/
+with scale `r:= R`), the local diameter inputs `hdy`, `hdiam`, and `hS2`. -/
 theorem perState_stayIn_le {η : ℝ → ℂ} (hη : Continuous η) {ε R c0 q0 : ℝ} {z : ℂ} (m : ℤ → ℤ → ℕ) (y0 : ℤ)
     (A : Set ℤ) (hε : 0 < ε) (hR : 0 < R) (hR1 : R ≤ 1) (hc0 : c0 < 1 / 8) (hq0 : 0 < q0)
     (hloc : ∀ v ∈ middleVertices ε η z R,

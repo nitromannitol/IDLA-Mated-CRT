@@ -67,7 +67,7 @@ theorem measureReal_iterate_le_pow {Ω : Type*} [mΩ : MeasurableSpace Ω]
       _ = (1 - q) ^ N * (1 - q) := mul_comm _ _
 
 /-- (C15 and C16, real comparison) For `0 < r ≤ 1`, `0 < R ≤ 1` with `r^p/2 < R` and `0 ≤ p ≤ 3`:
-`(q*/9)/(1+log(1/r))² ≤ q*/(1+log(1/R))²`. The random radius `R_j` of the write-up satisfies `R_j ≥ δ > r^p/2`. -/
+`(q*/9)/(1+log(1/r))² ≤ q*/(1+log(1/R))²`. The random radius `R_j` satisfies `R_j ≥ δ > r^p/2`. -/
 theorem q_bound_of_radius {qStar r p R : ℝ} (hq : 0 ≤ qStar) (hp : p ≤ 3) (hr0 : 0 < r)
     (hr1 : r ≤ 1) (hR0 : 0 < R) (hR1 : R ≤ 1) (hRr : r ^ p / 2 < R) :
     qStar / 9 / (1 + Real.log (1 / r)) ^ 2 ≤ qStar / (1 + Real.log (1 / R)) ^ 2 := by
@@ -98,7 +98,7 @@ theorem q_bound_of_radius {qStar r p R : ℝ} (hq : 0 ≤ qStar) (hp : p ≤ 3) 
 /-- (C17, random radii) The induction with the conditional exit bound of C15 and the radii `R j` of the tests:
 almost surely `0 < R j ≤ 1`, `r^p/2 < R j`, and the conditional exit probability given `m j` is at least
 `qStar/(1+log(1/R j))²`. Then `P(H_N) ≤ (1 - q0/(1+log(1/r))²)^N` with `q0 = qStar/9` (C16). The hypothesis
-`qStar ≤ 9` is the condition `q0 ≤ 1` of the write-up, which is not stated there (N1). -/
+`qStar ≤ 9` is the condition `q0 ≤ 1` (N1). -/
 theorem C17_le_pow {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (m : ℕ → MeasurableSpace Ω) (hmono : Monotone m)
     (hm : ∀ j, m j ≤ mΩ) {G : ℕ → Set Ω} (hG : ∀ j, MeasurableSet (G j))

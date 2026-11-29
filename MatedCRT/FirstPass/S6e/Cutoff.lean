@@ -10,7 +10,7 @@ section 1 (`ζ = p/2 - 1`, `λ = 2β⁻ - p b`, `c_v = 4^(-b)`, `c_0`), `q0 = q_
 `(1 - q(r))^N` (C17), which is `D1_real`. The amplification estimate `exp(-c r^(-ζ)/(1+log(1/r))²) ≤ 1/2` is
 `MatedCRT.AmplCutoff.amplification_cutoff` (FirstPass/S4S6c/AmplCutoff.lean).
 
-Hypothesis not stated in the write-up: `q0 ≤ 1` (needed for `1 - q(r) ≥ 0` in (C17)); it is an explicit
+Hypothesis: `q0 ≤ 1` (needed for `1 - q(r) ≥ 0` in (C17)); it is an explicit
 argument of `D1_real` and `D1_le_half`.
 -/
 
@@ -192,7 +192,7 @@ theorem D1_le_half_of_le_r0 {ρ s₀ p b lam cv c0 q0 ζ r : ℝ} {N : ℕ} (hρ
   exact D1_le_half hq0 hq1 hζ hζ' hr hrA hN
 
 /-- (D4) The boxed radius `δ = min {r0, (δ*/2)^(1/p), (t*/2)^(2/p)}` of (D4), with `δ*`, `t*` the positive
-field-measurable defaults of the write-up. -/
+field-measurable defaults. -/
 noncomputable def ddBoxed {Ω : Type*} (r0' p : ℝ) (dStar tStar : Ω → ℝ) (ω : Ω) : ℝ :=
   min (min r0' ((dStar ω / 2) ^ (1 / p))) ((tStar ω / 2) ^ (2 / p))
 

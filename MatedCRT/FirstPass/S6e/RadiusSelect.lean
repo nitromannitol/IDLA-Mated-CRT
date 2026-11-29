@@ -120,7 +120,7 @@ lemma selectable_bounds {δ ρ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hρ : ρ
   · obtain ⟨m, rfl, h1, h2⟩ := h
     exact ⟨h1, h2⟩
 
-/-- `Δ(r) = 2^{-n(r)}` is positive (write-up (19)). -/
+/-- `Δ(r) = 2^{-n(r)}` is positive. -/
 lemma delta_pos (p r : ℝ) : 0 < Delta p r := by
   unfold Delta
   positivity

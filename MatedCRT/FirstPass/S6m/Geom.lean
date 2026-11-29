@@ -5,8 +5,8 @@ import MatedCRT.FirstPass.S6e.Relation
 /-!
 # Geometry of the Lemma 6.8 test windows
 
-Deterministic cell and distance facts used by the containment argument C12 (write-up C5, C7-C11
-section C3). A cell is `cell ε η k = η '' Icc (ε (k-1)) (ε k)`, `K = fillCells ε η Θ` is the filled set of `Θ`, and the
+Deterministic cell and distance facts used by the containment argument C12. A cell is
+`cell ε η k = η '' Icc (ε (k-1)) (ε k)`, `K = fillCells ε η Θ` is the filled set of `Θ`, and the
 distance of a point to `K` is `Metric.infDist` (potential-theoretic distance, Armitage-Gardiner terminology).
 -/
 
@@ -24,7 +24,7 @@ lemma vertexPoint_mem_cell {ε : ℝ} (hε : 0 < ε) (η : ℝ → ℂ) (k : ℤ
   ⟨ε * k, ⟨mul_le_mul_of_nonneg_left (by linarith) hε.le, le_rfl⟩, rfl⟩
 
 /-- A cell is connected (`IsPreconnected`): if it meets an open ball and misses the frontier of the ball, it lies in the
-ball. This is the connectedness step of the window `I(B_{2R}(z))` (write-up C3). -/
+ball. This is the connectedness step of the window `I(B_{2R}(z))`. -/
 lemma cell_subset_ball_of_meet {ε : ℝ} {η : ℝ → ℂ} (hη : Continuous η) (k : ℤ) (z : ℂ) (R : ℝ)
     (hmeet : (cell ε η k ∩ ball z R).Nonempty) (hnf : cell ε η k ∩ frontier (ball z R) = ∅) :
     cell ε η k ⊆ ball z R := by
@@ -67,7 +67,7 @@ lemma ofReal_infDist_eq {K : Set ℂ} (hK : K.Nonempty) (u : ℂ) :
   unfold Metric.infDist
   exact ENNReal.ofReal_toReal (Metric.infEDist_ne_top hK)
 
-/-- **Start on the middle sphere (write-up C5, intermediate value).** Let `dd a ≤ r/2 ≤ ddMax a`. Then some point of the
+/-- **Start on the middle sphere (intermediate value).** Let `dd a ≤ r/2 ≤ ddMax a`. Then some point of the
 cell `H_a` lies at distance exactly `r/2` from `K`. The cell is connected and compact; the minimum and maximum of
 `dist(·, K)` on it are attained, and they are the `ENNReal` infimum and supremum `cellDist`, `cellDistMax`. -/
 lemma exists_cell_point_infDist {ε r : ℝ} {η : ℝ → ℂ} (hη : Continuous η) (hε : 0 < ε) {Θ : Finset ℤ}
@@ -111,7 +111,7 @@ lemma exists_cell_point_infDist {ε r : ℝ} {η : ℝ → ℂ} (hη : Continuou
   obtain ⟨y, hy, hfy⟩ := hconn.intermediate_value hu₀ hu₁ hcont ⟨hlo, hhi⟩
   exact ⟨y, hy, hfy⟩
 
-/-- **Start distance (write-up C5).** If `dd a ≤ r/2 ≤ ddMax a`, the start point `η(εa)` satisfies
+/-- **Start distance.** If `dd a ≤ r/2 ≤ ddMax a`, the start point `η(εa)` satisfies
 `|dist(η(εa), K) - r/2| ≤ d`, provided every cell meeting `B_ρ` has diameter at most `d` and `K ⊆ B(0, ρ/2)`, `r ≤ ρ/100`. -/
 lemma start_infDist_close {ε r ρ d : ℝ} {η : ℝ → ℂ} (hη : Continuous η) (hε : 0 < ε) {Θ : Finset ℤ}
     (hK : (fillCells ε η (↑Θ : Set ℤ)).Nonempty) (hKb : fillCells ε η (↑Θ : Set ℤ) ⊆ ball (0 : ℂ) (ρ / 2))
