@@ -9,7 +9,8 @@ the topology on cell configurations of Gwynne–Miller–Sheffield (arXiv:1807.0
 p. 15), approximates the configuration by representatives of countably many classes of finite
 records (`record n w`). This file proves that every class `{w | record n w = c}` is a Borel set,
 for the compact-open Borel `σ`-algebra on the curves and the product of the discrete `σ`-algebras
-on the edge counts. The route is Borel throughout: no analytic sets are used.
+on the edge counts. The route is Borel throughout: no analytic sets are used. This measurability
+argument is ours: it is not part of the printed proofs.
 
 Off the valid data the record is `none`, and the valid data form a Borel set
 (`measurableSet_unitMeshValid`). On the valid data every coordinate of a patch record is a finite

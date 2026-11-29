@@ -4,8 +4,8 @@ import MatedCRT.FirstPass.Derived.ZeroConePolygonalCells
 # The GMS cell configuration of the polygonal cells
 
 A valid `PolygonalInput` gives the polygonal cells `C_j` (`PolygonalInput.cell`). This file packages
-them as a Gwynne-Miller-Sheffield cell configuration (`ReflectedGMS.GMS.CellConfig`) on the same
-weighted graph.
+them as a cell configuration of Gwynne–Miller–Sheffield (arXiv:1807.07515v3, Definition 1.15;
+`ReflectedGMS.GMS.CellConfig`) on the same weighted graph.
 
 * `PolygonalInput.cellNC j`: the cell `C_j` as an element of `NonemptyCompacts Plane`.
 * `PolygonalInput.cellConfig`: the cells are the range of `cellNC`, the conductance of `cellNC a` and
@@ -16,7 +16,8 @@ weighted graph.
   are the counts `m`, the vertex `v_j` lies in the `j`-th cell, and every point of an old cell `K_j`
   lies in a cell within its diameter of a point of the `j`-th cell.
 * `PolygonalInput.lineConnected`, `PolygonalInput.connected_horizontal`,
-  `PolygonalInput.connected_vertical`: connectedness along lines (answer, line 27), from connectedness
+  `PolygonalInput.connected_vertical`: connectedness along lines (arXiv:1807.07515v3, Theorem 1.16,
+  hypothesis 3), from connectedness
   at points (`IsValid.reflTransGen_point`) and the closed cover argument for compact connected sets.
 -/
 
@@ -89,7 +90,8 @@ theorem IsValid.exists_of_adj (hI : I.IsValid) {K K' : Cell} (h : 0 < I.cellConf
   · rw [cellConfig_c_of_not_mem hmem] at h
     exact absurd h (lt_irrefl _)
 
-/-- **The polygonal cells form a cell configuration** (GMS Definition 1.15). -/
+/-- **The polygonal cells form a cell configuration** (Gwynne–Miller–Sheffield, arXiv:1807.07515v3,
+Definition 1.15). -/
 theorem isCellConfiguration (I : PolygonalInput) (hI : I.IsValid) :
     I.cellConfig.IsCellConfiguration where
   locallyFinite z := by
@@ -214,12 +216,12 @@ theorem lineConnected (I : PolygonalInput) (hI : I.IsValid) : I.cellConfig.LineC
   (CellConfig.lineConnected_iff_forall_singleton (I.isCellConfiguration hI)).2
     (I.inducedGraph_singleton_connected hI)
 
-/-- **Connectedness along horizontal segments** (answer, line 27). -/
+/-- **Connectedness along horizontal segments**. -/
 theorem connected_horizontal (I : PolygonalInput) (hI : I.IsValid) {a b : ℝ} (hab : a < b)
     (y : ℝ) : (I.cellConfig.inducedGraph (horizontal a b y)).Connected :=
   (I.lineConnected hI).1 a b y hab
 
-/-- **Connectedness along vertical segments** (answer, line 27). -/
+/-- **Connectedness along vertical segments**. -/
 theorem connected_vertical (I : PolygonalInput) (hI : I.IsValid) (x : ℝ) {a b : ℝ}
     (hab : a < b) : (I.cellConfig.inducedGraph (vertical x a b)).Connected :=
   (I.lineConnected hI).2 x a b hab

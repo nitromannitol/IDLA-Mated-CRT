@@ -3,9 +3,10 @@ import MatedCRT.FirstPass.Derived.GMS21CellConfigRotation
 /-!
 # Plane-rotation helpers for the polygonal configuration
 
-These are the plane-rotation helpers used by the polygonal configuration of the proof of Lemma 3.5 of
-Gwynne–Miller–Sheffield (arXiv:1705.11161v5, p. 26), whose law is invariant under rotations about the origin
-(proof of Proposition 3.1, p. 24).
+These are the plane-rotation helpers used by our polygonal configuration (it is not in the printed proof; it
+supplies the polygonal cells used in the proof of Lemma 3.5 of Gwynne–Miller–Sheffield, arXiv:1705.11161v5, p. 26),
+whose law is invariant under rotations about the origin, as is the law of the decorated curve (arXiv:1705.11161v5,
+proof of Proposition 3.1, p. 24).
 
 * `quarterTurnCurve`, `continuous_quarterTurnCurve`: the quarter turn `t ↦ i η(t)` of a planar curve.
 * `quarterTurn_repr`: the quarter turn `quarterTurn` of the Euclidean plane is multiplication by `i` in the complex

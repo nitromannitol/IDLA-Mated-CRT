@@ -5,8 +5,8 @@ import MatedCRT.FirstPass.Derived.ZeroConePolygonalRecord
 # Countably valued approximations of the polygonal configuration
 
 The Borel measurability of the polygonal cell configuration `polygonalConfig H₀` (with the default
-point `H₀` off the valid data) follows the written measurability argument (section 2): record, at
-each stage `n`, a countably valued combinatorial description of the polygonal configuration; choose
+point `H₀` off the valid data) follows our measurability argument, which is not in the printed proof: record,
+at each stage `n`, a countably valued combinatorial description of the polygonal configuration; choose
 one realized datum in each record class; the polygonal configurations of the chosen data are
 measurable maps with countable range, and they converge to the polygonal configuration in the metric
 of Gwynne–Miller–Sheffield (arXiv:1807.07515v3, (1.14)–(1.15), p. 15), whose pointwise limits of
@@ -124,8 +124,8 @@ theorem tendsto_dCC_approxConfig {N : Type*} (H₀ : GMSSpace)
     simp only [h, CellConfig.dCC_self]
     exact tendsto_const_nhds
 
-/-- **Measurability of the polygonal configuration from records** (the scheme of the written
-measurability argument, section 2): countably valued record maps with measurable classes whose equal
+/-- **Measurability of the polygonal configuration from records** (the scheme of our measurability
+argument): countably valued record maps with measurable classes whose equal
 values give matched patches. -/
 theorem measurable_polygonalConfig_of_records [∀ n, Countable (α n)] {N : Type*} (H₀ : GMSSpace)
     (hrec : ∀ n c, MeasurableSet {w | code n w = c})

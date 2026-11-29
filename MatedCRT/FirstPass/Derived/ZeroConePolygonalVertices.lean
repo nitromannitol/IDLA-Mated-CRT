@@ -4,18 +4,17 @@ import MatedCRT.FirstPass.Derived.ZeroConePolygonalVoronoi
 # Vertices and spokes of the Voronoi tiles
 
 For a locally finite set `V` of sites dense relative to a scale function `r` (`IsSiteSystem V r`) the tile
-`Q_p` is a bounded convex polygon (written answer `answers/51-zero-cone-annulus-premise.md`, line 21). Near
-its site only the finitely many sites of `nearSites V p R` constrain it, so every vertex of the tile lies on
-the bisectors of two of them with non-parallel normals.
+`Q_p` is a bounded convex polygon (the tiles of our polygonal construction, which is not in the printed proof
+of Lemma 3.5 of Gwynne–Miller–Sheffield, arXiv:1705.11161v5). Near its site only the finitely many sites of
+`nearSites V p R` constrain it, so every vertex of the tile lies on the bisectors of two of them with
+non-parallel normals.
 
 * `tileVertices V p`: the extreme points of the tile `Q_p`.
-* `IsSiteSystem.finite_tileVertices`: there are finitely many (answer, line 21: "Each tile is a bounded
-  convex polygon").
+* `IsSiteSystem.finite_tileVertices`: there are finitely many (each tile is a bounded convex polygon).
 * `IsSiteSystem.tileVertices_nonempty`, `tileVertices_subset_frontier`: there is at least one, and the
   vertices lie in the frontier of the tile.
 * `shared V p`: the piece of the tile given to every label meeting it: its frontier together with the
-  segments from the site `p` to all the vertices of the tile (answer, line 23: "Give its boundary and the
-  segments from `p` to all its vertices to every one of those labels").
+  segments from the site `p` to all the vertices of the tile.
 * `shared_subset_tile`, `self_mem_shared`, `isClosed_shared`, `volume_shared`, `tile_inter_subset_shared`,
   `IsSiteSystem.isConnected_shared`, `IsSiteSystem.isCompact_shared`,
   `IsSiteSystem.exists_mem_interior_notMem_shared`: the shared piece is a compact connected null subset of
@@ -186,7 +185,7 @@ theorem IsSiteSystem.exists_pair_of_mem_tileVertices (hV : IsSiteSystem V r) {p 
   have h0 : t • d = 0 := by simpa using this
   exact hd0 ((smul_eq_zero.1 h0).resolve_left htpos.ne')
 
-/-- **A tile has finitely many vertices** (answer, line 21: "Each tile is a bounded convex polygon"). -/
+/-- **A tile has finitely many vertices** (each tile is a bounded convex polygon). -/
 theorem IsSiteSystem.finite_tileVertices (hV : IsSiteSystem V r) (p : Plane) :
     (tileVertices V p).Finite := by
   have hfin : (nearSites V p (r p / 99 + 1)).Finite := (hV.finite p _).subset fun q hq => hq
@@ -222,8 +221,7 @@ theorem tileVertices_subset_frontier (V : Set Plane) (p : Plane) :
 /-! ## The shared pieces of the tiles -/
 
 /-- **The shared piece** `S_p` of the tile `Q_p`: its frontier together with the segments from the site `p`
-to all the vertices of the tile. It is given to every label whose old cell meets the tile (answer, line 23:
-"Give its boundary and the segments from `p` to all its vertices to every one of those labels"). -/
+to all the vertices of the tile. It is given to every label whose old cell meets the tile. -/
 def shared (V : Set Plane) (p : Plane) : Set Plane :=
   frontier (tile V p) ∪ ⋃ v ∈ tileVertices V p, segment ℝ p v
 

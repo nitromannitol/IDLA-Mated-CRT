@@ -12,7 +12,8 @@ boundary-length pair of the zero-cone curve (`IsZeroConeBoundaryPair`), almost s
 the contour edge counts of `t ↦ G(t + θ)`) is `UnitMeshValid`.
 
 * `ae_unitMeshValid_phaseShifted`: the statement. The cells `η₀([j - 1 + θ, j + θ])` with the
-  contour edges of `G` form almost surely a line-connected cell configuration
+  contour edges of `G` (the cell configuration (3.1) of Gwynne–Miller–Sheffield, arXiv:1705.11161v5,
+  Section 3.1, p. 22, to which Proposition 3.1 applies) form almost surely a line-connected cell configuration
   (`exists_zeroCone_clocked_shiftedCellCode_lineConnected`, Lattice-Probability
   `exists_coupled_clocked_cellularEmbedding`); the transported pair of that construction is a.s.
   equal to the given `G` (as in `ae_mem_regularData_phaseShifted`), and

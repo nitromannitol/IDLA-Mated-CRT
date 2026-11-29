@@ -3,8 +3,9 @@ import MatedCRT.FirstPass.Derived.ZeroConePolygonalCells
 /-!
 # The weights, core scales and scale function of the old cells
 
-The choices of the polygonal construction of the written answer `answers/51-zero-cone-annulus-premise.md`
-(lines 7-25), made for a family of old cells `K_j` (`j ∈ ℤ`) with integer edge counts `m`.
+The choices of our polygonal construction, made for a family of old cells `K_j` (`j ∈ ℤ`) with integer edge
+counts `m`. This construction is not in the printed proof; it supplies the polygonal cells used in the proof of
+Lemma 3.5 of Gwynne–Miller–Sheffield, arXiv:1705.11161v5.
 
 * `OldCells K m`: the geometric hypotheses on the old cells (compact, positive area, locally finite, cover
   the plane, pairwise null overlaps, symmetric counts between cells that meet).
@@ -25,7 +26,7 @@ whose sites form an `IsSiteSystem`:
 * `PolygonalInput.exists_dist_le_of_mem_cell`, `PolygonalInput.diam_cell_le`: every point of `C_j` is within
   `δ_j / 40` of `K_j`, so `diam C_j ≤ 2 diam K_j`;
 * `PolygonalInput.e_owner_le`, `PolygonalInput.cell_ratio_le`, `PolygonalInput.cell_ratio_owner_le`: the
-  pointwise estimate `(diam C_j)² / |C_j| ∑_k (m_jk + m_jk⁻¹) ≤ 8 e_i` (answer, lines 35-38).
+  pointwise estimate `(diam C_j)² / |C_j| ∑_k (m_jk + m_jk⁻¹) ≤ 8 e_i`.
 -/
 
 set_option autoImplicit false
@@ -70,10 +71,10 @@ at distance `> 2⁻ⁿ diam K_j` from the other old cells. -/
 def coreIndex (K : ℤ → Set Plane) (j : ℤ) : ℕ :=
   sInf {n : ℕ | 1 ≤ n ∧ volume (K j) / 2 ≤ volume (coreSet K j (diam (K j) / 2 ^ n))}
 
-/-- **The core scale** `δ_j = 2⁻ⁿ diam K_j` (answer, line 15). -/
+/-- **The core scale** `δ_j = 2⁻ⁿ diam K_j`. -/
 def coreScale (K : ℤ → Set Plane) (j : ℤ) : ℝ := diam (K j) / 2 ^ coreIndex K j
 
-/-- **The scale function** `r(z) = inf_j (δ_j + dist(z, K_j))` (answer, line 17). -/
+/-- **The scale function** `r(z) = inf_j (δ_j + dist(z, K_j))`. -/
 def scaleFun (K : ℤ → Set Plane) (_m : ℤ → ℤ → ℕ) (z : Plane) : ℝ :=
   ⨅ j, (coreScale K j + infDist z (K j))
 
@@ -292,12 +293,12 @@ theorem coreSet_subset_cell (hO : OldCells I.K I.m) (hr : I.r = scaleFun I.K I.m
   rw [piece_of_owner (owner_eq_of_mem_coreSet hO hr hV hz hzp)]
   exact hzp
 
-/-- **`|C_j| ≥ |K_j| / 2`** (answer, line 25). -/
+/-- **`|C_j| ≥ |K_j| / 2`**. -/
 theorem volume_div_two_le_volume_cell (hO : OldCells I.K I.m) (hr : I.r = scaleFun I.K I.m)
     (hV : IsSiteSystem I.V I.r) (j : ℤ) : volume (I.K j) / 2 ≤ volume (I.cell j) :=
   (hO.coreScale_spec j).trans (measure_mono (coreSet_subset_cell hO hr hV j))
 
-/-- **Every point of `C_j` is within `δ_j / 40` of `K_j`** (answer, line 25). -/
+/-- **Every point of `C_j` is within `δ_j / 40` of `K_j`**. -/
 theorem exists_dist_le_of_mem_cell (hr : I.r = scaleFun I.K I.m) (hV : IsSiteSystem I.V I.r) {j : ℤ}
     {x : Plane} (hx : x ∈ I.cell j) : ∃ y ∈ I.K j, dist x y ≤ coreScale I.K j / 40 := by
   obtain ⟨p, ⟨-, y, hyK, hyt⟩, hxp⟩ := mem_iUnion₂.1 hx
@@ -313,7 +314,7 @@ theorem isBounded_cell (hO : OldCells I.K I.m) (hr : I.r = scaleFun I.K I.m)
     (hV : IsSiteSystem I.V I.r) (j : ℤ) : Bornology.IsBounded (I.cell j) :=
   ((hO.compact j).isBounded.cthickening).subset (cell_subset_cthickening hr hV j)
 
-/-- **`diam C_j ≤ 2 diam K_j`** (answer, line 25). -/
+/-- **`diam C_j ≤ 2 diam K_j`**. -/
 theorem diam_cell_le (hO : OldCells I.K I.m) (hr : I.r = scaleFun I.K I.m)
     (hV : IsSiteSystem I.V I.r) (j : ℤ) : diam (I.cell j) ≤ 2 * diam (I.K j) := by
   have hd := hO.diam_pos j
@@ -328,7 +329,7 @@ theorem diam_cell_le (hO : OldCells I.K I.m) (hr : I.r = scaleFun I.K I.m)
   linarith
 
 /-- **The owner of a tile has the least weight among the old cells meeting it**: if `z ∈ K_i` lies in the
-tile of `p`, then `e_{owner p} ≤ e_i` (answer, line 35: "The owner rule gives `e_j ≤ e_i`"). -/
+tile of `p`, then `e_{owner p} ≤ e_i` (the owner rule). -/
 theorem e_owner_le (hO : OldCells I.K I.m) (hV : IsSiteSystem I.V I.r) {i : ℤ} {p z : Plane}
     (hzi : z ∈ I.K i) (hzp : z ∈ tile I.V p) : I.e (I.owner p) ≤ I.e i := by
   have h := (isOwner_owner_of_oldCells hO hV p).2 i ⟨z, hzi, hzp⟩
@@ -368,7 +369,7 @@ theorem cell_ratio_le (hO : OldCells I.K I.m) (hr : I.r = scaleFun I.K I.m)
         mul_le_mul_of_nonneg_right hratio hS0
     _ = _ := by ring
 
-/-- **The pointwise estimate** (answer, lines 35-38): if `z ∈ K_i` lies in the tile of `p`, whose owner is
+/-- **The pointwise estimate**: if `z ∈ K_i` lies in the tile of `p`, whose owner is
 `j`, then `(diam C_j)² / |C_j| ∑_k (m_jk + m_jk⁻¹) ≤ 8 e_i`. -/
 theorem cell_ratio_owner_le (hO : OldCells I.K I.m) (hr : I.r = scaleFun I.K I.m)
     (he : I.e = weight I.K I.m) (hV : IsSiteSystem I.V I.r) {i : ℤ} {p z : Plane}

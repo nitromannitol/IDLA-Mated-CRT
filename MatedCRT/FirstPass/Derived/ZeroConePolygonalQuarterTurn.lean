@@ -4,11 +4,11 @@ import MatedCRT.FirstPass.Derived.ZeroConePolygonalQuarterTurnBase
 /-!
 # The polygonal configuration of the rotated curve
 
-The law of the polygonal cell configuration used in the proof of Lemma 3.5 of Gwynne–Miller–Sheffield
-(arXiv:1705.11161v5, p. 26) is invariant under the quarter turn of the plane, because the law of the decorated
-curve is invariant under rotations about the origin (proof of Proposition 3.1, p. 24) and the construction commutes
-with rotations. This file records the deterministic part, in terms of the image `isometryGMS T H` of a point of the
-GMS space under a linear isometry `T` of the plane.
+The law of our polygonal cell configuration (it is not in the printed proof; it supplies the polygonal cells used in
+the proof of Lemma 3.5 of Gwynne–Miller–Sheffield, arXiv:1705.11161v5, p. 26) is invariant under the quarter turn of
+the plane, because the law of the decorated curve is invariant under rotations about the origin (arXiv:1705.11161v5,
+proof of Proposition 3.1, p. 24) and the construction commutes with rotations. This file records the deterministic
+part, in terms of the image `isometryGMS T H` of a point of the GMS space under a linear isometry `T` of the plane.
 
 * `polygonalConfig_mapDatum`: the polygonal configuration of the datum carried by `T` is the image under `T` of the
   polygonal configuration of the datum, the default point being carried along.

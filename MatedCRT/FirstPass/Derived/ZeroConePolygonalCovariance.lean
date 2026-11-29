@@ -6,10 +6,11 @@ import LatticeProb.Bonanno.ReflectedGMS.GMS.CodeMeasurableLocal
 # Covariance of the polygonal construction under isometries and integer relabelling
 
 The polygonal cell configuration of a unit-mesh datum `w = (η, m)` (`polygonalConfig`) is built from choices that
-commute with the linear isometries of the plane and with the integer relabelling `j ↦ j + k` of the cells. This is
-the covariance used for the law of the polygonal configuration in the proof of Lemma 3.5 of Gwynne–Miller–Sheffield
-(arXiv:1705.11161v5, p. 26), whose limiting covariance is a multiple of the identity because the law of the
-configuration is invariant under rotations about the origin (proof of Proposition 3.1, p. 24).
+commute with the linear isometries of the plane and with the integer relabelling `j ↦ j + k` of the cells. The
+polygonal configuration is our construction (it is not in the printed proof); it supplies the polygonal cells used
+in the proof of Lemma 3.5 of Gwynne–Miller–Sheffield (arXiv:1705.11161v5, p. 26). Its covariance under rotations
+gives the rotation invariance of its law, which makes the limiting covariance a multiple of the identity, as the
+rotation invariance of the law of `(h, η)` does in the proof of Proposition 3.1 there (p. 24).
 
 **Linear isometries.** For a linear isometry `T` of the plane:
 

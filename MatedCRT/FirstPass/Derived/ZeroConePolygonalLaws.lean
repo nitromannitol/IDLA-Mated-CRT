@@ -9,24 +9,26 @@ import MatedCRT.FirstPass.Derived.ZeroConeFiniteExpectation
 For the mating-of-trees coupling `D`, `γ ∈ (0, 2)`, a measurable version `G` of the boundary-length pair of the
 zero-cone curve and a default point `H₀` of the GMS space, let
 `Φ_G p := polygonalConfig H₀ (phaseShiftedData η₀ G 1 p)` be the polygonal configuration of the unit-mesh datum
-of the curve `t ↦ η₀(t + θ)` and the contour edge counts of `t ↦ G(t + θ)`, `p = (ω, θ)`. Three clauses of the
-polygonal configuration in the proof of Lemma 3.5 of Gwynne–Miller–Sheffield (arXiv:1705.11161) hold for every
+of the curve `t ↦ η₀(t + θ)` and the contour edge counts of `t ↦ G(t + θ)`, `p = (ω, θ)`. The polygonal
+configuration is our construction; it is not in the printed proof, and it supplies the polygonal cells used in the
+proof of Lemma 3.5 of Gwynne–Miller–Sheffield, arXiv:1705.11161v5. Three of its required clauses hold for every
 `H₀`:
 
 * `ae_carriesUnitMeshWalk_polygonalConfig`: almost surely under `P ⊗ Unif[0, 1]` the cells of `Φ_G p` carry the
   walk of the datum (the polygonal cells retain the conductances and contain the vertices). The datum is valid
   almost surely (`ae_unitMeshValid_phaseShifted`).
 * `connectedAlongLines_polygonalConfig`: the law of `Φ_G` is connected along lines (hypothesis 3 of
-  Gwynne–Miller–Sheffield, arXiv:1807.07515, Theorem 1.16), given that `Φ_G` is almost everywhere measurable for
+  Gwynne–Miller–Sheffield, arXiv:1807.07515v3, Theorem 1.16), given that `Φ_G` is almost everywhere measurable for
   the Borel σ-algebra of the metric `d^CC` (the premise `hΦ`): for a valid datum the polygonal configuration is
   connected along lines (`PolygonalInput.lineConnected`).
 * `finiteExpectation_polygonalConfig`: the law of `Φ_G` satisfies the finite-expectation hypothesis (1.5) of
-  arXiv:1807.07515, under the same premise `hΦ`, with the root cell `rootCell` (a cell containing `0` with the
-  least `diam²/Area · π`). Almost surely the old cell `K_0 = η₀([θ - 1, θ])` contains `0 = η₀(0)`, the root
-  cell has `diam²/Area · π ≤ 8 e_0` and `π* ≤ π` (`rootDensity_polygonalConfig_le`), and
-  `e_0 ≤ 3 diamAreaSup(η₀) (degInner η₀ + degOuter η₀)` (`ofReal_weight_zero_le`: the counts are at most `2`
-  and positive only between meeting cells); the moment bounds of arXiv:1705.11161, Propositions 4.4 and 4.6
-  (`ZeroConeRoot.lintegral_diamAreaSup_mul_deg_lt_top`), give the finite expectation.
+  arXiv:1807.07515v3, under the same premise `hΦ`, with the choice `rootCell` of the cell `H₀` containing `0`
+  (a cell containing `0` with the least `diam²/Area · π`). Almost surely the old cell `K_0 = η₀([θ - 1, θ])`
+  contains `0 = η₀(0)`, the chosen cell has `diam²/Area · π ≤ 8 e_0` and `π* ≤ π`
+  (`rootDensity_polygonalConfig_le`), and `e_0 ≤ 3 diamAreaSup(η₀) (degInner η₀ + degOuter η₀)`
+  (`ofReal_weight_zero_le`: the counts are at most `2` and positive only between meeting cells); the moment
+  bounds of arXiv:1705.11161v5, Propositions 4.4 and 4.6 (`ZeroConeRoot.lintegral_diamAreaSup_mul_deg_lt_top`),
+  give the finite expectation.
 -/
 
 set_option autoImplicit false
@@ -49,8 +51,8 @@ theorem unitCell_phaseShifted (c : C(ℝ, ℂ)) (θ : ℝ) (m : ℤ → ℤ → 
   rw [← cell_one_timeShift]
   rfl
 
-/-- **The weight of the old cell through the origin** (Gwynne–Miller–Sheffield, arXiv:1705.11161, proof of
-Proposition 3.1). Let `c` be a curve with `c 0 = 0` and `diam c([-1, 1]) > 0`, `θ ∈ [0, 1]`, and let `w` be a valid
+/-- **The weight of the old cell through the origin** (as in Gwynne–Miller–Sheffield, arXiv:1705.11161v5, proof
+of Proposition 3.1). Let `c` be a curve with `c 0 = 0` and `diam c([-1, 1]) > 0`, `θ ∈ [0, 1]`, and let `w` be a valid
 datum whose old cells are the arcs `c([k - 1 + θ, k + θ])` and whose counts are at most `2`. Then
 `e_0 ≤ diamAreaSup c · 3 (degInner c + degOuter c)`: `diam(K_0)²/|K_0| ≤ diamAreaSup c`, each positive count
 `m` has `m + m⁻¹ ≤ 3`, and the labels with a positive count meet `K_0` (`card_le_degInner_add_degOuter`). -/
@@ -142,7 +144,7 @@ theorem ae_carriesUnitMeshWalk_polygonalConfig
   (ae_unitMeshValid_phaseShifted D hγ hG).mono fun _ h => carriesUnitMeshWalk_polygonalConfig h
 
 /-- **The law of the zero-cone polygonal configuration is connected along lines** (hypothesis 3 of
-Gwynne–Miller–Sheffield, arXiv:1807.07515, Theorem 1.16). For every default point `H₀`, if the map
+Gwynne–Miller–Sheffield, arXiv:1807.07515v3, Theorem 1.16). For every default point `H₀`, if the map
 `Φ_G p = polygonalConfig H₀ (phaseShiftedData η₀ G 1 p)` is almost everywhere measurable for `P ⊗ Unif[0, 1]`,
 then its law is connected along lines. -/
 theorem connectedAlongLines_polygonalConfig
@@ -157,9 +159,9 @@ theorem connectedAlongLines_polygonalConfig
     (ae_of_all _ fun _ => rfl)
 
 /-- **The finite-expectation hypothesis for the zero-cone polygonal configuration** (hypothesis (1.5) of
-Gwynne–Miller–Sheffield, arXiv:1807.07515, Theorem 1.16; answer, lines 35-40). For every default point `H₀`, if
-the map `Φ_G p = polygonalConfig H₀ (phaseShiftedData η₀ G 1 p)` is almost everywhere measurable for
-`P ⊗ Unif[0, 1]`, then its law satisfies `FiniteExpectation`, with the root cell `rootCell`. -/
+Gwynne–Miller–Sheffield, arXiv:1807.07515v3, Theorem 1.16). For every default point `H₀`, if the map
+`Φ_G p = polygonalConfig H₀ (phaseShiftedData η₀ G 1 p)` is almost everywhere measurable for `P ⊗ Unif[0, 1]`,
+then its law satisfies `FiniteExpectation`, with the choice `rootCell` of the cell `H₀` containing `0`. -/
 theorem finiteExpectation_polygonalConfig
     (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm) (hγ : γ ∈ Ioo (0 : ℝ) 2)
     {G : Ω → Path2} (hG : IsZeroConeBoundaryPair D hγ G) (H₀ : GMSSpace)

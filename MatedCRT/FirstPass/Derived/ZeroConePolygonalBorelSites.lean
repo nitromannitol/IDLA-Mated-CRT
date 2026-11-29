@@ -9,7 +9,8 @@ topology on cell configurations of Gwynne–Miller–Sheffield (arXiv:1807.07515
 p. 15), goes through countably many Borel tests on the data recorded from a patch: the sites, the
 Voronoi tiles, the labels of the old cells meeting a tile and the owner of a tile. This file proves
 that these tests are Borel functions of the datum, for the compact-open Borel `σ`-algebra on the
-curves and the product of the discrete `σ`-algebras on the edge counts.
+curves and the product of the discrete `σ`-algebras on the edge counts. This measurability argument
+is ours: it is not part of the printed proofs.
 
 * The sites are the points `η(j - 1 + k 2^{-n})`, `k ≤ 2ⁿ`, at the dyadic level `n` of the old cell
   `K_j`, which is a Borel function of the datum (`measurable_dyadicLevel`). A quantifier over the

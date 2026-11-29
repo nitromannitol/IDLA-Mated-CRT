@@ -7,9 +7,9 @@ Let `V` be a locally finite set of sites dense relative to a scale function `r`
 (`IsSiteSystem V r`). The tile `Q_p` is a compact convex polygon with `p` in its interior; its edges
 are the facets `facet V p q = Q_p ∩ Q_q` which are not reduced to a point. The fan triangle
 `fan V p q` is the convex hull of the site `p` and such a facet (the triangle spanned by `p` and an
-edge of its tile). These triangles are the pieces of the piecewise affine homeomorphisms of the
-written measurability argument (answer `notes/mq-idla-rig35b-measurable-answer.md`, section 2:
-"triangulate the square using the split arrangement edges as constraints").
+edge of its tile). These triangles are the pieces of the piecewise affine homeomorphisms of our proof that the
+polygonal configuration depends measurably on the datum (this argument is not in the printed proof of Lemma 3.5 of
+Gwynne–Miller–Sheffield, arXiv:1705.11161v5).
 
 * `facet V p q`, `IsFanPair V p q`, `fan V p q`, `fanVerts V p q`: the facet, the pairs with a
   nondegenerate facet, the fan triangle and its vertex set `{p} ∪ ext (facet V p q)`.
@@ -246,8 +246,8 @@ theorem fan_subset_tile (V : Set Plane) (p q : Plane) : fan V p q ⊆ tile V p :
 theorem exists_ne_zero_plane : ∃ u : Plane, u ≠ 0 :=
   ⟨EuclideanSpace.single 0 1, fun h => by simpa using congrArg (fun x : Plane => x 0) h⟩
 
-/-- **Every frontier point of a tile lies on a nondegenerate facet** (answer, line 23: the boundary
-of the tile is the union of its edges). The frontier is a connected set without isolated points, and
+/-- **Every frontier point of a tile lies on a nondegenerate facet** (the boundary of the tile is the union of
+its edges). The frontier is a connected set without isolated points, and
 the finitely many degenerate facets are isolated points. -/
 theorem IsSiteSystem.frontier_tile_subset_facets (hV : IsSiteSystem V r) {p : Plane} (hp : p ∈ V) :
     frontier (tile V p) ⊆ ⋃ q ∈ {q | IsFanPair V p q}, facet V p q := by
