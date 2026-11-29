@@ -5,12 +5,12 @@ import MatedCRT.FirstPass.S4S6c.AmplCutoff
 # FIRST PASS: the explicit cutoffs of Lemma 6.8
 
 Section D of the lemma, with the parameters of its
-section 1 (`ζ = p/2 - 1`, `λ = 2β⁻ - p b`, `c_v = 4^(-b)`, `c_0`), `q0 = q_*/9` (C16), `c = q0/200` (D1),
-`s = √δ` and `N = ⌊r/(100 s)⌋` (C1, C3). Pure real analysis: the probability enters only through
-`(1 - q(r))^N` (C17), which is `D1_real`. The amplification estimate `exp(-c r^(-ζ)/(1+log(1/r))²) ≤ 1/2` is
+section 1 (`ζ = p/2 - 1`, `λ = 2β⁻ - p b`, `c_v = 4^(-b)`, `c_0`), `q0 = q_*/9`, `c = q0/200`,
+`s = √δ` and `N = ⌊r/(100 s)⌋`. Pure real analysis: the probability enters only through
+`(1 - q(r))^N`, which is `D1_real`. The amplification estimate `exp(-c r^(-ζ)/(1+log(1/r))²) ≤ 1/2` is
 `MatedCRT.AmplCutoff.amplification_cutoff` (FirstPass/S4S6c/AmplCutoff.lean).
 
-Hypothesis: `q0 ≤ 1` (needed for `1 - q(r) ≥ 0` in (C17)); it is an explicit
+Hypothesis: `q0 ≤ 1` (needed for `1 - q(r) ≥ 0`); it is an explicit
 argument of `D1_real` and `D1_le_half`.
 -/
 
@@ -20,16 +20,16 @@ namespace MatedCRT
 
 namespace Lemma68Cutoff
 
-/-- The amplification radius `r_amp = min {1, (c ζ²/(16 log 2))^(2/ζ)}` of (D2), with `c = q0/200`. -/
+/-- The amplification radius `r_amp = min {1, (c ζ²/(16 log 2))^(2/ζ)}`, with `c = q0/200`. -/
 noncomputable def rAmp (q0 ζ : ℝ) : ℝ :=
   min 1 ((q0 / 200 * ζ ^ 2 / (16 * Real.log 2)) ^ (2 / ζ))
 
-/-- The minimum inside the simultaneous deterministic cutoff of (D3), before the factor `1/2`. -/
+/-- The minimum inside the simultaneous deterministic cutoff, before the factor `1/2`. -/
 noncomputable def r0Min (ρ s₀ p b lam cv c0 q0 ζ : ℝ) : ℝ :=
   min (min (min (min (min (1 / 2) (ρ / 100)) ((1000 : ℝ) ^ (-1 / ζ))) ((s₀ / 80) ^ (2 / p)))
     ((2 ^ (-b) * cv * c0 ^ b) ^ (1 / lam))) (rAmp q0 ζ)
 
-/-- The simultaneous deterministic cutoff of (D3):
+/-- The simultaneous deterministic cutoff:
 `r0 = ½ min {½, ρ/100, 1000^(-1/ζ), (s₀/80)^(2/p), (2^(-b) c_v c_0^b)^(1/λ), r_amp}`. -/
 noncomputable def r0 (ρ s₀ p b lam cv c0 q0 ζ : ℝ) : ℝ :=
   1 / 2 * r0Min ρ s₀ p b lam cv c0 q0 ζ
@@ -82,17 +82,17 @@ theorem r0Min_le_rAmp : r0Min ρ s₀ p b lam cv c0 q0 ζ ≤ rAmp q0 ζ := by
   unfold r0Min
   exact min_le_right _ _
 
-/-- (D3, for the dd-bound `dd ≤ ρ/100` of the choice of `dd`) -/
+/-- (For the dd-bound `dd ≤ ρ/100` of the choice of `dd`) -/
 theorem r0_le_rho_div (hρ : 0 < ρ) (hs₀ : 0 < s₀) (hcv : 0 < cv) (hc0 : 0 < c0) (hq0 : 0 < q0)
     (hζ : 0 < ζ) : r0 ρ s₀ p b lam cv c0 q0 ζ ≤ ρ / 100 :=
   (r0_le_r0Min hρ hs₀ hcv hc0 hq0 hζ).trans r0Min_le_rho
 
-/-- (D3) `r0 ≤ r_amp`, the amplification radius of (D2). -/
+/-- `r0 ≤ r_amp`, the amplification radius. -/
 theorem r0_le_rAmp (hρ : 0 < ρ) (hs₀ : 0 < s₀) (hcv : 0 < cv) (hc0 : 0 < c0) (hq0 : 0 < q0)
     (hζ : 0 < ζ) : r0 ρ s₀ p b lam cv c0 q0 ζ ≤ rAmp q0 ζ :=
   (r0_le_r0Min hρ hs₀ hcv hc0 hq0 hζ).trans r0Min_le_rAmp
 
-/-- (D3, first consequence) `r ≤ r0` gives `r^ζ ≤ 1/1000`, the numerical form of `s ≤ r/1000` for `s ≤ r^(1+ζ)`. -/
+/-- (First consequence) `r ≤ r0` gives `r^ζ ≤ 1/1000`, the numerical form of `s ≤ r/1000` for `s ≤ r^(1+ζ)`. -/
 theorem rpow_zeta_le_of_le_r0 (hρ : 0 < ρ) (hs₀ : 0 < s₀) (hcv : 0 < cv) (hc0 : 0 < c0) (hq0 : 0 < q0)
     (hζ : 0 < ζ) {r : ℝ} (hr : 0 < r) (h : r ≤ r0 ρ s₀ p b lam cv c0 q0 ζ) : r ^ ζ ≤ 1 / 1000 := by
   have h1 : r ≤ (1000 : ℝ) ^ (-1 / ζ) :=
@@ -105,7 +105,7 @@ theorem rpow_zeta_le_of_le_r0 (hρ : 0 < ρ) (hs₀ : 0 < s₀) (hcv : 0 < cv) (
       rw [e, Real.rpow_neg_one]
       norm_num
 
-/-- (D3, second consequence, the inequality (B4)): `r ≤ r0` gives `2^b r^λ ≤ c_v c_0^b`. -/
+/-- (Second consequence): `r ≤ r0` gives `2^b r^λ ≤ c_v c_0^b`. -/
 theorem two_rpow_mul_le_of_le_r0 (hρ : 0 < ρ) (hs₀ : 0 < s₀) (hcv : 0 < cv) (hc0 : 0 < c0) (hq0 : 0 < q0)
     (hζ : 0 < ζ) (hlam : 0 < lam) {r : ℝ} (hr : 0 < r) (h : r ≤ r0 ρ s₀ p b lam cv c0 q0 ζ) :
     (2 : ℝ) ^ b * r ^ lam ≤ cv * c0 ^ b := by
@@ -125,7 +125,7 @@ theorem two_rpow_mul_le_of_le_r0 (hρ : 0 < ρ) (hs₀ : 0 < s₀) (hcv : 0 < cv
 
 end R0
 
-/-- (N-bound, C1 and C3) with `s ≤ r/1000` and `s ≤ r^(1+ζ)`, the count `N = ⌊r/(100 s)⌋` satisfies
+/-- (N-bound) with `s ≤ r/1000` and `s ≤ r^(1+ζ)`, the count `N = ⌊r/(100 s)⌋` satisfies
 `r^(-ζ)/200 ≤ N`. -/
 theorem N_lower_bound {r s ζ : ℝ} (hr : 0 < r) (hs : 0 < s) (hsr : s ≤ r / 1000)
     (hsζ : s ≤ r ^ (1 + ζ)) : r ^ (-ζ) / 200 ≤ (⌊r / (100 * s)⌋₊ : ℝ) := by
@@ -150,7 +150,7 @@ theorem N_lower_bound {r s ζ : ℝ} (hr : 0 < r) (hs : 0 < s) (hsr : s ≤ r / 
   rw [hneg]
   linarith
 
-/-- (D1, C17 and C16) For `0 ≤ q0 ≤ 1`, `r ∈ (0, 1]` and `N ≥ r^(-ζ)/200`:
+/-- For `0 ≤ q0 ≤ 1`, `r ∈ (0, 1]` and `N ≥ r^(-ζ)/200`:
 `(1 - q(r))^N ≤ exp(-(q0/200) r^(-ζ)/(1+log(1/r))²)` with `q(r) = q0/(1+log(1/r))²`. -/
 theorem D1_real {q0 r ζ : ℝ} {N : ℕ} (hq0 : 0 ≤ q0) (hq1 : q0 ≤ 1) (hr : 0 < r) (hr1 : r ≤ 1)
     (hN : r ^ (-ζ) / 200 ≤ (N : ℝ)) :
@@ -173,7 +173,7 @@ theorem D1_real {q0 r ζ : ℝ} {N : ℕ} (hq0 : 0 ≤ q0) (hq1 : q0 ≤ 1) (hr 
       apply Real.exp_le_exp.2
       nlinarith [mul_le_mul_of_nonneg_right hN hq0']
 
-/-- (D1) Under the cutoffs of (D2)-(D3) the probability `(1 - q(r))^N` is at most `1/2`. -/
+/-- Under the cutoffs the probability `(1 - q(r))^N` is at most `1/2`. -/
 theorem D1_le_half {q0 ζ r : ℝ} {N : ℕ} (hq0 : 0 < q0) (hq1 : q0 ≤ 1) (hζ : 0 < ζ) (hζ' : ζ < 1 / 2)
     (hr : 0 < r) (hrA : r ≤ rAmp q0 ζ) (hN : r ^ (-ζ) / 200 ≤ (N : ℝ)) :
     (1 - q0 / (1 + Real.log (1 / r)) ^ 2) ^ N ≤ 1 / 2 := by
@@ -182,7 +182,7 @@ theorem D1_le_half {q0 ζ r : ℝ} {N : ℕ} (hq0 : 0 < q0) (hq1 : q0 ≤ 1) (h�
   exact (D1_real hq0.le hq1 hr hr1 hN).trans
     (AmplCutoff.amplification_cutoff (div_pos hq0 (by norm_num)) hζ hζ' hr hr1 hrA')
 
-/-- (D1, with the cutoff `r0` of (D3)) For `0 < r ≤ r0` and `N ≥ r^(-ζ)/200`, `(1 - q(r))^N ≤ 1/2`. -/
+/-- (With the cutoff `r0`) For `0 < r ≤ r0` and `N ≥ r^(-ζ)/200`, `(1 - q(r))^N ≤ 1/2`. -/
 theorem D1_le_half_of_le_r0 {ρ s₀ p b lam cv c0 q0 ζ r : ℝ} {N : ℕ} (hρ : 0 < ρ) (hs₀ : 0 < s₀)
     (hcv : 0 < cv) (hc0 : 0 < c0) (hq0 : 0 < q0) (hq1 : q0 ≤ 1) (hζ : 0 < ζ) (hζ' : ζ < 1 / 2)
     (hr : 0 < r) (hrr0 : r ≤ r0 ρ s₀ p b lam cv c0 q0 ζ) (hN : r ^ (-ζ) / 200 ≤ (N : ℝ)) :
@@ -191,7 +191,7 @@ theorem D1_le_half_of_le_r0 {ρ s₀ p b lam cv c0 q0 ζ r : ℝ} {N : ℕ} (hρ
     hrr0.trans (((r0_le_r0Min hρ hs₀ hcv hc0 hq0 hζ).trans r0Min_le_rAmp))
   exact D1_le_half hq0 hq1 hζ hζ' hr hrA hN
 
-/-- (D4) The boxed radius `δ = min {r0, (δ*/2)^(1/p), (t*/2)^(2/p)}` of (D4), with `δ*`, `t*` the positive
+/-- The boxed radius `δ = min {r0, (δ*/2)^(1/p), (t*/2)^(2/p)}`, with `δ*`, `t*` the positive
 field-measurable defaults. -/
 noncomputable def ddBoxed {Ω : Type*} (r0' p : ℝ) (dStar tStar : Ω → ℝ) (ω : Ω) : ℝ :=
   min (min r0' ((dStar ω / 2) ^ (1 / p))) ((tStar ω / 2) ^ (2 / p))
@@ -213,7 +213,7 @@ theorem measurable_ddBoxed {Ω : Type*} {m : MeasurableSpace Ω} {r0' p : ℝ} {
   exact Measurable.min (Measurable.min measurable_const ((hd.div_const 2).pow_const _))
     ((ht.div_const 2).pow_const _)
 
-/-- (D4, consequences used on the preparation event) `r ≤ dd` gives `r^p ≤ δ*/2` and `r^(p/2) ≤ t*/2`. -/
+/-- (Consequences used on the preparation event) `r ≤ dd` gives `r^p ≤ δ*/2` and `r^(p/2) ≤ t*/2`. -/
 theorem ddBoxed_pow_le {Ω : Type*} {r0' p : ℝ} {dStar tStar : Ω → ℝ} {ω : Ω} {r : ℝ} (hp : 0 < p)
     (hr : 0 ≤ r) (hd : 0 < dStar ω) (ht : 0 < tStar ω) (h : r ≤ ddBoxed r0' p dStar tStar ω) :
     r ^ p ≤ dStar ω / 2 ∧ r ^ (p / 2) ≤ tStar ω / 2 := by

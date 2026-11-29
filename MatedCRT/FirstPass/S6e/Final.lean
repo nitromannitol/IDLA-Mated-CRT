@@ -6,14 +6,13 @@ import MatedCRT.FirstPass.S6e.Admissible
 /-!
 # FIRST PASS: the final event of Lemma 6.8
 
-Sources: the final-event step of the proof of Lemma 6.8, and the bridge argument
-§2.1 (admissibility guard, lines 95-135) and §2.2 (mesh argument,
-lines 136-177). The configuration quantity `exitF ε ω r i` (the quenched exit probability `exitQ` of bridge §1) and
+Sources: the final-event step of the proof of Lemma 6.8, the admissibility guard and the mesh argument. The
+configuration quantity `exitF ε ω r i` (the quenched exit probability `exitQ`) and
 its admissibility guard `Adm ε ω r i` are parameters: they are instantiated in `FirstPass/S6h.lean`.
 
-The quantifier order of D2 is kept: first `ε`, then every `r ∈ [α ε, dd ω]` and every configuration `i`, on
-`E ε ∩ G`. The scalar `Q` depends on the mesh `ε` (bridge §2.2). Outside the guard `Adm` the scalar is `0`
-(bridge §2.1): the guard is essential, since the raw exit probability of the empty configuration is `1`.
+The quantifier order is kept: first `ε`, then every `r ∈ [α ε, dd ω]` and every configuration `i`, on
+`E ε ∩ G`. The scalar `Q` depends on the mesh `ε`. Outside the guard `Adm` the scalar is `0`:
+the guard is essential, since the raw exit probability of the empty configuration is `1`.
 -/
 
 open MeasureTheory Filter Topology Set
@@ -23,7 +22,7 @@ namespace MatedCRT
 namespace Lemma68Final
 
 open Classical in
-/-- (bridge §2.1) The guarded scalar: the zero extension of `exitF` outside the admissible configurations `Adm`. -/
+/-- The guarded scalar: the zero extension of `exitF` outside the admissible configurations `Adm`. -/
 noncomputable def guardedExit {Ω ι : Type*} (Adm : ℝ → Ω → ℝ → ι → Prop) (exitF : ℝ → Ω → ℝ → ι → ℝ) :
     ℝ → Ω → ℝ → ι → ℝ :=
   fun ε ω r i => if Adm ε ω r i then exitF ε ω r i else 0
@@ -38,8 +37,8 @@ lemma guardedExit_of_not_adm {Ω ι : Type*} {Adm : ℝ → Ω → ℝ → ι �
     guardedExit Adm exitF ε ω r i = 0 := by
   simp [guardedExit, h]
 
-/-- (D2, mesh-indexed form; bridge §2.2) If `E` has probability tending to one (`ProbTendsToOne`), the field event `G`
-has probability one, and on `E ε ∩ G` every quenched configuration bound of (C17) holds for all admissible radii
+/-- (Mesh-indexed form) If `E` has probability tending to one (`ProbTendsToOne`), the field event `G`
+has probability one, and on `E ε ∩ G` every quenched configuration bound holds for all admissible radii
 `r ∈ [α ε, dd ω]`, with the scalar `Q ε ω r i` depending on the mesh `ε`, then the uniform bound `≤ 1/2` of the printed
 Lemma 6.8 (`s₂ = 1/2`) holds with probability tending to one. -/
 theorem probTendsToOne_uniform_half {Ω ι : Type*} [MeasurableSpace Ω] {P : Measure Ω}
@@ -59,7 +58,7 @@ theorem probTendsToOne_uniform_half {Ω ι : Type*} [MeasurableSpace Ω] {P : Me
   have hrA : r ≤ Lemma68Cutoff.rAmp q0 ζ := (hrd.trans (hdd ω)).trans hR
   exact hQ.trans (Lemma68Cutoff.D1_le_half hq0 hq1 hζ hζ' hr0 hrA hN)
 
-/-- (D2 with the guard; bridge §2.1 and §2.2) The bound `hpt` is needed only on the admissible configurations `Adm`;
+/-- (With the guard) The bound `hpt` is needed only on the admissible configurations `Adm`;
 outside `Adm` the guarded scalar is `0` and the witness `N = ⌈r^(-ζ)/200⌉₊` works, since `1 - q0/(1+log(1/r))² ≥ 0`
 for `0 < r ≤ 1`. The conclusion is the guarded uniform bound of the printed Lemma 6.8. -/
 theorem probTendsToOne_uniform_half_guarded {Ω ι : Type*} [MeasurableSpace Ω] {P : Measure Ω}
@@ -104,7 +103,7 @@ lemma measure_le_half_of_real_le {Ω : Type*} [MeasurableSpace Ω] {P : Measure 
     _ ≤ ENNReal.ofReal (1 / 2) := ENNReal.ofReal_le_ofReal h
     _ = 1 / 2 := ofReal_half
 
-/-- (bridge §5, `s₂ = 1/2`) The predicate `Phi` of `Lemma68Admissible` holds as soon as the real quenched exit
+/-- (`s₂ = 1/2`) The predicate `Phi` of `Lemma68Admissible` holds as soon as the real quenched exit
 probability `P.real (exitEvent (killed ε η Θ F0 x) A)` is at most `1/2`. -/
 theorem phi_of_real_le {ε : ℝ} {η : ℝ → ℂ} {Θ F0 A : Finset ℤ} {a : ℤ} {s1 βm x : ℝ} {P : Measure (ℕ → ℤ)}
     [IsFiniteMeasure P]
@@ -126,7 +125,7 @@ lemma lt_vExitTime_of_forall {W : Set ℤ} {x : ℕ → ℤ} {n : ℕ} (h : ∀ 
     exact_mod_cast hlt
   · exact ENat.natCast_lt_top n
 
-/-- (relation to `UniformConstantOrderLowerBoundStmt`, bridge §5: the complement step of the Lemma 6.8-to-6.7 reduction)
+/-- (relation to `UniformConstantOrderLowerBoundStmt`: the complement step of the Lemma 6.8-to-6.7 reduction)
 If `U ⊆ W`, `U \ A ⊆ Z` and the exit event `exitEvent U A` has probability at most `1/2`, then with probability at least
 `1/2` the walk visits `Z` before it leaves `W`. Its complement is a visit to `U \ A` before the exit from `U`. -/
 theorem visit_half_of_exit_le {P : Measure (ℕ → ℤ)} [IsProbabilityMeasure P] {U A W Z : Set ℤ}
@@ -153,7 +152,7 @@ theorem visit_half_of_exit_le {P : Measure (ℕ → ℤ)} [IsProbabilityMeasure 
     _ ≤ P (Lemma68Walk.exitEvent U A)ᶜ := h2.trans h1
     _ ≤ _ := measure_mono hsub
 
-/-- (relation to `UniformConstantOrderLowerBoundStmt`, bridge §5) With `U = W \ Θ` and `A = S' \ Θ`, the boundary-start
+/-- (relation to `UniformConstantOrderLowerBoundStmt`) With `U = W \ Θ` and `A = S' \ Θ`, the boundary-start
 exit bound gives the visit bound `ENNReal.ofReal (1/2) ≤ P(∃ n < τ_W, x n ∈ W \ (S' ∪ Θ))` of that statement. -/
 theorem visit_half_of_exit_le_target {P : Measure (ℕ → ℤ)} [IsProbabilityMeasure P] {W Θ S' : Set ℤ}
     (h : P (Lemma68Walk.exitEvent (W \ Θ) (S' \ Θ)) ≤ 1 / 2) :

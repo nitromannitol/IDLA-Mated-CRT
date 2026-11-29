@@ -6,8 +6,9 @@ import MatedCRT.FirstPass.S6e.Cutoff
 
 The walk is abstract here: `G j` is the exit event of the `j`-th test (`F_j = (G j)ᶜ`), `m j` is the
 σ-algebra `F_{T_j}` (monotone in `j`), `H j = ∩_{i<j} F_i` with `H j ∈ m j`. The conditional lower bound of
-the exit probability (C15) is the hypothesis `hstep`, with `R j` the random radius of the `j`-th test. It is needed only on `H j`, where `R j` is a good radius
-(C3: availability; B2: "let `R` be good at `z`"). The comparison of C15 with `q(r) = q0/(1+log(1/r))²` (C16) is `q_bound_of_radius`.
+the exit probability is the hypothesis `hstep`, with `R j` the random radius of the `j`-th test. It is needed only on
+`H j`, where `R j` is a good radius (availability; "let `R` be good at `z`"). The comparison with
+`q(r) = q0/(1+log(1/r))²` is `q_bound_of_radius`.
 -/
 
 open MeasureTheory Set
@@ -16,7 +17,7 @@ namespace MatedCRT
 
 namespace Lemma68Induction
 
-/-- One step (C17, first inequality): if `H` is `m`-measurable and the conditional probability of the exit event
+/-- One step (first inequality): if `H` is `m`-measurable and the conditional probability of the exit event
 `G` given `m` is at least `q` almost surely, then `P(H ∩ Gᶜ) ≤ (1 - q) P(H)`. -/
 theorem measureReal_inter_compl_le {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] {m : MeasurableSpace Ω} (hm : m ≤ mΩ) {H G : Set Ω}
@@ -38,7 +39,7 @@ theorem measureReal_inter_compl_le {Ω : Type*} [mΩ : MeasurableSpace Ω]
   rw [Set.sdiff_eq] at hsplit
   linarith
 
-/-- The iteration (C17, the induction giving `P(H_N) ≤ (1-q)^N`): with `H 0 = Ω` and `H (j+1) = H j ∩ (G j)ᶜ`,
+/-- The iteration (the induction giving `P(H_N) ≤ (1-q)^N`): with `H 0 = Ω` and `H (j+1) = H j ∩ (G j)ᶜ`,
 where `G j` is `m (j+1)`-measurable, `H j` is `m j`-measurable (monotone filtration `m`), and the conditional exit
 probability given `m j` is at least `q ≤ 1` almost surely on `H j`, `P(H_N) ≤ (1 - q)^N`. -/
 theorem measureReal_iterate_le_pow {Ω : Type*} [mΩ : MeasurableSpace Ω]
@@ -66,7 +67,7 @@ theorem measureReal_iterate_le_pow {Ω : Type*} [mΩ : MeasurableSpace Ω]
       _ ≤ (1 - q) * (1 - q) ^ N := mul_le_mul_of_nonneg_left ih h1
       _ = (1 - q) ^ N * (1 - q) := mul_comm _ _
 
-/-- (C15 and C16, real comparison) For `0 < r ≤ 1`, `0 < R ≤ 1` with `r^p/2 < R` and `0 ≤ p ≤ 3`:
+/-- (Real comparison) For `0 < r ≤ 1`, `0 < R ≤ 1` with `r^p/2 < R` and `0 ≤ p ≤ 3`:
 `(q*/9)/(1+log(1/r))² ≤ q*/(1+log(1/R))²`. The random radius `R_j` satisfies `R_j ≥ δ > r^p/2`. -/
 theorem q_bound_of_radius {qStar r p R : ℝ} (hq : 0 ≤ qStar) (hp : p ≤ 3) (hr0 : 0 < r)
     (hr1 : r ≤ 1) (hR0 : 0 < R) (hR1 : R ≤ 1) (hRr : r ^ p / 2 < R) :
@@ -95,10 +96,10 @@ theorem q_bound_of_radius {qStar r p R : ℝ} (hq : 0 ≤ qStar) (hp : p ≤ 3) 
   rw [div_div]
   exact div_le_div_of_nonneg_left hq (pow_pos hpos 2) hsq
 
-/-- (C17, random radii) The induction with the conditional exit bound of C15 and the radii `R j` of the tests:
+/-- (Random radii) The induction with the conditional exit bound and the radii `R j` of the tests:
 almost surely `0 < R j ≤ 1`, `r^p/2 < R j`, and the conditional exit probability given `m j` is at least
-`qStar/(1+log(1/R j))²`. Then `P(H_N) ≤ (1 - q0/(1+log(1/r))²)^N` with `q0 = qStar/9` (C16). The hypothesis
-`qStar ≤ 9` is the condition `q0 ≤ 1` (N1). -/
+`qStar/(1+log(1/R j))²`. Then `P(H_N) ≤ (1 - q0/(1+log(1/r))²)^N` with `q0 = qStar/9`. The hypothesis
+`qStar ≤ 9` is the condition `q0 ≤ 1`. -/
 theorem C17_le_pow {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (m : ℕ → MeasurableSpace Ω) (hmono : Monotone m)
     (hm : ∀ j, m j ≤ mΩ) {G : ℕ → Set Ω} (hG : ∀ j, MeasurableSet (G j))
@@ -121,8 +122,8 @@ theorem C17_le_pow {Ω : Type*} [mΩ : MeasurableSpace Ω]
     exact (q_bound_of_radius hq hp hr0 hr1 h2.1 h2.2.1 h2.2.2).trans (h1 hω)
   exact measureReal_iterate_le_pow μ m hmono hm hG hGad hq1 H hH0 hHs hcond N
 
-/-- (C17 and D1) With the count `N ≥ r^(-ζ)/200` and the cutoff `r ≤ r0` of (D3), the test chain has
-`P(H_N) ≤ 1/2` (`Lemma68Cutoff.D1_le_half_of_le_r0`). The constant is `q0 = qStar/9` (C16). -/
+/-- With the count `N ≥ r^(-ζ)/200` and the cutoff `r ≤ r0`, the test chain has
+`P(H_N) ≤ 1/2` (`Lemma68Cutoff.D1_le_half_of_le_r0`). The constant is `q0 = qStar/9`. -/
 theorem C17_le_half {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (m : ℕ → MeasurableSpace Ω) (hmono : Monotone m)
     (hm : ∀ j, m j ≤ mΩ) {G : ℕ → Set Ω} (hG : ∀ j, MeasurableSet (G j))
