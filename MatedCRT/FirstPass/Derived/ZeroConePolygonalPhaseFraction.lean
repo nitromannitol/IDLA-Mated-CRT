@@ -253,27 +253,27 @@ theorem quadSq_eq_image {r : ℝ} (hr : 0 < r) (q : Quad) :
       · rw [mem_unitSquare]
         exact ⟨div_nonneg (by linarith [hw1.2]) hr.le, (div_le_one hr).2 (by linarith [hw1.1]),
           div_nonneg (by linarith [hw2.2]) hr.le, (div_le_one hr).2 (by linarith [hw2.1])⟩
-      · apply Complex.ext <;> simp [quadUnit] <;> (try field_simp) <;> (try ring)
+      · apply Complex.ext <;> simp [quadUnit] <;> (try field_simp)
     · rw [cond1_neg] at hw1
       rw [cond1_pos] at hw2
       refine ⟨⟨w.im / r, -w.re / r⟩, ?_, ?_⟩
       · rw [mem_unitSquare]
         exact ⟨div_nonneg hw2.1 hr.le, (div_le_one hr).2 hw2.2,
           div_nonneg (by linarith [hw1.2]) hr.le, (div_le_one hr).2 (by linarith [hw1.1])⟩
-      · apply Complex.ext <;> simp [quadUnit] <;> (try field_simp) <;> (try ring)
+      · apply Complex.ext <;> simp [quadUnit] <;> (try field_simp)
     · rw [cond1_pos] at hw1
       rw [cond1_neg] at hw2
       refine ⟨⟨-w.im / r, w.re / r⟩, ?_, ?_⟩
       · rw [mem_unitSquare]
         exact ⟨div_nonneg (by linarith [hw2.2]) hr.le, (div_le_one hr).2 (by linarith [hw2.1]),
           div_nonneg hw1.1 hr.le, (div_le_one hr).2 hw1.2⟩
-      · apply Complex.ext <;> simp [quadUnit] <;> (try field_simp) <;> (try ring)
+      · apply Complex.ext <;> simp [quadUnit] <;> (try field_simp)
     · rw [cond1_pos] at hw1 hw2
       refine ⟨⟨w.re / r, w.im / r⟩, ?_, ?_⟩
       · rw [mem_unitSquare]
         exact ⟨div_nonneg hw1.1 hr.le, (div_le_one hr).2 hw1.2, div_nonneg hw2.1 hr.le,
           (div_le_one hr).2 hw2.2⟩
-      · apply Complex.ext <;> simp [quadUnit] <;> (try field_simp) <;> (try ring)
+      · apply Complex.ext <;> simp [quadUnit] <;> (try field_simp)
   · rintro ⟨v, hv, rfl⟩
     rw [mem_unitSquare] at hv
     have p1 : 0 ≤ r * v.re := mul_nonneg hr.le hv.1
@@ -282,33 +282,33 @@ theorem quadSq_eq_image {r : ℝ} (hr : 0 < r) (q : Quad) :
     have p4 : r * v.im ≤ r := mul_le_of_le_one_right hr.le hv.2.2.2
     cases σ <;> cases τ
     · have e1 : (((r : ℂ) * quadUnit (false, false)) * v).re = -(r * v.re) := by
-        simp [quadUnit, Complex.mul_re] <;> ring
+        simp [quadUnit, Complex.mul_re]
       have e2 : (((r : ℂ) * quadUnit (false, false)) * v).im = -(r * v.im) := by
-        simp [quadUnit, Complex.mul_im] <;> ring
+        simp [quadUnit, Complex.mul_im]
       show cond1 false r (((r : ℂ) * quadUnit (false, false)) * v).re ∧
         cond1 false r (((r : ℂ) * quadUnit (false, false)) * v).im
       rw [e1, e2, cond1_neg, cond1_neg]
       exact ⟨⟨by linarith, by linarith⟩, by linarith, by linarith⟩
     · have e1 : (((r : ℂ) * quadUnit (false, true)) * v).re = -(r * v.im) := by
-        simp [quadUnit, Complex.mul_re] <;> ring
+        simp [quadUnit, Complex.mul_re]
       have e2 : (((r : ℂ) * quadUnit (false, true)) * v).im = r * v.re := by
-        simp [quadUnit, Complex.mul_im] <;> ring
+        simp [quadUnit, Complex.mul_im]
       show cond1 false r (((r : ℂ) * quadUnit (false, true)) * v).re ∧
         cond1 true r (((r : ℂ) * quadUnit (false, true)) * v).im
       rw [e1, e2, cond1_neg, cond1_pos]
       exact ⟨⟨by linarith, by linarith⟩, by linarith, by linarith⟩
     · have e1 : (((r : ℂ) * quadUnit (true, false)) * v).re = r * v.im := by
-        simp [quadUnit, Complex.mul_re] <;> ring
+        simp [quadUnit, Complex.mul_re]
       have e2 : (((r : ℂ) * quadUnit (true, false)) * v).im = -(r * v.re) := by
-        simp [quadUnit, Complex.mul_im] <;> ring
+        simp [quadUnit, Complex.mul_im]
       show cond1 true r (((r : ℂ) * quadUnit (true, false)) * v).re ∧
         cond1 false r (((r : ℂ) * quadUnit (true, false)) * v).im
       rw [e1, e2, cond1_pos, cond1_neg]
       exact ⟨⟨by linarith, by linarith⟩, by linarith, by linarith⟩
     · have e1 : (((r : ℂ) * quadUnit (true, true)) * v).re = r * v.re := by
-        simp [quadUnit, Complex.mul_re] <;> ring
+        simp [quadUnit, Complex.mul_re]
       have e2 : (((r : ℂ) * quadUnit (true, true)) * v).im = r * v.im := by
-        simp [quadUnit, Complex.mul_im] <;> ring
+        simp [quadUnit, Complex.mul_im]
       show cond1 true r (((r : ℂ) * quadUnit (true, true)) * v).re ∧
         cond1 true r (((r : ℂ) * quadUnit (true, true)) * v).im
       rw [e1, e2, cond1_pos, cond1_pos]
@@ -397,8 +397,8 @@ theorem hitFrac_affineReroot {e : C(ℝ, ℂ)} (h0 : firstHit e 0 = 0) {s : ℝ}
   unfold hitFrac
   rw [timeHalf_affineReroot h0 hs φ b, image_mul_image]
   have : c⁻¹ * ((s : ℂ) * Complex.exp ((φ : ℝ) * Complex.I))⁻¹ =
-      ((s : ℂ) * Complex.exp ((φ : ℝ) * Complex.I) * c)⁻¹ := by
-    rw [mul_inv, mul_comm]
+      ((s : ℂ) * Complex.exp ((φ : ℝ) * Complex.I) * c)⁻¹ :=
+    (mul_inv_rev _ _).symm
   rw [this]
 
 /-- **Rotation of a quadrant.** If `e` first visits `0` at time `0`, the area of the quadrant `q` of side `r` cut by a
@@ -439,7 +439,7 @@ theorem measurableSet_mem_timeHalf (b : Bool) :
   · have : {p : C(ℝ, ℂ) × ℂ | p.2 ∈ timeHalf p.1 false} =
         ⋃ N : ℕ, {p : C(ℝ, ℂ) × ℂ | p.2 ∈ (fun t => p.1 t) '' Icc (-(N : ℝ)) 0} := by
       ext p
-      simp only [timeHalf, mem_setOf_eq, mem_iUnion]
+      simp only [timeHalf, mem_ofPred_eq, mem_iUnion]
       constructor
       · rintro ⟨t, ht, ht'⟩
         refine ⟨⌈-t⌉₊, t, ⟨?_, ht⟩, ht'⟩
@@ -454,7 +454,7 @@ theorem measurableSet_mem_timeHalf (b : Bool) :
   · have : {p : C(ℝ, ℂ) × ℂ | p.2 ∈ timeHalf p.1 true} =
         ⋃ N : ℕ, {p : C(ℝ, ℂ) × ℂ | p.2 ∈ (fun t => p.1 t) '' Icc 0 (N : ℝ)} := by
       ext p
-      simp only [timeHalf, mem_setOf_eq, mem_iUnion]
+      simp only [timeHalf, mem_ofPred_eq, mem_iUnion]
       constructor
       · rintro ⟨t, ht, ht'⟩
         refine ⟨⌈t⌉₊, t, ⟨ht, ?_⟩, ht'⟩
@@ -481,7 +481,7 @@ theorem measurable_volume_inter_timeHalf_const {A : Set ℂ} (hA : MeasurableSet
     Measurable fun e : C(ℝ, ℂ) => volume (A ∩ timeHalf e b) := by
   have h := measurable_volume_inter_timeHalf (Z := Unit) (A := fun _ => A)
     (hA.preimage measurable_snd) b
-  exact h.comp (measurable_id.prodMk measurable_const)
+  exact h.comp (f := fun e : C(ℝ, ℂ) => (e, ())) (measurable_id.prodMk measurable_const)
 
 end Measurability
 
@@ -526,7 +526,7 @@ def posSet (b : Bool) : Set C(ℝ, ℂ) := ⋂ n : ℕ, quadPos b (true, true) (
 
 /-- The event `posSet b` is measurable. -/
 theorem measurableSet_posSet (b : Bool) : MeasurableSet (posSet b) :=
-  MeasurableSet.iInter fun n => measurableSet_quadPos b _ _
+  MeasurableSet.iInter fun _ => measurableSet_quadPos b _ _
 
 /-- The four quadrants have the same probability of meeting the time half in positive area. -/
 theorem measure_quadPos_eq
@@ -544,7 +544,7 @@ squares of side `r` meets the time half in positive area. -/
 theorem exists_quadPos_of_subset {e : C(ℝ, ℂ)} {b : Bool} {r : ℝ} {T : Set ℂ} (hT0 : volume T ≠ 0)
     (hT : T ⊆ timeHalf e b) (hTr : ∀ w ∈ T, ‖w‖ < r) : ∃ q : Quad, e ∈ quadPos b q r := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hsub : T ⊆ ⋃ q : Quad, (quadSq q r ∩ timeHalf e b) := fun w hw => by
     obtain ⟨q, hq⟩ := exists_mem_quadSq (r := r) (w := w)
       ((Complex.abs_re_le_norm w).trans (hTr w hw).le) ((Complex.abs_im_le_norm w).trans (hTr w hw).le)
@@ -669,7 +669,7 @@ theorem ae_mem_posSet
       rw [pow_succ]
       ring
     have key : affineReroot 0 2 0 (ηL ω) ∈ posSet b ↔ ηL ω ∈ posSet b := by
-      simp only [posSet, mem_iInter, quadPos, mem_setOf_eq]
+      simp only [posSet, mem_iInter, quadPos, mem_ofPred_eq]
       constructor
       · intro h n
         have := (hpos ((1 / 2 : ℝ) ^ (n + 1)) (by positivity)).1 (h (n + 1))
@@ -741,9 +741,9 @@ theorem measure_quadSq_lt
   have hAm : MeasurableSet A :=
     measurableSet_lt (measurable_volume_inter_timeHalf_const measurableSet_unitSquare b) measurable_const
   have hstep : ∀ ω, firstHit (ηL ω) 0 = 0 →
-      (volume (quadSq q (ℓ / 2) ∩ timeHalf (ηL ω) b) <
+      ((volume (quadSq q (ℓ / 2) ∩ timeHalf (ηL ω) b) <
         ENNReal.ofReal δ * (ENNReal.ofReal ℓ * ENNReal.ofReal ℓ)) ↔
-      affineReroot 0 (ℓ / 2) (quadAngle q) (ηL ω) ∈ A := by
+      affineReroot 0 (ℓ / 2) (quadAngle q) (ηL ω) ∈ A) := by
     intro ω h0
     have key : hitFrac (ηL ω) b (((ℓ / 2 : ℝ) : ℂ) * quadUnit q) =
         volume (unitSquare ∩ timeHalf (affineReroot 0 (ℓ / 2) (quadAngle q) (ηL ω)) b) := by
@@ -753,6 +753,7 @@ theorem measure_quadSq_lt
       simp [hitFrac]
     rw [volume_quadSq_timeHalf hr, hthr, ENNReal.mul_lt_mul_iff_right hne0 hnet, key]
     exact Iff.rfl
+  change _ = P (ηL ⁻¹' A)
   rw [← measure_preimage_affineReroot D hr (quadAngle q) hAm]
   refine measure_congr (eventuallyEqSet_iff.2 ?_)
   filter_upwards [ae_firstHit_ηL_zero D] with ω h0
@@ -780,8 +781,8 @@ theorem exists_measure_unitSquare_lt_le
     refine (measure_mono (t := {ω | ¬ 0 < volume (unitSquare ∩ timeHalf (ηL ω) b)}) ?_).trans
       (le_of_eq (ae_iff.1 hae))
     intro ω hω
-    simp only [mem_iInter, mem_setOf_eq] at hω
-    simp only [mem_setOf_eq, not_lt, nonpos_iff_eq_zero]
+    simp only [mem_iInter, mem_ofPred_eq] at hω
+    simp only [mem_ofPred_eq, not_lt, nonpos_iff_eq_zero]
     by_contra hne
     obtain ⟨n, hn⟩ := ENNReal.exists_inv_nat_lt hne
     exact absurd (hω n) (not_lt.2 hn.le)
@@ -911,7 +912,7 @@ theorem prod_badSet_le
       P {ω | volume (unitSquare ∩ timeHalf (ηL ω) b) < ENNReal.ofReal (4 * δ)} := by
   have hP : IsProbabilityMeasure P := D.isProbabilityMeasure
   have hηL : Measurable ηL := D.measurable_curves.1
-  haveI : IsProbabilityMeasure (P.map ηL) := Measure.isProbabilityMeasure_map hηL.aemeasurable
+  have : IsProbabilityMeasure (P.map ηL) := (Measure.isProbabilityMeasure_map_iff hηL.aemeasurable).2 hP
   rw [Measure.prod_apply_symm (measurableSet_badSet b δ m q)]
   calc ∫⁻ z, (P.map ηL) ((fun e => (e, z)) ⁻¹' badSet b δ m q) ∂ν
       ≤ ∫⁻ _z, P {ω | volume (unitSquare ∩ timeHalf (ηL ω) b) < ENNReal.ofReal (4 * δ)} ∂ν := by
@@ -956,8 +957,8 @@ theorem exists_measure_areaFraction_lt_le
     (ZeroConeRoot.measurable_fieldArea γ).comp hHm
   have hind : IndepFun ηL (fun ω => ZeroConeRoot.fieldArea γ (H ω)) P :=
     hHind.symm.comp measurable_id (ZeroConeRoot.measurable_fieldArea γ)
-  haveI : IsProbabilityMeasure (P.map fun ω => ZeroConeRoot.fieldArea γ (H ω)) :=
-    Measure.isProbabilityMeasure_map hμ'm.aemeasurable
+  have : IsProbabilityMeasure (P.map fun ω => ZeroConeRoot.fieldArea γ (H ω)) :=
+    (Measure.isProbabilityMeasure_map_iff hμ'm.aemeasurable).2 hP
   -- replace the area measure by its measurable version
   have hae : ∀ᵐ x ∂(P.prod ZeroConeRoot.uniformDyadicLaw),
       zeroConeArea γ X₀ B₀ B₀' x.1 = ZeroConeRoot.fieldArea γ (H x.1) :=
@@ -972,7 +973,7 @@ theorem exists_measure_areaFraction_lt_le
       (P.prod ZeroConeRoot.uniformDyadicLaw)
         (rootFracSet ηL b (η₁ / 4) m fun ω => ZeroConeRoot.fieldArea γ (H ω)) := by
     refine measure_congr (eventuallyEqSet_iff.2 (hae.mono fun x hx => ?_))
-    simp only [rootFracSet, mem_setOf_eq, hx]
+    simp only [rootFracSet, mem_ofPred_eq, hx]
   rw [hTT']
   -- the joint law of the curve and the root data is a product
   have hFm : Measurable fun x : Ω × ZeroConeRoot.DyCoord =>
