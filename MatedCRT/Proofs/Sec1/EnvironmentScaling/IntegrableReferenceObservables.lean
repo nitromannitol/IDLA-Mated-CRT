@@ -36,7 +36,7 @@ assemblies below are conditional on the explicit premises and are not numbered c
 
 Credit. Through `CanonicalReferenceObservableLaw` (which imports `Field.lean`) and `ConeObservableIntegrability` (which
 imports `CanonicalLateralLawAssembly`, which imports `Field.lean`), this file uses Leonardo Bonanno's
-`LatticeProb.Bonanno.LQGMetric.Field.MeasurableAvg` (imported at `Field.lean`, line 2). No declaration of his is restated.
+`LatticeProb.LQG.Metric.Field.MeasurableAvg` (imported at `Field.lean`, line 2). No declaration of his is restated.
 -/
 
 open MeasureTheory ProbabilityTheory Set Filter Topology Complex

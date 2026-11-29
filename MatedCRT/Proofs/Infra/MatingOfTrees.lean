@@ -5,7 +5,7 @@ import MatedCRT.Defs.Setting
 
 Uses Leonardo Bonanno's mating-of-trees bundle as ported to Lattice-Probability (adapted from Leonardo Bonanno's
 lean-formalizations, MatedCRTHarmonic, commit 31e7483): `MatedCRTHarmonic.MatedCRT.IsMatingOfTreesCoupling`
-(module `LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.IsMatingOfTreesCoupling`), fields `spaceFilling` and `areaParam`.
+(module `LatticeProb.LQG.MatedCRT.Frozen.IsMatingOfTreesCoupling`), fields `spaceFilling` and `areaParam`.
 
 * `bmEdgeCount_self`, `bmEdgeCount_symm`: no loops, undirected (deterministic).
 * `bmAdjacent_succ`, `bmEdgeCount_succ_ne_zero`: for continuous paths, consecutive vertices are adjacent

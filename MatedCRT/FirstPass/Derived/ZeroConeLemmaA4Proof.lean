@@ -331,7 +331,7 @@ abbrev uniformDyadicLaw : Measure DyCoord :=
 abbrev unifSquareLaw : Measure (ℝ × ℝ) :=
   (unifIco 1).prod (unifIco 1)
 
-/-- (Copied from `LatticeProb.Prob.CellConfigSquareMeasurable`.) -/
+/-- (Copied from `LatticeProb.Prob.CellConfigurations.CellConfigSquareMeasurable`.) -/
 theorem measurable_latticeFloor {β : Type*} [MeasurableSpace β] {c p x : β → ℝ}
     (hc : Measurable c) (hp : Measurable p) (hx : Measurable x) :
     Measurable fun b => latticeFloor (c b) (p b) (x b) := by
@@ -339,7 +339,7 @@ theorem measurable_latticeFloor {β : Type*} [MeasurableSpace β] {c p x : β �
   exact hc.add (((measurable_of_countable (Int.cast : ℤ → ℝ)).comp
     ((hx.sub hc).div hp).floor).mul hp)
 
-/-- (Copied from `LatticeProb.Prob.CellConfigSquareMeasurable`.) The left end of the grid interval of generation `j`
+/-- (Copied from `LatticeProb.Prob.CellConfigurations.CellConfigSquareMeasurable`.) The left end of the grid interval of generation `j`
 containing `x` is measurable in the scale, the offsets and `x`. -/
 theorem measurable_gridFloor {β : Type*} [MeasurableSpace β] (j : ℤ) {s : β → ℝ}
     {o : β → ℕ → ℝ} {x : β → ℝ} (hs : Measurable s) (ho : Measurable o) (hx : Measurable x) :

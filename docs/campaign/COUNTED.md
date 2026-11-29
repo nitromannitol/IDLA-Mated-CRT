@@ -106,7 +106,7 @@ Status: **PENDING TRUTH CHECK**. Existence is not proved in this repository; it 
 the valid environments `MatedCRTEnv.IsValid 𝒮 γ` (MatedCRT/Defs/Setting.lean:142).
 
 - **Literature inputs named.** `IsMatingOfTreesCoupling` (LatticeProb module
-  `LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.IsMatingOfTreesCoupling` (Lattice-Probability/LatticeProb/Bonanno/MatedCRTHarmonic/Frozen/IsMatingOfTreesCoupling.lean:61); MatedCRT/Defs/Setting.lean:7, MatedCRT/Defs/Setting.lean:14, MatedCRT/Defs/Setting.lean:157-165) is the coupling
+  `LatticeProb.LQG.MatedCRT.Frozen.IsMatingOfTreesCoupling` (Lattice-Probability/LatticeProb/LQG/MatedCRT/Frozen/IsMatingOfTreesCoupling.lean:61); MatedCRT/Defs/Setting.lean:7, MatedCRT/Defs/Setting.lean:14, MatedCRT/Defs/Setting.lean:157-165) is the coupling
   conjunct of `IsValid`. `MatedCRTEnv.IsValid` (Setting.lean:142) has the fields `isQuantumCone`, `isLQGMeasure`,
   `isSLE` and the coupling. `HasReferenceEnvironments 𝒮` (MatedCRT/FirstPass/SLERef/Reference.lean:42) gives valid
   environments for every γ ∈ (0,2); it is a conjunct of `CertifiedReferenceModel ν 𝒮` (SLERef/Certified.lean:54, :54).
@@ -344,7 +344,7 @@ Fifth pass (2026-11-12): `FrozenInsertionCoordinateRule` (#33, binder `hK`; the 
 one fixed affine map, Duplantier-Sheffield 2011, Proposition 2.1) is a theorem,
 `MatedCRT/FirstPass/Derived/InsertionCoordinateRule.lean` (`frozenInsertionCoordinateRule_holds`; axioms propext,
 Classical.choice, Quot.sound), from the library theorem
-`LatticeProb.LQG.LQGSingularScaledLimit.ae_isLQGLimit_affine_fieldCircleAverage` through the bridges
+`LatticeProb.LQG.GaussianMultiplicativeChaos.LQGSingularScaledLimit.ae_isLQGLimit_affine_fieldCircleAverage` through the bridges
 `isWholePlaneGFF_iff`, `isLQGMeasureOfField_iff` and `isLQGLimit_iff`. Input binders of the 1.4 and 1.6 forms after
 this: 15 (17 minus the data `𝒮`, `ν`).
 
@@ -836,7 +836,7 @@ Paths relative to `MatedCRT/FirstPass/Derived/`. GMS21 = Gwynne-Miller-Sheffield
   and the encoding of the condition as the LP `FiniteExpectation` on `GMSSpace` (`Theorem116Statement.lean:203`).
 - Remaining content of `hTutteLP`. For the genuine law (whole-plane space-filling SLE on a γ-quantum cone) it is the
   stopped-curve comparison established in the proof of GMS21 Theorem 3.4, case 1. LP has the invariance principle of
-  arXiv:1807.07515, Theorem 1.16 (`LatticeProb/Bonanno/ReflectedGMS/GMS/Theorem116.lean:98`), for a single start, under
+  arXiv:1807.07515, Theorem 1.16 (`LatticeProb/Walk/ReflectedGMS/GMS/Theorem116.lean:98`), for a single start, under
   mass-transport, ergodicity modulo scaling, finite-expectation and connectedness hypotheses. For the shifted zero-cone
   configuration only the root-cell finite expectation above is formalized; not formalized are the other hypotheses for
   this configuration, the uniformity in the starting cell (arXiv:1807.07515, Theorem 3.10), the isotropy of the limiting
@@ -1428,7 +1428,7 @@ Paths relative to `MatedCRT/FirstPass/Derived/`. GMS21 = Gwynne–Miller–Sheff
 Paths relative to `MatedCRT/FirstPass/Derived/`.
 - `GMS21Theorem310Bridge.lean`: `gmsTheorem310 : GMSTheorem310` with no hypothesis (arXiv:1807.07515, Theorem 3.10,
   the invariance principle uniform in the starting point). It is `ReflectedGMS.GMS.theorem3_10` of Lattice-Probability
-  (`LatticeProb/Bonanno/ReflectedGMS/GMS/Theorem310.lean:413`, in the pinned version d6a62a31 of the `idla/phase2`
+  (`LatticeProb/Walk/ReflectedGMS/GMS/Theorem310.lean:413`, in the pinned version d6a62a31 of the `idla/phase2`
   line); `GMSTheorem310` (`GMS21Theorem310Form.lean:113`) copies its statement file `Theorem310Statement.lean`, which
   is unchanged there, so the two statements agree by unfolding. This discharges the premise `h310` of
   `tutteLP_canonical_of_theorem310_zeroConeSteps`, `tutteLP_canonical_of_theorem310_quenchedZeroCone`,

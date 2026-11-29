@@ -1,8 +1,8 @@
 import LatticeProb.Prob.ConeVectorDimensions.CorrelatedBMConeTimes
 import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMRationalDescent
 
--- Adapted from Lattice-Probability (LatticeProb/Prob/CorrelatedBMWhitening.lean and
--- LatticeProb/Prob/CorrelatedBMRecenter.lean).
+-- Adapted from Lattice-Probability (LatticeProb/Prob/CorrelatedBrownianPairs/CorrelatedBMWhitening.lean and
+-- LatticeProb/Prob/CorrelatedBrownianPairs/CorrelatedBMRecenter.lean).
 
 /-!
 # Gram–Schmidt coordinates of the correlated Brownian pair

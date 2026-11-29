@@ -12,7 +12,7 @@ and the sublinear growth `B t / t → 0` (the premise `hsub`).
 not assumed, for a Brownian motion `B` in the sense of Mathlib (`ProbabilityTheory.IsBrownianReal B P`)
 on a probability space `(Ω, P)` whose coordinates `B t` are measurable. The proof is the ported
 lattice-probability argument `MatedCRT.Probability.BrownianMaxCompat.measure_exists_abs_sub_ge_le`
-(`MatedCRT/Proofs/Probability/BrownianMaxCompat.lean`; source `LatticeProb/Prob/BrownianMax.lean:247`,
+(`MatedCRT/Proofs/Probability/BrownianMaxCompat.lean`; source `LatticeProb/Prob/BrownianPathLaws/BrownianMax.lean:247`,
 commit 3912597a70dcc6c9b73042abd884a26989341c8d). The sublinear growth then follows from the existing
 `MatedCRT.Sec1.ae_tendsto_div_real_of_gaussianBandStep` (BrownianSublinear.lean), unchanged.
 

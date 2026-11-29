@@ -8,7 +8,7 @@ Definition 1.1 (`MatedCRTEnv.mult`, the boundary-length pair `bm`), while the em
 `η([a - ε, a])` of Definition 1.2. Proofs which used that adjacent cells of `cellMult` meet need the same fact for the
 map of Definition 1.1; it holds almost surely under the mating-of-trees coupling of `MatedCRTEnv.IsValid` (Leo's
 `MatedCRTHarmonic.MatedCRT.IsMatingOfTreesCoupling`, Lattice-Probability module
-`LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.IsMatingOfTreesCoupling`, adapted from Leonardo Bonanno's
+`LatticeProb.LQG.MatedCRT.Frozen.IsMatingOfTreesCoupling`, adapted from Leonardo Bonanno's
 lean-formalizations).
 
 * `AdjacentCellsMeetAeStep`: a.s., vertices joined by an edge of `𝒢^ε` have intersecting cells.

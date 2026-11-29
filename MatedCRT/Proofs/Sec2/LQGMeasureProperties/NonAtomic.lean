@@ -11,7 +11,7 @@ growth estimate (Lemma 2.7, BG20 Lemma A.1): with polynomially high probability 
 (`ae_measure_singleton_eq_zero_of_volumeGrowth`).
 
 A fixed-point statement (`μ_h({x}) = 0` a.s. for each fixed `x`; for the whole-plane field this is Leonardo Bonanno's
-`MatedCRTHarmonic.GMCFacts.ae_measure_singleton_eq_zero`, `LatticeProb/Bonanno/MatedCRTHarmonic/GMCFacts/NoAtom.lean`)
+`MatedCRTHarmonic.GMCFacts.ae_measure_singleton_eq_zero`, `LatticeProb/LQG/MatedCRT/GMCFacts/NoAtom.lean`)
 does not give all points at once: with Fubini it only gives `∫ P(μ_h({x}) > 0) dx = 0`, i.e. a.s. the set of atoms is
 Lebesgue-null, which holds for every locally finite measure (its atoms are countable). The cone field is not
 translation invariant and its deterministic dilations do not preserve its law; the unit disk is moved to the disks

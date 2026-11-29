@@ -36,8 +36,8 @@ variable {Ω : Type*} [MeasurableSpace Ω]
 `T` and every width `a > 0`, the probability that `|B s - B 0| ≥ a` for some `s ≤ T` is at most
 `4 exp(-a² / (32 T))`.  This is the reflection-type bound for the maximum of the path on the horizon.  Its Lean proof for `ProbabilityTheory.IsBrownianReal B P`
 with measurable coordinates is `LatticeProb.measure_exists_abs_sub_ge_le`
-(lattice-probability, `LatticeProb/Prob/BrownianMax.lean:247`), which is not importable at the
-repository's pin: `LatticeProb.Prob.BrownianTail` fails to build (`BrownianTail.lean:120:41`).  It
+(lattice-probability, `LatticeProb/Prob/BrownianPathLaws/BrownianMax.lean:247`), which is not importable at the
+repository's pin: `LatticeProb.Prob.BrownianPathLaws.BrownianTail` fails to build (`BrownianTail.lean:120:41`).  It
 is therefore carried as an explicit hypothesis and not claimed. -/
 def GaussianBandStep (B : ℝ≥0 → Ω → ℝ) (P : Measure Ω) : Prop :=
   ∀ (T : ℝ≥0) (a : ℝ), 0 < a →

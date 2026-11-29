@@ -6,7 +6,7 @@ import MatedCRT.Proofs.Sec8.Annealed
 /-! # Measurability of the independent walker sequence
 
 The environment uses Leonardo Bonanno's mating-of-trees bundle, ported in
-`LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.IsMatingOfTreesCoupling`.
+`LatticeProb.LQG.MatedCRT.Frozen.IsMatingOfTreesCoupling`.
 -/
 
 namespace MatedCRT

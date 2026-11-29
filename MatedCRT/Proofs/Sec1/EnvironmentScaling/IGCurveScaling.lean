@@ -5,7 +5,7 @@ import LatticeProb.Analysis.AffineScaleRotation
 # Deterministic no-period and integer-rotation component of the IG curve scaling
 
 The frozen interface is Leonardo Bonanno's
-`LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.IsMatingOfTreesCoupling`, with its
+`LatticeProb.LQG.MatedCRT.Frozen.IsMatingOfTreesCoupling`, with its
 `MatedCRTAffineReroot`, `MatedCRTIgPullback`, `MatedCRTFirstHit`, `MatedCRTIgChi`,
 `MatedCRTField` and `MatedCRTPath2` modules, used unchanged. The only inputs are its
 `igMap` witness `Φ` (representation, identity-affine and rotated covariance clauses)

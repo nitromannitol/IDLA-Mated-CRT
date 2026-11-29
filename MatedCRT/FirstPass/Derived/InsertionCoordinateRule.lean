@@ -12,7 +12,7 @@ surely the push-forward of `μ` under `x ↦ (x - b)/a` is the γ-LQG limit of t
 `ε, z ↦ (h^ℂ - α log |·|)_{|a| ε}(a z + b) + Q_γ log |a|` (Duplantier-Sheffield 2011, Proposition 2.1; the
 LQG coordinate change rule for one fixed affine map).
 
-The proof is `LatticeProb.LQG.LQGSingularScaledLimit.ae_isLQGLimit_affine_fieldCircleAverage`: almost surely, the
+The proof is `LatticeProb.LQG.GaussianMultiplicativeChaos.LQGSingularScaledLimit.ae_isLQGLimit_affine_fieldCircleAverage`: almost surely, the
 singular approximations of the field along the scales `|a| 2^{-k}` converge to `μ` (a Cauchy argument along the
 scales from the scale-ratio increment bound), and the approximation measures of the affine field are push-forwards
 of those approximations. The HB definitions match the library copies through `isWholePlaneGFF_iff`,
