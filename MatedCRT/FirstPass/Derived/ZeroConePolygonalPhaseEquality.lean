@@ -5,6 +5,7 @@ import MatedCRT.FirstPass.Derived.ZeroConePolygonalPhaseAverage
 import MatedCRT.FirstPass.Derived.ZeroConePolygonalPhaseDet
 import MatedCRT.FirstPass.Derived.ZeroConePolygonalPhaseProof
 import MatedCRT.FirstPass.Derived.ZeroConePolygonalPhaseCoupling
+import MatedCRT.FirstPass.Derived.ZeroConeLemmaA1Root
 
 /-!
 # The two-clock equality from the exact rerooting identity
@@ -261,5 +262,105 @@ theorem rootSample_tiltArea_eq {g : ℂ → ℝ} {μ : Measure ℂ} [IsFiniteMea
     ZeroConeRoot.rootGen μ q m from h m hm hmt]
 
 end Tilt
+
+section UniformRoot
+
+/-- **The law of a uniform point of the chain square.** For a measurable set `E`, the uniform point of the square of
+generation `j` of the chain at the origin falls in `E` with probability the fraction of the square in `E`. -/
+theorem unifSquareLaw_chainPoint_preimage (q : ZeroConeRoot.DyCoord) (j : ℤ) {E : Set ℂ} (hE : MeasurableSet E) :
+    ZeroConeRoot.unifSquareLaw {u | ZeroConeRoot.chainPoint q j u ∈ E} =
+      volume (E ∩ squareAt q.1 q.2.1 q.2.2 j 0) / volume (squareAt q.1 q.2.1 q.2.2 j 0) := by
+  have hℓ : (0 : ℝ) < (2 : ℝ) ^ (q.1 + (j : ℝ)) := Real.rpow_pos_of_pos two_pos _
+  have hmap := map_unifSquareLaw_affine (gridFloor q.1 q.2.1 j 0) (gridFloor q.1 q.2.2 j 0) hℓ
+  have hsq : squareAt q.1 q.2.1 q.2.2 j 0 =
+      cornerSquare (gridFloor q.1 q.2.1 j 0) (gridFloor q.1 q.2.2 j 0) ((2 : ℝ) ^ (q.1 + (j : ℝ))) := by
+    unfold squareAt
+    rw [Complex.zero_re, Complex.zero_im]
+  have hfm : Measurable fun u : ℝ × ℝ => ZeroConeRoot.chainPoint q j u :=
+    (ZeroConeRoot.measurable_chainPoint j).comp
+      (f := fun u : ℝ × ℝ => ((q, u) : ZeroConeRoot.DyCoord × (ℝ × ℝ))) (by fun_prop)
+  have hcp : (fun u : ℝ × ℝ => ZeroConeRoot.chainPoint q j u) =
+      fun u : ℝ × ℝ => ((gridFloor q.1 q.2.1 j 0 + (2 : ℝ) ^ (q.1 + (j : ℝ)) * u.1 : ℝ) : ℂ) +
+        ((gridFloor q.1 q.2.2 j 0 + (2 : ℝ) ^ (q.1 + (j : ℝ)) * u.2 : ℝ) : ℂ) * Complex.I := rfl
+  have e1 : ZeroConeRoot.unifSquareLaw {u | ZeroConeRoot.chainPoint q j u ∈ E} =
+      (ZeroConeRoot.unifSquareLaw.map fun u : ℝ × ℝ => ZeroConeRoot.chainPoint q j u) E :=
+    (Measure.map_apply hfm hE).symm
+  rw [e1, hcp, hmap, hsq, Measure.smul_apply, Measure.restrict_apply hE, smul_eq_mul, ENNReal.div_eq_inv_mul]
+
+/-- **The root experiment averaged over the grid and the uniform point.** For a measurable set `E`, the probability
+that the root `rootSample ν q m u` lies in `E` is the grid average of the fraction of the root square in `E`. -/
+theorem rootSample_prod_apply (ν : Measure ℂ) (m : ℝ≥0∞) {E : Set ℂ} (hE : MeasurableSet E) :
+    (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)
+        {x | ZeroConeRoot.rootSample ν x.1 m x.2 ∈ E} =
+      ∫⁻ q, volume (E ∩ squareAt q.1 q.2.1 q.2.2 (ZeroConeRoot.rootGen ν q m) 0) /
+        volume (squareAt q.1 q.2.1 q.2.2 (ZeroConeRoot.rootGen ν q m) 0) ∂ZeroConeRoot.uniformDyadicLaw := by
+  have hm : Measurable fun x : ZeroConeRoot.DyCoord × (ℝ × ℝ) => ZeroConeRoot.rootSample ν x.1 m x.2 :=
+    (ZeroConeRoot.measurable_rootSample m).comp
+      (f := fun y : ZeroConeRoot.DyCoord × (ℝ × ℝ) => ((ν, y.1, y.2) : Measure ℂ × ZeroConeRoot.DyCoord × (ℝ × ℝ)))
+      (by fun_prop)
+  have e1 : (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)
+        {x | ZeroConeRoot.rootSample ν x.1 m x.2 ∈ E} =
+      ∫⁻ q, ZeroConeRoot.unifSquareLaw (Prod.mk q ⁻¹' {x | ZeroConeRoot.rootSample ν x.1 m x.2 ∈ E})
+        ∂ZeroConeRoot.uniformDyadicLaw := Measure.prod_apply (hm hE)
+  rw [e1]
+  refine lintegral_congr fun q => ?_
+  exact unifSquareLaw_chainPoint_preimage q (ZeroConeRoot.rootGen ν q m) hE
+
+end UniformRoot
+
+section Experiment
+
+/-- The phase after the clock shift: reducing `θ + d` modulo `1` and then subtracting `τ + d` reduces to `θ - τ`. -/
+theorem toIcoMod_toIcoMod_add_sub (θ τ d : ℝ) :
+    toIcoMod (zero_lt_one' ℝ) 0 (toIcoMod (zero_lt_one' ℝ) 0 (θ + d) - (τ + d)) =
+      toIcoMod (zero_lt_one' ℝ) 0 (θ - τ) := by
+  have h : toIcoMod (zero_lt_one' ℝ) 0 (θ + d) =
+      θ + d - toIcoDiv (zero_lt_one' ℝ) 0 (θ + d) • (1 : ℝ) :=
+    (self_sub_toIcoDiv_zsmul (zero_lt_one' ℝ) 0 (θ + d)).symm
+  rw [h, show θ + d - toIcoDiv (zero_lt_one' ℝ) 0 (θ + d) • (1 : ℝ) - (τ + d) =
+    θ - τ - toIcoDiv (zero_lt_one' ℝ) 0 (θ + d) • (1 : ℝ) by ring, toIcoMod_sub_zsmul]
+
+/-- **The window and the phase fed to the approximation agree for the two clocks.** If the two time changes agree
+around the first visit of `z` (`WindowAgree`) and `z` is visited first in the time half `b` beyond the radius, then
+the normalized recentred curves have the same window, and the phases `(θ - τ_z) mod 1` and
+`((θ + d_b) mod 1 - τ'_z) mod 1` agree. -/
+theorem argument_eq_of_windowAgree {g : ℂ → ℝ} {μ : Measure ℂ} {e : C(ℝ, ℂ)} {φ φ' : ℝ ≃o ℝ} {R : ℝ} (L : ℕ)
+    (h : WindowAgree g μ e φ φ' ((L : ℝ) + 1) R) (b : Bool) {z : ℂ}
+    (hz : (b = true → R ≤ firstHit e z) ∧ (b = false → firstHit e z ≤ -R)) (θ : ℝ) :
+    curveWindow (L : ℝ) (curveNormalize (recenterAt z (timeChange e φ'))) =
+        curveWindow (L : ℝ) (curveNormalize (recenterAt z (timeChange e φ))) ∧
+      toIcoMod (zero_lt_one' ℝ) 0
+          (toIcoMod (zero_lt_one' ℝ) 0 (θ + clockOffset g μ e b) - firstHit (timeChange e φ') z) =
+        toIcoMod (zero_lt_one' ℝ) 0 (θ - firstHit (timeChange e φ) z) := by
+  obtain ⟨hfh, hrec⟩ := recenterAt_eq_of_windowAgree h b hz
+  refine ⟨curveWindow_curveNormalize_eq (by have : (0 : ℝ) ≤ L := Nat.cast_nonneg L; linarith)
+    (by linarith) hrec, ?_⟩
+  rw [hfh]
+  exact toIcoMod_toIcoMod_add_sub _ _ _
+
+variable (Φ : GMSSpace → ℝ) (H₀ : GMSSpace) (L : ℕ) (F : (Icc (-(L : ℝ)) L → ℂ) × ℝ → ℝ)
+
+/-- The error of the window approximation `F` of the observable of the curve `q` at the phase `θ`, read at the root
+`z`: `|F (window of the normalized recentred curve, (θ - τ_z) mod 1) - Φ(q, θ)|`. -/
+def rootErr (z : ℂ) (q : C(ℝ, ℂ)) (θ : ℝ) : ℝ :=
+  |F (curveWindow (L : ℝ) (curveNormalize (recenterAt z q)), toIcoMod (zero_lt_one' ℝ) 0 (θ - firstHit q z)) -
+    phaseObs Φ H₀ q θ|
+
+/-- **The deterministic comparison.** If the approximation sees the same arguments at the root for two curves, the
+observables of the two curves differ by at most the sum of the two approximation errors. -/
+theorem abs_phaseObs_sub_le_rootErr {q q' : C(ℝ, ℂ)} {θ θ' : ℝ} {z : ℂ}
+    (hw : curveWindow (L : ℝ) (curveNormalize (recenterAt z q)) =
+      curveWindow (L : ℝ) (curveNormalize (recenterAt z q')))
+    (hph : toIcoMod (zero_lt_one' ℝ) 0 (θ - firstHit q z) = toIcoMod (zero_lt_one' ℝ) 0 (θ' - firstHit q' z)) :
+    |phaseObs Φ H₀ q' θ' - phaseObs Φ H₀ q θ| ≤ rootErr Φ H₀ L F z q θ + rootErr Φ H₀ L F z q' θ' := by
+  have key : ∀ a b c : ℝ, |c - a| ≤ |b - a| + |b - c| := fun a b c => by
+    have := abs_sub_le c b a
+    rw [abs_sub_comm c b] at this
+    linarith
+  unfold rootErr
+  rw [← hw, ← hph]
+  exact key _ _ _
+
+end Experiment
 
 end MatedCRT.ZeroConePolygonal
