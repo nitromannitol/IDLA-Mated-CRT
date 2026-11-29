@@ -13,7 +13,8 @@ import MatedCRT.FirstPass.Derived.GFFLocalRegularity.Main
 for all inverse charts at once, step R3 of the Revuz route in `ChartFieldLBM.lean`), from the two inputs
 `SheffieldWangEnvelope` (Sheffield–Wang (2016), arXiv:1605.06171v2, Theorem 1.1 and the envelope statement at the end
 of the proof of Theorem 1.2) and `ZeroBoundaryGFFLocalRegularity` (the local negative regularity of the zero-boundary
-GFF on a disc, De Nitti–Schweiger, arXiv:2301.13781v4, Proposition 2.1).
+GFF on a disc, De Nitti–Schweiger, arXiv:2301.13781v4, Proposition 2.1; proved as
+`GFFLocalRegularity.zeroBoundaryGFFLocalRegularity`).
 
 The proof: in every valid environment the field has the coordinate change on every open set
 (`MatedCRTEnv.IsValid.ae_openChartProp`: the disc statement `sheffieldWangDiscConformal_of_inputs`, the Markov

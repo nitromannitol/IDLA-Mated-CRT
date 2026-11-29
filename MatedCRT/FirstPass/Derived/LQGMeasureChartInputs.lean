@@ -30,6 +30,7 @@ scale (`SheffieldWangDiscConformal`) and then `LQGMeasureChartStmt` are proved.
   Furlan–Mourrat, arXiv:1502.07335v3, Definition 2.1). Mathlib has no Besov spaces. The same bound also follows from
   the Hölder continuity of the gradient of the Green potential `(−Δ_D)⁻¹ h` (Kolmogorov–Chentsov, as printed in
   Duplantier–Sheffield (2011), proof of Proposition 3.1, p. 18).
+  It is proved as `GFFLocalRegularity.zeroBoundaryGFFLocalRegularity` (GFFLocalRegularity/Main.lean).
 -/
 
 set_option autoImplicit false
@@ -63,9 +64,10 @@ def SheffieldWangEnvelope : Prop :=
         QuantumZipper.IsVagueLimitOn (ball c r)
           (fun k => envInf γ f (ball c r) (pairFun (h ω)) N k) (ENNReal.ofReal (l N) • μ)
 
-/-- **Cited input: the local negative regularity of the zero-boundary GFF on a disc** (De Nitti–Schweiger,
+/-- **The local negative regularity of the zero-boundary GFF on a disc** (De Nitti–Schweiger,
 arXiv:2301.13781v4, Proposition 2.1, p. 9, with `s = 1`, `d = 2`, `p = q = ∞`, in its test-function form; see the
-module docstring): almost surely, for every `α < 0` and every compact subset `K` of the disc, the pairings of `h`
+module docstring; proved as `GFFLocalRegularity.zeroBoundaryGFFLocalRegularity`, GFFLocalRegularity/Main.lean):
+almost surely, for every `α < 0` and every compact subset `K` of the disc, the pairings of `h`
 with the test functions `t⁻² η((· − x)/t)`, `x ∈ K`, `0 < t ≤ t₀`, `η` smooth with `|η| ≤ 1`, `‖∇η‖ ≤ 1` and support in
 the unit disc, are at most `C t^α`. -/
 def ZeroBoundaryGFFLocalRegularity : Prop :=
