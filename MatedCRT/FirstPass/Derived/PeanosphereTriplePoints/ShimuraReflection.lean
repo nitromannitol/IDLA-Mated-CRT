@@ -1,4 +1,4 @@
-import LatticeProb.Prob.BrownianLevyReflection
+import LatticeProb.Prob.BrownianPathLaws.BrownianLevyReflection
 import MatedCRT.FirstPass.Derived.PeanosphereTriplePoints.ShimuraSteps
 
 /-!

@@ -1,6 +1,6 @@
 import HarmonicBalls.Defs.GFF
 import HarmonicBalls.Proofs.GFF.CoordinateModification
-import LatticeProb.Bonanno.LQGMetric.Field.ExistGFF
+import LatticeProb.LQG.Metric.Field.ExistGFF
 
 /-!
 # A whole-plane GFF exists, in the Harmonic-Balls interface

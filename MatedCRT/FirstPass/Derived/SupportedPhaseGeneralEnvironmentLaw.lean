@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ProductShiftedGeneralEnvironmentLaw
-import LatticeProb.LQG.CouplingSupportedPhaseEmbedding
+import LatticeProb.LQG.CouplingContactComponents.CouplingSupportedPhaseEmbedding
 
 /-! # General environment laws with an independent phase -/
 

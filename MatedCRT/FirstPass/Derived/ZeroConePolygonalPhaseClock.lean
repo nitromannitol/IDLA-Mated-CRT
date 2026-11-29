@@ -1,9 +1,9 @@
 import MatedCRT.FirstPass.Derived.ZeroConePolygonalPhaseBase
 import MatedCRT.FirstPass.Derived.ZeroConeEdgeCountCodeProof
 import MatedCRT.FirstPass.Derived.ZeroConeQuantumCurveCovarianceProof
-import LatticeProb.LQG.MassReparamBorel
-import LatticeProb.LQG.AreaParametrizedCurve
-import LatticeProb.Prob.FiniteOnCompactsPart
+import LatticeProb.LQG.MatingOfTrees.Couplings.MassReparamBorel
+import LatticeProb.LQG.MatingOfTrees.Couplings.AreaParametrizedCurve
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.FiniteOnCompactsPart
 
 /-!
 # Two quantum clocks of one curve

@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.GMS21ZeroConeQuenchedPolygonal
-import LatticeProb.Prob.GMSRealMeshDiameter
+import LatticeProb.Prob.CellConfigurations.GMSRealMeshDiameter
 
 /-!
 # The small-cell estimate of Gwynne–Miller–Sheffield on closed balls

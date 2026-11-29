@@ -1,5 +1,5 @@
-import LatticeProb.Prob.BrownianDriftLateVisit
-import LatticeProb.Prob.BrownianDriftSurvival
+import LatticeProb.Prob.BrownianMotionWithDrift.BrownianDriftLateVisit
+import LatticeProb.Prob.BrownianMotionWithDrift.BrownianDriftSurvival
 import MatedCRT.FirstPass.Derived.ConeRadialDivergencePortmanteau
 import MatedCRT.FirstPass.LPBridge.ExitRestartCanonical
 

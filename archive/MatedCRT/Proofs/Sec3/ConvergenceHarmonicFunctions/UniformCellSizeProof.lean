@@ -1,6 +1,6 @@
 import MatedCRT.Steps.Sec3.UniformCellSize
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSLemma27.CellModel
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.MatedCRTSegmentsContainBalls
+import LatticeProb.LQG.MatedCRT.GMSLemma27.CellModel
+import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTSegmentsContainBalls
 
 /-!
 # Deterministic geometry for the uniform cell-size estimate

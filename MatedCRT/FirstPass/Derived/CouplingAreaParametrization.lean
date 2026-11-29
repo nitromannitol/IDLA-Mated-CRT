@@ -1,5 +1,5 @@
 import MatedCRT.Defs.Setting
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTInput.CellModel
+import LatticeProb.LQG.MatedCRT.MoTInput.CellModel
 
 /-! # Area parametrization in a mating-of-trees coupling -/
 

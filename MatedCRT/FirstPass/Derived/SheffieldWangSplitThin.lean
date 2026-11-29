@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.SheffieldWangSplitWindow
-import LatticeProb.LQG.GMCThinPart
-import LatticeProb.LQG.GMCThickPart
+import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCThinPart
+import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCThickPart
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

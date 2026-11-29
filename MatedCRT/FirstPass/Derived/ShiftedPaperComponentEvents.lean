@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ShiftedPaperCell
-import LatticeProb.Topology.RandomShiftedCellComponentEvent
-import LatticeProb.Topology.RandomShiftedCellTwoComponentsEvent
+import LatticeProb.Topology.RandomShiftedCellIntersections.RandomShiftedCellComponentEvent
+import LatticeProb.Topology.RandomShiftedCellIntersections.RandomShiftedCellTwoComponentsEvent
 
 /-! # Component events for translated cells -/
 

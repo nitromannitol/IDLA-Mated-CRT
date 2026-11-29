@@ -56,8 +56,8 @@ with continuous paths, and two modifications with continuous paths agree at
 every time almost surely.
 -/
 import Mathlib
-import LatticeProb.Prob.Dyadic
-import LatticeProb.Prob.Ottaviani
+import LatticeProb.Prob.BrownianPathLaws.Dyadic
+import LatticeProb.Prob.BrownianPathLaws.Ottaviani
 import MatedCRT.Proofs.Probability.BrownianTailCompat
 
 /-!

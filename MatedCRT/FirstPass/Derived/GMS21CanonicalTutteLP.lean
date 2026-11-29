@@ -2,7 +2,7 @@ import MatedCRT.FirstPass.Derived.GMS21GammaConeAnnulusTransfer
 import MatedCRT.FirstPass.Derived.CanonicalReferenceEnvironmentsOfCoupling
 import MatedCRT.FirstPass.Derived.ZeroConeClockedCellCode
 import MatedCRT.Assembly.Canonical
-import LatticeProb.Bonanno.MatedCRTHarmonic.Canon.ConeSampleMeasurable
+import LatticeProb.LQG.MatedCRT.Canon.ConeSampleMeasurable
 
 /-!
 # The premise `tutteLP` at the canonical model from the zero cone (proof of Theorem 3.4, case 1)

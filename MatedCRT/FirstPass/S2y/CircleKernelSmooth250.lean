@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.S2y.ConeDecoder250
-import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.K3.GreenLower1
+import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenLower1
 
 /-!
 # Smoothness of the circle kernel

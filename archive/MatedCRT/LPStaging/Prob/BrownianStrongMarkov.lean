@@ -40,9 +40,9 @@ for the natural filtration to exist at all, the second for the restarted path at
 a random time to be measurable and for the approximation to converge.
 -/
 import Mathlib
-import LatticeProb.Prob.IndepPi
+import LatticeProb.Prob.ProductMeasuresAndResampling.IndepPi
 import MatedCRT.LPStaging.Prob.BrownianPathLaw
-import LatticeProb.Prob.StoppingDyadic
+import LatticeProb.Prob.BrownianExcursions.StoppingDyadic
 import MatedCRT.LPStaging.Prob.BrownianMarkov
 
 open MeasureTheory ProbabilityTheory Filter

@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA4Proof
-import LatticeProb.Prob.DyadicSystemInvariance
-import LatticeProb.Prob.DyadicCappedCovariance
+import LatticeProb.Prob.CellConfigurations.DyadicSystemInvariance
+import LatticeProb.Prob.CellConfigurations.DyadicCappedCovariance
 
 /-!
 # The uniform dyadic system under similarities

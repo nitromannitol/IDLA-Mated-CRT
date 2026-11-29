@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ConeSpatialCircleFubini
 import HarmonicBalls.FirstPass.LPBridge.M4
-import LatticeProb.LQG.ConeAreaSpatialAE
+import LatticeProb.LQG.QuantumCones.ConeAreaSpatialAE
 
 /-! # Identification of the area of a matching cone distribution -/
 

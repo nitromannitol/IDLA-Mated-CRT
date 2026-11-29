@@ -1,4 +1,4 @@
-import LatticeProb.Prob.FiniteMeasureStandardBorel
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.FiniteMeasureStandardBorel
 
 /-!
 # Probability measures on a Polish space embedded in a compact metric space

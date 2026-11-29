@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.BrownianExitKernelContinuity
 import MatedCRT.FirstPass.Derived.UniformStartStoppedBM
-import LatticeProb.Bonanno.BouRabeeGwynne.ContinuousExitProperties
-import LatticeProb.Bonanno.BouRabeeGwynne.StoppedBrownianMeasurable
+import LatticeProb.Prob.BrownianBalls.ContinuousExitProperties
+import LatticeProb.Prob.BrownianBalls.StoppedBrownianMeasurable
 
 /-! Identification of the planar and Euclidean Brownian exit clocks. -/
 

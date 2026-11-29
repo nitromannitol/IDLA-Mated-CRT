@@ -2,7 +2,7 @@ import MatedCRT.FirstPass.Derived.ExitTimeNearTypicalSplit
 import MatedCRT.FirstPass.S3c.ExitTimeBridge
 import MatedCRT.FirstPass.S6n
 import MatedCRT.Draft.Section2
-import LatticeProb.Analysis.TruncatedLog
+import LatticeProb.Analysis.AnnuliAndCircleIntegrals.TruncatedLog
 
 /-!
 # Typical part of the Green kernel bound (BG20, proof of Lemma 5.8, (5.43))

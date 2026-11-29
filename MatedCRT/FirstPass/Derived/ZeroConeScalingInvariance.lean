@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ZeroConeConnectedAlongLines
-import LatticeProb.Bonanno.ReflectedGMS.GMS.CodingValid
+import LatticeProb.Walk.ReflectedGMS.GMS.CodingValid
 
 /-!
 # Translation invariance and ergodicity modulo scaling of the shifted zero-cone cell configuration

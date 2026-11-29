@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellStoppedStep
-import LatticeProb.Bonanno.BouRabeeGwynne.TrajectoryCoupling
+import LatticeProb.Prob.BrownianBalls.TrajectoryCoupling
 
 /-! # Absorbed trajectories of curve-cell walks -/
 

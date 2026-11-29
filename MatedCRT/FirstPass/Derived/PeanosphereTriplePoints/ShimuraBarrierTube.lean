@@ -1,9 +1,9 @@
 import MatedCRT.FirstPass.Derived.PeanosphereTriplePoints.ShimuraSteps
 import MatedCRT.FirstPass.Derived.BrownianTubeChain
 import MatedCRT.FirstPass.Derived.CanonicalBrownianPathLaw
-import LatticeProb.Prob.CauchyPointPolar
-import LatticeProb.Prob.CorrelatedBMStart
-import LatticeProb.Prob.CorrelatedBMPlanarHeatBridge
+import LatticeProb.Prob.LevelPassageProcess.CauchyPointPolar
+import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMStart
+import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMPlanarHeatBridge
 
 /-!
 # Tube positivity for the uncorrelated Brownian pair

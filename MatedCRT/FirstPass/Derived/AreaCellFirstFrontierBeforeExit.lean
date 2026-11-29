@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellFirstFrontierInterpolation
-import LatticeProb.Walk.CellConfigInnerExitRestart
+import LatticeProb.Walk.CellWalks.CellConfigInnerExitRestart
 
 /-! # The first frontier jump precedes the outer exit -/
 

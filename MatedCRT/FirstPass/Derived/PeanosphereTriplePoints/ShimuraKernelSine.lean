@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.LQGMetric.Field.HeatKernelSquareGreen
+import LatticeProb.LQG.Metric.Field.HeatKernelSquareGreen
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 /-!

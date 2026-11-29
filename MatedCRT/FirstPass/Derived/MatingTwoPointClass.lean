@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.MatingRelation
-import LatticeProb.Order.EqvGenTwoPointClass
-import LatticeProb.Analysis.StraddlingLevelPairs
+import LatticeProb.Combinatorics.Order.EqvGenTwoPointClass
+import LatticeProb.Analysis.ExcursionsAndConeVectors.StraddlingLevelPairs
 
 /-!
 # Two-point mating classes and straddling pairs

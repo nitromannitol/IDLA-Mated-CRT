@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.StopAtExitLevyProkhorov
 import MatedCRT.FirstPass.Derived.InterpolatedWalkPath
-import LatticeProb.Prob.BrownianPathSpace
+import LatticeProb.Prob.BrownianExitEstimates.BrownianPathSpace
 
 /-!
 # From the Lévy–Prokhorov bound for the interpolated walk to a bound on all sets of stopped paths

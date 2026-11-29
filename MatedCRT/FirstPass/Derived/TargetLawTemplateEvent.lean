@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.TemplateEventCompactOpen
 import MatedCRT.FirstPass.LPBridge.PlanarBrownianSpace
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianScaling
-import LatticeProb.Bonanno.ReflectedGMS.Process.QuenchedLimit
+import LatticeProb.Prob.BrownianBalls.BrownianScaling
+import LatticeProb.Walk.ReflectedGMS.Process.QuenchedLimit
 
 /-!
 # The Brownian limit law of the invariance principle on the robust disconnection event

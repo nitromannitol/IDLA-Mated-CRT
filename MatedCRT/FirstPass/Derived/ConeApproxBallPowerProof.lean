@@ -3,7 +3,7 @@ import MatedCRT.FirstPass.Derived.ConeDilationRatioHolds
 import MatedCRT.FirstPass.Derived.ConeGFFCoupling2
 import MatedCRT.FirstPass.Derived.ChartTransportRateConvergence
 import HarmonicBalls.Proofs.Potential.LQGSingularContinuumBallPower
-import LatticeProb.LQG.CircleAverageCorrectionBallPower
+import LatticeProb.LQG.CircleAverageApproximants.CircleAverageCorrectionBallPower
 
 /-!
 # Proof of the uniform small-ball power bound for the approximations of the cone LQG measure

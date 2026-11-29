@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.WindowChartBGJointConvergence
 import HarmonicBalls.Proofs.Sec6.ShrinkingBrownianExit
-import LatticeProb.Topology.EmbeddedClosedDiskExterior
-import LatticeProb.Topology.PlanarInvarianceOfDomain
+import LatticeProb.Topology.EmbeddedDisks.EmbeddedClosedDiskExterior
+import LatticeProb.Topology.CrosscutsAndCutPoints.PlanarInvarianceOfDomain
 
 /-!
 # Exterior regularity of the windows of Berestycki–Gwynne (2020), Lemma 7.21

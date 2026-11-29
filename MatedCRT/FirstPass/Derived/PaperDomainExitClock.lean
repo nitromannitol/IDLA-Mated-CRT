@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.PaperBallClockPrefix
-import LatticeProb.Prob.BrownianPathSpace
+import LatticeProb.Prob.BrownianExitEstimates.BrownianPathSpace
 
 /-! # Exit clocks in complex and Euclidean coordinates -/
 

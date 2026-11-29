@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.QuantumZipper.LQG.Measures
+import LatticeProb.LQG.QuantumZipper.LQG.Measures
 
 /-!
 # Vague convergence from convergence of lower integrals of nonnegative test functions

@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.LQGMeasureInputs
 import MatedCRT.FirstPass.Frozen.S5S6S7
-import LatticeProb.LQG.LQGBallMassUpperUniform
+import LatticeProb.LQG.MassMoments.LQGBallMassUpperUniform
 
 /-!
 # The uniform upper volume tail of the whole-plane LQG measure

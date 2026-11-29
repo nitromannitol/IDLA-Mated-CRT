@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.CouplingConeSplicePairing
-import LatticeProb.LQG.NormalizedSpliceArea
+import LatticeProb.LQG.RadialSplicesAndMarkedRooting.NormalizedSpliceArea
 
 /-! # Cone area on a mating-of-trees coupling -/
 

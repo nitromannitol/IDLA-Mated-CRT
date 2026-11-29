@@ -1,8 +1,8 @@
 import MatedCRT.FirstPass.Derived.UniformScales
 import MatedCRT.FirstPass.Derived.InterpKernelVertex
 import MatedCRT.FirstPass.Derived.InterpolatedLawAssembly
-import LatticeProb.Prob.PathLawCompactSet
-import LatticeProb.Prob.InterpolatedLawMeasureBound
+import LatticeProb.Prob.MarkovAndConditionalLaws.PathLawCompactSet
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.InterpolatedLawMeasureBound
 
 /-!
 # The interpolated walk law at a point lies in a compact set of path laws

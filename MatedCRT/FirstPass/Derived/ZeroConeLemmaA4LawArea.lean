@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA4LawDefs
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4c.LocalAreaLimit
-import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCoord.WPArea
+import LatticeProb.LQG.MatedCRT.GMS4c.LocalAreaLimit
+import LatticeProb.LQG.MatedCRT.LQGCoord.WPArea
 
 /-!
 # Coordinate change, good set and locality for the law clause of Lemma A.4

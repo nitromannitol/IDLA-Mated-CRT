@@ -2,7 +2,7 @@ import MatedCRT.FirstPass.Derived.AreaCellParentInteriorFiniteExit
 import MatedCRT.FirstPass.Derived.AreaCellLaw
 import MatedCRT.FirstPass.Derived.AreaCellParentPaperExitLaw
 import MatedCRT.FirstPass.Derived.AreaCellParentFrontierDistance
-import LatticeProb.Prob.WalkBrownianParentFrontier
+import LatticeProb.Prob.WalkBrownianCoupling.WalkBrownianParentFrontier
 
 /-! # Area-cell walk and Brownian parent-frontier distances -/
 

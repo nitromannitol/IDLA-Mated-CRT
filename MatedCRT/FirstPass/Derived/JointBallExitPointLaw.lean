@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.EuclideanBrownianPathClockLaw
-import LatticeProb.Prob.ContinuousMappingAECont
+import LatticeProb.Prob.HittingAndExitTimes.ContinuousMappingAECont
 
 /-! # Joint continuity of Brownian ball-exit point laws -/
 

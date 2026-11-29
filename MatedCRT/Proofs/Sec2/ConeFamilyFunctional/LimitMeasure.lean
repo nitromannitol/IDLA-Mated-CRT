@@ -1,6 +1,6 @@
 import MatedCRT.Proofs.Sec2.ConeFamilyFunctional.DenseCircle
 import MatedCRT.Proofs.Sec2.ConeFamilyFunctional.Uniqueness
-import LatticeProb.Analysis.VagueLimitSequence
+import LatticeProb.Analysis.VagueLimits.VagueLimitSequence
 
 /-!
 # The LQG measure of a circle average process from its values at rational points

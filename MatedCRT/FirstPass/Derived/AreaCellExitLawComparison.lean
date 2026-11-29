@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.AreaCellExitGoodPaths
 import MatedCRT.FirstPass.Derived.AreaCellSeparationProbability
 import MatedCRT.FirstPass.Derived.AreaCellUnitBallBoundary
-import LatticeProb.Walk.CellConfigFirstHitExitLaw
+import LatticeProb.Walk.CellWalks.CellConfigFirstHitExitLaw
 
 /-! # Exit-law comparison for area-parametrized cells -/
 

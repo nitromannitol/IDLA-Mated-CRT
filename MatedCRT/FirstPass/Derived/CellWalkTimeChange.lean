@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ComplexWalkAffineInterpolation
 import MatedCRT.FirstPass.Derived.AreaCellRepresentative
-import LatticeProb.Walk.CellConfigConstantStepComparison
+import LatticeProb.Walk.CellWalks.CellConfigConstantStepComparison
 
 /-! # Time change between embedded and cell walks -/
 

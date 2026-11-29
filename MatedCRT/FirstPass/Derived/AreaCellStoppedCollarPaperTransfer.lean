@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellSelectorNetworkComparisonGeometry
-import LatticeProb.Walk.UniformVertexCellStoppedCollarBrownian
+import LatticeProb.Walk.RepresentativeStoppedLaws.UniformVertexCellStoppedCollarBrownian
 
 /-! # Stopped-collar comparison and paper path transfer -/
 

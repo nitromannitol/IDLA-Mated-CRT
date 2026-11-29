@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.UniformNearCompactStoppedBrownianLawContinuity
-import LatticeProb.Prob.LevyProkhorovAllSets
+import LatticeProb.Prob.LevyProkhorovDistance.LevyProkhorovAllSets
 
 /-! # Uniform bounds for stopped Brownian laws on arbitrary sets -/
 

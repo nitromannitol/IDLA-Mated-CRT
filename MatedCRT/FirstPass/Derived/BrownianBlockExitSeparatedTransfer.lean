@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.BrownianBlockExitTightness
-import LatticeProb.Prob.KernelProkhorovChain
+import LatticeProb.Prob.LevyProkhorovDistance.KernelProkhorovChain
 
 /-!
 # Transfer of the separated-chain bound along a one-sided Prokhorov comparison

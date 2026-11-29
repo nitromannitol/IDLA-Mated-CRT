@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.LQGMeasureChartSmooth
 import MatedCRT.FirstPass.Derived.ZeroConeAreaCoordinateChangeProof
-import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_1Radial
-import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_2
+import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1Radial
+import LatticeProb.LQG.Metric.Papers.DFGPS.L2_2
 
 /-!
 # Radial pairings of a distribution with continuous circle averages

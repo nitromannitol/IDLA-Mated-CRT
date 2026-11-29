@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.BLPathFunctionalDUnif
-import LatticeProb.Prob.LevyProkhorovModulus
+import LatticeProb.Prob.LevyProkhorovDistance.LevyProkhorovModulus
 
 /-!
 # Integrals of a bounded Lipschitz path functional against nearby laws of paths

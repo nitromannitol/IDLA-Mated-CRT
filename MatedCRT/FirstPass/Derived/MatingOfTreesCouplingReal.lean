@@ -1,4 +1,4 @@
-import LatticeProb.LQG.MatingOfTreesCouplingLaw
+import LatticeProb.LQG.MatingOfTrees.Couplings.MatingOfTreesCouplingLaw
 import Mathlib.MeasureTheory.Constructions.Polish.EmbeddingReal
 import MatedCRT.FirstPass.Derived.SimilarityLawInvariance
 

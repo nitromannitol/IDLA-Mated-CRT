@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.UniformStartStoppedBM
-import LatticeProb.Prob.MarkovPathKernelDense
+import LatticeProb.Prob.MarkovAndConditionalLaws.MarkovPathKernelDense
 
 /-! # Continuity of planar Brownian path laws in the starting point -/
 

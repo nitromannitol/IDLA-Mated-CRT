@@ -3,7 +3,7 @@ import MatedCRT.FirstPass.Derived.AreaCellBallFrontier
 import MatedCRT.FirstPass.Derived.AreaCellGraph
 import MatedCRT.FirstPass.Derived.WalkSetDisconnectsBridge
 import MatedCRT.FirstPass.Derived.SrwInnerTemplateProbability
-import LatticeProb.Walk.RelabelledSeparationMeasure
+import LatticeProb.Walk.RelabelledSeparation.RelabelledSeparationMeasure
 
 /-! # Separation probabilities for area-parametrized cells -/
 

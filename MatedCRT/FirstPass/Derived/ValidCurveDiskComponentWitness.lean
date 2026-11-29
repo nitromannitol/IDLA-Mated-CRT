@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ValidCurveFixedTime
-import LatticeProb.Topology.EmbeddedDiskConnectedInterior
-import LatticeProb.Topology.AreaCurveRegularClosed
+import LatticeProb.Topology.EmbeddedDisks.EmbeddedDiskConnectedInterior
+import LatticeProb.Topology.AreaParametrizedCurves.AreaCurveRegularClosed
 
 /-! # Components of disk-shaped curve segments -/
 

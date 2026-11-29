@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.StickyWindowEvent
-import LatticeProb.Prob.StickyPathLimit
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.StickyPathLimit
 
 /-!
 # No sticking for subsequential limits of the interpolated quenched walk laws

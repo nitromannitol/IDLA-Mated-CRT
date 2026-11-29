@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.ConeReferenceLateral
 import MatedCRT.FirstPass.LPBridge.GFFRadialLateralIndep
 import MatedCRT.Proofs.Measurability.ConePairing
-import LatticeProb.Prob.LawAEEqualCoordinates
+import LatticeProb.Prob.MarkovAndConditionalLaws.LawAEEqualCoordinates
 
 /-!
 # Independence and lateral law of the quantum cone built from a whole-plane GFF and a path

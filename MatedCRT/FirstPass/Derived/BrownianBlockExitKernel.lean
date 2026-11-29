@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.BrownianBlockExitBounds
-import LatticeProb.Euclidean.GridEdgeRectangle
+import LatticeProb.Lattice.Euclidean.GridEdgeRectangle
 
 /-!
 # The block-exit kernel of planar Brownian motion with a frozen region

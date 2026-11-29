@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.NormalizedGFFIndependentTrace
-import LatticeProb.LQG.NormalizedSpliceArea
+import LatticeProb.LQG.RadialSplicesAndMarkedRooting.NormalizedSpliceArea
 
 /-! # Independent traces and normalized radial splices -/
 

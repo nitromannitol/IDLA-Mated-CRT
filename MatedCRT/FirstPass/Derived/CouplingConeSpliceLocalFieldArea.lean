@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.CouplingConeSpliceArea
-import LatticeProb.LQG.ConeSpliceRestriction
+import LatticeProb.LQG.QuantumCones.ConeSpliceRestriction
 
 /-! # Local cone field and area on a mating-of-trees coupling -/
 

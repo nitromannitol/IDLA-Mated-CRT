@@ -1,5 +1,5 @@
 import HarmonicBalls.Defs.GFF
-import LatticeProb.Bonanno.LQGMetric.Field.MarkovWeyl2Pot
+import LatticeProb.LQG.Metric.Field.MarkovWeyl2Pot
 import MatedCRT.Proofs.Field.GaussianLaw
 
 /-!

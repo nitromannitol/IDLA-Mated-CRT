@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ConeAnnulusAreaLawEquivalenceOuterStop
-import LatticeProb.Prob.BrownianDriftSurvival
+import LatticeProb.Prob.BrownianMotionWithDrift.BrownianDriftSurvival
 
 /-!
 # The Markov property at a fixed time and the survival of the drifted path

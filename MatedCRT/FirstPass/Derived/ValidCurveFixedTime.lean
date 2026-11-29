@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.MatingRelation
 import MatedCRT.FirstPass.Derived.BlockRunningMinTail
 import MatedCRT.FirstPass.Derived.ProperAreaCurveVersion
-import LatticeProb.Prob.CorrelatedBMContourFiber
+import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMContourFiber
 
 /-! # Fixed-time fibres of a valid space-filling curve -/
 

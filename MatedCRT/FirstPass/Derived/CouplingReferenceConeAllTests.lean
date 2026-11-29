@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.CouplingReferenceConeRadialObservables
 import MatedCRT.FirstPass.Derived.ReferenceConeAllTestCorrection
-import LatticeProb.LQG.ConeSpliceFieldDecomposition
+import LatticeProb.LQG.QuantumCones.ConeSpliceFieldDecomposition
 
 /-! # Coupled reference cone pairings -/
 

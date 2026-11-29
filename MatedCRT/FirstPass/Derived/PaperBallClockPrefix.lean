@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.S6j.LitUniformStartInvariance
-import LatticeProb.Topology.UnboundedRayCurveLaw
-import LatticeProb.Topology.ReparamDistanceIsometry
+import LatticeProb.Topology.UnboundedRayCurveClasses.UnboundedRayCurveLaw
+import LatticeProb.Topology.StoppedKnotsAndSegments.ReparamDistanceIsometry
 
 /-! # Ball clocks and stopped curve distances -/
 

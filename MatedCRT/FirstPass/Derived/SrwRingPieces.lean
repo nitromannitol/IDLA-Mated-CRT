@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.SrwAnnulusExit
 import MatedCRT.FirstPass.S4S6c.TraceFrom68
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.T15ACore
+import LatticeProb.LQG.MatedCRT.GMSMain.T15ACore
 
 /-!
 # Pathwise pieces for the ring estimate: first circle before the barrier, and measurable disconnection events

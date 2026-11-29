@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.MarkovTimeChange
-import LatticeProb.Prob.MarkovPathKernelDense
+import LatticeProb.Prob.MarkovAndConditionalLaws.MarkovPathKernelDense
 
 /-!
 # The Markov property of a random continuous family of path laws, simultaneously in `(z, s)`

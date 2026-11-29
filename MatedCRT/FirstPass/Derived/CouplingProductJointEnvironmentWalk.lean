@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ProductShiftedJointEnvironmentWalk
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTInput.CurveAdapters
+import LatticeProb.LQG.MatedCRT.MoTInput.CurveAdapters
 
 /-! # Joint shifted environment and walk laws from a coupling -/
 

@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.LPBridge.ConeMeanZeroRestriction
-import LatticeProb.Prob.GaussianShiftMoment
+import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussianShiftMoment
 import MarkovProcess.Examples.BrownianMotion
 
 /-!

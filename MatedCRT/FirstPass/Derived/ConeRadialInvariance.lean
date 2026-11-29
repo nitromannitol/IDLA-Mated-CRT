@@ -3,8 +3,8 @@ import MatedCRT.FirstPass.Derived.ConeConditionedNonneg
 import MatedCRT.FirstPass.Derived.ConeReferenceLaw
 import MatedCRT.FirstPass.Derived.ConeRadialLevelLimits
 import MatedCRT.FirstPass.LPBridge.ExitRestartCanonical
-import LatticeProb.Prob.UpcrossShiftGlueInvariance
-import LatticeProb.Prob.UpcrossPieceFdd
+import LatticeProb.Prob.UpcrossingsAndWilliamsDecomposition.UpcrossShiftGlueInvariance
+import LatticeProb.Prob.UpcrossingsAndWilliamsDecomposition.UpcrossPieceFdd
 
 /-!
 # Invariance of the radial law of the quantum cone under rescaling to a lower level

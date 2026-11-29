@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.LBMApproxRestart
 import MatedCRT.FirstPass.Derived.UniformStartStoppedBM
-import LatticeProb.Prob.PathSpaceDUnif
+import LatticeProb.Prob.MarkovAndConditionalLaws.PathSpaceDUnif
 
 /-!
 # The restarted approximate Liouville Brownian path in the metric `dUnif`

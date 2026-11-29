@@ -1,7 +1,7 @@
 import MatedCRT.Proposed.DuplantierMillerSheffieldCone2014
-import LatticeProb.Prob.WilliamsPostLastPath
-import LatticeProb.Prob.BrownianRestartPath
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W0
+import LatticeProb.Prob.UpcrossingsAndWilliamsDecomposition.WilliamsPostLastPath
+import LatticeProb.Prob.BrownianPathLaws.BrownianRestartPath
+import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W0
 
 /-! # The post-last-zero path in real and nonnegative time -/
 

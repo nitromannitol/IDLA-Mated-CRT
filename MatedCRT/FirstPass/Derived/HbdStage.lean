@@ -3,7 +3,7 @@ import MatedCRT.FirstPass.Derived.SrwWalkLawBridge
 import MatedCRT.FirstPass.Derived.SrwGraphAdjBridge
 import MatedCRT.FirstPass.Derived.SrwHitLawSeparation
 import MatedCRT.Defs.Setting
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.EpsBMain
+import LatticeProb.LQG.MatedCRT.GMSMain.EpsBMain
 
 /-!
 # The stage events of (3.35) for the quenched walk (Berestycki–Gwynne (2020), proof of Lemma 6.13)

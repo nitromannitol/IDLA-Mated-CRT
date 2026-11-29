@@ -1,9 +1,9 @@
 import MatedCRT.FirstPass.Derived.GMS21Lemma33
-import LatticeProb.Bonanno.MatedCRTHarmonic.IGLaw.OConeZero
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.ConeRadialPath
-import LatticeProb.Bonanno.MatedCRTHarmonic.ConeScaling.RadialPath
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.MatedCRTLqgQ
-import LatticeProb.LQG.RadialSpliceGaussian
+import LatticeProb.LQG.MatedCRT.IGLaw.OConeZero
+import LatticeProb.LQG.MatedCRT.GMCFacts.ConeRadialPath
+import LatticeProb.LQG.MatedCRT.ConeScaling.RadialPath
+import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTLqgQ
+import LatticeProb.LQG.RadialSplicesAndMarkedRooting.RadialSpliceGaussian
 
 /-!
 # The radial part of the field seen from a far level: convergence in total variation

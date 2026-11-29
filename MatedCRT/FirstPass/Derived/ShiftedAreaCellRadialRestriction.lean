@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ShiftedAreaCellCode
-import LatticeProb.Topology.RadialRestrictionGap
+import LatticeProb.Topology.StoppedKnotsAndSegments.RadialRestrictionGap
 
 /-! # Radial restrictions of shifted area-cell configurations -/
 

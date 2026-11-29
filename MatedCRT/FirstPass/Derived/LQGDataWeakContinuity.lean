@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.LQGDataSpace
-import LatticeProb.Prob.PairingSymmetricAllTimes
-import LatticeProb.Prob.FiniteMeasureLevyProkhorov
+import LatticeProb.Prob.MarkovAndConditionalLaws.PairingSymmetricAllTimes
+import LatticeProb.Prob.LevyProkhorovDistance.FiniteMeasureLevyProkhorov
 
 /-!
 # Weak continuity of the cutoff-weighted measures of `LQGData`

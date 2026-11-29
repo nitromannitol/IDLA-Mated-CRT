@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.EuclideanAreaCurveJointMesh
 import MatedCRT.FirstPass.Derived.PaperConstantStepInterpolation
-import LatticeProb.Walk.EventuallyCompactSegmentGraphClocks
+import LatticeProb.Walk.GraphClocks.EventuallyCompactSegmentGraphClocks
 
 /-! # Graph clocks for segments of an area-parametrized curve -/
 

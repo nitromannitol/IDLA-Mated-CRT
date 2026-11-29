@@ -4,8 +4,8 @@ import MatedCRT.FirstPass.Derived.ValidPeanosphere
 import MatedCRT.FirstPass.Derived.ExitTimeLowerBound
 import MatedCRT.FirstPass.S3i.GoodEvent
 import MatedCRT.Proofs.Sec3.ConvergenceHarmonicFunctions.CellRadiusEvent
-import LatticeProb.Bonanno.MatedCRTHarmonic.Implementation.MatedCRTGraphConnected
-import LatticeProb.Bonanno.MatedCRTHarmonic.RouteM.BPointConnected
+import LatticeProb.LQG.MatedCRT.Implementation.MatedCRTGraphConnected
+import LatticeProb.LQG.MatedCRT.RouteM.BPointConnected
 
 /-!
 # Berestycki–Gwynne (2020), Lemma 6.13, last assertion, with polynomially high probability

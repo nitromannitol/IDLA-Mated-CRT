@@ -1,6 +1,6 @@
 import MatedCRT.Steps.Sec2.LQGMeasureProperties
 import HarmonicBalls.FirstPass.LPBridge.M4
-import LatticeProb.LQG.GMCAffineCovariance
+import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCAffineCovariance
 
 /-!
 # The non-dyadic dilation part of Fact 2.2 from the ratio limit

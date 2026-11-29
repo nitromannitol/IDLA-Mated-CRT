@@ -1,4 +1,4 @@
-import LatticeProb.Prob.BrownianBallSelectorAutomatic
+import LatticeProb.Prob.BrownianExitEstimates.BrownianBallSelectorAutomatic
 import MatedCRT.FirstPass.Derived.BrownianEndpointParameterContinuity
 
 /-! # Planar Brownian endpoint ball selectors -/

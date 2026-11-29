@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.FiniteDomainBrownianEndpointCoupling
-import LatticeProb.Bonanno.BouRabeeGwynne.FiniteCellSelector
+import LatticeProb.Prob.BrownianBalls.FiniteCellSelector
 
 /-! Coupled selectors for planar stopped Brownian endpoint laws. -/
 

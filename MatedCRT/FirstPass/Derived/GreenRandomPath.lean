@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.GreenFlowEnergy
 import LatticeProb.Network.SegmentPathPoissonBound
-import LatticeProb.Analysis.FatInballFlowEnergy
+import LatticeProb.Analysis.HessianAndViscosityEstimates.FatInballFlowEnergy
 
 /-!
 # The killed Green function bounded by random segment paths through fat cells

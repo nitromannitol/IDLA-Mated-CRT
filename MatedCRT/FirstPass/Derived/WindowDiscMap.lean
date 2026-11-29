@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.InverseChartOfJordan
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.BasicsAutomorphisms
+import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsAutomorphisms
 
 /-!
 # Normalized conformal maps of the closed disc onto a window domain

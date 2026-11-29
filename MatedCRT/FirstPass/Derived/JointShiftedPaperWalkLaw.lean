@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.TotalizedShiftedPaperWalkLaw
-import LatticeProb.LQG.JointShiftedWalkWitness
+import LatticeProb.LQG.JointWalkWitnessesAndLocalCones.JointShiftedWalkWitness
 
 /-! # Joint shifted paper walk law -/
 

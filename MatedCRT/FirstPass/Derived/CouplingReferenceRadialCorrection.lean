@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.CouplingReferenceRadialLaw
 import MatedCRT.FirstPass.Derived.ReferenceConeRadialCorrection
-import LatticeProb.LQG.ConeSplicePairing
+import LatticeProb.LQG.QuantumCones.ConeSplicePairing
 
 /-! # Radial correction for coupled cone paths -/
 

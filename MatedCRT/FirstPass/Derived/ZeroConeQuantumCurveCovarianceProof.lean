@@ -1,8 +1,8 @@
 import MatedCRT.FirstPass.Derived.ZeroConeConfigCovarianceProof
-import LatticeProb.LQG.MassReparamBorel
-import LatticeProb.Prob.FiniteOnCompactsPart
-import LatticeProb.Prob.KernelCurveImage
-import LatticeProb.Analysis.VagueLimitCompactMass
+import LatticeProb.LQG.MatingOfTrees.Couplings.MassReparamBorel
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.FiniteOnCompactsPart
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.KernelCurveImage
+import LatticeProb.Analysis.VagueLimits.VagueLimitCompactMass
 
 /-!
 # The quantum-time curve of the zero-cone field with the LQG coordinate change

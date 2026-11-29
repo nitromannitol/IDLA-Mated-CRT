@@ -3,7 +3,7 @@ Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 -/
 
-import LatticeProb.Prob.BrownianOpenExit
+import LatticeProb.Prob.BrownianExitEstimates.BrownianOpenExit
 import MatedCRT.LPStaging.Prob.BrownianExit
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.MeasureTheory.Measure.MeasureSpace

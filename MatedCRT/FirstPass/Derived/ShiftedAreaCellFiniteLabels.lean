@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ShiftedAreaCellConfig
-import LatticeProb.Bonanno.ReflectedGMS.GMS.CodingValid
+import LatticeProb.Walk.ReflectedGMS.GMS.CodingValid
 
 /-! # Compact incidence of shifted area cells -/
 

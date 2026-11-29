@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.BrownianBlockExitKernel
-import LatticeProb.Prob.KernelProkhorovHistoryChain
-import LatticeProb.Prob.KernelChainSetMass
+import LatticeProb.Prob.LevyProkhorovDistance.KernelProkhorovHistoryChain
+import LatticeProb.Prob.MarkovAndConditionalLaws.KernelChainSetMass
 
 /-!
 # Chaining the block exits: a walk chain against the frozen Brownian block-exit chain

@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.SrwHitLawSetSeparation
 import MatedCRT.FirstPass.Derived.SrwGraphAdjBridge
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.VerticesMeeting
+import LatticeProb.LQG.MatedCRT.Frozen.VerticesMeeting
 
 /-!
 # Separation by the trace of a walk: Bonanno's language and the set disconnection of this repository

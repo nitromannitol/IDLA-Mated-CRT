@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.BrownianExitLawIdentification
 import MatedCRT.FirstPass.Derived.StandardBrownianCurveLaw
-import LatticeProb.Topology.CurveSpaceComparison
+import LatticeProb.Topology.ComponentVisitCodes.CurveSpaceComparison
 
 /-!
 # Stopped paths and curve classes

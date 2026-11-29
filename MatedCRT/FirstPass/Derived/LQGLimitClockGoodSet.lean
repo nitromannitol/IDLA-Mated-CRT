@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ConeReferenceClockLocalChain
 import MatedCRT.FirstPass.Derived.LQGLimitClockShiftAdditive
-import LatticeProb.Prob.LimitAfterPositiveTimesMeasurable
+import LatticeProb.Prob.WeakConvergenceAndTightness.LimitAfterPositiveTimesMeasurable
 
 /-!
 # The good set of the limit clock after positive times, from every start

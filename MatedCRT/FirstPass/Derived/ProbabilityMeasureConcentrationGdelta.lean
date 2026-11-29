@@ -1,5 +1,5 @@
-import LatticeProb.Prob.FiniteMeasureStandardBorel
-import LatticeProb.Prob.ProbabilityMeasureBorel
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.FiniteMeasureStandardBorel
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.ProbabilityMeasureBorel
 
 /-!
 # Probability measures concentrated on a `G_δ` set; Borel structure along an embedding

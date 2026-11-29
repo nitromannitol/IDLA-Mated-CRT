@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.AreaCellDiameter
 import MatedCRT.FirstPass.Derived.AreaCellBallTargets
-import LatticeProb.Walk.CellConfigInnerBoundary
+import LatticeProb.Walk.CellWalks.CellConfigInnerBoundary
 
 /-! # Inner boundary containment for area-parametrized curve cells -/
 

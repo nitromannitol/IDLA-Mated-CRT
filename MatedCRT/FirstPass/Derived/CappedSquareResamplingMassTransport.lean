@@ -1,6 +1,6 @@
-import LatticeProb.Prob.CellConfigOriginSquares
-import LatticeProb.Prob.CellConfigKernelExactCovariance
-import LatticeProb.Prob.CellConfigKernelAverage
+import LatticeProb.Prob.CellConfigurations.CellConfigOriginSquares
+import LatticeProb.Prob.CellConfigurations.CellConfigKernelExactCovariance
+import LatticeProb.Prob.CellConfigurations.CellConfigKernelAverage
 
 /-!
 # Mass transport from the dyadic-system re-sampling property

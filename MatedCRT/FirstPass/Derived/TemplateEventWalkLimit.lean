@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.TargetLawRotation
 import MatedCRT.FirstPass.Derived.TemplateEventCompactOpen
-import LatticeProb.Prob.PortmanteauOpenIntegral
+import LatticeProb.Prob.WeakConvergenceAndTightness.PortmanteauOpenIntegral
 
 /-!
 # The robust disconnection event for paths converging weakly to an isotropic Brownian motion

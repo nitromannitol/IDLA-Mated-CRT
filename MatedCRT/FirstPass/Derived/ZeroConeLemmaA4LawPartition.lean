@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA1Root
-import LatticeProb.Prob.DyadicCappedSquare
+import LatticeProb.Prob.CellConfigurations.DyadicCappedSquare
 
 /-!
 # The uniform point of the capped square

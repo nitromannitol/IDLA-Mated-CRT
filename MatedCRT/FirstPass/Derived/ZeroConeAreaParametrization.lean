@@ -1,5 +1,5 @@
 import MatedCRT.Defs.Setting
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4b.L46TModel
+import LatticeProb.LQG.MatedCRT.GMS4b.L46TModel
 
 /-! # Area parametrization for the zero-quantum cone -/
 

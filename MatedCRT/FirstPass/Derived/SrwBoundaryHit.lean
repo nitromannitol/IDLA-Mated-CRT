@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.SrwWalkLawBridge
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.T15CBoundary
+import LatticeProb.LQG.MatedCRT.GMSMain.T15CBoundary
 
 /-!
 # Boundary hitting by the embedded simple random walk

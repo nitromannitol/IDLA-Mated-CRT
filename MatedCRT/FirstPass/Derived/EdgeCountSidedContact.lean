@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.EdgeCountLabelledEdges
-import LatticeProb.LQG.SidedContactEdges
+import LatticeProb.LQG.PeanosphereAndShiftedGrids.SidedContactEdges
 
 /-!
 # The mated-CRT map as the map of shared sided contact arcs

@@ -1,6 +1,6 @@
 import HarmonicBalls.Proofs.GFF.CoordinateModification
 import HarmonicBalls.FirstPass.LPBridge.M1
-import LatticeProb.LQG.LGDExponentZeroOne
+import LatticeProb.LQG.MetricAndGraphDistance.LGDExponentZeroOne
 
 /-! # Coordinates of a normalized whole-plane Gaussian free field -/
 

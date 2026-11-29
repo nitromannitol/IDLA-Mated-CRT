@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ValidComponentIntervalTransfer
 import MatedCRT.FirstPass.Derived.ValidExistentialComponentEndpoints
-import LatticeProb.Topology.ComponentVisitCodeMarginalTransfer
+import LatticeProb.Topology.ComponentVisitCodes.ComponentVisitCodeMarginalTransfer
 
 /-! # Component endpoints from a source law -/
 

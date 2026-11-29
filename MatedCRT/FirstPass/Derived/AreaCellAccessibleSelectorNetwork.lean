@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellAmbientSelectorNetwork
-import LatticeProb.Walk.RestrictedBoundaryAccessibility
+import LatticeProb.Walk.StoppedCurveLaws.RestrictedBoundaryAccessibility
 
 /-! # Accessible ambient area-cell networks for selector balls -/
 

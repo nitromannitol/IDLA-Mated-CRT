@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.CouplingUniformPhaseAreaCellWalk
 import MatedCRT.FirstPass.Derived.CouplingCountablePhaseAreaCellWalk
-import LatticeProb.LQG.CouplingShiftedCellEmbedding
+import LatticeProb.LQG.CouplingContactComponents.CouplingShiftedCellEmbedding
 
 /-! # Shifted area-cell walks in a mating-of-trees coupling -/
 

@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.MatedCRTDirectRel
+import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTDirectRel
 import MatedCRT.Defs.Map
 import MatedCRT.Proofs.Sec3.ConvergenceHarmonicFunctions.BrownianMinimumUnique
 

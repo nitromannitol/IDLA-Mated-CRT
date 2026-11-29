@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ConeReferenceCompactCorrection
-import LatticeProb.LQG.SingularApproximantCommonEvent
+import LatticeProb.LQG.CircleAverageApproximants.SingularApproximantCommonEvent
 import MatedCRT.FirstPass.Derived.NormalizedFieldGivenVanishing
 
 /-! # Geometric bounds for cone approximants near the tip -/

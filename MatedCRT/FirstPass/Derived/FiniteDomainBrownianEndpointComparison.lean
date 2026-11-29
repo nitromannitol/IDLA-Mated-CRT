@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.BrownianStoppedEndpointContinuity
-import LatticeProb.Prob.FiniteDomainCellComparison
+import LatticeProb.Prob.WeakConvergenceAndTightness.FiniteDomainCellComparison
 
 /-! Comparison of walk endpoint laws with planar Brownian exit laws. -/
 

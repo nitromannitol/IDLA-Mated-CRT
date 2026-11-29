@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.AreaCellAbsorbedTrajectory
 import MatedCRT.FirstPass.Derived.StoppedDiscreteCoupling
 import MatedCRT.FirstPass.Derived.SrwTrajectoryLaw
-import LatticeProb.Prob.ProductNoiseTrajectory
+import LatticeProb.Prob.WalkBrownianCoupling.ProductNoiseTrajectory
 
 /-! # Stopped integer trajectories -/
 

@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.LBMApproxLevelEstimate
-import LatticeProb.Prob.PathDelayModulus
+import LatticeProb.Prob.MarkovAndConditionalLaws.PathDelayModulus
 
 /-!
 # The level-`k` estimate in the limit `k → ∞`

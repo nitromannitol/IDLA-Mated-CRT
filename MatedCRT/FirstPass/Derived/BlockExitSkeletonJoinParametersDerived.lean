@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.BlockExitSkeletonJoinParameters
-import LatticeProb.Prob.ProkhorovLEApproxTransfer
+import LatticeProb.Prob.LevyProkhorovDistance.ProkhorovLEApproxTransfer
 
 /-!
 # The stopped-path comparison from block-exit data, without the transfer hypothesis

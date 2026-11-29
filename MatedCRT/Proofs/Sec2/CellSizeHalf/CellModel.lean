@@ -1,6 +1,6 @@
 import MatedCRT.Defs.Setting
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSLemma27.SLEInterfaces
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSLemma27.Bookkeeping
+import LatticeProb.LQG.MatedCRT.GMSLemma27.SLEInterfaces
+import LatticeProb.LQG.MatedCRT.GMSLemma27.Bookkeeping
 
 /-!
 # A valid environment as Bonanno's cell model

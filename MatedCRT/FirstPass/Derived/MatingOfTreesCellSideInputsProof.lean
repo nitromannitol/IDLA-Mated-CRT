@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.MatingOfTreesCellSideIdentityValid
-import LatticeProb.LQG.PeanosphereContourFibers
-import LatticeProb.Prob.CorrelatedBMWhitening
+import LatticeProb.LQG.PeanosphereAndShiftedGrids.PeanosphereContourFibers
+import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMWhitening
 
 /-!
 # The Brownian inputs of the cell-side identity

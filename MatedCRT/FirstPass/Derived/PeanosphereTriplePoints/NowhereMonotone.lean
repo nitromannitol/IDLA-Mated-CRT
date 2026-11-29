@@ -1,5 +1,5 @@
-import LatticeProb.Prob.CorrelatedBMWindowIndependence
-import LatticeProb.Prob.CorrelatedBMIncrementGaussian
+import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMWindowIndependence
+import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMIncrementGaussian
 import MatedCRT.FirstPass.Derived.PeanosphereTriplePoints.PathProperties
 
 /-!

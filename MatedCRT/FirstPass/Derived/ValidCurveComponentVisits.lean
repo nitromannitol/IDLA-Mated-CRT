@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ValidAreaCurveFrontier
-import LatticeProb.Topology.ComponentVisitIdentity
+import LatticeProb.Topology.ComponentVisitCodes.ComponentVisitIdentity
 
 /-! # Visit times of components of valid curve segments -/
 

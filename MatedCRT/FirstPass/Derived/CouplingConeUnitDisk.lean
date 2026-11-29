@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.CouplingConditionedPath
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.ConeCompare
+import LatticeProb.LQG.MatedCRT.GMCFacts.ConeCompare
 
 /-! # The cone field on the unit disk -/
 

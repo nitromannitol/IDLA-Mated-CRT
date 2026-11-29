@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.InterpKernelPointwise
 import MatedCRT.FirstPass.Derived.InterpKernelUniform
-import LatticeProb.Prob.LawKernelTightness
+import LatticeProb.Prob.MarkovAndConditionalLaws.LawKernelTightness
 
 /-!
 # Tightness of the interpolated quenched walk laws in `C(ℂ, 𝒫(path space))`

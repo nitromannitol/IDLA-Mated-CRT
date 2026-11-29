@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.ConeCurvePathwiseScale
-import LatticeProb.Probability.MapRestrictSubtype
-import LatticeProb.LQG.ConeRescaleVagueLimit
-import LatticeProb.LQG.AreaReparamMeasurable
+import LatticeProb.Prob.ProductMeasuresAndResampling.MapRestrictSubtype
+import LatticeProb.LQG.QuantumCones.ConeRescaleVagueLimit
+import LatticeProb.LQG.MatingOfTrees.Couplings.AreaReparamMeasurable
 
 /-!
 # Scaling law of the field and the space-filling SLE of a mating-of-trees coupling

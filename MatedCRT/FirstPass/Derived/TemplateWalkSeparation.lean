@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.HarnackSingleRing
-import LatticeProb.Bonanno.MatedCRTHarmonic.RouteM.RItinerary
+import LatticeProb.LQG.MatedCRT.RouteM.RItinerary
 
 /-!
 # Separation of the trace of a walk by a template itinerary

@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ZeroConeClockedCellCode
-import LatticeProb.LQG.PeanosphereTimeTranslation
-import LatticeProb.Bonanno.ReflectedGMS.GMS.LineConnectedMeasurable
+import LatticeProb.LQG.PeanosphereAndShiftedGrids.PeanosphereTimeTranslation
+import LatticeProb.Walk.ReflectedGMS.GMS.LineConnectedMeasurable
 
 /-!
 # Connectedness along lines for the shifted zero-cone cell configuration

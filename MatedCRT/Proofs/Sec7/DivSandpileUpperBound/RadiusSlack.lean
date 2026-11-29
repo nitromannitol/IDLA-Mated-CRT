@@ -1,4 +1,4 @@
-import LatticeProb.Analysis.ShellRadiusMargins
+import LatticeProb.Analysis.ShellsAndThickenings.ShellRadiusMargins
 import MatedCRT.Proofs.Sec7.DivSandpileUpperBound.LocalMass
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 

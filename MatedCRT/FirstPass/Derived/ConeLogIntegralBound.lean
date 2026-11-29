@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.CoreExitTimeFromBG20
-import LatticeProb.Analysis.LogKernelSplit
-import LatticeProb.LQG.LQGMeasureNonatomicMassPoly
+import LatticeProb.Analysis.AnnuliAndCircleIntegrals.LogKernelSplit
+import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassPoly
 
 /-!
 # The log-kernel integral of the γ-quantum cone at a mesoscopic scale

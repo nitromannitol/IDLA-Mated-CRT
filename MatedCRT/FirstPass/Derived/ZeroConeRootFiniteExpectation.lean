@@ -1,6 +1,6 @@
 import MatedCRT.Defs.Setting
-import LatticeProb.LQG.MatingOfTreesCouplingDegrees
-import LatticeProb.LQG.MatingOfTreesCouplingCells
+import LatticeProb.LQG.MatingOfTrees.Couplings.MatingOfTreesCouplingDegrees
+import LatticeProb.LQG.MatingOfTrees.Couplings.MatingOfTreesCouplingCells
 import Mathlib.MeasureTheory.Integral.MeanInequalities
 import Mathlib.Analysis.MeanInequalitiesPow
 

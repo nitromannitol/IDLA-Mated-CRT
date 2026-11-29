@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.LQGClockApproxAdapted
-import LatticeProb.Prob.LimitAfterPositiveTimesAdapted
+import LatticeProb.Prob.WeakConvergenceAndTightness.LimitAfterPositiveTimesAdapted
 
 /-!
 # The limiting LQG clock is adapted to the canonical filtration

@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.GreenCellSegmentPaths
 import MatedCRT.FirstPass.S5c.GreenDiagDomination
-import LatticeProb.Analysis.FatCellEnergyAsymptotics
+import LatticeProb.Analysis.HessianAndViscosityEstimates.FatCellEnergyAsymptotics
 
 /-!
 # The crude Green function bound on the good event of the cell estimates

@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.AreaCellPaperCurveComparison
 import MatedCRT.FirstPass.Derived.AreaCellFullStoppedCurveLaw
-import LatticeProb.Walk.SourceStoppedCurveLawComparison
+import LatticeProb.Walk.StoppedCurveLaws.SourceStoppedCurveLawComparison
 
 /-! # Comparison of area-cell stopped-curve laws -/
 

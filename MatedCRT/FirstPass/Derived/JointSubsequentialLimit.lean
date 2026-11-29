@@ -1,6 +1,6 @@
-import LatticeProb.Prob.SubsequentialWeakLimit
-import LatticeProb.Prob.TightnessProduct
-import LatticeProb.Prob.TightnessPushforward
+import LatticeProb.Prob.WeakConvergenceAndTightness.SubsequentialWeakLimit
+import LatticeProb.Prob.WeakConvergenceAndTightness.TightnessProduct
+import LatticeProb.Prob.WeakConvergenceAndTightness.TightnessPushforward
 
 /-!
 # Joint subsequential weak limits with an extra coordinate of fixed law

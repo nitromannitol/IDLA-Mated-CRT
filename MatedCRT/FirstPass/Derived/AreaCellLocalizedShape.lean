@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellValidFiniteExpectation
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4b.CurveSpace
+import LatticeProb.LQG.MatedCRT.GMS4b.CurveSpace
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
 /-! # Localized segment bounds for rooted area cells -/

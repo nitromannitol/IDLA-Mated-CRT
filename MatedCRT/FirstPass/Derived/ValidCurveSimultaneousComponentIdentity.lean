@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ProperAreaCurveVersion
-import LatticeProb.Topology.AreaCurveSimultaneousComponentIdentity
+import LatticeProb.Topology.AreaParametrizedCurves.AreaCurveSimultaneousComponentIdentity
 
 /-! # Simultaneous component visit identities for valid curves -/
 

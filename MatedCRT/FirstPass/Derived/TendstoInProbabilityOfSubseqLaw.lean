@@ -1,5 +1,5 @@
 import MatedCRT.Defs.Notation
-import LatticeProb.Prob.ConvergenceInLawToFunction
+import LatticeProb.Prob.MarkovAndConditionalLaws.ConvergenceInLawToFunction
 
 /-!
 # Convergence in probability from convergence in law along subsequences

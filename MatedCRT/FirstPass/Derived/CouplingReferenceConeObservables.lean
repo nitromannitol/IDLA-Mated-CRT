@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ReferenceConeSupportedPairing
 import MatedCRT.FirstPass.Derived.CouplingReferenceRadialLaw
-import LatticeProb.LQG.SpliceContinuousRadialReadout
+import LatticeProb.LQG.RadialSplicesAndMarkedRooting.SpliceContinuousRadialReadout
 import MatedCRT.FirstPass.Derived.NormalizedFieldReferenceCone
 
 /-! # Coupled reference cone observables -/

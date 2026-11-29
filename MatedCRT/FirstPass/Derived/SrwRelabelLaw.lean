@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.SrwRelabelStep
-import LatticeProb.Bonanno.ReflectedWalk.ApproximatingChain
+import LatticeProb.Walk.Reflected.ApproximatingChain
 
 /-! # Relabelling multigraph random-walk laws -/
 

@@ -1,9 +1,9 @@
 import MatedCRT.FirstPass.Derived.GMS21CovarianceIsotropy
-import LatticeProb.Bonanno.ReflectedGMS.GMS.CodeMeasurableLocal
-import LatticeProb.Bonanno.ReflectedGMS.GMS.Theorem116
-import LatticeProb.Walk.CellConfigLawRelabel
-import LatticeProb.Walk.CellConfigSRWChain
-import LatticeProb.Prob.CellConfigWalkMeasurable
+import LatticeProb.Walk.ReflectedGMS.GMS.CodeMeasurableLocal
+import LatticeProb.Walk.ReflectedGMS.GMS.Theorem116
+import LatticeProb.Walk.CellWalks.CellConfigLawRelabel
+import LatticeProb.Walk.CellWalks.CellConfigSRWChain
+import LatticeProb.Prob.CellConfigurations.CellConfigWalkMeasurable
 
 /-!
 # Rotations of cell configurations and isotropy of the limiting covariance

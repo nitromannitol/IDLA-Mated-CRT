@@ -1,11 +1,11 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.MatedCRTConeField
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.MatedCRTConeRadial
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.MatedCRTConeScale
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.MatedCRTConeRescaleField
-import LatticeProb.Bonanno.LQGMetric.Statement.GFF
+import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTConeField
+import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTConeRadial
+import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTConeScale
+import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTConeRescaleField
+import LatticeProb.LQG.Metric.Statement.GFF
 import MarkovProcess.Examples.BrownianMotion
 import MatedCRT.Defs.QuantumCone
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.MatedCRTLastZeroR
+import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTLastZeroR
 
 /-!
 # Staged cone scaling input

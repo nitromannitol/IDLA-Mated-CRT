@@ -1,10 +1,10 @@
 import MatedCRT.FirstPass.Derived.ZeroConeJointStepsProof
 import MatedCRT.FirstPass.Derived.ZeroConeQuantumCurveCovarianceProof
 import MatedCRT.FirstPass.Derived.ConeAreaBumpTiltProof
-import LatticeProb.Prob.DyadicExhaustion
-import LatticeProb.Bonanno.MatedCRTHarmonic.CellScaling.JointScalingOPath
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.ConeMeas2
-import LatticeProb.Bonanno.MatedCRTHarmonic.MesoModel.FrozenIdentities
+import LatticeProb.Prob.CellConfigurations.DyadicExhaustion
+import LatticeProb.LQG.MatedCRT.CellScaling.JointScalingOPath
+import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeMeas2
+import LatticeProb.LQG.MatedCRT.MesoModel.FrozenIdentities
 
 /-!
 # Lemma A.4 of Gwynne–Miller–Sheffield at uniform roots of dyadic squares

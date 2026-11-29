@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.AreaCellPaperEndpointComparison
-import LatticeProb.Prob.LevyProkhorovLipschitz
-import LatticeProb.Prob.AffineSourceFrontier
+import LatticeProb.Prob.LevyProkhorovDistance.LevyProkhorovLipschitz
+import LatticeProb.Prob.WalkBrownianCoupling.AffineSourceFrontier
 
 /-! # Spatial images of paper exit-position laws -/
 

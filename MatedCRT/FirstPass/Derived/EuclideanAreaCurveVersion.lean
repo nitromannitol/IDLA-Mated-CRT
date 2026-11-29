@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ProperAreaCurveVersion
-import LatticeProb.Topology.ReparamDistanceIsometry
+import LatticeProb.Topology.StoppedKnotsAndSegments.ReparamDistanceIsometry
 
 /-! # Euclidean coordinates for an area-parametrized curve -/
 

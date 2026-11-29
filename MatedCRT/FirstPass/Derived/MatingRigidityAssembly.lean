@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.EnvironmentScalingRigidity
 import MatedCRT.FirstPass.Derived.MatingTriplePoints
-import LatticeProb.Prob.CorrelatedBMRegularPaths
+import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMRegularPaths
 
 /-!
 # One-sided mating rigidity from the regularity of correlated Brownian paths

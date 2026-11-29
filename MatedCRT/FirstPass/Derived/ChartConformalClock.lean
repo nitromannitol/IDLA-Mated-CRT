@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.HN9OfChartField
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.BasicsUnivalent
+import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsUnivalent
 
 /-!
 # The conformal clock of an inverse chart and Lévy's conformal invariance of planar Brownian motion

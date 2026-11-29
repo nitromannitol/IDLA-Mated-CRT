@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ExitDecomposition
-import LatticeProb.Bonanno.BouRabeeGwynne.StoppedCurveMeasurable
+import LatticeProb.Prob.BrownianBalls.StoppedCurveMeasurable
 
 /-! # Integer walk exit times and stopped polygonal curves -/
 

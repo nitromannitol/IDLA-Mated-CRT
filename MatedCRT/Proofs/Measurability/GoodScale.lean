@@ -1,5 +1,5 @@
 import MatedCRT.Steps.Sec6.ConstantOrderLowerBoundDiv
-import LatticeProb.Analysis.LogKernelMeasurable
+import LatticeProb.Analysis.AnnuliAndCircleIntegrals.LogKernelMeasurable
 
 /-!
 # Measurability of the good-scale events of Lemmas 6.4 and 2.7 (`GoodScaleEventMeasurableAEStep`, line 2505)

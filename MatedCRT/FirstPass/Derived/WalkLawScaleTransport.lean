@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.StoppedWalkScaling
-import LatticeProb.Prob.LevyProkhorovLipschitz
-import LatticeProb.Prob.PathSpaceScaling
+import LatticeProb.Prob.LevyProkhorovDistance.LevyProkhorovLipschitz
+import LatticeProb.Prob.MarkovAndConditionalLaws.PathSpaceScaling
 
 /-!
 # Transport of the Lévy–Prokhorov distance of interpolated walks under a space-time scaling

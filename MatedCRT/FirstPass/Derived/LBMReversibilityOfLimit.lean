@@ -3,10 +3,10 @@ import MatedCRT.FirstPass.Derived.ReversibilityPairingDiscrete
 import MatedCRT.FirstPass.Derived.LevyProkhorovWeakFiniteMeasure
 import MatedCRT.FirstPass.Derived.DegreeCutoffLevyProkhorov
 import MatedCRT.FirstPass.Derived.InterpolatedLawAssembly
-import LatticeProb.Prob.ConvergingTogetherProjection
+import LatticeProb.Prob.MarkovAndConditionalLaws.ConvergingTogetherProjection
 import MatedCRT.External.SLE
-import LatticeProb.Prob.PairingLawLimitZero
-import LatticeProb.Prob.PairingSymmetricAllTimes
+import LatticeProb.Prob.MarkovAndConditionalLaws.PairingLawLimitZero
+import LatticeProb.Prob.MarkovAndConditionalLaws.PairingSymmetricAllTimes
 
 /-!
 # Reversibility of the LQG measure for a subsequential limit of the walk laws (BG20 Lemma 7.6)

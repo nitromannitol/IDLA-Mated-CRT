@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.CouplingConeSpliceJointObservations
-import LatticeProb.LQG.JointSpliceConeTestPairings
+import LatticeProb.LQG.JointWalkWitnessesAndLocalCones.JointSpliceConeTestPairings
 
 /-! # Supported test observations on a mating-of-trees coupling -/
 

@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.MatedCRTGraphBridge
 import MatedCRT.FirstPass.Derived.SrwChainBridge
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.Disconnects
+import LatticeProb.LQG.MatedCRT.Frozen.Disconnects
 
 /-!
 # Adjacency of the mated-CRT multigraph and of the graph of its edge count

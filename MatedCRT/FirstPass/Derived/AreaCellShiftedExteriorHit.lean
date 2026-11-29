@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellShiftedFrontierHit
-import LatticeProb.Walk.CellConfigExteriorFrontier
+import LatticeProb.Walk.CellWalks.CellConfigExteriorFrontier
 
 /-! # Shifted exterior hitting for area-cell walks -/
 

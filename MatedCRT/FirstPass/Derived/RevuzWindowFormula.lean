@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.RevuzIntervalShift
 import MatedCRT.FirstPass.Derived.RevuzKernel
-import LatticeProb.Prob.StieltjesKernelInterval
+import LatticeProb.Prob.QuantilesAndStieltjesMeasures.StieltjesKernelInterval
 import LatticeProb.Analysis.AdditiveENNRealHalfLine
 
 /-!

@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Frozen.S1c
-import LatticeProb.Prob.AnalyticUniversalMeasurable
+import LatticeProb.Prob.MeasurableSelection.AnalyticUniversalMeasurable
 
 /-!
 # Bridge: analytic subsets of Polish spaces are null-measurable

@@ -1,9 +1,9 @@
 import MatedCRT.FirstPass.Derived.ZeroConeCurveFactorProof
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA1PosProof
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSCase.Defs
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.ConeMeasJoint
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4c.ContVersion
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4b.JointMeasurable
+import LatticeProb.LQG.MatedCRT.GMSCase.Defs
+import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeMeasJoint
+import LatticeProb.LQG.MatedCRT.GMS4c.ContVersion
+import LatticeProb.LQG.MatedCRT.GMS4b.JointMeasurable
 
 /-!
 # Lemma A.1 for the zero-cone field jointly with the space-filling SLE

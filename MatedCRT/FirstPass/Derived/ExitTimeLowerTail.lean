@@ -1,4 +1,4 @@
-import LatticeProb.Prob.PaleyZygmundLp
+import LatticeProb.Prob.MomentInequalities.PaleyZygmundLp
 import MatedCRT.Proofs.Sec3.DiscretePotentialTightness.ExitTime
 
 /-!

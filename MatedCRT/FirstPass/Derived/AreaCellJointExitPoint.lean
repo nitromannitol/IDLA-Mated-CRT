@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellEndpointExitClockCurveLaw
-import LatticeProb.Bonanno.BouRabeeGwynne.StoppedCurveProperties
+import LatticeProb.Prob.BrownianBalls.StoppedCurveProperties
 
 /-! # Joint exit clocks, curves, and exit points of area-cell walks -/
 

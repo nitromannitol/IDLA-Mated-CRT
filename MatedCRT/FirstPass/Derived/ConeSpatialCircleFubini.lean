@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ConeSpatialCircleAgreement
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import LatticeProb.Bonanno.LQGMetric.Field.MeasurableAvg
+import LatticeProb.LQG.Metric.Field.MeasurableAvg
 
 /-! # Spatial almost-everywhere agreement of circle averages -/
 

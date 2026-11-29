@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.AreaCellInducedConnectivity
 import MatedCRT.FirstPass.Derived.AreaCellEnvironmentConfiguration
-import LatticeProb.Bonanno.MatedCRTHarmonic.RouteM.BPointConnected
-import LatticeProb.Bonanno.ReflectedGMS.GMS.LineConnectedPoint
+import LatticeProb.LQG.MatedCRT.RouteM.BPointConnected
+import LatticeProb.Walk.ReflectedGMS.GMS.LineConnectedPoint
 
 /-! # Connectivity of area cells in a Peanosphere embedding -/
 

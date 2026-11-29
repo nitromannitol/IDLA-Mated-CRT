@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.IntegerWalkUnboundedRange
 import MatedCRT.FirstPass.Derived.InterpolatedWalkPath
 import MatedCRT.FirstPass.Derived.PlanarBrownianUnboundedRange
-import LatticeProb.Topology.ReparamDistanceIsometry
+import LatticeProb.Topology.StoppedKnotsAndSegments.ReparamDistanceIsometry
 
 /-! # Unbounded Euclidean coordinates of embedded paths -/
 

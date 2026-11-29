@@ -1,6 +1,6 @@
 import MatedCRT.Proofs.Sec5.ConeOriginNullMeasurableProof
 import MatedCRT.Proofs.Sec3.IntegralConvergenceGreenFunction.BallExtension
-import LatticeProb.Analysis.LaplacianCalculus
+import LatticeProb.Analysis.HessianAndViscosityEstimates.LaplacianCalculus
 
 /-!
 # The Borel supersolution relation

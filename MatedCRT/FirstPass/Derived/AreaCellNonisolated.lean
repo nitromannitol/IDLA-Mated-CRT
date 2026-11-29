@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellGraph
-import LatticeProb.Prob.CellConfigWalkMeasurable
+import LatticeProb.Prob.CellConfigurations.CellConfigWalkMeasurable
 
 /-! # Nonisolated area cells -/
 

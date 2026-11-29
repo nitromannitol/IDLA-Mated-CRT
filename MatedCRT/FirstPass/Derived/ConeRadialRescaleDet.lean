@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ConeRadialRescale
-import LatticeProb.Prob.UpcrossGlue
-import LatticeProb.Prob.BrownianRestartPath
+import LatticeProb.Prob.UpcrossingsAndWilliamsDecomposition.UpcrossGlue
+import LatticeProb.Prob.BrownianPathLaws.BrownianRestartPath
 
 /-!
 # Rescaling a radial pair at a level below its starting value: the deterministic computation

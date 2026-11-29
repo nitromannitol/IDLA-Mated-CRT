@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.PeanosphereTriplePoints.ShimuraOccupancyDrop
-import LatticeProb.Prob.BrownianLevyReflection
-import LatticeProb.Prob.CorrelatedBMRationalDescent
+import LatticeProb.Prob.BrownianPathLaws.BrownianLevyReflection
+import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMRationalDescent
 import LatticeProb.Analysis.CorrelatedBMHolder
 
 /-!

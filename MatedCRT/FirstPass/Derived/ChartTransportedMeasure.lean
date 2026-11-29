@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ChartGreenFunction
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Analysis.Pushforward
+import LatticeProb.LQG.QuantumZipper.Proofs.Analysis.Pushforward
 
 /-!
 # Transported rates as image measures under an inverse chart

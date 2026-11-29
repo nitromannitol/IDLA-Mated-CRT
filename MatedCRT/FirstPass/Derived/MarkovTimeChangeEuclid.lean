@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.MarkovTimeChangeInfinity
-import LatticeProb.Prob.MarkovAtMap
-import LatticeProb.Prob.CrossingTimesClock15
+import LatticeProb.Prob.MarkovAndConditionalLaws.MarkovAtMap
+import LatticeProb.Prob.CrossingClocks.CrossingTimesClock15
 
 /-!
 # Markovian time-changed planar Brownian motions in half-speed Euclidean coordinates

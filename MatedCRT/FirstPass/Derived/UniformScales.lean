@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.CellDiamUniform
 import MatedCRT.FirstPass.Derived.InterpolatedLawWiring
-import LatticeProb.Prob.LawKernelTightness
-import LatticeProb.Prob.PathModulusContinuity
+import LatticeProb.Prob.MarkovAndConditionalLaws.LawKernelTightness
+import LatticeProb.Prob.MarkovAndConditionalLaws.PathModulusContinuity
 
 /-!
 # Scales uniform in the mesh index

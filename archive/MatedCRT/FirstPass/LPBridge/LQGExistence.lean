@@ -1,5 +1,5 @@
 import HarmonicBalls.Defs.LQG
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSLemma27.GMCInterfaces
+import LatticeProb.LQG.MatedCRT.GMSLemma27.GMCInterfaces
 
 /-!
 # Shape bridge: Lattice-Probability LQG area measures and Harmonic-Balls LQG measures

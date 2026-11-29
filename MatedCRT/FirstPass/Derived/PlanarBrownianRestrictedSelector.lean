@@ -1,4 +1,4 @@
-import LatticeProb.Prob.BrownianRestrictedSelectorCoupling
+import LatticeProb.Prob.BrownianExitEstimates.BrownianRestrictedSelectorCoupling
 import MatedCRT.FirstPass.Derived.BrownianEndpointParameterContinuity
 
 /-! # Restricted planar Brownian endpoint ball selectors -/

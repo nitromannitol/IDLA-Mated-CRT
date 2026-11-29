@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ConeAnnulusAreaLawEquivalenceOuterNull
-import LatticeProb.Prob.BrownianTailZeroOne
-import LatticeProb.Bonanno.QuantumZipper.Proofs.RS.TransienceCanon
+import LatticeProb.Prob.BrownianPathLaws.BrownianTailZeroOne
+import LatticeProb.LQG.QuantumZipper.Proofs.RS.TransienceCanon
 
 /-!
 # The outer radial process of a cone has a trivial tail

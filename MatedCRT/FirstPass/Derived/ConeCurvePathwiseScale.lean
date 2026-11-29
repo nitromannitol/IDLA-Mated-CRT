@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ConeCurveJointScaleLaw
-import LatticeProb.LQG.MassReparamBorel
-import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCoord.Main
+import LatticeProb.LQG.MatingOfTrees.Couplings.MassReparamBorel
+import LatticeProb.LQG.MatedCRT.LQGCoord.Main
 
 /-!
 # The rescaled space-filling SLE is the area reparametrization of the dilated curve

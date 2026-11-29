@@ -1,6 +1,6 @@
 import MatedCRT.Proofs.Sec3.UniformConvergenceGreenKernel.ContinuumBoundary
 import MatedCRT.Proofs.Sec3.ConvergenceNormalizedExitTime.HarmonicTranslation
-import LatticeProb.Analysis.LaplacianCalculus
+import LatticeProb.Analysis.HessianAndViscosityEstimates.LaplacianCalculus
 
 /-! # Translation of harmonic functions
 

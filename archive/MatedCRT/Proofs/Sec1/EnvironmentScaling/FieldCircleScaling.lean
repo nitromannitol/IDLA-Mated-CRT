@@ -1,5 +1,5 @@
 import MatedCRT.Proofs.Sec1.EnvironmentScaling.Field
-import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgAffine
+import LatticeProb.LQG.Metric.Field.CircleAvgAffine
 
 /-!
 # Dilation of distributional circle averages

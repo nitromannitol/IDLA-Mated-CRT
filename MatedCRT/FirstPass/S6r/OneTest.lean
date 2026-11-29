@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.Prob.SecondMomentMethod
+import LatticeProb.Prob.MomentInequalities.SecondMomentMethod
 
 /-!
 # One-test estimate (§3 `S5_oneTest`): the deterministic part

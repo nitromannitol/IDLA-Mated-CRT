@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.GMS21ZeroConeAnnulusRepairProofs
 import MatedCRT.FirstPass.Derived.MatingOfTreesCellSideIdentityProof
-import LatticeProb.LQG.PeanosphereTimeChange
-import LatticeProb.LQG.CoupledAreaTimeChange
+import LatticeProb.LQG.PeanosphereAndShiftedGrids.PeanosphereTimeChange
+import LatticeProb.LQG.CouplingContactComponents.CoupledAreaTimeChange
 
 /-!
 # The edge counts of the zero-cone cells as a dilation-invariant Borel function of the curve

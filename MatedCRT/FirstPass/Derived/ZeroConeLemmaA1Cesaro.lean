@@ -1,4 +1,4 @@
-import LatticeProb.Euclidean.CappedSquare
+import LatticeProb.Lattice.Euclidean.CappedSquare
 
 /-!
 # Capped squares of the exterior mass

@@ -1,5 +1,5 @@
 import MatedCRT.Defs.Map
-import LatticeProb.Analysis.GridAnnulusApprox
+import LatticeProb.Analysis.AnnuliAndCircleIntegrals.GridAnnulusApprox
 
 /-!
 # Grid circles around a circle of the Harnack inequality

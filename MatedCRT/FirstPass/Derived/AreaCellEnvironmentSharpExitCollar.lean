@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.AreaCellSharpExitCollar
 import MatedCRT.FirstPass.Derived.AreaCellEnvironmentConfiguration
 import MatedCRT.FirstPass.Derived.SrwReversibleSteps
-import LatticeProb.Bonanno.MatedCRTHarmonic.Implementation.MatedCRTGraphConnected
+import LatticeProb.LQG.MatedCRT.Implementation.MatedCRTGraphConnected
 
 /-! # Sharp exit errors and collars for area-cell walks -/
 

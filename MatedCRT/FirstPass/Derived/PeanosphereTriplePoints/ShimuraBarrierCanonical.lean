@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.LPBridge.PlanarBrownianSpace
-import LatticeProb.Bonanno.LQGMetric.Field.KilledHeat
+import LatticeProb.LQG.Metric.Field.KilledHeat
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
 
 /-!

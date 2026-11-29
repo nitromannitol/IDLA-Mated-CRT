@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.LPBridge.ExitRestartCanonical
-import LatticeProb.Prob.BrownianOutwardExcursion
+import LatticeProb.Prob.HittingAndExitTimes.BrownianOutwardExcursion
 
 /-!
 # Post-exit increments of planar Brownian motion are planar Brownian motion

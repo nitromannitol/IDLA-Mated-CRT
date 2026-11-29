@@ -1,6 +1,6 @@
 /- Adds the local-maximum variants to the Brownian local-extrema results of the shared library. -/
 import MatedCRT.Proofs.MatingOfTrees.BMLocalMinProb
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Probability.BMLocalMin.Main
+import LatticeProb.LQG.MatedCRT.MoTPort.Probability.BMLocalMin.Main
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

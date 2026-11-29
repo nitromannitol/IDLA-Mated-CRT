@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.GMS21Theorem310Form
-import LatticeProb.Bonanno.ReflectedGMS.GMS.Theorem310
+import LatticeProb.Walk.ReflectedGMS.GMS.Theorem310
 
 /-!
 # Gwynne–Miller–Sheffield, Theorem 3.10, proved

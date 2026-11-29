@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.InducedStoppedLawCoupling
-import LatticeProb.Walk.GraphBoundaryCoupling
+import LatticeProb.Walk.GraphClocks.GraphBoundaryCoupling
 
 /-!
 # Induced walk stopped at the boundary

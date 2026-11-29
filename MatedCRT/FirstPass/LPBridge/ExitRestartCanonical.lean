@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.Prob.BrownianPathLaw
+import LatticeProb.Prob.BrownianExitEstimates.BrownianPathLaw
 import HarmonicBalls.Proofs.Brownian.PlanarBrownianMotion
 import HarmonicBalls.Proofs.Brownian.PlanarHeatFeller
 import MarkovProcess.Main

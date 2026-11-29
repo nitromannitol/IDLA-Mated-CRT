@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.S6j.ExitTailCombine
-import LatticeProb.Prob.BrownianStayScaled
+import LatticeProb.Prob.BrownianPathLaws.BrownianStayScaled
 
 /-!
 # Planar Brownian motion stays in a ball up to a displacement time only with superpolynomially small probability

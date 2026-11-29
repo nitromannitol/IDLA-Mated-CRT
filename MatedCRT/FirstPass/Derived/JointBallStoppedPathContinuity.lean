@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.JointBallExitAllStarts
 import MatedCRT.FirstPass.Derived.StopAtExitTimeFormula
 import MatedCRT.FirstPass.Derived.StopAtExitNested
-import LatticeProb.Prob.ContinuousStoppedPath
+import LatticeProb.Prob.StoppedPathExitTrials.ContinuousStoppedPath
 
 /-! # Joint continuity of Brownian paths stopped at ball exit -/
 

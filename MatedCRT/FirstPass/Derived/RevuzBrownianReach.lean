@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.RevuzPositive
 import MatedCRT.FirstPass.LPBridge.PlanarBrownianSpace
-import LatticeProb.Prob.BrownianMax
+import LatticeProb.Prob.BrownianPathLaws.BrownianMax
 
 /-!
 # Planar Brownian motion reaches a fixed disc from few starting points

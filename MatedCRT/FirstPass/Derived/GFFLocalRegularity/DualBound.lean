@@ -1,6 +1,6 @@
 import Mathlib.Analysis.FunctionalSpaces.SobolevInequality
-import LatticeProb.Bonanno.LQGMetric.Field.ZeroBoundaryVar
-import LatticeProb.Bonanno.LQGMetric.Field.ZeroBoundaryAffine
+import LatticeProb.LQG.Metric.Field.ZeroBoundaryVar
+import LatticeProb.LQG.Metric.Field.ZeroBoundaryAffine
 import MatedCRT.FirstPass.Derived.LQGMeasureChartSmooth
 
 /-!

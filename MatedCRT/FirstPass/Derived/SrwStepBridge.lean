@@ -1,11 +1,11 @@
 import MatedCRT.FirstPass.Derived.MatedCRTGraphBridge
 import MatedCRT.FirstPass.Derived.SrwLawMeasurable
 import MatedCRT.FirstPass.Derived.SrwChainBridge
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.StepMeasure
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.StateVertex
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.StateMeasurableSpace
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.StepMeasureIsProbability
-import LatticeProb.Bonanno.MatedCRTHarmonic.Harmonic.Walk
+import LatticeProb.LQG.MatedCRT.Frozen.StepMeasure
+import LatticeProb.LQG.MatedCRT.Frozen.StateVertex
+import LatticeProb.LQG.MatedCRT.Frozen.StateMeasurableSpace
+import LatticeProb.LQG.MatedCRT.Frozen.StepMeasureIsProbability
+import LatticeProb.LQG.MatedCRT.Harmonic.Walk
 
 /-!
 # One step of the edge-end walk and of `srwKernel`

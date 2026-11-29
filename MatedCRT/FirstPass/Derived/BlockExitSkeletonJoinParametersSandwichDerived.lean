@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.BlockExitSkeletonJoinParametersSandwich
-import LatticeProb.Prob.ProkhorovLEApproxTransfer
+import LatticeProb.Prob.LevyProkhorovDistance.ProkhorovLEApproxTransfer
 
 /-!
 # Block parameters for a sandwiched frozen set, without the transfer hypothesis

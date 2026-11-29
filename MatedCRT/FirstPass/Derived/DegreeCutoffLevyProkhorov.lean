@@ -1,4 +1,4 @@
-import LatticeProb.Prob.LevyProkhorovOfIntegrals
+import LatticeProb.Prob.LevyProkhorovDistance.LevyProkhorovOfIntegrals
 import MatedCRT.FirstPass.Derived.DegreeMeasureAtomicConvergence
 
 /-!

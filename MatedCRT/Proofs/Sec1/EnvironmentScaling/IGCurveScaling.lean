@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.IsMatingOfTreesCoupling
+import LatticeProb.LQG.MatedCRT.Frozen.IsMatingOfTreesCoupling
 import LatticeProb.Analysis.AffineScaleRotation
 
 /-!

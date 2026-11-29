@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.MatingConePairDimension
-import LatticeProb.Prob.ConeVectorPairDimension
+import LatticeProb.Prob.ConeVectorDimensions.ConeVectorPairDimension
 
 /-! # Cone triple-point dimension from cone-vector bounds -/
 

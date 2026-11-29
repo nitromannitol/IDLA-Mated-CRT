@@ -1,5 +1,5 @@
 import HarmonicBalls.Proofs.Sec11.FixedSquareFrontierNull
-import LatticeProb.Analysis.CircleLogIntegrals
+import LatticeProb.Analysis.AnnuliAndCircleIntegrals.CircleLogIntegrals
 
 /-!
 # First moment of the dyadic density of `h^ℂ - γ log |·|` away from the origin

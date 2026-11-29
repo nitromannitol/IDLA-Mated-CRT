@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.ValidCurveContourJointLaw
-import LatticeProb.Topology.CurveComponentVisitCodeHomeomorph
-import LatticeProb.Topology.ProperFiberComponentTransfer
-import LatticeProb.Bonanno.LQGMetric.Meas.LocalEvent
+import LatticeProb.Topology.ComponentVisitCodes.CurveComponentVisitCodeHomeomorph
+import LatticeProb.Topology.ComponentsOfCompactSets.ProperFiberComponentTransfer
+import LatticeProb.LQG.Metric.Meas.LocalEvent
 
 /-! # Component visit codes from the full contour -/
 

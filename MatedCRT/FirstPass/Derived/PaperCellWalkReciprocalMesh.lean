@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.PaperCellWalkLawDilation
-import LatticeProb.Analysis.ReciprocalFloorMesh
+import LatticeProb.Analysis.ReciprocalMeshes.ReciprocalFloorMesh
 
 /-! # Embedded cell walk laws at reciprocal meshes -/
 

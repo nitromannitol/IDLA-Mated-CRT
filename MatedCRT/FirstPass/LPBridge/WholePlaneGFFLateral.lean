@@ -1,8 +1,8 @@
 import MatedCRT.Defs.QuantumCone
 import HarmonicBalls.Proofs.GFF.MeasurableContinuousCircleVersion
-import LatticeProb.Analysis.LogPotentialCircle
-import LatticeProb.Analysis.TestFunctionLogIntegrable
-import LatticeProb.Bonanno.LQGMetric.Field.WholePlaneLateral
+import LatticeProb.Analysis.AnnuliAndCircleIntegrals.LogPotentialCircle
+import LatticeProb.Analysis.AnnuliAndCircleIntegrals.TestFunctionLogIntegrable
+import LatticeProb.LQG.Metric.Field.WholePlaneLateral
 
 /-!
 # Radial integrals and lateral pairings of the whole-plane GFF

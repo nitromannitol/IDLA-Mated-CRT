@@ -1,6 +1,6 @@
-import LatticeProb.Bonanno.ReflectedGMS.GMS.Theorem116Statement
-import LatticeProb.Topology.TranslatedCurveLawContinuity
-import LatticeProb.Walk.CellConfigVisitPathLaw
+import LatticeProb.Walk.ReflectedGMS.GMS.Theorem116Statement
+import LatticeProb.Topology.BrownianCurveLaws.TranslatedCurveLawContinuity
+import LatticeProb.Walk.CellWalks.CellConfigVisitPathLaw
 
 /-!
 # Gwynne–Miller–Sheffield, Theorem 3.10: the uniform-start invariance principle, as a statement

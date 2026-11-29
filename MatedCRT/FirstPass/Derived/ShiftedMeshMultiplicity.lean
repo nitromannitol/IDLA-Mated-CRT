@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.SrwWalkLawBridge
 import MatedCRT.Proofs.Sec1.Scaling
-import LatticeProb.LQG.ShiftedMeshEdgeCode
+import LatticeProb.LQG.PeanosphereAndShiftedGrids.ShiftedMeshEdgeCode
 
 /-! # Multiplicities on a shifted time grid -/
 

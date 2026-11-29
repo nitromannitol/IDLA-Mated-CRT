@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.LQGClockInverseConvergence
 import MatedCRT.Proofs.Sec3.IntegralConvergenceGreenFunction.ApproxPathMeasurable
 import MatedCRT.Proofs.Sec3.IntegralConvergenceGreenFunction.ApproxClockSubsequence
-import LatticeProb.Prob.PathSpaceDUnif
+import LatticeProb.Prob.MarkovAndConditionalLaws.PathSpaceDUnif
 
 /-!
 # Approximating LQG clocks and the laws of the time-changed Brownian paths for a fixed field

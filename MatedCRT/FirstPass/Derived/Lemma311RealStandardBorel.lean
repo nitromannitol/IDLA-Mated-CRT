@@ -1,5 +1,5 @@
 import MatedCRT.Defs.Setting
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.EpsBFinal
+import LatticeProb.LQG.MatedCRT.GMSMain.EpsBFinal
 
 /-!
 # Lemma 3.11 at every real mesh for a valid environment on a standard Borel space

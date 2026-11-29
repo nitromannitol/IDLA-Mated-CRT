@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.S6j.LitUniformStartInvariance
-import LatticeProb.Topology.KnotReparametrization
+import LatticeProb.Topology.StoppedKnotsAndSegments.KnotReparametrization
 
 /-!
 # Curves modulo time parametrization compared along knot sequences

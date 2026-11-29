@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ConeReferenceInitialClockSmall
 import MatedCRT.Proofs.Sec3.IntegralConvergenceGreenFunction.ApproxPathMeasurable
-import LatticeProb.Prob.UniformLimitAfterPositiveTimes
+import LatticeProb.Prob.WeakConvergenceAndTightness.UniformLimitAfterPositiveTimes
 
 /-!
 # The LQG clock of the reference cone from convergence after each positive time

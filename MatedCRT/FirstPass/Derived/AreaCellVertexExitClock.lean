@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellRepresentative
-import LatticeProb.Walk.RelabelledHittingTrace
+import LatticeProb.Walk.RelabelledSeparation.RelabelledHittingTrace
 
 /-! # Exterior vertex clocks for area cells -/
 

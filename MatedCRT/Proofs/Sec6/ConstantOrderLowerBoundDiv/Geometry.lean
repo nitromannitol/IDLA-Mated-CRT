@@ -1,4 +1,4 @@
-import LatticeProb.Analysis.ThickeningGeometry
+import LatticeProb.Analysis.ShellsAndThickenings.ThickeningGeometry
 import MatedCRT.Steps.Sec6.ConstantOrderLowerBoundDiv
 
 /-!

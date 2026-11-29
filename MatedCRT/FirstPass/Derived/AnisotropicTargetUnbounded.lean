@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ExitPointTargetLaw
 import MatedCRT.FirstPass.Derived.EuclideanRaySupport
-import LatticeProb.Prob.ContinuousMapUnboundedRange
+import LatticeProb.Prob.HittingAndExitTimes.ContinuousMapUnboundedRange
 
 /-! # Unbounded paths under the anisotropic Brownian target -/
 

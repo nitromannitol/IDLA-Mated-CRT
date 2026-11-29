@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.CoreRigidityInputsUniformStart
-import LatticeProb.Prob.CorrelatedBMRationalDescent
+import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMRationalDescent
 
 /-!
 # Theorems 1.4 and 1.6 with the immediate descent at rational times derived

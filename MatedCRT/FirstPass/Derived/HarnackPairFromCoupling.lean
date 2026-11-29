@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.HarnackPairTransfer
 import MatedCRT.FirstPass.SLERef.Reference
-import LatticeProb.LQG.ItineraryRealMesh
+import LatticeProb.LQG.JointWalkWitnessesAndLocalCones.ItineraryRealMesh
 
 /-!
 # The pair events of the Harnack inequality for every valid environment, from a reference environment

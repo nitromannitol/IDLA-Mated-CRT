@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.BindIntegral
 import MatedCRT.FirstPass.Derived.AnnealedPathLaw
 import MatedCRT.FirstPass.Derived.VertexLawInterpClose
-import LatticeProb.Prob.ProbabilityMeasureBorel
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.ProbabilityMeasureBorel
 
 /-!
 # Weak convergence of the annealed walk laws from the vertex of the origin

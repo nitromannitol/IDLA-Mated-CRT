@@ -1,9 +1,9 @@
 import MatedCRT.Proofs.Sec1.EnvironmentScaling.Field
 import HarmonicBalls.Defs.LBM
-import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCoord.ScaleKolm
-import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCoord.ConeRadial
-import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCoord.ConeOfFun
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.GFFMod
+import LatticeProb.LQG.MatedCRT.LQGCoord.ScaleKolm
+import LatticeProb.LQG.MatedCRT.LQGCoord.ConeRadial
+import LatticeProb.LQG.MatedCRT.LQGCoord.ConeOfFun
+import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.GFFMod
 
 /-!
 # The circle-average field of the quantum cone on the disc of radius `1/2`

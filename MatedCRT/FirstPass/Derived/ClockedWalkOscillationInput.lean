@@ -1,4 +1,4 @@
-import LatticeProb.Walk.ClockedExcursionStepOscillation
+import LatticeProb.Walk.ExcursionSkeletonCollars.ClockedExcursionStepOscillation
 import MatedCRT.FirstPass.Derived.AreaCellWalkOscillation
 
 /-! # Oscillation of a clocked excursion with bounded pre-exit steps

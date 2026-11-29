@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ShiftedPaperMultiplicity
-import LatticeProb.LQG.CoupledAreaClockCells
+import LatticeProb.LQG.CouplingContactComponents.CoupledAreaClockCells
 
 /-! # Multiplicities of cells under the coupled area clock -/
 

@@ -1,8 +1,8 @@
 import MatedCRT.FirstPass.Derived.AreaCellRepresentative
 import MatedCRT.FirstPass.Derived.ComplexWalkAffineInterpolation
 import MatedCRT.FirstPass.Derived.InterpolatedWalkPath
-import LatticeProb.Walk.CellConfigVisitPathLaw
-import LatticeProb.Topology.ReparamDistanceIsometry
+import LatticeProb.Walk.CellWalks.CellConfigVisitPathLaw
+import LatticeProb.Topology.StoppedKnotsAndSegments.ReparamDistanceIsometry
 
 /-! # Constant-step paths on curve cells -/
 

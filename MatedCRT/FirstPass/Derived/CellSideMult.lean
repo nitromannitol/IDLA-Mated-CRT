@@ -2,7 +2,7 @@ import MatedCRT.Defs.Map
 import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
 import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 import Mathlib.Topology.MetricSpace.Thickening
-import LatticeProb.Topology.CompactSplit
+import LatticeProb.Topology.ComponentsOfCompactSets.CompactSplit
 
 /-!
 # The frontier-side multiplicity of two cells, read off the curve

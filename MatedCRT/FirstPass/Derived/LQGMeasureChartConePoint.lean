@@ -6,8 +6,8 @@ import MatedCRT.FirstPass.Derived.LQGMeasureChartPole
 import MatedCRT.FirstPass.Derived.LQGMeasureChartBorel
 import MatedCRT.FirstPass.Derived.LQGMeasureChartWholePlane
 import MatedCRT.FirstPass.Derived.ConeMeasureSingularWeight
-import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.T12P0
-import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgRate
+import LatticeProb.LQG.Metric.Papers.DFGPS.T12P0
+import LatticeProb.LQG.Metric.Field.CircleAvgRate
 
 /-!
 # The coordinate change of the LQG measure through the cone point

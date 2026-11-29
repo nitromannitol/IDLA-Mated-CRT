@@ -2,7 +2,7 @@ import MatedCRT.FirstPass.Derived.ZeroConeLemmaA1Root
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA1Tail
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA1Sectors
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA1Cesaro
-import LatticeProb.Prob.DyadicExhaustion
+import LatticeProb.Prob.CellConfigurations.DyadicExhaustion
 
 /-!
 # Cesàro averages of the exterior observation (Lemma A.1 of Gwynne–Miller–Sheffield)

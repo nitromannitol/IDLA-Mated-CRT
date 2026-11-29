@@ -1,16 +1,16 @@
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA4LawArea
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA4LawRadial
-import LatticeProb.Bonanno.MatedCRTHarmonic.ConeScaling.FieldLaw
-import LatticeProb.LQG.RadialSpliceLateralIndep
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.RadialProcess
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSCase.ConeLaw
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.ConeArea4F
-import LatticeProb.Bonanno.LQGMetric.Papers.GM.S1.FieldAux
-import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_17Core2H
-import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgAffine
-import LatticeProb.Bonanno.LQGMetric.Field.Measurable
-import LatticeProb.Prob.DyadicExhaustion
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.GFFMod
+import LatticeProb.LQG.MatedCRT.ConeScaling.FieldLaw
+import LatticeProb.LQG.RadialSplicesAndMarkedRooting.RadialSpliceLateralIndep
+import LatticeProb.LQG.MatedCRT.GMCFacts.RadialProcess
+import LatticeProb.LQG.MatedCRT.GMSCase.ConeLaw
+import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea4F
+import LatticeProb.LQG.Metric.Papers.GM.S1.FieldAux
+import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17Core2H
+import LatticeProb.LQG.Metric.Field.CircleAvgAffine
+import LatticeProb.LQG.Metric.Field.Measurable
+import LatticeProb.Prob.CellConfigurations.DyadicExhaustion
+import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.GFFMod
 
 /-!
 # Local total variation of the field rerooted at a uniform point

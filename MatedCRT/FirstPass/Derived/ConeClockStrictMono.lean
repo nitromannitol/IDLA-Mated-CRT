@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.ConeClockUniformCauchy
 import MatedCRT.FirstPass.Derived.ConeReferenceClockLocalChain
 import MatedCRT.Proofs.Sec3.IntegralConvergenceGreenFunction.ApproxPathMeasurable
-import LatticeProb.Prob.LimitAfterPositiveTimesShift
+import LatticeProb.Prob.WeakConvergenceAndTightness.LimitAfterPositiveTimesShift
 
 /-!
 # Strict monotonicity of the cone clock from that of the whole-plane clock

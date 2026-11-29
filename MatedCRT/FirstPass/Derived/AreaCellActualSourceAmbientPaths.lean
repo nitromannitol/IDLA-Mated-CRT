@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellActualStoppedSourceComparison
-import LatticeProb.Walk.RestrictedBoundaryAccessibility
+import LatticeProb.Walk.StoppedCurveLaws.RestrictedBoundaryAccessibility
 
 /-! # Actual stopped-law comparison from ambient paths -/
 

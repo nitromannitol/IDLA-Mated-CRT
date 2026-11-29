@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.HN9OfWindowCharts
-import LatticeProb.Bonanno.MatedCRTHarmonic.Planar.Topology.Jordan.Complex
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.BasicsUnivalent
+import LatticeProb.LQG.MatedCRT.Planar.Topology.Jordan.Complex
+import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsUnivalent
 import Mathlib.Analysis.Complex.Tietze
 
 /-!

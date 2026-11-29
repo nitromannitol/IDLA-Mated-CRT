@@ -1,10 +1,10 @@
 import MatedCRT.FirstPass.Derived.ExitReparamLevels
 import MatedCRT.FirstPass.Derived.ExitReparamSetup
 import MatedCRT.FirstPass.Derived.MarkovTimeChange
-import LatticeProb.Topology.CurveExactReparam
-import LatticeProb.Prob.MapEqOfEqOnFibers
-import LatticeProb.Prob.CouplingOfEqualObservationLaws
-import LatticeProb.Topology.CurveStartPoint
+import LatticeProb.Topology.StoppedKnotsAndSegments.CurveExactReparam
+import LatticeProb.Prob.ProductMeasuresAndResampling.MapEqOfEqOnFibers
+import LatticeProb.Prob.WalkBrownianCoupling.CouplingOfEqualObservationLaws
+import LatticeProb.Topology.ComponentVisitCodes.CurveStartPoint
 
 /-!
 # Equal stopped curve classes give exact reparametrizations of continuous planar paths

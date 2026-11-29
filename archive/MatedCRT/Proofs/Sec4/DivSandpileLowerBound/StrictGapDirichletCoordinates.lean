@@ -1,5 +1,5 @@
 import MatedCRT.Proofs.Sec4.DivSandpileLowerBound.StrictGapPairingTransport
-import LatticeProb.Bonanno.LQGMetric.Field.MarkovGermVer2A
+import LatticeProb.LQG.Metric.Field.MarkovGermVer2A
 import HarmonicBalls.Proposed.MillerSheffieldIG4
 
 /-! # Dirichlet coordinates for whole-plane mean-zero pairings -/

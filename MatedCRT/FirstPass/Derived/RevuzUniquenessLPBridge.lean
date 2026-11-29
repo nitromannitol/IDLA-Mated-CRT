@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.RevuzUniquenessTaylorBounds
 import MatedCRT.FirstPass.Derived.RevuzUniquenessLocalizer
-import LatticeProb.Analysis.LogOnePlusSqDyadicTaylor
+import LatticeProb.Analysis.AnnuliAndCircleIntegrals.LogOnePlusSqDyadicTaylor
 import LatticeProb.MeasureTheory.SigmaFiniteLocalizer
 
 /-!

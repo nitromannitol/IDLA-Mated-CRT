@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.FieldCoordinateCircleAverages
-import LatticeProb.Bonanno.LQGMetric.Field.StandardBorelRange
+import LatticeProb.LQG.Metric.Field.StandardBorelRange
 import LatticeProb.Topology.PolishContinuousMap
 
 /-!

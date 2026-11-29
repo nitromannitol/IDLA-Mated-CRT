@@ -1,8 +1,8 @@
 import MatedCRT.FirstPass.Derived.CoreRigidityInputsExcursionCount
 import MatedCRT.FirstPass.Derived.MatingTriplePointsAssembly
-import LatticeProb.Prob.CorrelatedBMNoCommonContour
-import LatticeProb.Prob.CorrelatedBMMixedTimes
-import LatticeProb.Prob.CorrelatedBMConeTimes
+import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMNoCommonContour
+import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMMixedTimes
+import LatticeProb.Prob.ConeVectorDimensions.CorrelatedBMConeTimes
 
 /-!
 # Theorems 1.4 and 1.6 with the no-common-contour and triple-point properties derived

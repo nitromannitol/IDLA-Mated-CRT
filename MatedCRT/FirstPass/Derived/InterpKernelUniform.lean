@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.InterpKernelModulus
 import MatedCRT.FirstPass.Derived.InterpolatedLawAssembly
-import LatticeProb.Prob.LawKernelTightness
-import LatticeProb.Prob.PathSpaceDUnif
+import LatticeProb.Prob.MarkovAndConditionalLaws.LawKernelTightness
+import LatticeProb.Prob.MarkovAndConditionalLaws.PathSpaceDUnif
 
 /-!
 # The kernel modulus of the interpolated walk laws, uniformly in the mesh index

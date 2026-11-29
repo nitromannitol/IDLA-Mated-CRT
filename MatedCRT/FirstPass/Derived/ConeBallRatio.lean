@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.ConeBallRatioFar
 import MatedCRT.FirstPass.Derived.ConeBallRatioNear
-import LatticeProb.LQG.LQGSingularRatioTail
-import LatticeProb.LQG.LQGMeasureNonatomicUpper
+import LatticeProb.LQG.MassMoments.LQGSingularRatioTail
+import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicUpper
 
 /-!
 # Concentric ball-mass ratio bound for the quantum cone measure

@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellJointSameStart
-import LatticeProb.Prob.FiniteHorizonSelectorExtension
+import LatticeProb.Prob.CellSelectorCouplings.FiniteHorizonSelectorExtension
 
 /-! # Finite-horizon selectors for area-cell endpoint estimates -/
 

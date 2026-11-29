@@ -1,5 +1,5 @@
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
-import LatticeProb.Prob.AnalyticUniversalMeasurable
+import LatticeProb.Prob.MeasurableSelection.AnalyticUniversalMeasurable
 
 /-!
 # Null sets of a projection from a product with a factor of real coordinates

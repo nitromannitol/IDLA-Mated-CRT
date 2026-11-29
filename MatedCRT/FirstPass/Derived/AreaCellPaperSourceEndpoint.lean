@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellRelabelledSourceCurveLaw
-import LatticeProb.Bonanno.BouRabeeGwynne.StoppedCurveLaws
+import LatticeProb.Prob.BrownianBalls.StoppedCurveLaws
 
 /-! # Endpoint laws of area-cell source curves -/
 

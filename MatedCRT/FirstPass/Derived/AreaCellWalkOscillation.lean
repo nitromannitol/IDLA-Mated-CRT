@@ -1,5 +1,5 @@
-import LatticeProb.Walk.RestrictedCellLocalPreExitMesh
-import LatticeProb.Bonanno.BouRabeeGwynne.SelectedExcursionOscillation
+import LatticeProb.Walk.StoppedCurveLaws.RestrictedCellLocalPreExitMesh
+import LatticeProb.Prob.BrownianBalls.SelectedExcursionOscillation
 
 /-! # Oscillation of the excursions of the walk skeleton on a finite cell network
 

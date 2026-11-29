@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.ProperAreaCurveVersion
 import MatedCRT.FirstPass.Derived.BlockRunningMinTail
 import MatedCRT.FirstPass.Derived.MatingFibreNullMeasurable
-import LatticeProb.Topology.MeasurableProperSurjectiveCurve
+import LatticeProb.Topology.ComponentVisitCodes.MeasurableProperSurjectiveCurve
 
 /-! # Joint law of the curve and its contour process -/
 

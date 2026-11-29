@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.MedianOfCdf
-import LatticeProb.Prob.PathSpaceScaling
+import LatticeProb.Prob.MarkovAndConditionalLaws.PathSpaceScaling
 
 /-!
 # Time scaling and exit-time medians

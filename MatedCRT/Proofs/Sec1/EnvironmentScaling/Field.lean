@@ -1,5 +1,5 @@
 import MatedCRT.Proofs.Sec1.EnvironmentScaling.DistributionCode
-import LatticeProb.Bonanno.LQGMetric.Field.MeasurableAvg
+import LatticeProb.LQG.Metric.Field.MeasurableAvg
 import HarmonicBalls.Proofs.Sec8.WholePlaneObservableLaw
 
 /-!

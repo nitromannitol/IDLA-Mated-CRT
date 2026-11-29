@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ProperAreaCurveVersion
-import LatticeProb.Topology.ProperAreaCurveFrontier
+import LatticeProb.Topology.AreaParametrizedCurves.ProperAreaCurveFrontier
 
 /-! # Simultaneous interior visits of valid curves -/
 

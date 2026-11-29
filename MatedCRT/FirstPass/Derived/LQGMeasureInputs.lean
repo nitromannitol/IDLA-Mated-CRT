@@ -1,6 +1,6 @@
 import HarmonicBalls.FirstPass.Phase2.LQGMeasureExistenceDerived
 import HarmonicBalls.Steps.Sec11.ScalePowerBounds
-import LatticeProb.LQG.GMCScaleIncrement
+import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCScaleIncrement
 import MatedCRT.FirstPass.Frozen.S2m
 import MatedCRT.Proofs.Field.WholePlaneExistence
 import MatedCRT.Steps.Sec6.AnnulusHit

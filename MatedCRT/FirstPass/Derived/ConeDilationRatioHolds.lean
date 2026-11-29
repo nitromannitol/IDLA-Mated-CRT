@@ -1,10 +1,10 @@
 import MatedCRT.FirstPass.Derived.ConeGFFIsGFF
 import MatedCRT.FirstPass.Derived.ConeDilationRatio
-import LatticeProb.LQG.GMCRatioLimitSingular
-import LatticeProb.LQG.GMCOriginContinuum
-import LatticeProb.LQG.GMCContinuumMaximal
-import LatticeProb.LQG.LQGWeylScalingAlong
-import LatticeProb.LQG.LQGWeylScaling
+import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCRatioLimitSingular
+import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCOriginContinuum
+import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCContinuumMaximal
+import LatticeProb.LQG.MeasureConstruction.LQGWeylScalingAlong
+import LatticeProb.LQG.MeasureConstruction.LQGWeylScaling
 import HarmonicBalls.FirstPass.LPBridge.M1
 import HarmonicBalls.FirstPass.LPBridge.M4
 

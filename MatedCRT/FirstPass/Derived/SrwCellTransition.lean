@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.SrwReversibleSteps
-import LatticeProb.Bonanno.ReflectedGMS.GMS.Theorem116Statement
+import LatticeProb.Walk.ReflectedGMS.GMS.Theorem116Statement
 
 /-! # Multigraph and cell random-walk transitions -/
 

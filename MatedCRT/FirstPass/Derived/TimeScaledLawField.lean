@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.LQGApproxPathKernel
 import MatedCRT.FirstPass.Derived.BLPathFunctionalDUnif
 import MatedCRT.FirstPass.Derived.ExitTimeScaling
-import LatticeProb.Topology.ContinuousMapBorel
+import LatticeProb.Topology.ComponentVisitCodes.ContinuousMapBorel
 
 /-!
 # Time scaling of fields of path laws and the rescaled Liouville Brownian motion

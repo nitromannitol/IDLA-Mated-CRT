@@ -1,8 +1,8 @@
 import MatedCRT.FirstPass.LPBridge.PlanarBrownianSpace
 import MatedCRT.Defs.QuantumCone
-import LatticeProb.Prob.UpcrossStay
-import LatticeProb.Prob.BrownianRestartPath
-import LatticeProb.Prob.CauchyPointPolar
+import LatticeProb.Prob.UpcrossingsAndWilliamsDecomposition.UpcrossStay
+import LatticeProb.Prob.BrownianPathLaws.BrownianRestartPath
+import LatticeProb.Prob.LevelPassageProcess.CauchyPointPolar
 
 /-! # The canonical real Brownian path law -/
 

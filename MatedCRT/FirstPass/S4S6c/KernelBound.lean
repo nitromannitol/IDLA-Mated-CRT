@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.S4S6c.CircleIntegrability
-import LatticeProb.Analysis.CircleKernelBounds
+import LatticeProb.Analysis.AnnuliAndCircleIntegrals.CircleKernelBounds
 
 /-!
 # Uniform bound on the corrected kernel over the good annulus

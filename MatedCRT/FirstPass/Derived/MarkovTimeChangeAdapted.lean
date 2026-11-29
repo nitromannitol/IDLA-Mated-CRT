@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.MarkovTimeChangeEuclid
-import LatticeProb.Prob.CrossingTimesClock19
+import LatticeProb.Prob.CrossingClocks.CrossingTimesClock19
 
 /-!
 # Adaptedness of the inverse crossing clock of a Markovian time-changed planar Brownian motion

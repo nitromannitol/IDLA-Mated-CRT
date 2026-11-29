@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.CoreRigidityInputsRationalDescent
-import LatticeProb.Prob.CorrelatedBMExcursionCount
+import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMExcursionCount
 
 /-!
 # Theorems 1.4 and 1.6 with the excursion-count formula at rational times derived

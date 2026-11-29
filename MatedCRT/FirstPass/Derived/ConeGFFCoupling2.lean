@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ConeGFFCoupling
-import LatticeProb.LQG.MassFunctional
-import LatticeProb.LQG.LocalMeasureKernel2
+import LatticeProb.LQG.MeasureConstruction.MassFunctional
+import LatticeProb.LQG.JointWalkWitnessesAndLocalCones.LocalMeasureKernel2
 
 /-!
 # Coupling the quantum cone with a whole-plane field: exact form and continuity

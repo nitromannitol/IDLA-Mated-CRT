@@ -2,7 +2,7 @@ import MatedCRT.FirstPass.Derived.NoStickingEvent
 import MatedCRT.FirstPass.Derived.StickyWindowWalk
 import MatedCRT.FirstPass.Derived.InterpKernelVertex
 import MatedCRT.FirstPass.Derived.InterpolatedLawAssembly
-import LatticeProb.Prob.InterpolatedLawMeasureBound
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.InterpolatedLawMeasureBound
 
 /-!
 # Sticky windows of the interpolated quenched walk laws

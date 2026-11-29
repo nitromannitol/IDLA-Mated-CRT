@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellFiniteNetworkSequence
-import LatticeProb.Walk.RestrictedBoundaryAccessibility
+import LatticeProb.Walk.StoppedCurveLaws.RestrictedBoundaryAccessibility
 
 /-! # Boundary accessibility along area-cell network sequences -/
 

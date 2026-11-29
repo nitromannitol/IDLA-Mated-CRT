@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellEnumerationMeasurable
-import LatticeProb.Bonanno.ReflectedGMS.GMS.CodingDef
+import LatticeProb.Walk.ReflectedGMS.GMS.CodingDef
 
 /-! # Conditional measurability of area-cell codes -/
 

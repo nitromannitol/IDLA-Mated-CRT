@@ -1,6 +1,6 @@
 /- Adds `fine_Icc` to the Brownian local-extrema determinism lemmas of the shared library. -/
 import MatedCRT.Steps.Infra.MatingOfTrees
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Probability.BMLocalMin.Det
+import LatticeProb.LQG.MatedCRT.MoTPort.Probability.BMLocalMin.Det
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

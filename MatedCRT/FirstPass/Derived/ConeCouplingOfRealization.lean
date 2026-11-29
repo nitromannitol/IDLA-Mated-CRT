@@ -1,6 +1,6 @@
 import MatedCRT.Steps.Sec2.VolumeGrowthHalf
 import MatedCRT.Proofs.Field.WholePlaneCircleBridge
-import LatticeProb.LQG.GMCDyadicLimit
+import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDyadicLimit
 import HarmonicBalls.FirstPass.LPBridge.M1
 import HarmonicBalls.FirstPass.LPBridge.M4
 

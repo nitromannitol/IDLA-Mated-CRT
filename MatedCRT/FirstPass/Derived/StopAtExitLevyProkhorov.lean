@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.StopAtExitCurveClass
-import LatticeProb.Prob.LevyProkhorovAllSets
+import LatticeProb.Prob.LevyProkhorovDistance.LevyProkhorovAllSets
 
 /-!
 # From a Lévy–Prokhorov bound on stopped curves to a bound on all sets of stopped paths

@@ -3,7 +3,7 @@ import MatedCRT.FirstPass.Derived.RegClockIncrementExponent
 import MatedCRT.FirstPass.Derived.BrownianOccupationPairMoment
 import MatedCRT.FirstPass.Derived.GmcFirstMomentSingular
 import MatedCRT.FirstPass.Derived.KilledBrownianOccupationF0Holds
-import LatticeProb.Prob.UniformIntegrableDominated
+import LatticeProb.Prob.WeakConvergenceAndTightness.UniformIntegrableDominated
 
 /-!
 # Uniform integrability of the regularized Liouville clocks

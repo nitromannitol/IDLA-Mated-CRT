@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AnnulusTestEnergyOn
-import LatticeProb.Analysis.GridAnnulusTransferSubset
+import LatticeProb.Analysis.AnnuliAndCircleIntegrals.GridAnnulusTransferSubset
 
 /-!
 # The resistance bound (4.15) from the grid energy bound (4.7), at a fixed sample

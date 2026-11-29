@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.MatedCRTEnergyBridge
-import LatticeProb.Analysis.AnnulusHarmonicExtensionTest
+import LatticeProb.Analysis.AnnuliAndCircleIntegrals.AnnulusHarmonicExtensionTest
 
 /-!
 # Energy of the annulus test function built from a discrete harmonic extension

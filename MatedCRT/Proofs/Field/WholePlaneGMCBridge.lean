@@ -1,5 +1,5 @@
 import HarmonicBalls.Defs.LQG
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSLemma27.GMCInterfaces
+import LatticeProb.LQG.MatedCRT.GMSLemma27.GMCInterfaces
 
 /-!
 # The dyadic LQG limit in the whole-plane GMC interface

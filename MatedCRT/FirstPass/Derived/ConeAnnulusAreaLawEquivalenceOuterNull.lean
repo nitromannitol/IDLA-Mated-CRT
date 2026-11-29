@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.ConeAnnulusAreaLawEquivalenceOuterMarkov
 import MatedCRT.FirstPass.Derived.ConeAnnulusAreaLawEquivalenceOuterCM
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.BMLLN
-import LatticeProb.Bonanno.MatedCRTHarmonic.CellScaling.Radial
+import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMLLN
+import LatticeProb.LQG.MatedCRT.CellScaling.Radial
 
 /-!
 # Null sets of the outer window for two positive drifts

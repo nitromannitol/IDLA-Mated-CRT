@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellPaperSourceEndpoint
-import LatticeProb.Prob.WalkSourcePrefixLaw
+import LatticeProb.Prob.WalkBrownianCoupling.WalkSourcePrefixLaw
 
 /-! # Exit positions of area-cell and paper walks -/
 

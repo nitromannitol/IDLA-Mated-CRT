@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.WholePlaneClockFixedStart
 import MatedCRT.FirstPass.Derived.ConeClockStrictMono
 import MatedCRT.FirstPass.Derived.LQGLimitClockShiftAdditive
-import LatticeProb.Prob.LimitAfterPositiveTimesMeasurable
+import LatticeProb.Prob.WeakConvergenceAndTightness.LimitAfterPositiveTimesMeasurable
 
 /-!
 # Strict monotonicity of the limit clock from the fixed-start annealed statement

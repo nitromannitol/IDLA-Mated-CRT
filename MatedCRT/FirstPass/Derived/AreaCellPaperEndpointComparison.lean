@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellPaperSourceEndpoint
-import LatticeProb.Bonanno.BouRabeeGwynne.LevyProkhorovMaps
+import LatticeProb.Prob.BrownianBalls.LevyProkhorovMaps
 
 /-! # Exit-position and stopped-curve law comparison -/
 

@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ConeAnnulusAreaLawEquivalenceOuterStop
-import LatticeProb.Prob.CameronMartinEquivalence
-import LatticeProb.Prob.CauchyPointPolar
+import LatticeProb.Prob.GaussianComparisonInequalities.CameronMartinEquivalence
+import LatticeProb.Prob.LevelPassageProcess.CauchyPointPolar
 
 /-!
 # Cameron–Martin on a bounded time interval

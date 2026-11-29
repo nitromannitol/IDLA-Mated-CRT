@@ -1,4 +1,4 @@
-import LatticeProb.Analysis.VagueLimitSequence
+import LatticeProb.Analysis.VagueLimits.VagueLimitSequence
 
 /-!
 # A countable family determining vague convergence of lower integrals

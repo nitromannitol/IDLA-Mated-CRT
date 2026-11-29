@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.NormalizedFieldMappedReferenceMeasure
-import LatticeProb.LQG.SingularApproximantVanishing
+import LatticeProb.LQG.CircleAverageApproximants.SingularApproximantVanishing
 import HarmonicBalls.FirstPass.LPBridge.M1
 
 /-! # Selected field coordinates and vanishing singular approximants -/

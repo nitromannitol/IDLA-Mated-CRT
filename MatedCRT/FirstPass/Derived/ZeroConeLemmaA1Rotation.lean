@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ZeroConeAreaCoordinateChangeProof
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4O.Prop48OPhaseCone
+import LatticeProb.LQG.MatedCRT.GMS4O.Prop48OPhaseCone
 
 /-!
 # Rotation invariance of the circle-average embedding of the `0`-quantum cone and of its area measure

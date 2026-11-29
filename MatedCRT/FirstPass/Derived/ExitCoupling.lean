@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ExitDecomposition
-import LatticeProb.Prob.ConditionalProductMixture
-import LatticeProb.Prob.CommonContinuationCoupling
+import LatticeProb.Prob.MarkovAndConditionalLaws.ConditionalProductMixture
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.CommonContinuationCoupling
 
 /-!
 # Coupling of the walks from two vertices at their exit time from a finite set

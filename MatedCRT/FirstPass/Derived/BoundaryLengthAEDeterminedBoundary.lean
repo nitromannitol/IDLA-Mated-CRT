@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.BoundaryLengthRecenteredBoundary
-import LatticeProb.Prob.AEDetermined
+import LatticeProb.Prob.MarkovAndConditionalLaws.AEDetermined
 
 /-!
 # Boundary from almost surely determined endpoints

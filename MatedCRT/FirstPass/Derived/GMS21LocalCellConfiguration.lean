@@ -4,8 +4,8 @@ import MatedCRT.FirstPass.Derived.GMS21UniformAbsoluteContinuity
 import MatedCRT.FirstPass.Derived.InterpolatedLawWiring
 import MatedCRT.Proofs.Sec3.ConvergenceHarmonicFunctions.CellIntegral
 import MatedCRT.Proofs.Infra.RandomWalk
-import LatticeProb.Prob.ProbabilityMeasureDistance
-import LatticeProb.Bonanno.BouRabeeGwynne.StoppedCurveLaws
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.ProbabilityMeasureDistance
+import LatticeProb.Prob.BrownianBalls.StoppedCurveLaws
 
 /-!
 # Local cell configurations near an annulus and the transfer by Lemma 3.3

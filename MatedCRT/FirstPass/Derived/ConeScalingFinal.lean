@@ -8,7 +8,7 @@ invariance as an explicit hypothesis).  Since the circles avoiding the origin ar
 coincide (`LatticeProb.map_eq_of_ae_continuous_of_dense_coordinates`).
 -/
 import MatedCRT.FirstPass.Derived.ConeScalingProcessAux
-import LatticeProb.Prob.LawAEContinuousDense
+import LatticeProb.Prob.MarkovAndConditionalLaws.LawAEContinuousDense
 
 open MeasureTheory ProbabilityTheory Filter Topology Set HarmonicBalls
 open scoped NNReal ENNReal Classical

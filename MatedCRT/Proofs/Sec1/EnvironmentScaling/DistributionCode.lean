@@ -1,6 +1,6 @@
 import MatedCRT.Proofs.Sec1.EnvironmentScaling
 import MatedCRT.Proofs.Measurability.FieldCircle
-import LatticeProb.Bonanno.LQGMetric.Field.StandardBorelRange
+import LatticeProb.LQG.Metric.Field.StandardBorelRange
 
 /-!
 # Countable coding of plane distributions

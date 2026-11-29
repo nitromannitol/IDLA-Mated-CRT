@@ -2,7 +2,7 @@ import MatedCRT.FirstPass.Derived.AreaCellConfig
 import MatedCRT.FirstPass.Derived.ShiftedPaperCell
 import MatedCRT.FirstPass.Derived.HarnackRingGeometry
 import MatedCRT.FirstPass.Derived.SrwCellLaw
-import LatticeProb.Topology.ShiftedAreaCellInjective
+import LatticeProb.Topology.RandomShiftedCellIntersections.ShiftedAreaCellInjective
 
 /-! # Shifted area cells and their random walks -/
 

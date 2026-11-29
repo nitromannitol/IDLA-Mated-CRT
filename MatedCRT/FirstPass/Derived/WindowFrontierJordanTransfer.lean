@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.WindowFrontierJordanGenuineCurve
 import MatedCRT.FirstPass.Derived.WindowInverseChartJointLimit
 import MatedCRT.FirstPass.Derived.ValidPeanosphere
-import LatticeProb.LQG.PeanosphereContourFibers
+import LatticeProb.LQG.PeanosphereAndShiftedGrids.PeanosphereContourFibers
 
 /-!
 # The Jordan frontier of the windows of a valid environment

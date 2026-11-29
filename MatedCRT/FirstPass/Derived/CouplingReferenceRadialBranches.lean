@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ConeReferenceLaw
 import MatedCRT.Proofs.Sec1.EnvironmentScaling.CanonicalConeIdentification
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.RadialProcess
+import LatticeProb.LQG.MatedCRT.GMCFacts.RadialProcess
 
 /-! # Radial branches of the coupled reference cone -/
 

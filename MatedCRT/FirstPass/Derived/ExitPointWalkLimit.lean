@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ExitPointTargetLaw
-import LatticeProb.Prob.ConvergesWeaklyInCMapping
-import LatticeProb.Prob.FiniteMeasureLevyProkhorov
+import LatticeProb.Prob.HittingAndExitTimes.ConvergesWeaklyInCMapping
+import LatticeProb.Prob.LevyProkhorovDistance.FiniteMeasureLevyProkhorov
 
 /-!
 # Exit points of paths converging weakly to an anisotropic Brownian motion

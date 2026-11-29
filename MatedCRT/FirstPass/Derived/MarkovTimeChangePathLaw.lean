@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.MarkovTimeChangeMarginal
-import LatticeProb.Prob.MarkovScaledPathLaw
+import LatticeProb.Prob.MarkovAndConditionalLaws.MarkovScaledPathLaw
 
 /-!
 # Path laws of Markovian time-changed Brownian motions

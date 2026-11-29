@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.BoundaryLengthFirstCrossing
 import MatedCRT.FirstPass.Derived.BoundaryLengthFutureEdge
-import LatticeProb.Analysis.FirstMeshDipAfterInterval
+import LatticeProb.Analysis.ExcursionsAndConeVectors.FirstMeshDipAfterInterval
 
 /-!
 # Past criterion for boundary-length edges

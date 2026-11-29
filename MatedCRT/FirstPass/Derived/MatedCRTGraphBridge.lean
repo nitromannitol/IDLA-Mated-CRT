@@ -1,7 +1,7 @@
 import MatedCRT.Defs.Setting
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.MatedCRTGraph
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.VerticesMeeting
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS3.Energy
+import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTGraph
+import LatticeProb.LQG.MatedCRT.Frozen.VerticesMeeting
+import LatticeProb.LQG.MatedCRT.GMS3.Energy
 
 /-!
 # The mated-CRT map as Bonanno's locally finite multigraph

@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.ZeroConeAreaParametrization
 import MatedCRT.FirstPass.Derived.SelectedShiftedAreaCellCode
 import MatedCRT.FirstPass.Derived.ShiftedAreaCellPeanosphereConnectivity
-import LatticeProb.LQG.CoupledClockedCellEmbedding
+import LatticeProb.LQG.CouplingContactComponents.CoupledClockedCellEmbedding
 
 /-! # Shifted cell codes for the zero-cone clock -/
 

@@ -4,7 +4,7 @@ import MatedCRT.FirstPass.Derived.SrwGraphAdjBridge
 import MatedCRT.FirstPass.Derived.SrwWalkLawBridge
 import MatedCRT.FirstPass.Derived.SrwAnnulusExit
 import LatticeProb.LQG.TemplateWalkCover
-import LatticeProb.Bonanno.MatedCRTHarmonic.CellFamily.Interfaces
+import LatticeProb.LQG.MatedCRT.CellFamily.Interfaces
 
 /-!
 # Assembly of the per-pair ring estimate for the simple random walk on the mated-CRT map
