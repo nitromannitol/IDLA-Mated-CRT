@@ -132,6 +132,7 @@ jobs:
         with:
           build: false
           use-mathlib-cache: true
+          use-github-cache: false
           lake-package-directory: IDLA-Mated-CRT
 
       # The most recent build of this commit, or else of these pins (a stage that found the build

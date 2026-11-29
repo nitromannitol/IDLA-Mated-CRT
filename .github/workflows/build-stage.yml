@@ -94,6 +94,7 @@ jobs:
         with:
           build: false
           use-mathlib-cache: true
+          use-github-cache: false
           lake-package-directory: IDLA-Mated-CRT
 
       - name: Restore build artifacts
