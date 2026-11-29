@@ -4,6 +4,7 @@ import MatedCRT.Assembly.CanonicalWrappers
 import MatedCRT.FirstPass.Derived.CanonicalCountedFormsBrownianInputs
 import MatedCRT.FirstPass.Derived.CanonicalCountedFormsEnvelopePolygonal
 import MatedCRT.FirstPass.Derived.CanonicalCountedFormsCouplingJordan
+import MatedCRT.FirstPass.Derived.CanonicalHypothesesOfCouplingJordan
 
 /-!
 # Axiom audit of Theorems 1.4 and 1.6 at the canonical model
@@ -35,3 +36,6 @@ Each line must print only `propext`, `Classical.choice` and `Quot.sound`.
 -- with the polygonal configuration and the envelope bounds proved.
 #print axioms MatedCRT.FirstPass.Derived.closed_1_4_quantumConeScaling_coneDimension_canonical_of_coupling_jordan_pastFuture
 #print axioms MatedCRT.FirstPass.Derived.closed_1_6_quantumConeScaling_coneDimension_canonical_of_coupling_jordan_pastFuture
+
+-- The canonical hypotheses from the couplings, the Jordan frontier and the independence law.
+#print axioms MatedCRT.FirstPass.Derived.canonicalHypotheses_of_coupling_jordan_pastFuture
