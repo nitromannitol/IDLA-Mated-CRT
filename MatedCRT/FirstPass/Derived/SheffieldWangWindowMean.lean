@@ -153,28 +153,40 @@ theorem envWindow_ae_eq {γ : ℝ} {f : ℂ → ℝ} (hf : IsMollifier f) {Ω : 
     unfold LatticeProb.Gauss.radialCircleProcess
     rw [Real.coe_toNNReal _ hu]), windowFun_yx_eq, windowFun_eq_of_good hfc hfk hω]
 
-/-- **The mean of the window** (Sheffield–Wang (2016), p. 11): for a whole-plane Gaussian free field with radial
-pairings, `E[envWindow] = 1 / envConst γ f N b`. -/
-theorem lintegralEnvWindow_holds : LintegralEnvWindow := by
-  intro γ _ _ f hf Ω _ P hP hC Hc hGFF hrad N hN b ε₀ hε₀ z
-  have := hP
-  have hfc : Continuous f := hf.contDiff.continuous
-  have hfk : HasCompactSupport f := hf.hasCompactSupport
-  have hB := hGFF.isPreBrownianReal_radialCircleProcess hε₀ z
-  have hcont : ∀ᵐ ω ∂P, Continuous fun t : ℝ => LatticeProb.Gauss.radialCircleProcess Hc ε₀ z t.toNNReal ω :=
-    (hGFF.ae_continuous_radialCircleProcess hε₀ z).mono fun ω h => h.comp continuous_real_toNNReal
-  have hgood := ae_goodPath hB hcont
-  have hae : ∀ᵐ ω ∂P, envWindow γ f (hC ω) (Hc ω) N b ε₀ z =
+/-- **The window in terms of the radial Brownian motion, almost surely**: `envWindow = e^{γ² C / 2}` times the
+supremum or infimum over the rational window of `exp (radialInt)` of the path `u ↦ h_{ε₀ e^{-u}}(z) − h_{ε₀}(z)`. -/
+theorem envWindow_ae_eq_sform {γ : ℝ} {f : ℂ → ℝ} (hf : IsMollifier f) {Ω : Type} [MeasurableSpace Ω]
+    {P : Measure Ω} [IsProbabilityMeasure P] {hC : Ω → (ℂ → ℝ) → ℝ} {Hc : Ω → ℝ → ℂ → ℝ}
+    (hGFF : LatticeProb.Gauss.IsWholePlaneGFF P hC Hc) (hrad : RadialPairing f hC Hc P) {N : ℕ} (hN : 1 ≤ N)
+    (b : Bool) {ε₀ : ℝ} (hε₀ : 0 < ε₀) (z : ℂ) :
+    ∀ᵐ ω ∂P, envWindow γ f (hC ω) (Hc ω) N b ε₀ z =
       ENNReal.ofReal (Real.exp (γ ^ 2 / 2 * mollConst f)) *
         (if b then ⨆ Δ ∈ envDeltaSet N, ENNReal.ofReal (Real.exp (radialInt γ f
             (fun t : ℝ => LatticeProb.Gauss.radialCircleProcess Hc ε₀ z t.toNNReal ω) Δ))
           else ⨅ Δ ∈ envDeltaSet N, ENNReal.ofReal (Real.exp (radialInt γ f
             (fun t : ℝ => LatticeProb.Gauss.radialCircleProcess Hc ε₀ z t.toNNReal ω) Δ))) := by
-    filter_upwards [hgood, hrad] with ω hω hr
-    refine envWindow_eq hf γ (hC ω) (Hc ω) z (fun ε hε => hr z ε hε) hN b hε₀ hω ?_
-    intro u hu
-    unfold LatticeProb.Gauss.radialCircleProcess
-    rw [Real.coe_toNNReal _ hu]
+  have hB := hGFF.isPreBrownianReal_radialCircleProcess hε₀ z
+  have hcont : ∀ᵐ ω ∂P, Continuous fun t : ℝ => LatticeProb.Gauss.radialCircleProcess Hc ε₀ z t.toNNReal ω :=
+    (hGFF.ae_continuous_radialCircleProcess hε₀ z).mono fun ω h => h.comp continuous_real_toNNReal
+  filter_upwards [ae_goodPath hB hcont, hrad] with ω hω hr
+  refine envWindow_eq hf γ (hC ω) (Hc ω) z (fun ε hε => hr z ε hε) hN b hε₀ hω ?_
+  intro u hu
+  unfold LatticeProb.Gauss.radialCircleProcess
+  rw [Real.coe_toNNReal _ hu]
+
+/-- **The mean of the window, for every `γ`** (Sheffield–Wang (2016), p. 11): for a whole-plane Gaussian free
+field with radial pairings, `E[envWindow] = 1 / envConst γ f N b`. -/
+theorem lintegral_envWindow_eq {γ : ℝ} {f : ℂ → ℝ} (hf : IsMollifier f) {Ω : Type} [MeasurableSpace Ω]
+    {P : Measure Ω} [IsProbabilityMeasure P] {hC : Ω → (ℂ → ℝ) → ℝ} {Hc : Ω → ℝ → ℂ → ℝ}
+    (hGFF : LatticeProb.Gauss.IsWholePlaneGFF P hC Hc) (hrad : RadialPairing f hC Hc P) {N : ℕ} (hN : 1 ≤ N)
+    (b : Bool) {ε₀ : ℝ} (hε₀ : 0 < ε₀) (z : ℂ) :
+    ∫⁻ ω, envWindow γ f (hC ω) (Hc ω) N b ε₀ z ∂P = ENNReal.ofReal (envConst γ f N b)⁻¹ := by
+  have hfc : Continuous f := hf.contDiff.continuous
+  have hfk : HasCompactSupport f := hf.hasCompactSupport
+  have hB := hGFF.isPreBrownianReal_radialCircleProcess hε₀ z
+  have hcont : ∀ᵐ ω ∂P, Continuous fun t : ℝ => LatticeProb.Gauss.radialCircleProcess Hc ε₀ z t.toNNReal ω :=
+    (hGFF.ae_continuous_radialCircleProcess hε₀ z).mono fun ω h => h.comp continuous_real_toNNReal
+  have hae := envWindow_ae_eq_sform (γ := γ) hf hGFF hrad hN b hε₀ z
   have hd := envDen_bounds hfc hfk γ N b
   have hdpos : 0 < (envDen γ f N b).toReal := ENNReal.toReal_pos hd.1.ne' hd.2.ne
   have hconst := envConst_eq_exp_div hfc hfk γ N b
@@ -193,6 +205,13 @@ theorem lintegralEnvWindow_holds : LintegralEnvWindow := by
     _ = ENNReal.ofReal (envConst γ f N b)⁻¹ := by
         rw [hconst, h1, inv_div, div_inv_eq_mul,
           ENNReal.ofReal_mul hdpos.le, ENNReal.ofReal_toReal hd.2.ne, mul_comm]
+
+/-- **The mean of the window** (Sheffield–Wang (2016), p. 11): for a whole-plane Gaussian free field with radial
+pairings, `E[envWindow] = 1 / envConst γ f N b`. -/
+theorem lintegralEnvWindow_holds : LintegralEnvWindow := by
+  intro γ _ _ f hf Ω _ P hP hC Hc hGFF hrad N hN b ε₀ hε₀ z
+  have := hP
+  exact lintegral_envWindow_eq hf hGFF hrad hN b hε₀ z
 
 end SheffieldWang
 end MatedCRT
