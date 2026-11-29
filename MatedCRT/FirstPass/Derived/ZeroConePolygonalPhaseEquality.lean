@@ -644,6 +644,351 @@ theorem measurableSet_levelOK {g : ℂ → ℝ} (hg : Measurable g) (hg0 : ∀ z
       ((hμh.comp measurable_fst).prodMk measurable_snd)
   exact measurableSet_eq_fun hA hB
 
+/-- For a fixed measure, the set of grids with matching levels is measurable. -/
+theorem measurableSet_levelBad_section (g : ℂ → ℝ) (ν : Measure ℂ) (m : ℝ) :
+    MeasurableSet {q : ZeroConeRoot.DyCoord | ¬ LevelOK g ν q m} := by
+  have hA : Measurable fun q : ZeroConeRoot.DyCoord => ZeroConeRoot.rootGen (tiltArea g ν) q
+      (ENNReal.ofReal m + ENNReal.ofReal (tiltConst g ν)) :=
+    (ZeroConeRoot.measurable_rootGen (ENNReal.ofReal m + ENNReal.ofReal (tiltConst g ν))).comp
+      (f := fun q : ZeroConeRoot.DyCoord => ((tiltArea g ν, q) : Measure ℂ × ZeroConeRoot.DyCoord))
+      (measurable_const.prodMk measurable_id)
+  have hB : Measurable fun q : ZeroConeRoot.DyCoord => ZeroConeRoot.rootGen ν q (ENNReal.ofReal m) :=
+    (ZeroConeRoot.measurable_rootGen (ENNReal.ofReal m)).comp
+      (f := fun q : ZeroConeRoot.DyCoord => ((ν, q) : Measure ℂ × ZeroConeRoot.DyCoord))
+      (measurable_const.prodMk measurable_id)
+  exact (measurableSet_eq_fun hA hB).compl
+
 end Level
+
+section Limits
+
+variable {Ω : Type} [MeasurableSpace Ω]
+
+/-- **Dominated convergence for functions bounded by one on a probability space**, along the real levels. -/
+theorem tendsto_lintegral_zero {α : Type*} [MeasurableSpace α] {μ : Measure α} [IsProbabilityMeasure μ]
+    {F : ℝ → α → ℝ≥0∞} (hm : ∀ m, Measurable (F m)) (hb : ∀ m a, F m a ≤ 1)
+    (hl : ∀ᵐ a ∂μ, Tendsto (fun m => F m a) atTop (𝓝 0)) :
+    Tendsto (fun m => ∫⁻ a, F m a ∂μ) atTop (𝓝 0) := by
+  have h := tendsto_lintegral_filter_of_dominated_convergence (μ := μ) (F := F) (f := fun _ => 0)
+    (bound := fun _ => 1) (Eventually.of_forall hm) (Eventually.of_forall fun m => Eventually.of_forall (hb m))
+    (by simp) hl
+  simpa only [lintegral_zero] using h
+
+/-- **The fraction of a bounded measurable set in the root squares tends to zero in the mean over the grid.** -/
+theorem tendsto_lintegral_rootFrac {ν : Measure ℂ} {K : Set ℂ} (hKm : MeasurableSet K)
+    (hq : ∀ᵐ q ∂ZeroConeRoot.uniformDyadicLaw,
+      Tendsto (fun m : ℝ≥0 => rootFrac K (ν, q) (m : ℝ≥0∞)) atTop (𝓝 0)) :
+    Tendsto (fun m : ℝ => ∫⁻ q, rootFrac K (ν, q) (ENNReal.ofReal m) ∂ZeroConeRoot.uniformDyadicLaw)
+      atTop (𝓝 0) := by
+  refine tendsto_lintegral_zero (fun m => ?_) (fun m q => rootFrac_le_one _ _ _) ?_
+  · exact measurable_rootFrac (α := ZeroConeRoot.DyCoord) (E := fun _ => K) (hKm.preimage measurable_snd)
+      (z := fun q => (ν, q)) (measurable_const.prodMk measurable_id) _
+  · filter_upwards [hq] with q hq
+    exact hq.comp tendsto_real_toNNReal_atTop
+
+/-- **The level mismatch has vanishing probability.** -/
+theorem tendsto_prob_levelBad {g : ℂ → ℝ} {ν : Measure ℂ}
+    (hmeas : ∀ m : ℝ, MeasurableSet {q : ZeroConeRoot.DyCoord | ¬ LevelOK g ν q m})
+    (hq : ∀ᵐ q ∂ZeroConeRoot.uniformDyadicLaw, ∃ m₀ : ℝ≥0∞, m₀ ≠ ⊤ ∧ ∀ m : ℝ≥0∞, m₀ ≤ m → m ≠ ⊤ →
+      ZeroConeRoot.rootGen (tiltArea g ν) q (m + ENNReal.ofReal (tiltConst g ν)) = ZeroConeRoot.rootGen ν q m) :
+    Tendsto (fun m : ℝ => ZeroConeRoot.uniformDyadicLaw {q | ¬ LevelOK g ν q m}) atTop (𝓝 0) := by
+  have h := tendsto_lintegral_zero (μ := ZeroConeRoot.uniformDyadicLaw)
+    (F := fun (m : ℝ) q => ({q : ZeroConeRoot.DyCoord | ¬ LevelOK g ν q m}).indicator (fun _ => (1 : ℝ≥0∞)) q)
+    (fun m => measurable_const.indicator (hmeas m)) (fun m q => by
+      by_cases hqm : q ∈ {q : ZeroConeRoot.DyCoord | ¬ LevelOK g ν q m}
+      · simp [hqm]
+      · simp [hqm]) (by
+      filter_upwards [hq] with q ⟨m₀, hm₀, hm⟩
+      refine tendsto_const_nhds.congr' ?_
+      filter_upwards [eventually_ge_atTop m₀.toReal] with m hmm
+      have hle : m₀ ≤ ENNReal.ofReal m := by
+        calc m₀ = ENNReal.ofReal m₀.toReal := (ENNReal.ofReal_toReal hm₀).symm
+          _ ≤ ENNReal.ofReal m := ENNReal.ofReal_le_ofReal hmm
+      have hok : LevelOK g ν q m := hm _ hle ENNReal.ofReal_ne_top
+      have : q ∉ {q : ZeroConeRoot.DyCoord | ¬ LevelOK g ν q m} := fun h => h hok
+      simp [this])
+  simpa [lintegral_indicator (hmeas _)] using h
+
+end Limits
+
+section BadMean
+
+variable {Ω : Type} [MeasurableSpace Ω]
+
+/-- The grid average of the fraction of the root square in the compact image `e [-n, n]`. -/
+def killFrac (μh : Ω → Measure ℂ) (e : Ω → C(ℝ, ℂ)) (Rad : Ω → ℕ) (ω : Ω) (m : ℝ) : ℝ≥0∞ :=
+  ∫⁻ q, rootFrac (e ω '' Icc (-(Rad ω : ℝ)) (Rad ω)) (μh ω, q) (ENNReal.ofReal m) ∂ZeroConeRoot.uniformDyadicLaw
+
+/-- The probability under the grid that the levels of the tilted and the original root squares do not match. -/
+def levelBad (g : ℂ → ℝ) (μh : Ω → Measure ℂ) (ω : Ω) (m : ℝ) : ℝ≥0∞ :=
+  ZeroConeRoot.uniformDyadicLaw {q | ¬ LevelOK g (μh ω) q m}
+
+theorem measurable_killFrac {μh : Ω → Measure ℂ} (hμh : Measurable μh) {e : Ω → C(ℝ, ℂ)} (he : Measurable e)
+    {Rad : Ω → ℕ} (hRad : Measurable Rad) (m : ℝ) : Measurable fun ω => killFrac μh e Rad ω m := by
+  have hE : MeasurableSet {y : (Ω × ZeroConeRoot.DyCoord) × ℂ |
+      y.2 ∈ e y.1.1 '' Icc (-(Rad y.1.1 : ℝ)) (Rad y.1.1)} :=
+    measurableSet_mem_killSet.preimage (f := fun y : (Ω × ZeroConeRoot.DyCoord) × ℂ => ((e y.1.1, Rad y.1.1), y.2))
+      (((he.comp (measurable_fst.comp measurable_fst)).prodMk (hRad.comp (measurable_fst.comp measurable_fst))).prodMk
+        measurable_snd)
+  have hf : Measurable fun x : Ω × ZeroConeRoot.DyCoord =>
+      rootFrac (e x.1 '' Icc (-(Rad x.1 : ℝ)) (Rad x.1)) (μh x.1, x.2) (ENNReal.ofReal m) :=
+    measurable_rootFrac (α := Ω × ZeroConeRoot.DyCoord)
+      (E := fun x => e x.1 '' Icc (-(Rad x.1 : ℝ)) (Rad x.1)) hE
+      (z := fun x => (μh x.1, x.2)) ((hμh.comp measurable_fst).prodMk measurable_snd) _
+  exact hf.lintegral_prod_right'
+
+theorem measurable_levelBad {g : ℂ → ℝ} (hg : Measurable g) (hg0 : ∀ z, 0 ≤ g z) {μh : Ω → Measure ℂ}
+    (hμh : Measurable μh) (m : ℝ) : Measurable fun ω => levelBad g μh ω m :=
+  measurable_measure_prodMk_left (ν := ZeroConeRoot.uniformDyadicLaw)
+    (s := {x : Ω × ZeroConeRoot.DyCoord | ¬ LevelOK g (μh x.1) x.2 m}) (measurableSet_levelOK hg hg0 hμh m).compl
+
+/-- **The mean of the two bad terms tends to zero.** -/
+theorem tendsto_bad_mean {P : Measure Ω} [IsProbabilityMeasure P] {g : ℂ → ℝ} (hg : Measurable g)
+    (hg0 : ∀ z, 0 ≤ g z) {μh : Ω → Measure ℂ} (hμh : Measurable μh) {e : Ω → C(ℝ, ℂ)} (he : Measurable e)
+    {Rad : Ω → ℕ} (hRad : Measurable Rad)
+    (hfrac : ∀ᵐ x ∂P.prod ZeroConeRoot.uniformDyadicLaw, ∀ K : Set ℂ, Bornology.IsBounded K →
+      Tendsto (fun m : ℝ≥0 => rootFrac K (μh x.1, x.2) (m : ℝ≥0∞)) atTop (𝓝 0))
+    (hlev : ∀ᵐ x ∂P.prod ZeroConeRoot.uniformDyadicLaw, ∃ m₀ : ℝ≥0∞, m₀ ≠ ⊤ ∧ ∀ m : ℝ≥0∞, m₀ ≤ m → m ≠ ⊤ →
+      ZeroConeRoot.rootGen (tiltArea g (μh x.1)) x.2 (m + ENNReal.ofReal (tiltConst g (μh x.1))) =
+        ZeroConeRoot.rootGen (μh x.1) x.2 m) :
+    Tendsto (fun m : ℝ => ∫⁻ ω, (levelBad g μh ω m + killFrac μh e Rad ω m) ∂P) atTop (𝓝 0) := by
+  have hA : Tendsto (fun m : ℝ => ∫⁻ ω, levelBad g μh ω m ∂P) atTop (𝓝 0) := by
+    have hle : ∀ (m : ℝ) (ω : Ω), levelBad g μh ω m ≤ 1 := fun m ω => by
+      unfold levelBad
+      exact prob_le_one
+    refine tendsto_lintegral_zero (F := fun m ω => levelBad g μh ω m) (fun m => measurable_levelBad hg hg0 hμh m) hle ?_
+    filter_upwards [Measure.ae_ae_of_ae_prod hlev] with ω hω
+    exact tendsto_prob_levelBad (g := g) (ν := μh ω) (fun m => measurableSet_levelBad_section g (μh ω) m) hω
+  have hB : Tendsto (fun m : ℝ => ∫⁻ ω, killFrac μh e Rad ω m ∂P) atTop (𝓝 0) := by
+    refine tendsto_lintegral_zero (F := fun m ω => killFrac μh e Rad ω m)
+      (fun m => measurable_killFrac hμh he hRad m) (fun m ω => ?_) ?_
+    · unfold killFrac
+      calc ∫⁻ q, rootFrac _ (μh ω, q) (ENNReal.ofReal m) ∂ZeroConeRoot.uniformDyadicLaw
+          ≤ ∫⁻ _q, 1 ∂ZeroConeRoot.uniformDyadicLaw := lintegral_mono fun q => rootFrac_le_one _ _ _
+        _ = 1 := by simp
+    · filter_upwards [Measure.ae_ae_of_ae_prod hfrac] with ω hω
+      exact tendsto_lintegral_rootFrac (ν := μh ω) (K := e ω '' Icc (-(Rad ω : ℝ)) (Rad ω))
+        (measurableSet_image_Icc (e ω) _ _) (hω.mono fun q hq =>
+        hq _ (isCompact_Icc.image (e ω).continuous).isBounded)
+  have hsum : (fun m : ℝ => ∫⁻ ω, (levelBad g μh ω m + killFrac μh e Rad ω m) ∂P) =
+      fun m => ∫⁻ ω, levelBad g μh ω m ∂P + ∫⁻ ω, killFrac μh e Rad ω m ∂P := by
+    funext m
+    exact lintegral_add_left (measurable_levelBad hg hg0 hμh m) _
+  rw [hsum]
+  simpa using hA.add hB
+
+end BadMean
+
+section TailBound
+
+variable {Ω : Type} [MeasurableSpace Ω]
+
+/-- The set of grids and uniform points whose root lies in the good part of the time half `b` and for which the
+levels of the tilted and the original root squares match. -/
+def goodSec (g : ℂ → ℝ) (μh : Ω → Measure ℂ) (e : Ω → C(ℝ, ℂ)) (b : Bool) (Rad : Ω → ℕ) (ω : Ω) (m : ℝ) :
+    Set (ZeroConeRoot.DyCoord × (ℝ × ℝ)) :=
+  {x | ZeroConeRoot.rootSample (μh ω) x.1 (ENNReal.ofReal m) x.2 ∈ halfSet (e ω) b (Rad ω) ∧
+    LevelOK g (μh ω) x.1 m}
+
+theorem measurableSet_halfSet' (e : C(ℝ, ℂ)) (b : Bool) (n : ℕ) : MeasurableSet (halfSet e b n) := by
+  have h1 : ∀ c : Bool, MeasurableSet (timeHalf e c) := fun c => by
+    cases c
+    · exact measurableSet_image_Iic e
+    · exact measurableSet_image_Ici e
+  exact (h1 b).diff ((h1 (!b)).union (measurableSet_image_Icc e _ _))
+
+/-- Arithmetic of the three-way alternative. -/
+theorem alternative_of_le {c κ G π : ℝ≥0∞} (hκ : κ < c) (h : 4 * c * (1 - π) ≤ κ + G) :
+    2⁻¹ ≤ π ∨ c ≤ G := by
+  by_contra hcon
+  push Not at hcon
+  obtain ⟨hπ, hG⟩ := hcon
+  have h1 : (2 : ℝ≥0∞)⁻¹ ≤ 1 - π := by
+    rw [← ENNReal.one_sub_inv_two]
+    exact tsub_le_tsub_left hπ.le 1
+  have h2 : 2 * c ≤ 4 * c * (1 - π) := by
+    calc 2 * c = 4 * c * 2⁻¹ := by
+          rw [mul_assoc, mul_comm c, ← mul_assoc]
+          have : (4 : ℝ≥0∞) * 2⁻¹ = 2 := by
+            rw [show (4 : ℝ≥0∞) = 2 * 2 by norm_num, mul_assoc, ENNReal.mul_inv_cancel (by norm_num) (by norm_num),
+              mul_one]
+          rw [this]
+      _ ≤ 4 * c * (1 - π) := by gcongr
+  have h3 : κ + G < c + c := ENNReal.add_lt_add hκ hG
+  have h4 : c + c = 2 * c := by rw [two_mul]
+  exact absurd (lt_of_le_of_lt (h2.trans h) (h4 ▸ h3)) (lt_irrefl _)
+
+/-- **The probability under the grid that the time half covers the root square in a fraction less than `δ₁`.** -/
+def fracBad (μh : Ω → Measure ℂ) (e : Ω → C(ℝ, ℂ)) (b : Bool) (δ₁ : ℝ) (ω : Ω) (m : ℝ) : ℝ≥0∞ :=
+  ZeroConeRoot.uniformDyadicLaw {q | rootFrac (timeHalf (e ω) b) (μh ω, q) (ENNReal.ofReal m) < ENNReal.ofReal δ₁}
+
+omit [MeasurableSpace Ω] in
+/-- **The pointwise alternative.** For a sample whose two time halves overlap in a null set, if the good part of the
+time half has probability less than `δ₁ / 4` at the level `m`, then either the time half covers the root square in a
+fraction less than `δ₁` with probability at least `1 / 2`, or the sum of the two bad terms is at least `δ₁ / 4`. -/
+theorem pointwise_alternative {g : ℂ → ℝ} {μh : Ω → Measure ℂ} {e : Ω → C(ℝ, ℂ)} {Rad : Ω → ℕ} {ω : Ω}
+    (hov : volume (timeHalf (e ω) true ∩ timeHalf (e ω) false) = 0) (b : Bool) {δ₁ : ℝ} (m : ℝ)
+    (hκ : (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw) (goodSec g μh e b Rad ω m) <
+      ENNReal.ofReal (δ₁ / 4)) :
+    2⁻¹ ≤ fracBad μh e b δ₁ ω m ∨
+      ENNReal.ofReal (δ₁ / 4) ≤ levelBad g μh ω m + killFrac μh e Rad ω m := by
+  have hh : MeasurableSet (timeHalf (e ω) b) := by
+    cases b
+    · exact measurableSet_image_Iic (e ω)
+    · exact measurableSet_image_Ici (e ω)
+  have hfm : Measurable fun q : ZeroConeRoot.DyCoord => rootFrac (timeHalf (e ω) b) (μh ω, q) (ENNReal.ofReal m) :=
+    measurable_rootFrac (α := ZeroConeRoot.DyCoord) (E := fun _ => timeHalf (e ω) b) (hh.preimage measurable_snd)
+      (z := fun q => (μh ω, q)) (measurable_const.prodMk measurable_id) _
+  have hmarkov := mul_meas_ge_le_lintegral₀ (μ := ZeroConeRoot.uniformDyadicLaw) hfm.aemeasurable
+    (ENNReal.ofReal δ₁)
+  have hset : {q : ZeroConeRoot.DyCoord | ENNReal.ofReal δ₁ ≤
+      rootFrac (timeHalf (e ω) b) (μh ω, q) (ENNReal.ofReal m)} =
+      {q : ZeroConeRoot.DyCoord | rootFrac (timeHalf (e ω) b) (μh ω, q) (ENNReal.ofReal m) <
+        ENNReal.ofReal δ₁}ᶜ := by
+    ext q
+    simp [not_lt]
+  have hmeasSet : MeasurableSet {q : ZeroConeRoot.DyCoord |
+      rootFrac (timeHalf (e ω) b) (μh ω, q) (ENNReal.ofReal m) < ENNReal.ofReal δ₁} :=
+    measurableSet_lt hfm measurable_const
+  have hcompl : ZeroConeRoot.uniformDyadicLaw {q : ZeroConeRoot.DyCoord | ENNReal.ofReal δ₁ ≤
+      rootFrac (timeHalf (e ω) b) (μh ω, q) (ENNReal.ofReal m)} = 1 - fracBad μh e b δ₁ ω m := by
+    rw [hset, prob_compl_eq_one_sub hmeasSet]
+    rfl
+  -- the integral of the time half fraction
+  have hE : MeasurableSet (halfSet (e ω) b (Rad ω)) := measurableSet_halfSet' _ _ _
+  have hKm : MeasurableSet (e ω '' Icc (-(Rad ω : ℝ)) (Rad ω)) := measurableSet_image_Icc _ _ _
+  have hEfm : Measurable fun q : ZeroConeRoot.DyCoord =>
+      rootFrac (halfSet (e ω) b (Rad ω)) (μh ω, q) (ENNReal.ofReal m) :=
+    measurable_rootFrac (α := ZeroConeRoot.DyCoord) (E := fun _ => halfSet (e ω) b (Rad ω))
+      (hE.preimage measurable_snd) (z := fun q => (μh ω, q)) (measurable_const.prodMk measurable_id) _
+  have hint1 : ∫⁻ q, rootFrac (timeHalf (e ω) b) (μh ω, q) (ENNReal.ofReal m) ∂ZeroConeRoot.uniformDyadicLaw ≤
+      (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)
+        {x | ZeroConeRoot.rootSample (μh ω) x.1 (ENNReal.ofReal m) x.2 ∈ halfSet (e ω) b (Rad ω)} +
+      killFrac μh e Rad ω m := by
+    have hrs : (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)
+        {x | ZeroConeRoot.rootSample (μh ω) x.1 (ENNReal.ofReal m) x.2 ∈ halfSet (e ω) b (Rad ω)} =
+        ∫⁻ q, rootFrac (halfSet (e ω) b (Rad ω)) (μh ω, q) (ENNReal.ofReal m) ∂ZeroConeRoot.uniformDyadicLaw :=
+      rootSample_prod_apply (μh ω) (ENNReal.ofReal m) hE
+    rw [hrs]
+    unfold killFrac
+    rw [← lintegral_add_left hEfm]
+    refine lintegral_mono fun q => ?_
+    exact rootFrac_timeHalf_le (e ω) b (Rad ω) (μh ω, q) _ hov
+  have hint2 : (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)
+        {x | ZeroConeRoot.rootSample (μh ω) x.1 (ENNReal.ofReal m) x.2 ∈ halfSet (e ω) b (Rad ω)} ≤
+      (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw) (goodSec g μh e b Rad ω m) +
+        levelBad g μh ω m := by
+    have hsub : {x : ZeroConeRoot.DyCoord × (ℝ × ℝ) |
+        ZeroConeRoot.rootSample (μh ω) x.1 (ENNReal.ofReal m) x.2 ∈ halfSet (e ω) b (Rad ω)} ⊆
+        goodSec g μh e b Rad ω m ∪ ({q : ZeroConeRoot.DyCoord | ¬ LevelOK g (μh ω) q m} ×ˢ univ) := by
+      intro x hx
+      by_cases hl : LevelOK g (μh ω) x.1 m
+      · exact Or.inl ⟨hx, hl⟩
+      · exact Or.inr ⟨hl, trivial⟩
+    refine (measure_mono hsub).trans ((measure_union_le _ _).trans ?_)
+    rw [Measure.prod_prod, measure_univ, mul_one]
+    rfl
+  have hfin : 4 * ENNReal.ofReal (δ₁ / 4) * (1 - fracBad μh e b δ₁ ω m) ≤
+      (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw) (goodSec g μh e b Rad ω m) +
+        (levelBad g μh ω m + killFrac μh e Rad ω m) := by
+    have h4 : 4 * ENNReal.ofReal (δ₁ / 4) = ENNReal.ofReal δ₁ := by
+      rw [← ENNReal.ofReal_ofNat 4, ← ENNReal.ofReal_mul (by norm_num)]
+      congr 1
+      ring
+    rw [h4, ← hcompl]
+    calc ENNReal.ofReal δ₁ * ZeroConeRoot.uniformDyadicLaw {q : ZeroConeRoot.DyCoord | ENNReal.ofReal δ₁ ≤
+          rootFrac (timeHalf (e ω) b) (μh ω, q) (ENNReal.ofReal m)}
+        ≤ ∫⁻ q, rootFrac (timeHalf (e ω) b) (μh ω, q) (ENNReal.ofReal m) ∂ZeroConeRoot.uniformDyadicLaw := hmarkov
+      _ ≤ _ := by
+        refine hint1.trans ?_
+        calc _ ≤ ((ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw) (goodSec g μh e b Rad ω m) +
+              levelBad g μh ω m) + killFrac μh e Rad ω m := add_le_add_left hint2 _ |>.trans_eq' rfl |> fun h => h
+          _ = _ := by rw [add_assoc]
+  exact alternative_of_le hκ hfin
+
+/-- **The tail bound.** If the time half covers the root square in a fraction less than `δ₁` with probability at most
+`ε`, uniformly in the level, then for all large levels the probability that the good part has grid-and-point
+probability less than `δ₁ / 4` is at most `2 ε + ε'`. -/
+theorem tail_bound {P : Measure Ω} [IsProbabilityMeasure P] {g : ℂ → ℝ} (hg : Measurable g)
+    (hg0 : ∀ z, 0 ≤ g z) {μh : Ω → Measure ℂ} (hμh : Measurable μh) {e : Ω → C(ℝ, ℂ)} (he : Measurable e)
+    {Rad : Ω → ℕ} (hRad : Measurable Rad) (b : Bool)
+    (hvol : ∀ᵐ ω ∂P, ∀ s t : ℝ, s ≤ t → volume (e ω '' Icc s t) = ENNReal.ofReal (t - s))
+    (hfrac : ∀ᵐ x ∂P.prod ZeroConeRoot.uniformDyadicLaw, ∀ K : Set ℂ, Bornology.IsBounded K →
+      Tendsto (fun m : ℝ≥0 => rootFrac K (μh x.1, x.2) (m : ℝ≥0∞)) atTop (𝓝 0))
+    (hlev : ∀ᵐ x ∂P.prod ZeroConeRoot.uniformDyadicLaw, ∃ m₀ : ℝ≥0∞, m₀ ≠ ⊤ ∧ ∀ m : ℝ≥0∞, m₀ ≤ m → m ≠ ⊤ →
+      ZeroConeRoot.rootGen (tiltArea g (μh x.1)) x.2 (m + ENNReal.ofReal (tiltConst g (μh x.1))) =
+        ZeroConeRoot.rootGen (μh x.1) x.2 m)
+    {ε δ₁ : ℝ} (hδ₁ : 0 < δ₁)
+    (hF : ∀ M : ℝ≥0∞, M ≠ 0 → M ≠ ⊤ → (P.prod ZeroConeRoot.uniformDyadicLaw)
+      {x | rootFrac (timeHalf (e x.1) b) (μh x.1, x.2) M < ENNReal.ofReal δ₁} ≤ ENNReal.ofReal ε)
+    {ε' : ℝ} (hε' : 0 < ε') :
+    ∀ᶠ m : ℝ in atTop, P {ω | (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)
+      (goodSec g μh e b Rad ω m) < ENNReal.ofReal (δ₁ / 4)} ≤ 2 * ENNReal.ofReal ε + ENNReal.ofReal ε' := by
+  have hc0 : ENNReal.ofReal (δ₁ / 4) ≠ 0 := (ENNReal.ofReal_pos.2 (by positivity)).ne'
+  have hctop : ENNReal.ofReal (δ₁ / 4) ≠ ⊤ := ENNReal.ofReal_ne_top
+  have hlim := tendsto_bad_mean hg hg0 hμh he hRad hfrac hlev
+  have hpos : 0 < ENNReal.ofReal (δ₁ / 4) * ENNReal.ofReal ε' :=
+    ENNReal.mul_pos hc0 (ENNReal.ofReal_pos.2 hε').ne'
+  have hev := (tendsto_order.1 hlim).2 _ hpos
+  filter_upwards [hev, eventually_gt_atTop 0] with m hm hm0
+  -- Markov for the bad terms
+  have hGm : Measurable fun ω => levelBad g μh ω m + killFrac μh e Rad ω m :=
+    (measurable_levelBad hg hg0 hμh m).add (measurable_killFrac hμh he hRad m)
+  have hG : P {ω | ENNReal.ofReal (δ₁ / 4) ≤ levelBad g μh ω m + killFrac μh e Rad ω m} ≤ ENNReal.ofReal ε' := by
+    refine (meas_ge_le_lintegral_div hGm.aemeasurable hc0 hctop).trans ?_
+    calc (∫⁻ ω, (levelBad g μh ω m + killFrac μh e Rad ω m) ∂P) / ENNReal.ofReal (δ₁ / 4)
+        ≤ (ENNReal.ofReal (δ₁ / 4) * ENNReal.ofReal ε') / ENNReal.ofReal (δ₁ / 4) :=
+          ENNReal.div_le_div_right hm.le _
+      _ = ENNReal.ofReal ε' := by
+          rw [ENNReal.div_eq_inv_mul, ← mul_assoc, ENNReal.inv_mul_cancel hc0 hctop, one_mul]
+  -- Markov for the covering probability
+  have hSm : MeasurableSet {x : Ω × ZeroConeRoot.DyCoord |
+      rootFrac (timeHalf (e x.1) b) (μh x.1, x.2) (ENNReal.ofReal m) < ENNReal.ofReal δ₁} := by
+    have hE : MeasurableSet {y : (Ω × ZeroConeRoot.DyCoord) × ℂ | y.2 ∈ timeHalf (e y.1.1) b} :=
+      (measurableSet_mem_timeHalf b).preimage (f := fun y : (Ω × ZeroConeRoot.DyCoord) × ℂ => (e y.1.1, y.2))
+        ((he.comp (measurable_fst.comp measurable_fst)).prodMk measurable_snd)
+    exact measurableSet_lt (measurable_rootFrac (α := Ω × ZeroConeRoot.DyCoord)
+      (E := fun x => timeHalf (e x.1) b) hE (z := fun x => (μh x.1, x.2))
+      ((hμh.comp measurable_fst).prodMk measurable_snd) _) measurable_const
+  have hπm : Measurable fun ω => fracBad μh e b δ₁ ω m :=
+    measurable_measure_prodMk_left (ν := ZeroConeRoot.uniformDyadicLaw) hSm
+  have hπint : ∫⁻ ω, fracBad μh e b δ₁ ω m ∂P ≤ ENNReal.ofReal ε := by
+    have h1 : (P.prod ZeroConeRoot.uniformDyadicLaw) {x : Ω × ZeroConeRoot.DyCoord |
+        rootFrac (timeHalf (e x.1) b) (μh x.1, x.2) (ENNReal.ofReal m) < ENNReal.ofReal δ₁} =
+        ∫⁻ ω, fracBad μh e b δ₁ ω m ∂P := Measure.prod_apply hSm
+    rw [← h1]
+    exact hF _ (ENNReal.ofReal_pos.2 hm0).ne' ENNReal.ofReal_ne_top
+  have hπ : P {ω | 2⁻¹ ≤ fracBad μh e b δ₁ ω m} ≤ 2 * ENNReal.ofReal ε := by
+    refine (meas_ge_le_lintegral_div hπm.aemeasurable (by norm_num) (by norm_num)).trans ?_
+    calc (∫⁻ ω, fracBad μh e b δ₁ ω m ∂P) / 2⁻¹ ≤ ENNReal.ofReal ε / 2⁻¹ := ENNReal.div_le_div_right hπint _
+      _ = 2 * ENNReal.ofReal ε := by rw [ENNReal.div_eq_inv_mul, inv_inv]
+  -- the null set
+  have hnull : P {ω | ¬ ∀ s t : ℝ, s ≤ t → volume (e ω '' Icc s t) = ENNReal.ofReal (t - s)} = 0 := ae_iff.1 hvol
+  have hsub : {ω | (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)
+      (goodSec g μh e b Rad ω m) < ENNReal.ofReal (δ₁ / 4)} ⊆
+      {ω | ¬ ∀ s t : ℝ, s ≤ t → volume (e ω '' Icc s t) = ENNReal.ofReal (t - s)} ∪
+        {ω | 2⁻¹ ≤ fracBad μh e b δ₁ ω m} ∪
+        {ω | ENNReal.ofReal (δ₁ / 4) ≤ levelBad g μh ω m + killFrac μh e Rad ω m} := by
+    intro ω hω
+    by_cases hv : ∀ s t : ℝ, s ≤ t → volume (e ω '' Icc s t) = ENNReal.ofReal (t - s)
+    · rcases pointwise_alternative (g := g) (Rad := Rad) (volume_timeHalf_inter_eq_zero hv) b m hω with h | h
+      · exact Or.inl (Or.inr h)
+      · exact Or.inr h
+    · exact Or.inl (Or.inl hv)
+  calc P _ ≤ P ({ω | ¬ ∀ s t : ℝ, s ≤ t → volume (e ω '' Icc s t) = ENNReal.ofReal (t - s)} ∪
+        {ω | 2⁻¹ ≤ fracBad μh e b δ₁ ω m} ∪
+        {ω | ENNReal.ofReal (δ₁ / 4) ≤ levelBad g μh ω m + killFrac μh e Rad ω m}) := measure_mono hsub
+    _ ≤ P ({ω | ¬ ∀ s t : ℝ, s ≤ t → volume (e ω '' Icc s t) = ENNReal.ofReal (t - s)} ∪
+        {ω | 2⁻¹ ≤ fracBad μh e b δ₁ ω m}) +
+        P {ω | ENNReal.ofReal (δ₁ / 4) ≤ levelBad g μh ω m + killFrac μh e Rad ω m} := measure_union_le _ _
+    _ ≤ (P {ω | ¬ ∀ s t : ℝ, s ≤ t → volume (e ω '' Icc s t) = ENNReal.ofReal (t - s)} +
+        P {ω | 2⁻¹ ≤ fracBad μh e b δ₁ ω m}) +
+        P {ω | ENNReal.ofReal (δ₁ / 4) ≤ levelBad g μh ω m + killFrac μh e Rad ω m} := by
+        gcongr
+        exact measure_union_le _ _
+    _ ≤ (0 + 2 * ENNReal.ofReal ε) + ENNReal.ofReal ε' := by rw [hnull]; gcongr
+    _ = 2 * ENNReal.ofReal ε + ENNReal.ofReal ε' := by rw [zero_add]
+
+end TailBound
 
 end MatedCRT.ZeroConePolygonal
