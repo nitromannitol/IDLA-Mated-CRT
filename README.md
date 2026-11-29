@@ -106,7 +106,7 @@ The Hypotheses column says what a declaration takes besides the model and the la
 
 - `–`: nothing.
 - `H`: a hypothesis `H : CanonicalHypotheses ν`, described at the end of
-  [What is assumed](#what-is-assumed).
+  [What is assumed](#what-is-assumed). The three inputs of Theorems 1.4 and 1.6 give it.
 - `R`: the structure `ReferenceInputs 𝒮 ν`. At the canonical model, `referenceInputs_canonical`
   supplies it from `H`.
 - `2.7`, `2.8`, `2.14`: that lemma. Lemmas 2.7 and 2.8 are proved in this repository.
@@ -219,6 +219,10 @@ Theorems 1.4 and 1.6 in the table do not take the last two fields. The declarati
 `convergenceOfIDLA_canonical` and `convergenceOfDivSandpile_canonical` state the two theorems at the
 canonical model. Their hypothesis is `CanonicalHypotheses ν`.
 
+The three inputs above also build `CanonicalHypotheses ν`. This is the theorem
+`FirstPass.Derived.canonicalHypotheses_of_coupling_jordan_pastFuture`. So every numbered result in
+the table holds from the same three inputs as Theorems 1.4 and 1.6.
+
 ## Corrections
 
 The Lean statements follow a corrected version of the paper,
@@ -237,7 +241,7 @@ the corrected text and the reason. Examples:
 
 - **Other forms of Theorems 1.4 and 1.6.** For an arbitrary model, the two theorems are also
   proved in [`MatedCRT/Assembly/Main.lean`](MatedCRT/Assembly/Main.lean), as
-  `convergenceOfIDLA_conditional` and `convergenceOfDivSandpile_conditional`. They take the 42 fields
+  `convergenceOfIDLA_conditional` and `convergenceOfDivSandpile_conditional`. They take the 39 fields
   of `MainHypotheses 𝒮` as hypotheses, which is more than the main theorems above.
 - **Probabilities.** "With probability tending to one" for an event of the environment alone uses
   the outer measure of its complement; lower bounds use the inner measure. See
@@ -251,7 +255,7 @@ the corrected text and the reason. Examples:
   intentional `sorry`s at the statements.
 - **Standard axioms only.** Six modules under [`MatedCRT/Audit/`](MatedCRT/Audit/)
   print the axioms of the main theorems, of the numbered results and of their ingredients:
-  281 reports in all. `CanonicalAxioms.lean` covers the two main theorems. CI fails on any report other than `propext`,
+  283 reports in all. `CanonicalAxioms.lean` covers the two main theorems. CI fails on any report other than `propext`,
   `Classical.choice` and `Quot.sound`, and on a wrong number of reports.
 - **Independent check.** The comparator pair
   [`MatedCRTAudit/MainTheorems/`](MatedCRTAudit/MainTheorems/) restates Theorems 1.4 and 1.6 at the

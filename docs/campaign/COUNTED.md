@@ -938,8 +938,8 @@ Paths relative to `MatedCRT/FirstPass/Derived/`. DMS14 = Duplantier-Miller-Sheff
   and `convergenceOfDivSandpile_canonical` (`:71`) apply those counted forms, so they have the same conclusions
   `ConvergenceOfIDLAStmt (ProbeMi.canonicalSLEModel ν)` and `ConvergenceOfDivSandpileStmt (ProbeMi.canonicalSLEModel ν)`.
   `MatedCRT/Audit/CanonicalAxioms.lean` prints the axioms of the four declarations.
-- The forms `convergenceOfIDLA_conditional` and `convergenceOfDivSandpile_conditional` (`Assembly/Main.lean:354`,
-  `:361`) from `MainHypotheses 𝒮` are unchanged; they hold for every model `𝒮`.
+- The forms `convergenceOfIDLA_conditional` and `convergenceOfDivSandpile_conditional` (`Assembly/Main.lean:363`,
+  `:373`) from `MainHypotheses 𝒮` are unchanged; they hold for every model `𝒮`.
 - `MatedCRT/Assembly/Remaining.lean`: twenty fields of `MainHypotheses 𝒮` are proved for every model `𝒮`
   (`harmonicBallStrictObstacleGap` (`harmonicBallStrictObstacleGapStep_holds`, Assembly/ProvedSteps.lean, from
   `firstPass_strictObstacleGap` and hypothesis-free inputs), `harmonicBallsDraftInputs` (the hypothesis-free `firstPass_1_1_derivedInputs43` and `closure_*_derivedInputs43` of
@@ -950,13 +950,13 @@ Paths relative to `MatedCRT/FirstPass/Derived/`. DMS14 = Duplantier-Miller-Sheff
   from Lattice-Probability), `coneMeanZeroRestriction`, `coneWholePlaneWeylComparison`, `wholePlaneLQGExistence`,
   `wholePlaneLQGCoordinateChange`, `wholePlaneUpperVolumeTail`, `greenFunctionCrudeBound`), `coneEnvironmentScaling` and
   `degreeMeasureConvergence` for every model with the SLE closure inputs, and `exitTimeUpperBound` from
-  `greenKernelUpperBound`. `RemainingHypotheses 𝒮` has these closure inputs and the other 19 fields;
-  `RemainingHypotheses.toMainHypotheses` (`:130`) supplies the twenty-three, and `convergenceOfIDLA_of_remaining` (`:193`)
-  and `convergenceOfDivSandpile_of_remaining` (`:199`) apply the two conditional forms.
-- `MatedCRT/Assembly/Reference.lean`: `ReferenceHypotheses 𝒮 ν` has the law `ν`, the SLE closure inputs,
-  `GMS21UniformStartInput 𝒮`, `HasReferenceEnvironments 𝒮`, `BG20ChartFieldInput 𝒮` and the three open steps
-  (`OpenStepHypotheses 𝒮`). `ReferenceHypotheses.toRemainingHypotheses` proves sixteen fields of
-  `RemainingHypotheses 𝒮`: `randomWalkToLBM` (`randomWalkToLBMStmt_of_markovLimit_bg20ChartField`),
+  `greenKernelUpperBound`. `RemainingHypotheses 𝒮` has these closure inputs and the other 16 fields (17 in all);
+  `RemainingHypotheses.toMainHypotheses` (`:123`) supplies the twenty-three, and `convergenceOfIDLA_of_remaining` (`:183`)
+  and `convergenceOfDivSandpile_of_remaining` (`:189`) apply the two conditional forms.
+- `MatedCRT/Assembly/Reference.lean`: `ReferenceInputs 𝒮 ν` has the law `ν`, the SLE closure inputs,
+  `GMS21UniformStartInput 𝒮`, `HasReferenceEnvironments 𝒮` and `BG20ChartFieldInput 𝒮`; `ReferenceHypotheses 𝒮 ν` extends it
+  with no further field. `ReferenceHypotheses.toRemainingHypotheses` proves all seventeen fields of
+  `RemainingHypotheses 𝒮`, `sleModelClosure` from the closure inputs and, among the others, `randomWalkToLBM` (`randomWalkToLBMStmt_of_markovLimit_bg20ChartField`),
   `greenKernelUpperBound` and `greenKernelLowerBound` (`greenKernelUpperBoundStmt_of_reference`,
   `greenKernelLowerBoundStmt_of_reference` with `exists_matingRigidLEOn_full_derived`), `mepsScaling`
   (`mepsScalingInput_of_lower`, `mεCdf_lower_of_lemma69`, `exitTimeLowerTail_of_uniformStart`) 
@@ -969,9 +969,9 @@ Paths relative to `MatedCRT/FirstPass/Derived/`. DMS14 = Duplantier-Miller-Sheff
   and the uniqueness `eqOn_closedBall_of_hasLaplacian` of the continuum Dirichlet problem), and
   `odometerMeasurableSelection` (`odometerMeasurableSelectionStep_of_prepared` from the prepared Lemma 4.6
   `ReferenceInputs.subsequentialConvergencePrepared`).
-  `referenceInputs_canonical` (`:298`) supplies the law, the closure inputs, the reference environments and the
-  uniform-start input at the canonical model from `CanonicalHypotheses ν`, and `mainHypotheses_canonical` (`:325`)
-  gives `MainHypotheses (ProbeMi.canonicalSLEModel ν)` from `CanonicalHypotheses ν` and the three open steps.
+  `referenceInputs_canonical` (`:310`) supplies the law, the closure inputs, the reference environments and the
+  uniform-start input at the canonical model from `CanonicalHypotheses ν`, and `mainHypotheses_canonical` (`:336`)
+  gives `MainHypotheses (ProbeMi.canonicalSLEModel ν)` from `CanonicalHypotheses ν` alone.
   The functional step `coneHalfBallFamilyFunctional` of Lemma 2.5 holds with no hypothesis
   (`ConeFamilyFunctional.coneHalfBallFamilyFunctionalStep_holds`, Proofs/Sec2/ConeFamilyFunctional/Main.lean): `G` is
   the set of circle average processes whose values at the rational points have a vague limit measure with a strictly
@@ -1008,7 +1008,7 @@ Paths relative to `MatedCRT/FirstPass/Derived/`. DMS14 = Duplantier-Miller-Sheff
   `ε ∑_b g^ε_A(a, b)²`; the step is stated on `{t < T}`, where it holds.
   `convergenceOfIDLA_of_referenceInputs` and `convergenceOfDivSandpile_of_referenceInputs` prove Theorems 1.4 and 1.6
   for every model from `ReferenceInputs 𝒮 ν` alone (`closed_1_4_quantumConeScaling_coneDimension`,
-  `closed_1_6_quantumConeScaling_coneDimension` with `ReferenceInputs.randomWalkToLBM`), without the open steps.
+  `closed_1_6_quantumConeScaling_coneDimension` with `ReferenceInputs.randomWalkToLBM`).
 - `MatedCRT/Assembly/Reference.lean`: `ReferenceInputs.certifiedReferenceModel` proves `CertifiedReferenceModel ν 𝒮`
   from `ReferenceInputs 𝒮 ν` (`CertifiedReferenceModelCore.of_runningMinTail_law_degree_derived` and
   `certifiedReferenceModel_of_core`), and `certifiedReferenceModel_canonical` at the canonical model from
@@ -1033,14 +1033,16 @@ Paths relative to `MatedCRT/FirstPass/Derived/`. DMS14 = Duplantier-Miller-Sheff
   `coneCanonicalHalfBallStep_holds` and `coneHalfBallClosureInsideStep_holds`, Assembly/ProvedSteps.lean),
   `coneScaleInvarianceUpToFixedTimeStmt_holds` (Draft 2.5), `coneScaleInvarianceStmt_holds` (2.6),
   `coneFamilyAEMeasurableStep_holds`, `annulusHit_holds` (6.5), `goodAnnulusPrevalence_holds` (6.4). The Section 2
-  results are proved without the steps `coneHarmonicBallLocality` (now proved, `coneHarmonicBallLocalityStep_holds`),
-  `coneHarmonicBallStrictGrowth` and `coneHalfBallFamilyFunctional` (now proved,
-  `ConeFamilyFunctional.coneHalfBallFamilyFunctionalStep_holds`) of `MainHypotheses`; the last two are still used by the
-  scaling argument of `convergenceOfIDLA_of_coneSteps` (Assembly/Main.lean:354).
-  `coneHarmonicBallStrictGrowth` (`cl Λ_s ⊆ Λ_t` for `s < t`) is OPEN: it is not known for the quantum-cone LQG measure,
-  and it fails for some general obstacle measures. It remains a named
-  step of the old `MainHypotheses` route only; the canonical route (`convergenceOfIDLA_canonical`, the results of
-  `CanonicalResults.lean` and the general-model `convergenceOfIDLA_of_referenceInputs`) does not use it.
+  results are proved without the steps `coneHarmonicBallLocality` (now proved, `coneHarmonicBallLocalityStep_holds`) and
+  `coneHalfBallFamilyFunctional` (now proved, `ConeFamilyFunctional.coneHalfBallFamilyFunctionalStep_holds`), and
+  `MainHypotheses` (39 fields) has no field for strict growth. The step `ConeHarmonicBallStrictGrowthStep`
+  (`cl Λ_s ⊆ Λ_t` for `s < t`; `MatedCRT/Steps/Sec2/ConeHarmonicBallsUpToFixedTime.lean:108`) remains a named step. It is
+  unproved and OPEN: it is not known for the quantum-cone LQG measure, and it fails for some general obstacle measures. No
+  theorem of `Assembly/Main.lean` or of the canonical route (`convergenceOfIDLA_canonical`, the results of
+  `CanonicalResults.lean`, `convergenceOfIDLA_of_referenceInputs`) uses it. Only the step-form theorems of
+  `Steps/Sec2/`, `Proofs/Sec1/` and `Proofs/Sec2/` (for example `convergenceOfIDLA_of_coneSteps`) still take it as a hypothesis.
+  Its docstring says it is expected from HB22. The global whole-plane form is Problem 4 of Bou-Rabee and Gwynne,
+  arXiv:2208.11795 (see `GAPS-SEC2567A.md`); no equivalence with the cone-local step is claimed.
   `MatedCRT/Audit/MainAxioms.lean` prints the axioms of the declarations of the four files (75 lines).
 
 ### The premise `tutteLP` from the zero cone, and the past/future input of the chart forms (2026-11-25)
@@ -1529,3 +1531,24 @@ Paths relative to `MatedCRT/FirstPass/Derived/`.
 - `#print axioms` of the two forms (`MatedCRT/Audit/CanonicalAxioms.lean`) and of `sheffieldWangEnvelope_holds`,
   `zeroConeUniformRootLemmaA4Law_holds` and `ZeroConePolygonal.zeroConePolygonalConfiguration_of_lemmaA4Law`
   (`MatedCRT/Audit/DerivedCountedAxioms.lean`): the audit requires propext, Classical.choice, Quot.sound.
+
+### The canonical hypotheses from three premises and the main hypotheses without three steps (2026-11-29)
+
+Paths relative to `MatedCRT/FirstPass/Derived/`.
+- `CanonicalHypothesesOfCouplingJordan.lean`: `canonicalHypotheses_of_coupling_jordan_pastFuture` (:40) concludes
+  `CanonicalHypotheses ν` from `hcpl` (the mating-of-trees couplings), `hJ : WindowFrontierJordanGenuineCurve` and
+  `hDMS : DMSIntrinsicPastFutureIndependenceLaw ν`, the premises of the `_jordan_pastFuture` forms of Theorems 1.4 and 1.6.
+  The field `tutteLP` comes from `tutteLP_canonical_of_theorem310_quenchedZeroCone` with
+  `ZeroConePolygonal.zeroConePolygonalConfiguration_holds`, and the chart field from
+  `bg20ChartFieldInput_canonical_of_chartSteps_cellSide` with `sheffieldWangEnvelope_holds` (through
+  `lqgMeasureChartStmt_of_envelope`). So every result that takes `CanonicalHypotheses ν` holds from the same three premises.
+- `ZeroConePolygonalConfigurationOfCoupling.lean`: `ZeroConePolygonal.zeroConePolygonalConfiguration_holds` (:32) gives
+  `ZeroConePolygonalConfiguration D hγ` for every mating-of-trees coupling `D` and every `γ ∈ (0, 2)`, from
+  `zeroConePolygonalConfiguration_of_lemmaA4Law` and `zeroConeUniformRootLemmaA4Law_holds`, with no further hypothesis.
+- `MatedCRT/Assembly/Hypotheses.lean` and `Remaining.lean`: `MainHypotheses` has 39 fields (it had 42) and
+  `RemainingHypotheses` has 17 (it had 20). The three fields removed are the strict growth of the cone harmonic balls and two
+  odometer steps. `OpenStepHypotheses` is gone, and `ReferenceHypotheses` extends `ReferenceInputs` with no field.
+  Lemma 4.6 in `Assembly/Main.lean` is `subsequentialConvergencePrepared` (the prepared corrected form).
+- `#print axioms` of `canonicalHypotheses_of_coupling_jordan_pastFuture` (`MatedCRT/Audit/CanonicalAxioms.lean:41`) and of
+  `ZeroConePolygonal.zeroConePolygonalConfiguration_holds` (`MatedCRT/Audit/DerivedCountedAxioms.lean:133`): the audit requires
+  propext, Classical.choice, Quot.sound. The CI audit has 283 reports.
