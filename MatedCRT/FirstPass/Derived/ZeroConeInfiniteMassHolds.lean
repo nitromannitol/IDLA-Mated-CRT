@@ -9,7 +9,8 @@ import LatticeProb.Bonanno.MatedCRTHarmonic.MesoModel.FrozenIdentities
 # The area measure of the `0`-quantum cone has infinite total mass
 
 `zeroConeInfiniteMass_holds` proves `ZeroConeInfiniteMass`: almost surely the γ-LQG area measure of the circle-average
-embedding `h` of the `0`-quantum cone has infinite total mass. It uses the case `α = 0` of the scaling invariance
+embedding `h` of the `0`-quantum cone has infinite total mass, as stated for every `α`-quantum cone by
+Gwynne–Miller–Sheffield (arXiv:1705.11161, Section 2.3.1, p. 17). It uses the case `α = 0` of the scaling invariance
 of the `α`-quantum cone (Duplantier–Miller–Sheffield, arXiv:1409.7055, Proposition 4.13 (i), stated for every
 `α < Q`): the field
 `h_{b₀} = h(R_{b₀} ·) + Q log R_{b₀} - γ⁻¹ log b₀` rescaled at the last time `R_{b₀}` its radial part reaches the level

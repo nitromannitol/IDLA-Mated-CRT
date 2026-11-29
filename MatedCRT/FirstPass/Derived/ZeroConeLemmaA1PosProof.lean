@@ -323,10 +323,12 @@ def IGFieldDilationMixing (γ : ℝ) (_hγ : γ ∈ Ioo (0 : ℝ) 2) : Prop :=
           (P'.map fun ω => igPosCircleProcess (h ω) (u ω)) S₂))
 
 /-- **Lemma A.1 of Gwynne–Miller–Sheffield for the circle-average embedding of the `0`-quantum cone**
-(arXiv:1705.11161, `notes/refs/1705.11161.txt` lines 1952-1956; proof in Appendix A, lines 1966-2100; identification
-of the Lean field with the circle-average embedding).
-It remains a named input of the theorems that use it; its proof from Lemma A.4 of arXiv:1705.11161
-(`ZeroConeLemmaA4`) is not yet in Lean.
+(arXiv:1705.11161, Lemma A.1, p. 37, proved in Appendix A; identification of the Lean field with the circle-average
+embedding).
+It is proved from Lemma A.4 (`ZeroConeUniformRootLemmaA4`) by `zeroConeCircleAverageLemmaA1_of_lemmaA4`
+(ZeroConeLemmaA1Holds.lean), hence from the law clause of Lemma A.4 alone by
+`zeroConeCircleAverageLemmaA1_of_lemmaA4Law` (ZeroConeLemmaA4Holds.lean); that law clause,
+`ZeroConeUniformRootLemmaA4Law`, is the remaining named input.
 
 Let `X₀'` be a whole-plane GFF and `b`, `b'` standard Brownian motions, with `X₀'` independent of `(b, b')` and `b`
 independent of `b'`, and let `h = coneField X₀' (coneRadial γ 0 b b')` be the circle-average embedding of the
