@@ -1,6 +1,7 @@
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA4LawCapped
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA4LawHelpers
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA4LawPartition
+import MatedCRT.FirstPass.Derived.ZeroConeLemmaA1Average
 
 /-!
 # Covariance of the capped-square cell and of its uniform point
@@ -70,23 +71,6 @@ theorem image_similarity_cornerSquare {c : ℝ} (hc : 0 < c) (w : ℂ) (a b ℓ 
     · have hc' : ((c : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hc.ne'
       simp only [add_sub_cancel_right, Complex.ofReal_inv]
       field_simp
-
-/-- A square with positive side determines its lower left corner and side. -/
-theorem cornerSquare_inj {a b ℓ a' b' ℓ' : ℝ} (hℓ : 0 < ℓ) (hℓ' : 0 < ℓ')
-    (h : cornerSquare a b ℓ = cornerSquare a' b' ℓ') : a = a' ∧ b = b' ∧ ℓ = ℓ' := by
-  have key : ∀ {a b ℓ a' b' ℓ' : ℝ}, 0 ≤ ℓ → cornerSquare a b ℓ ⊆ cornerSquare a' b' ℓ' →
-      a' ≤ a ∧ b' ≤ b ∧ a + ℓ ≤ a' + ℓ' ∧ b + ℓ ≤ b' + ℓ' := by
-    intro a b ℓ a' b' ℓ' hl hsub
-    have p0 : (⟨a, b⟩ : ℂ) ∈ cornerSquare a b ℓ := mem_cornerSquare.2 ⟨le_rfl, by dsimp only; linarith, le_rfl,
-      by dsimp only; linarith⟩
-    have p1 : (⟨a + ℓ, b + ℓ⟩ : ℂ) ∈ cornerSquare a b ℓ := mem_cornerSquare.2 ⟨by dsimp only; linarith,
-      le_rfl, by dsimp only; linarith, le_rfl⟩
-    obtain ⟨q1, -, q3, -⟩ := mem_cornerSquare.1 (hsub p0)
-    obtain ⟨-, q2, -, q4⟩ := mem_cornerSquare.1 (hsub p1)
-    exact ⟨q1, q3, q2, q4⟩
-  obtain ⟨x1, x2, x3, x4⟩ := key hℓ.le h.subset
-  obtain ⟨y1, y2, y3, y4⟩ := key hℓ'.le h.superset
-  refine ⟨by linarith, by linarith, by linarith⟩
 
 /-! ### The origin is off the grid of the transported system -/
 
@@ -182,7 +166,7 @@ theorem massRoot_cellPoint_eq {γ : ℝ} (hγ : γ ≠ 0) {H : Field} (hH : H �
   have hℓ : 0 < (cellAt (ConeAreaCovariance.areaMap γ H) D m w).2.2 := Real.rpow_pos_of_pos two_pos _
   have hℓ' : 0 < (cellAt (ConeAreaCovariance.areaMap γ (massRoot γ H w)) (simCoord (massScale γ H w) w D) m 0).2.2 :=
     Real.rpow_pos_of_pos two_pos _
-  obtain ⟨ha, hb, hl⟩ := cornerSquare_inj (mul_pos (inv_pos.2 hc) hℓ) hℓ' e2
+  obtain ⟨ha, hb, hl⟩ := MatedCRT.cornerSquare_inj (mul_pos (inv_pos.2 hc) hℓ) hℓ' e2
   have key : cellPoint (cellAt (ConeAreaCovariance.areaMap γ (massRoot γ H w)) (simCoord (massScale γ H w) w D) m 0)
       U = (((massScale γ H w)⁻¹ : ℝ) : ℂ) *
         (cellPoint (cellAt (ConeAreaCovariance.areaMap γ H) D m w) U - w) := by
