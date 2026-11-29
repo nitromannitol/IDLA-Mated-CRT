@@ -20,7 +20,7 @@ set_option autoImplicit false
 noncomputable section
 
 open MeasureTheory Filter Topology Set
-open scoped ENNReal
+open scoped ENNReal Interval
 
 namespace MatedCRT
 
@@ -100,10 +100,13 @@ theorem continuousOn_radialMollIntegral {f : ℂ → ℝ} (hf : IsMollifier f) {
       have h1 : |c (ε * t)| ≤ C * (1 + |Real.log ε₀| + Real.log 2 + |Real.log t|) :=
         (hb _ (mul_pos hε0 ht0)).trans (mul_le_mul_of_nonneg_left (by linarith) hC0)
       have h3 : |t| ≤ 1 := by rw [abs_of_pos ht0]; exact ht.2
+      have hK : 0 ≤ C * (1 + |Real.log ε₀| + Real.log 2 + |Real.log t|) :=
+        mul_nonneg hC0 (by positivity)
       rw [Real.norm_eq_abs, hF]
       simp only [abs_mul]
-      exact mul_le_mul (mul_le_mul h1 (hM' t) (abs_nonneg _)
-        (mul_nonneg hC0 (by positivity))) h3 (abs_nonneg _) (mul_nonneg (mul_nonneg hC0 (by positivity)) hM0)
+      have := mul_le_mul (mul_le_mul h1 (hM' t) (abs_nonneg _) hK) h3 (abs_nonneg _)
+        (mul_nonneg hK hM0)
+      simpa only [hbound, mul_one] using this
     · have hl : IntervalIntegrable (fun t : ℝ => |Real.log t|) volume 0 1 :=
         intervalIntegral.intervalIntegrable_log'.abs
       exact (((intervalIntegrable_const (c := 1 + |Real.log ε₀| + Real.log 2)).add hl).const_mul C).mul_const M
@@ -114,7 +117,9 @@ theorem continuousOn_radialMollIntegral {f : ℂ → ℝ} (hf : IsMollifier f) {
       have h1 : ContinuousAt (fun ε : ℝ => c (ε * t)) ε₀ :=
         ContinuousAt.comp (g := c) (f := fun ε : ℝ => ε * t) hcat (by fun_prop)
       exact (h1.mul continuousAt_const).mul continuousAt_const
-  refine (continuousAt_const.mul key).continuousWithinAt.congr (fun ε hε => ?_) ?_
+  have hcont : ContinuousAt (fun ε : ℝ => 2 * Real.pi * ∫ t in (0 : ℝ)..1, F ε t) ε₀ :=
+    continuousAt_const.mul key
+  refine hcont.continuousWithinAt.congr (fun ε hε => ?_) ?_
   · show 2 * Real.pi * _ = 2 * Real.pi * _
     rw [integral_mollScale_radial_eq f c hε]
   · show 2 * Real.pi * _ = 2 * Real.pi * _
