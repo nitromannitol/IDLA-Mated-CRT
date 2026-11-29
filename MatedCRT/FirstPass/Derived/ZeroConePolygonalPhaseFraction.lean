@@ -1,9 +1,9 @@
 import MatedCRT.FirstPass.Derived.ZeroConePolygonalPhaseTilt
 import MatedCRT.FirstPass.Derived.ZeroConeCircleAverageInputsProof
-import LatticeProb.Bonanno.MatedCRTHarmonic.IGLaw.OPositiveRadii
+import LatticeProb.LQG.MatedCRT.IGLaw.OPositiveRadii
 import LatticeProb.Prob.KernelCurveImage
 import LatticeProb.Prob.DyadicCellMass
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4cO.Lemma49Core
+import LatticeProb.LQG.MatedCRT.GMS4cO.Lemma49Core
 
 /-!
 # The covered fraction of a root square by a time half of the space-filling curve

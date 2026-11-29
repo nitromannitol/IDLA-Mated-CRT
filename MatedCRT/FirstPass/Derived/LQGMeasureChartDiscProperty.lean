@@ -1,8 +1,8 @@
 import MatedCRT.FirstPass.Derived.LQGMeasureChartMarkov
 import MatedCRT.FirstPass.Derived.LQGMeasureChartPerturb
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.BasicsUnivalent
-import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.VagueUniqueOn
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Analysis.Pushforward
+import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsUnivalent
+import LatticeProb.LQG.QuantumZipper.Proofs.LQG.VagueUniqueOn
+import LatticeProb.LQG.QuantumZipper.Proofs.Analysis.Pushforward
 
 /-!
 # The coordinate change of the LQG measure on a disc, for a field with a Markov remainder

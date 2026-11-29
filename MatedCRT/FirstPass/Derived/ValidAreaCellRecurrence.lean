@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ValidAreaCellGMSLaw
-import LatticeProb.Bonanno.ReflectedGMS.GMS.Theorem116
+import LatticeProb.Walk.ReflectedGMS.GMS.Theorem116
 
 /-! # Recurrence of area-cell walks under the GMS hypotheses -/
 

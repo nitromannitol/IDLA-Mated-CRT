@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.IntegerWalkShiftedFiniteSetExit
 import MatedCRT.FirstPass.Derived.SrwGraphAdjBridge
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.T15CHitting
+import LatticeProb.LQG.MatedCRT.GMSMain.T15CHitting
 
 /-! # Frontier hitting after time shifts -/
 

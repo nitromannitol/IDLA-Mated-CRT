@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.GFFLocalRegularity.DualBound
-import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgGaussLim
+import LatticeProb.LQG.Metric.Field.CircleAvgGaussLim
 import Mathlib.Analysis.Normed.Lp.SmoothApprox
 import Mathlib.Analysis.Calculus.BumpFunction.Basic
 

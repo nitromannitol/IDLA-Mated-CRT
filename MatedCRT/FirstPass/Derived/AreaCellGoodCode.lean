@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.AreaCellCodeAEMeasurable
 import MatedCRT.FirstPass.Derived.ValidAreaCellConfiguration
-import LatticeProb.Bonanno.ReflectedGMS.GMS.ValidCodeSet
+import LatticeProb.Walk.ReflectedGMS.GMS.ValidCodeSet
 
 /-! # Measurable codes for area-cell configurations -/
 

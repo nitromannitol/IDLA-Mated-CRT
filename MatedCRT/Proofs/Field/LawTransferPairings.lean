@@ -1,5 +1,5 @@
 import MatedCRT.Steps.Sec6.AnnulusIterate
-import LatticeProb.Bonanno.LQGMetric.Field.GFFInvariance
+import LatticeProb.LQG.Metric.Field.GFFInvariance
 
 /-!
 # Local σ-algebras of mean-zero pairings

@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgRate
+import LatticeProb.LQG.Metric.Field.CircleAvgRate
 
 /-!
 # Pairings of circle-supported mollifiers with continuous and radial functions

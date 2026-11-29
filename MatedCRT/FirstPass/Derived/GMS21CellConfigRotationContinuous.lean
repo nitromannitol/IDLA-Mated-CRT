@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.GMS21CellConfigRotation
-import LatticeProb.Bonanno.ReflectedGMS.GeomTop.GMSTopologyBounds
+import LatticeProb.Walk.ReflectedGMS.GeomTop.GMSTopologyBounds
 
 /-!
 # Rotations of cell configurations are continuous for GMS's metric `d^CC`

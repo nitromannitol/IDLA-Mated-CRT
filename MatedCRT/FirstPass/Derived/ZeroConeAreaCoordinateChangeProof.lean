@@ -1,9 +1,9 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCoord.Main
+import LatticeProb.LQG.MatedCRT.LQGCoord.Main
 import LatticeProb.Analysis.CircleLogIntegrals
 import LatticeProb.Prob.RadialCircleIntegrable
 import LatticeProb.LQG.AreaCurveMassMeasurable
 import LatticeProb.Analysis.VagueLimitSequence
-import LatticeProb.Bonanno.MatedCRTHarmonic.IGLaw.OConeZero
+import LatticeProb.LQG.MatedCRT.IGLaw.OConeZero
 import LatticeProb.LQG.AreaReparamMeasurable
 import MatedCRT.FirstPass.Derived.ZeroConeQuantumCurveCovarianceProof
 

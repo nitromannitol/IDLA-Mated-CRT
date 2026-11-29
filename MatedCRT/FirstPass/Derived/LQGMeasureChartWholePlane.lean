@@ -2,8 +2,8 @@ import MatedCRT.FirstPass.Derived.LQGMeasureChartOpenPatch
 import MatedCRT.FirstPass.Derived.LQGMeasureChartSheffieldWang
 import HarmonicBalls.Proofs.GFF.CoordinateModification
 import HarmonicBalls.FirstPass.LPBridge.M1
-import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCoord.WPArea
-import LatticeProb.Bonanno.LQGMetric.Field.MeasurableAvg
+import LatticeProb.LQG.MatedCRT.LQGCoord.WPArea
+import LatticeProb.LQG.Metric.Field.MeasurableAvg
 import LatticeProb.LQG.GMCDyadicLimit
 import LatticeProb.LQG.WholePlaneProfileLaw
 import LatticeProb.LQG.ConeAreaSpatialAE

@@ -4,8 +4,8 @@ import LatticeProb.LQG.MarkedRootingFunction
 import LatticeProb.LQG.MarkedRootingCov
 import LatticeProb.LQG.GMCDyadicLimit
 import LatticeProb.Gauss.GFFAffineInvariance
-import LatticeProb.Bonanno.LQGMetric.Field.StandardBorelRange
-import LatticeProb.Bonanno.LQGMetric.Field.Measurable
+import LatticeProb.LQG.Metric.Field.StandardBorelRange
+import LatticeProb.LQG.Metric.Field.Measurable
 
 /-!
 # Rooting the whole-plane GFF at a point sampled from its LQG measure

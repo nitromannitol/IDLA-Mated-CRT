@@ -1,5 +1,5 @@
 import MatedCRT.Proofs.Field.WholePlaneExistence
-import LatticeProb.Bonanno.LQGMetric.Field.ExistGFFStd
+import LatticeProb.LQG.Metric.Field.ExistGFFStd
 
 /-!
 # A whole-plane GFF on a standard Borel space, in the Harmonic-Balls interface

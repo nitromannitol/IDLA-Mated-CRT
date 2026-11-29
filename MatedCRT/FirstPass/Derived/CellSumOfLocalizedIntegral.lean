@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.MatedCRTGraphBridge
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS3.Cells
+import LatticeProb.LQG.MatedCRT.GMS3.Cells
 
 /-!
 # The cell sum over a ball from the localized integral of the density `u^ε`

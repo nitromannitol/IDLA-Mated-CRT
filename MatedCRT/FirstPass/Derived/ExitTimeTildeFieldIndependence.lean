@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ExitTimeFieldSplit
 import MatedCRT.FirstPass.Derived.ExitTimeGaussianIndependence
-import LatticeProb.Bonanno.LQGMetric.Field.MeasurableAvg
+import LatticeProb.LQG.Metric.Field.MeasurableAvg
 
 /-!
 # The field `h̃` on `B_{1/2}` as a function of the lateral field and the later radial increments

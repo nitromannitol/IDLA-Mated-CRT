@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.PeanosphereTriplePoints.PathProperties
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.IsCorrelatedBM2
+import LatticeProb.LQG.MatedCRT.Frozen.IsCorrelatedBM2
 import Mathlib.Probability.BrownianMotion.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real

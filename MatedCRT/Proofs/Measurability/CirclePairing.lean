@@ -1,6 +1,6 @@
 import MatedCRT.Defs.Setting
-import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgRate
-import LatticeProb.Bonanno.LQGMetric.Field.CirclePairing
+import LatticeProb.LQG.Metric.Field.CircleAvgRate
+import LatticeProb.LQG.Metric.Field.CirclePairing
 
 /-!
 # Circle averages of the whole-plane GFF are limits of pairings

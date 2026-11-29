@@ -1,5 +1,5 @@
 import MatedCRT.Proofs.Field.Translation
-import LatticeProb.Bonanno.LQGMetric.Field.GFFInvariance
+import LatticeProb.LQG.Metric.Field.GFFInvariance
 
 /-!
 # Covariance of the whole-plane GFF modulo constants

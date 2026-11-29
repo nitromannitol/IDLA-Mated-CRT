@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.TemplateWalkSeparation
 import MatedCRT.FirstPass.Derived.LinInterpHalfStep
 import MatedCRT.FirstPass.Derived.BrownianTemplateScales
-import LatticeProb.Euclidean.TemplateItinerary
+import LatticeProb.Lattice.Euclidean.TemplateItinerary
 
 /-!
 # A walk whose interpolation follows a template piece disconnects a small disc from the unit circle

@@ -3,7 +3,7 @@ import MatedCRT.FirstPass.Derived.HarnackAssembly
 import MatedCRT.FirstPass.Derived.HarnackAlmostSure
 import MatedCRT.FirstPass.Derived.HarnackGridCount
 import MatedCRT.FirstPass.Derived.GreenUpperBoundOfInputs
-import LatticeProb.Probability.PolyHighProbUnionFamily
+import LatticeProb.Prob.PolyHighProbUnionFamily
 import LatticeProb.LQG.LQGMeasureNonatomicMassPoly
 
 /-!

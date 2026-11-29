@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ConeShiftedWalkLiftCoordinates
-import LatticeProb.Bonanno.LQGMetric.Meas.UM
+import LatticeProb.LQG.Metric.Meas.UM
 
 /-! # Measurability of uniform selected-walk events -/
 

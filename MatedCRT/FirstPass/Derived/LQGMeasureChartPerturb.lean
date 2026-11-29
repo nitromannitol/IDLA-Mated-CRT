@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.LQGMeasureChartSmooth
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.ConeArea3
+import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea3
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.Topology.PartitionOfUnity
 

@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.AreaCellPaperMappedEndpointComparison
 import MatedCRT.Defs.RandomWalk
-import LatticeProb.Bonanno.BouRabeeGwynne.StoppedCurveLaws
+import LatticeProb.Prob.BrownianBalls.StoppedCurveLaws
 
 /-! # Uniform normalized paper walk and Brownian endpoint comparison -/
 

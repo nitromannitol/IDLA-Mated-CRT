@@ -1,5 +1,5 @@
 import MatedCRT.Defs.RandomWalk
-import LatticeProb.Bonanno.MatedCRTHarmonic.HarmonicInfinity.Chain
+import LatticeProb.LQG.MatedCRT.HarmonicInfinity.Chain
 
 /-!
 # Simple random walk on a multigraph as a nearest-neighbour chain

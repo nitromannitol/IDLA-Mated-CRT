@@ -1,10 +1,10 @@
 import MatedCRT.FirstPass.Derived.LQGMeasureChartOpenProperty
 import MatedCRT.FirstPass.Derived.LQGMeasureChartPerturb
 import MatedCRT.FirstPass.Derived.LQGMeasureChartStraightenExponent
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Analysis.Pushforward
-import LatticeProb.Bonanno.LQGMetric.Field.Measurable
-import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgCont
-import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.SpatialIndepShift
+import LatticeProb.LQG.QuantumZipper.Proofs.Analysis.Pushforward
+import LatticeProb.LQG.Metric.Field.Measurable
+import LatticeProb.LQG.Metric.Field.CircleAvgCont
+import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepShift
 
 /-!
 # Invariances of the coordinate-change property and of the circle approximations

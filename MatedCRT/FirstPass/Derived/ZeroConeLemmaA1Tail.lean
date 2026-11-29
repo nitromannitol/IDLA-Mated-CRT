@@ -1,8 +1,8 @@
 import MatedCRT.FirstPass.Derived.ZeroConeTailOfLemmaA1
 import LatticeProb.Prob.TrivialSigma
 import LatticeProb.Prob.CellConfigDiamSqDegreeSum
-import LatticeProb.Bonanno.LQGMetric.Blueprint.M2Defs
-import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.SpatialIndepCirc
+import LatticeProb.LQG.Metric.Blueprint.M2Defs
+import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
 
 /-!
 # The exterior tail of the circle-average zero cone

@@ -1,5 +1,5 @@
 import LatticeProb.Prob.CorrelatedBMRecenter
-import LatticeProb.Bonanno.MatedCRTHarmonic.MesoModel.TransferScaling
+import LatticeProb.LQG.MatedCRT.MesoModel.TransferScaling
 import MatedCRT.FirstPass.Derived.PeanosphereTriplePoints.ShimuraSteps
 
 /-!

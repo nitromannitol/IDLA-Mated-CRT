@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.AreaCellUniformPaperBrownianEndpoint
 import MatedCRT.FirstPass.Derived.BrownianExitLawIdentification
 import MatedCRT.Defs.RandomWalk
-import LatticeProb.Bonanno.BouRabeeGwynne.StoppedCurveLaws
+import LatticeProb.Prob.BrownianBalls.StoppedCurveLaws
 
 /-! # Uniform normalized paper walk and planar Brownian exit laws -/
 

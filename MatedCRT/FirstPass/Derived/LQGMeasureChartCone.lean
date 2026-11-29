@@ -2,10 +2,10 @@ import MatedCRT.Defs.Setting
 import MatedCRT.FirstPass.Derived.CouplingNormalizedRadialReplacement
 import LatticeProb.LQG.ConeSpliceFieldDecomposition
 import LatticeProb.LQG.ConeSplicePairing
-import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.WedgeRestriction
-import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.WedgeMeasurable
-import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.K3.GreenLower3
-import LatticeProb.Bonanno.MatedCRTHarmonic.MesoModel.FrozenIdentities
+import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeRestriction
+import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeMeasurable
+import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenLower3
+import LatticeProb.LQG.MatedCRT.MesoModel.FrozenIdentities
 
 /-!
 # The quantum cone as a normalized whole-plane GFF minus `γ log |·|` plus a continuous function

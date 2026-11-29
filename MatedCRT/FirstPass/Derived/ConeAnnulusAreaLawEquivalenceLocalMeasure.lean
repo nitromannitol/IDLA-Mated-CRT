@@ -1,8 +1,8 @@
 import MatedCRT.FirstPass.Derived.ConeAnnulusAreaLawEquivalenceSteps
 import MatedCRT.FirstPass.Derived.ConeAnnulusAreaLawEquivalenceLocalPath
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4c.LocalAreaApprox
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4c.LocalAreaGood
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSCase.ConeLaw
+import LatticeProb.LQG.MatedCRT.GMS4c.LocalAreaApprox
+import LatticeProb.LQG.MatedCRT.GMS4c.LocalAreaGood
+import LatticeProb.LQG.MatedCRT.GMSCase.ConeLaw
 import LatticeProb.LQG.AreaCurveMassMeasurable
 
 /-!

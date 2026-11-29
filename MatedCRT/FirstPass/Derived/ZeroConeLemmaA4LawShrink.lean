@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA4LawArea
-import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCone.OpenSupport
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.GFFMod
+import LatticeProb.LQG.MatedCRT.LQGCone.OpenSupport
+import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.GFFMod
 
 /-!
 # The capped square at the uniform base point exists and lies in the box

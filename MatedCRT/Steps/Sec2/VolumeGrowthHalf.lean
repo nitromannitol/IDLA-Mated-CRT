@@ -1,5 +1,5 @@
 import MatedCRT.Draft.Section2
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSLemma27.GMCInterfaces
+import LatticeProb.LQG.MatedCRT.GMSLemma27.GMCInterfaces
 
 /-!
 # Lemma 2.7 in two halves: the lower and the upper volume bound

@@ -2,8 +2,8 @@ import MatedCRT.Steps.Sec2.CellSizeHalf
 import MatedCRT.Proofs.Sec2.CellSizeHalf.CellModel
 import MatedCRT.Proofs.Sec2.VolumeGrowthHalf.Domination
 import MatedCRT.Proofs.Infra.Setting
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSLemma27.Lemma27
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.LowerTail
+import LatticeProb.LQG.MatedCRT.GMSLemma27.Lemma27
+import LatticeProb.LQG.MatedCRT.GMCFacts.LowerTail
 
 /-!
 # The upper half of Lemma 2.8 from Bonanno's GMS19 Lemma 2.7

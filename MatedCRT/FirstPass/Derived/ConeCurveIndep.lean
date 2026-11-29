@@ -1,8 +1,8 @@
 import MatedCRT.FirstPass.Derived.IGCurveScaleLaw
 import MatedCRT.FirstPass.Derived.CircleProcessLawValid
-import LatticeProb.Bonanno.MatedCRTHarmonic.ConeScaling.FieldDecomp
-import LatticeProb.Bonanno.MatedCRTHarmonic.ConeScaling.RadialPath
-import LatticeProb.Bonanno.MatedCRTHarmonic.ConeScaling.Lateral
+import LatticeProb.LQG.MatedCRT.ConeScaling.FieldDecomp
+import LatticeProb.LQG.MatedCRT.ConeScaling.RadialPath
+import LatticeProb.LQG.MatedCRT.ConeScaling.Lateral
 import MatedCRT.FirstPass.Derived.OpenMassDecoder
 import MatedCRT.FirstPass.Derived.MeasureSigmaAlgebraCountable
 import MatedCRT.FirstPass.Derived.OpenMassProductGeneration

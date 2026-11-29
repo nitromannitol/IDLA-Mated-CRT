@@ -1,10 +1,10 @@
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA1PosProof
-import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgGP
-import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgProc
-import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgKolm
-import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgBridge
-import LatticeProb.Bonanno.LQGDimension.LFPP.SegCombLaw
-import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_17CoreFM
+import LatticeProb.LQG.Metric.Field.CircleAvgGP
+import LatticeProb.LQG.Metric.Field.CircleAvgProc
+import LatticeProb.LQG.Metric.Field.CircleAvgKolm
+import LatticeProb.LQG.Metric.Field.CircleAvgBridge
+import LatticeProb.LQG.Dimension.LFPP.SegCombLaw
+import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17CoreFM
 import Mathlib.Analysis.Fourier.AddCircleMulti
 
 /-!

@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.CouplingConditionedPath
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.ReplacedDefs
-import LatticeProb.Bonanno.LQGMetric.Papers.GM.S1.FieldAux
+import LatticeProb.LQG.MatedCRT.GMCFacts.ReplacedDefs
+import LatticeProb.LQG.Metric.Papers.GM.S1.FieldAux
 
 /-! # Independence of a radial splice -/
 

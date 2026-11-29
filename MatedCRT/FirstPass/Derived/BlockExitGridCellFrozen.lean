@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.BlockExitSkeletonGoodStop
-import LatticeProb.Euclidean.GridEdgeRectangle
+import LatticeProb.Lattice.Euclidean.GridEdgeRectangle
 
 /-!
 # A frozen set made of closed grid cells, sandwiched between far sets of a ball

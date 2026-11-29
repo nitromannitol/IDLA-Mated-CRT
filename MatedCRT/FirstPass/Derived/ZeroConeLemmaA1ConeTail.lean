@@ -1,8 +1,8 @@
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA1Tail
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA1Radial
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA1Rotation
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4O.Prop48OPhaseCone
-import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114S4
+import LatticeProb.LQG.MatedCRT.GMS4O.Prop48OPhaseCone
+import LatticeProb.LQG.Metric.Papers.CONF.S3D114S4
 
 /-!
 # The exterior tail of the circle-average zero cone is trivial

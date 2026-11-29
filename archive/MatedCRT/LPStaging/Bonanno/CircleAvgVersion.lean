@@ -1,6 +1,6 @@
 import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
-import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgKolm
-import LatticeProb.Bonanno.LQGMetric.Field.MeasurableAvg
+import LatticeProb.LQG.Metric.Field.CircleAvgKolm
+import LatticeProb.LQG.Metric.Field.MeasurableAvg
 
 /-!
 # Measurable continuous version of the circle averages of a whole-plane GFF

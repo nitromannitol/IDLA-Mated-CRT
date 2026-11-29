@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.ReflectedGMS.GMS.Theorem116Statement
+import LatticeProb.Walk.ReflectedGMS.GMS.Theorem116Statement
 import LatticeProb.Topology.TranslatedCurveLawContinuity
 import LatticeProb.Walk.CellConfigVisitPathLaw
 

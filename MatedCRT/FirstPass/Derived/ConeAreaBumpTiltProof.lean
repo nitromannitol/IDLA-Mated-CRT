@@ -3,13 +3,13 @@ import LatticeProb.Gauss.GaussianSpaceShift
 import LatticeProb.Gauss.CameronMartinLimitShift
 import LatticeProb.LQG.RadialLateralIndep
 import LatticeProb.LQG.AreaReparamMeasurable
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.Lateral
-import LatticeProb.Bonanno.MatedCRTHarmonic.IGLaw.OConeZero
-import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCone.AreaBridge
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.ConeArea4D
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.ConeArea4I
-import LatticeProb.Bonanno.MatedCRTHarmonic.ConeScaling.FieldDecomp
-import LatticeProb.Bonanno.MatedCRTHarmonic.ConeScaling.RadialPath
+import LatticeProb.LQG.MatedCRT.GMCFacts.Lateral
+import LatticeProb.LQG.MatedCRT.IGLaw.OConeZero
+import LatticeProb.LQG.MatedCRT.LQGCone.AreaBridge
+import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea4D
+import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea4I
+import LatticeProb.LQG.MatedCRT.ConeScaling.FieldDecomp
+import LatticeProb.LQG.MatedCRT.ConeScaling.RadialPath
 
 /-!
 # Quasi-invariance of the area measure of a quantum cone under smooth tilts

@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.LQGMeasureChartInputs
 import MatedCRT.FirstPass.Derived.LQGMeasureChartPairingBound
 import MatedCRT.FirstPass.Derived.LQGMeasureChartStraightenLimit
-import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.VagueUniqueOn
+import LatticeProb.LQG.QuantumZipper.Proofs.LQG.VagueUniqueOn
 
 /-!
 # The simultaneous fixed-scale coordinate change on a disc from the two cited inputs

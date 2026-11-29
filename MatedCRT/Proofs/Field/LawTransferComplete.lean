@@ -1,7 +1,7 @@
 import MatedCRT.Proofs.Field.LawTransferEvents
 import MatedCRT.Proofs.Field.LawTransferCovariance
 import MatedCRT.Proofs.Field.LawTransferPairings
-import LatticeProb.Bonanno.LQGMetric.Field.ExistGFF
+import LatticeProb.LQG.Metric.Field.ExistGFF
 
 /-! # Lemma 6.6 from Leonardo Bonanno's annulus estimate
 

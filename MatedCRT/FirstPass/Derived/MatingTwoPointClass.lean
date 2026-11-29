@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.MatingRelation
-import LatticeProb.Order.EqvGenTwoPointClass
+import LatticeProb.Combinatorics.Order.EqvGenTwoPointClass
 import LatticeProb.Analysis.StraddlingLevelPairs
 
 /-!

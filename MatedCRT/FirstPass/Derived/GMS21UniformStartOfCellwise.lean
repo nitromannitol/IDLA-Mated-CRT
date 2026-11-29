@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.UniformStartGoodPackage
-import LatticeProb.Bonanno.BouRabeeGwynne.EuclideanWienerLaw
+import LatticeProb.Prob.BrownianBalls.EuclideanWienerLaw
 
 /-!
 # The uniform-start invariance principle from the cellwise Lévy-Prokhorov comparison

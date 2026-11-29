@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AnisotropicTargetExitOscillation
-import LatticeProb.Bonanno.ReflectedGMS.GMS.Theorem116
+import LatticeProb.Walk.ReflectedGMS.GMS.Theorem116
 import LatticeProb.Prob.CellConfigWalkMeasurable
 
 /-! # Neighboring exits for walks in random cell configurations -/

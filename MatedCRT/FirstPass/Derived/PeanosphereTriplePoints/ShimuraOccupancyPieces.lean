@@ -3,8 +3,8 @@ import LatticeProb.Prob.BrownianLevyReflection
 import LatticeProb.Prob.CorrelatedBMWhitening
 import LatticeProb.Prob.CorrelatedBMRecenter
 import LatticeProb.Analysis.CorrelatedBMHolder
-import LatticeProb.Bonanno.MatedCRTHarmonic.MesoModel.TransferScaling
-import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.IsCorrelatedBM2Unique
+import LatticeProb.LQG.MatedCRT.MesoModel.TransferScaling
+import LatticeProb.LQG.MatedCRT.MatedCRT.IsCorrelatedBM2Unique
 
 /-!
 # Two pieces of the occupation estimate in Shimura's argument

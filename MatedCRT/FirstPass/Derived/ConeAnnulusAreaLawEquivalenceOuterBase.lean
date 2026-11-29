@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ConeAnnulusAreaLawEquivalenceSteps
-import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.WedgeMeasurable
-import LatticeProb.Bonanno.MatedCRTHarmonic.ConeScaling.RadialPath
+import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeMeasurable
+import LatticeProb.LQG.MatedCRT.ConeScaling.RadialPath
 import LatticeProb.Prob.IndepFunCountableCoordinates
 import LatticeProb.Prob.BrownianRestartPath
 import LatticeProb.Topology.PolishContinuousMap

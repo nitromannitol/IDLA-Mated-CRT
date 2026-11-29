@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.VagueOpenExist
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSLemma27.GMCInterfaces
+import LatticeProb.LQG.QuantumZipper.Proofs.LQG.VagueOpenExist
+import LatticeProb.LQG.MatedCRT.GMSLemma27.GMCInterfaces
 
 /-!
 # Measurable versions of the γ-LQG area measure

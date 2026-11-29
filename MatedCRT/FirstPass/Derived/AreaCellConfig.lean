@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellInjective
-import LatticeProb.Bonanno.ReflectedGMS.GMS.Theorem116Statement
+import LatticeProb.Walk.ReflectedGMS.GMS.Theorem116Statement
 
 /-! # Cell configurations from area-parametrized curves -/
 

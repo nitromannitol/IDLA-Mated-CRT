@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.BrownianTubeChain
-import LatticeProb.Bonanno.MatedCRTHarmonic.CellFamily.WaypointProofTemplate
+import LatticeProb.LQG.MatedCRT.CellFamily.WaypointProofTemplate
 
 /-!
 # Planar Brownian motion follows the moved polar template

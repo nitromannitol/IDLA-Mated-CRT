@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.LQGMeasureChartMarkovCircle
 import MatedCRT.Proofs.Sec1.EnvironmentScaling.Field
-import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.MarkovNorm
-import LatticeProb.Bonanno.LQGMetric.Field.MarkovFinal
+import LatticeProb.LQG.Metric.Papers.DFGPS.MarkovNorm
+import LatticeProb.LQG.Metric.Field.MarkovFinal
 
 /-!
 # The field on a disc: a zero-boundary GFF plus a continuous function

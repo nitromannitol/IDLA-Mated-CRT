@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA4LawDefs
 import LatticeProb.Prob.DyadicCappedSquare
-import LatticeProb.Bonanno.LQGMetric.Field.Measurable
+import LatticeProb.LQG.Metric.Field.Measurable
 import Mathlib.Probability.Process.FiniteDimensionalLaws
 
 /-!

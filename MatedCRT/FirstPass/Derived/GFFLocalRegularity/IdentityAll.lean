@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.GFFLocalRegularity.NewtonGradient
-import LatticeProb.Bonanno.LQGMetric.Field.StandardBorelDist
+import LatticeProb.LQG.Metric.Field.StandardBorelDist
 
 /-!
 # From one test function at a time to all test functions

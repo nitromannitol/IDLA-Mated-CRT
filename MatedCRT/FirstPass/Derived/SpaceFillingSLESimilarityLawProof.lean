@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ZeroConeTailOfLemmaA1
 import MatedCRT.FirstPass.Derived.ZeroConeJointStepsProof
-import LatticeProb.Bonanno.MatedCRTHarmonic.IGLaw.OPositiveRadii
+import LatticeProb.LQG.MatedCRT.IGLaw.OPositiveRadii
 
 /-!
 # Scale and translation invariance in law of whole-plane space-filling SLE

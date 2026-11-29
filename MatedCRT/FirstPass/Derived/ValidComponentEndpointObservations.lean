@@ -3,7 +3,7 @@ import MatedCRT.FirstPass.Derived.BlockRunningMinTail
 import LatticeProb.Prob.CorrelatedBMCompletedObservations
 import LatticeProb.Prob.AEDetermined
 import LatticeProb.Topology.ComponentVisitCodeEndpointGeneral
-import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_17Core3G
+import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17Core3G
 
 /-! # Observations of selected component endpoints -/
 

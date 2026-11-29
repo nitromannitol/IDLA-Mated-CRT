@@ -4,7 +4,7 @@ import LatticeProb.Prob.CorrelatedBMConeTimes
 import LatticeProb.Prob.CorrelatedBMWindowIndependence
 import LatticeProb.Prob.CorrelatedBMRecenter
 import LatticeProb.Prob.BrownianDriftSmallBall
-import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.IsCorrelatedBM2Unique
+import LatticeProb.LQG.MatedCRT.MatedCRT.IsCorrelatedBM2Unique
 
 /-!
 # Shimura's Lemma 2 from the barrier statements

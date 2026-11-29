@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA1Root
-import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.SpatialIndepCirc
+import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
 import Mathlib.Probability.Martingale.Convergence
 
 /-!

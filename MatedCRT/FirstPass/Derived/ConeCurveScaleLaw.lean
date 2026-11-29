@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ConeCurvePathwiseScale
-import LatticeProb.Probability.MapRestrictSubtype
+import LatticeProb.Prob.MapRestrictSubtype
 import LatticeProb.LQG.ConeRescaleVagueLimit
 import LatticeProb.LQG.AreaReparamMeasurable
 

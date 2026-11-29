@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellEnvironmentFiniteExit
-import LatticeProb.Euclidean.ParentBlockExitGeometry
+import LatticeProb.Lattice.Euclidean.ParentBlockExitGeometry
 
 /-! # Finite exit from parent-block interiors for area-cell walks -/
 

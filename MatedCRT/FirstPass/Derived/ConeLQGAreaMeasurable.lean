@@ -1,7 +1,7 @@
 import LatticeProb.Analysis.VagueLimitMeasurable
-import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCone.AreaBridge
-import LatticeProb.Bonanno.LQGMetric.Field.LQGMeasureFieldMeasurable
-import LatticeProb.Bonanno.LQGMetric.Field.MeasurableAvg
+import LatticeProb.LQG.MatedCRT.LQGCone.AreaBridge
+import LatticeProb.LQG.Metric.Field.LQGMeasureFieldMeasurable
+import LatticeProb.LQG.Metric.Field.MeasurableAvg
 
 /-!
 # Measurability of the γ-LQG area measure of a random field

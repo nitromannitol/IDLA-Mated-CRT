@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ProductShiftedAreaCellCodeWalk
-import LatticeProb.Bonanno.ReflectedGMS.GMS.ValidCodeSet
+import LatticeProb.Walk.ReflectedGMS.GMS.ValidCodeSet
 
 /-! # Good codes and selected walks for shifted cells -/
 

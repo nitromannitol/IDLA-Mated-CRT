@@ -1,6 +1,6 @@
 -- Adapted from Leonardo Bonanno's lean-formalizations (QuantumZipper/Proofs/Zipper/AreaWinSWConst.lean:
 -- `swBM` and `isBrownianReal_swBM`)
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.BMExistence
+import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMExistence
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
 set_option autoImplicit false

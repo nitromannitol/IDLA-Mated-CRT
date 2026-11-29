@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.CouplingAreaParametrization
 import MatedCRT.FirstPass.Derived.ShiftedAreaCellPeanosphereConnectivity
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTInput.CurveGeometry
+import LatticeProb.LQG.MatedCRT.MoTInput.CurveGeometry
 import LatticeProb.LQG.PeanosphereTimeTranslation
 
 /-! # Shifted cell geometry in a mating-of-trees coupling -/

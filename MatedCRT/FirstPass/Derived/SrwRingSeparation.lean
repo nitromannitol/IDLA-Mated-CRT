@@ -2,7 +2,7 @@ import MatedCRT.FirstPass.Derived.SrwTwoRestart
 import MatedCRT.FirstPass.Derived.HarnackSingleRing
 import MatedCRT.FirstPass.S4S6c.FrontierSeparation
 import LatticeProb.LQG.ChainAnnulusCrossing
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.T15ACore
+import LatticeProb.LQG.MatedCRT.GMSMain.T15ACore
 
 /-!
 # The two-restart event separates a vertex from the barrier

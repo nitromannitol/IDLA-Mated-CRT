@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ConeRadialL4
 import MatedCRT.Defs.Setting
-import LatticeProb.Bonanno.LQGMetric.Field.CircleSmearDilate
+import LatticeProb.LQG.Metric.Field.CircleSmearDilate
 
 /-!
 # Smeared circle averages of the quantum cone at every dilation scale

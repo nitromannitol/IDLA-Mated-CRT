@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.LQGMetric.Field.RandomDistVersion
+import LatticeProb.LQG.Metric.Field.RandomDistVersion
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 
 /-!

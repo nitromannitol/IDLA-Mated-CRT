@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.LPBridge.ConeMeanZeroRestriction
-import LatticeProb.Bonanno.LQGMetric.Field.WholePlaneLateral
-import LatticeProb.Bonanno.LQGMetric.Field.RadialPointIntegrals
+import LatticeProb.LQG.Metric.Field.WholePlaneLateral
+import LatticeProb.LQG.Metric.Field.RadialPointIntegrals
 import MatedCRT.FirstPass.LPBridge.WholePlaneGFFLateral
 import MatedCRT.FirstPass.LPBridge.LateralGaussian
 import MatedCRT.Proofs.Field.ConeGaussianClosure

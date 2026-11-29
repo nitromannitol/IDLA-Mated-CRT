@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ConeAnnulusAreaLawEquivalenceSteps
-import LatticeProb.Bonanno.MatedCRTHarmonic.ConeScaling.Lateral
+import LatticeProb.LQG.MatedCRT.ConeScaling.Lateral
 
 /-!
 # The law of the lateral part of a whole-plane GFF

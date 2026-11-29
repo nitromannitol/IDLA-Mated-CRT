@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.DegreeBoundAssembly
 import MatedCRT.FirstPass.Derived.BlockRunningMinTail
 import MatedCRT.FirstPass.Derived.RunningMinTailOfBrownian
-import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.Lemma25Tail
+import LatticeProb.LQG.MatedCRT.MatedCRT.Lemma25Tail
 
 /-!
 # The degree bound (GMS19 Lemma 2.6) from the exponential degree tail (GMS19 Lemma 2.5)

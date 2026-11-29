@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.AreaParametrization
 import MatedCRT.FirstPass.Derived.CellDiamUniform
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4cM.PushArea
+import LatticeProb.LQG.MatedCRT.GMS4cM.PushArea
 
 /-! # Proper area-parametrized versions of the curve -/
 

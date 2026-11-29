@@ -2,9 +2,9 @@ import MatedCRT.FirstPass.Derived.GMS21Lemma33
 import MatedCRT.FirstPass.Derived.GMS21CanonicalTutteLP
 import MatedCRT.FirstPass.Derived.ConeLQGAreaMeasurable
 import MatedCRT.FirstPass.Derived.IGCurveScaleLaw
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Prop48
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSCase.Bundle
-import LatticeProb.Bonanno.MatedCRTHarmonic.MesoModel.FrozenIdentities
+import LatticeProb.LQG.MatedCRT.GMS4.Prop48
+import LatticeProb.LQG.MatedCRT.GMSCase.Bundle
+import LatticeProb.LQG.MatedCRT.MesoModel.FrozenIdentities
 
 /-!
 # Lemma 3.3 of Gwynne–Miller–Sheffield for a mating-of-trees coupling

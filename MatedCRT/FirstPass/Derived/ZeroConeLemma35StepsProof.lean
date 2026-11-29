@@ -3,8 +3,8 @@ import MatedCRT.FirstPass.Derived.GMS21LocalCellConfiguration
 import MatedCRT.FirstPass.Derived.UniformStartStoppedBM
 import MatedCRT.FirstPass.Derived.EuclideanCurveLawSupport
 import LatticeProb.Topology.UnboundedRayProjectionBorel
-import LatticeProb.Bonanno.MatedCRTHarmonic.IGLaw.OCurveScale
-import LatticeProb.Bonanno.MatedCRTHarmonic.IGLaw.OConeScale
+import LatticeProb.LQG.MatedCRT.IGLaw.OCurveScale
+import LatticeProb.LQG.MatedCRT.IGLaw.OConeScale
 import LatticeProb.LQG.ConeSmallMassRadius
 
 /-!

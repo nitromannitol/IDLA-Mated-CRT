@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.GMS21CovarianceIsotropy
-import LatticeProb.Bonanno.ReflectedGMS.GMS.CodeMeasurableLocal
-import LatticeProb.Bonanno.ReflectedGMS.GMS.Theorem116
+import LatticeProb.Walk.ReflectedGMS.GMS.CodeMeasurableLocal
+import LatticeProb.Walk.ReflectedGMS.GMS.Theorem116
 import LatticeProb.Walk.CellConfigLawRelabel
 import LatticeProb.Walk.CellConfigSRWChain
 import LatticeProb.Prob.CellConfigWalkMeasurable

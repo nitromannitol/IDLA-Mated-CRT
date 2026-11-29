@@ -1,5 +1,5 @@
 import MatedCRT.Defs.Map
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.MatedCRTIsEdge
+import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTIsEdge
 
 /-!
 # The degree of the mated-CRT map is at most the number of labelled edge ends

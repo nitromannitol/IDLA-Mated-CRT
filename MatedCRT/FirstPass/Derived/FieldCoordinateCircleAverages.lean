@@ -1,5 +1,5 @@
 import MatedCRT.Proofs.Sec1.EnvironmentScaling.Field
-import LatticeProb.Bonanno.LQGMetric.Field.RandomDistVersion
+import LatticeProb.LQG.Metric.Field.RandomDistVersion
 
 /-!
 # Polish coordinates of whole-plane distributions and their circle averages

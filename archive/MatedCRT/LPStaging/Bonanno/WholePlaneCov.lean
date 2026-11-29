@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.LQGMetric.Statement.GFF
-import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.K3.Polar
+import LatticeProb.LQG.Metric.Statement.GFF
+import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.Polar
 
 /-!
 # The whole-plane covariance kernel and its centred form

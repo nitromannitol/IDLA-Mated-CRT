@@ -1,6 +1,6 @@
 import LatticeProb.LQG.ChainAnnulusCrossing
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.CellularEmbedding
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.Annulus
+import LatticeProb.LQG.MatedCRT.Frozen.CellularEmbedding
+import LatticeProb.LQG.MatedCRT.Frozen.Annulus
 
 /-!
 # Geometry of the barrier in the per-pair ring estimate
