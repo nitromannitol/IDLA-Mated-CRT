@@ -2,7 +2,7 @@ import Mathlib
 import MatedCRT.FirstPass.S6e.Cutoff
 
 /-!
-# FIRST PASS: the induction of LEMMA68 (C17): `P(H_N) ≤ (1 - q(r))^N`
+# FIRST PASS: the induction of Lemma 6.8: `P(H_N) ≤ (1 - q(r))^N`
 
 The walk is abstract here: `G j` is the exit event of the `j`-th test (`F_j = (G j)ᶜ`), `m j` is the
 σ-algebra `F_{T_j}` (monotone in `j`), `H j = ∩_{i<j} F_i` with `H j ∈ m j`. The conditional lower bound of

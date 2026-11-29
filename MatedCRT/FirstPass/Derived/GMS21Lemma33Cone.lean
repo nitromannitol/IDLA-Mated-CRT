@@ -323,7 +323,7 @@ mutually absolutely continuous, jointly with an independent curve.** Let `X`, `X
 `0`-quantum cone (circle-average embeddings), and let `e` be a random curve independent of these data. Then for
 `0 < δ < M` the laws of `(e, μ_γ|{δ < |z| < M})` and `(e, μ_0|{δ < |z| < M})` are mutually absolutely continuous.
 
-Source: the answer to MQ-sbl-18, section "The field laws on a bounded annulus"; Gwynne–Miller–Sheffield
+Source: Gwynne–Miller–Sheffield
 (arXiv:1705.11161) §2.3.1 (definition of the quantum cones by their radial and lateral parts); Miller–Sheffield,
 Imaginary geometry I (arXiv:1201.1496), Proposition 3.4 (local absolute continuity of GFFs, p. 59);
 Duplantier–Miller–Sheffield (arXiv:1409.7055), Definition 4.10. In the radial decomposition the lateral parts have
@@ -357,7 +357,7 @@ def ConeAnnulusAreaLawEquivalence (γ : ℝ) : Prop :=
 `(ηL, μ|{δ < |z| < M})` and the offsets is absolutely continuous with respect to the law of the outer data times
 Lebesgue measure on `ℝ²`.
 
-Source: the answer to MQ-sbl-18, section "Two offsets and their conditional density". Two disjoint rational disks
+Two disjoint rational disks
 in `B_δ(0) \ {0}`, visited by `ηL` only during `(-a, 0)` and `(0, a)` respectively, carry smooth bumps `f_±`; the
 field splits as `h_* + ξ₋ f₋ + ξ₊ f₊` with independent standard normal coefficients independent of `h_*` and of
 `ηL` (Miller–Sheffield, Imaginary geometry IV (arXiv:1302.4738), §2.2.1); the outer data are a function of `h_*`
@@ -413,12 +413,12 @@ Gwynne–Miller–Sheffield with cutoffs): for every mating-of-trees coupling, e
 boundary-length pair of the zero-cone curve, all `0 < α < R` and `ε > 0` there are cutoffs, an event of the curve of
 probability at least `1 - ε` and Borel maps with `IsOffsetReconstruction`.
 
-Source: the answer to MQ-sbl-18, sections "Two offsets and their conditional density" (choice of the cutoffs
+Source: choice of the cutoffs
 `a, L, δ, M` and of the curve event: Duplantier–Miller–Sheffield (arXiv:1409.7055) §8.2, Lemmas 8.8 and 8.14;
-Gwynne–Miller–Sheffield §§2.2, 2.5) and "Recovering the formal configuration" (cells from the curve and the clock on
+Gwynne–Miller–Sheffield §§2.2, 2.5; cells from the curve and the clock on
 each time block, time order with the negative block first, edge counts by the frontier description in the proof of
 Gwynne–Miller–Sheffield Proposition 2.2 (arXiv:1705.11161, p. 18-19, Figure 7) and the conductances (3.1); no
-equality-only edges almost surely: Berestycki–Gwynne (arXiv:2003.10320) §2.3, (2.3)-(2.4)); Gwynne–Miller–Sheffield,
+equality-only edges almost surely: Berestycki–Gwynne (arXiv:2003.10320) §2.3, (2.3)-(2.4); Gwynne–Miller–Sheffield,
 proof of Lemma 3.3 (p. 24-25). It is proved by `coneConfigReconstruction_of_peanosphereTriplePoints` applied to
 `PeanosphereTriplePoints.correlatedBMPeanosphereTriplePointsNoContinuum_holds`
 (`ConeConfigReconstructionHolds.lean`). -/

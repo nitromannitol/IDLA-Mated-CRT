@@ -2,7 +2,7 @@ import Mathlib
 import MatedCRT.FirstPass.S4S6c.AmplCutoff
 
 /-!
-# FIRST PASS: the explicit cutoffs of LEMMA68 section D (D1, D3, D4)
+# FIRST PASS: the explicit cutoffs of Lemma 6.8
 
 Section D of the lemma, with the parameters of its
 section 1 (`ζ = p/2 - 1`, `λ = 2β⁻ - p b`, `c_v = 4^(-b)`, `c_0`), `q0 = q_*/9` (C16), `c = q0/200` (D1),

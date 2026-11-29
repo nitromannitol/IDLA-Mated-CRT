@@ -7,7 +7,7 @@ The discrete obstacle problem on a general graph: `G` undirected (symmetric edge
 finite and infinite; `V` a finite connected vertex set containing the origin `o`; a threshold `𝔯 > 0` on `V`; an
 obstacle `φ ≤ 0` on `cl(V)` with `Δφ = 𝔱 δ_o` on `V`, `φ = 0` on `∂V`, `𝔱 > 0` (`IsObstacleSetting`,
 MatedCRT/Defs/Sandpile.lean). The paper's graph is simple; the statements are for multigraphs (edge multiplicities),
-which is how they are applied to the mated-CRT map in Section 4 (ESCALATIONS E-A2). Then
+which is how they are applied to the mated-CRT map in Section 4. Then
 * `w = min {u : cl(V) → ℝ : Δu ≤ 𝔯 on V, u ≥ φ}` (eq:discrete-least-supersolution-general) is
   `discreteLeastSupersolution m V (vClosure m V) 𝔯 φ`;
 * `𝔮` is the unique solution of `Δ𝔮 = 𝔯` on `V`, `𝔮 = 0` on `∂V` (eq:definition-of-exit-time-general): the statements

@@ -12,16 +12,17 @@ Lemma A.1: a bounded, non-negative, measurable functional of the circle-average 
 is almost surely invariant under all the coordinate changes `h ↦ h(C · + z) + Q log C` is almost surely constant)
 from Lemma A.4 (`ZeroConeUniformRootLemmaA4`, the uniform root) and the tail triviality at infinity of the whole-plane
 GFF modulo constants (`WholePlaneGFFExteriorTailTrivial`; Miller–Sheffield, Imaginary geometry IV, §2.2.1), following
-the written answer 58:
+the proof of Lemma A.1 in Gwynne–Miller–Sheffield (arXiv:1705.11161v5), Appendix A (Lemma A.3, p. 37;
+Lemma A.4, p. 38):
 
-* the exterior tail of the zero cone is trivial (`isTrivialSigma_zeroCone_extTail`, section 1, the instance of GMS
+* the exterior tail of the zero cone is trivial (`isTrivialSigma_zeroCone_extTail`, the instance of GMS
   Lemma A.3 used there);
 * `F` is close in `L¹` to the average `A_m` of a local observation over the capped square `S_m` at every level `m`
-  (`exists_rootObs_approx`, `integral_abs_sub_rootAverage_le`, section 2, from Lemma A.4);
+  (`exists_rootObs_approx`, `integral_abs_sub_rootAverage_le`, from Lemma A.4);
 * the eight sectors of the plane have infinite area (`ae_a1Sector_eq_top`), so far observations only see the field
   outside a fixed disc, and Cesàro averages of the exterior versions of `A_m` over the levels give, for every `k`, an
   approximation of `F` measurable with respect to the field outside the disc of radius `k + 1`
-  (`exists_extVersion_approx`, section 3);
+  (`exists_extVersion_approx`);
 * hence `F` has a version measurable with respect to every exterior σ-algebra
   (`exists_stronglyMeasurable_version_of_approx`) and is almost surely constant
   (`exists_const_of_forall_extVersion`).

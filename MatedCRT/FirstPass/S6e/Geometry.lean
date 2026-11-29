@@ -4,7 +4,7 @@ import MatedCRT.FirstPass.S4S6c.TraceInputs68
 import MatedCRT.FirstPass.S6e.Inputs
 
 /-!
-# FIRST PASS: the geometric quantities of LEMMA68 (B2)
+# FIRST PASS: the geometric quantities of Lemma 6.8
 
 Formulas (2)-(6) (B2.1-B2.4) and (9).
 Fixed mesh `ε > 0`; a vertex is an integer `k`, its cell is `H_k = cell ε η k = η([ε(k-1), εk])` (`MatedCRT.cell`),

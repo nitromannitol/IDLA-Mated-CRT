@@ -4,7 +4,7 @@ import MatedCRT.FirstPass.S6e.Walk
 import MatedCRT.FirstPass.S6e.Universal
 
 /-!
-# FIRST PASS: admissibility, the critical radii and `hconst` (LEMMA68 B2)
+# FIRST PASS: admissibility, the critical radii and `hconst` (Lemma 6.8)
 
 For a configuration `(Θ, F0, A, a)` (finite
 vertex sets `Θ` (the filled set), `F0 = F` (the branch), `A` (the target set), a vertex `a`) and constants `s1, βm`

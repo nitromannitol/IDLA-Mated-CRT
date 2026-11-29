@@ -116,8 +116,9 @@ approximating laws from `ψ(z) = 0` converge weakly to `K₀` of the chart field
 (`ChartTransportLimit`).
 
 Source: Berestycki (2015), Theorem 1.3 (the image under a conformal map of Liouville Brownian motion, up to its exit
-time, is the Liouville Brownian motion of the field `h ∘ φ + Q log |φ'|`), whose proof (§2, steps C1-C5 of the
-basis approximation) identifies the limit of the transported clocks; simultaneity in the chart: Sheffield–Wang (2016),
+time, is the Liouville Brownian motion of the field `h ∘ φ + Q log |φ'|`), whose proof (arXiv:1301.3356v1, §4,
+pp. 17-18, through the basis approximation of Proposition 4.1) identifies the limit of the transported clocks;
+simultaneity in the chart: Sheffield–Wang (2016),
 Theorem 1.4, for the LQG measures. On the Revuz route it follows from `LQGMeasureChartStmt` and
 `ChartTransportRevuzStmt` (`chartFieldLBMLimitStmt_of_lqgMeasureChart_of_chartTransportRevuz`). -/
 def ChartFieldLBMLimitStmt (γ : ℝ) : Prop :=

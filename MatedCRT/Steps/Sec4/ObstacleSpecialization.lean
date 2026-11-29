@@ -16,7 +16,8 @@ Two differences with the printed reduction are handled here.
 * The domain of `w̃^ε_t` is `V^ε(cl B_ρ)`, which contains `cl(V)` (cells of `V` lie in `B_ρ`, adjacent cells meet) but may
   be larger; on `V^ε(cl B_ρ) \ cl(V)` the obstacle vanishes and `w̃^ε_t = 0`, and `w̃^ε_t` agrees with the Appendix A
   solution on `cl(V)` (`dls_eq_of_mem_vClosure`); the clusters agree (`discreteCluster_eq`).
-* The origin need not lie in `V` (ESCALATIONS E-c1-1): then the obstacle is `0`, `w̃^ε_t = 0` on `V^ε(cl B_ρ)` and
+* The origin need not lie in `V` (`docs/campaign/CORRECTIONS.md` [C7]): then the obstacle is `0`, `w̃^ε_t = 0` on
+  `V^ε(cl B_ρ)` and
   `Λ^ε_t = ∅`. The claim `0 ∈ Λ^ε_t` of Lemma 4.4 and the mass identity of Lemma 4.5 fail in that case; their corrected
   forms (hypothesis `0 ∈ V`) are `DiscreteLaplacianBoundCorrectedStmt` and `DiscreteConservationOfMassCorrectedStmt`.
 
@@ -284,7 +285,7 @@ theorem matedObstacle_laplacian
   unfold matedDeg
   ring
 
-/-- The Section 4 data satisfy the hypotheses of Appendix A when `0 ∈ V` and `V` is connected (ESCALATIONS E-c1-2). -/
+/-- The Section 4 data satisfy the hypotheses of Appendix A when `0 ∈ V` and `V` is connected ([C33]). -/
 theorem matedObstacle_isObstacleSetting (ht : 0 < t) (hε : 0 < ε) (hsymm : ∀ a b, m a b = m b a)
     (hloop : ∀ a, m a a = 0) (hlf : ∀ a, {b | m a b ≠ 0}.Finite)
     (hfin : (ballInterior ε η ρ).Finite) (hcons : ∀ k, m k (k + 1) ≠ 0)
@@ -399,7 +400,7 @@ theorem matedBasicProperties_fixed (hη : Continuous η)
     · rw [matedLaplacian_eq_zero_of_origin_not_mem hη hcell h0 ha]
       exact inv_nonneg.2 (Nat.cast_nonneg _)
 
-/-- Lemma 4.4 for fixed `t, ε`, with the origin claim under `0 ∈ V` (ESCALATIONS E-c1-1). -/
+/-- Lemma 4.4 for fixed `t, ε`, with the origin claim under `0 ∈ V` ([C7]). -/
 theorem matedLaplacianBound_fixed (hη : Continuous η)
     (hcell : ∀ j k, m j k ≠ 0 → (cell ε η j ∩ cell ε η k).Nonempty)
     (hS : (0 : ℤ) ∈ ballInterior ε η ρ → IsMatedObstacleSetting m ε η ρ t) :
@@ -431,7 +432,7 @@ theorem matedLaplacianBound_fixed (hη : Continuous η)
     · intro u
       exact ((Set.mem_empty_iff_false _).mp u.2).elim
 
-/-- Lemma 4.5 for fixed `t, ε`, with the mass identity under `0 ∈ V` (ESCALATIONS E-c1-1). -/
+/-- Lemma 4.5 for fixed `t, ε`, with the mass identity under `0 ∈ V` ([C7]). -/
 theorem matedConservationOfMass_fixed (hη : Continuous η)
     (hcell : ∀ j k, m j k ≠ 0 → (cell ε η j ∩ cell ε η k).Nonempty) (ht : 0 < t) (hε : 0 < ε)
     (hS : (0 : ℤ) ∈ ballInterior ε η ρ → IsMatedObstacleSetting m ε η ρ t) :
@@ -505,7 +506,7 @@ def NormExitTimeLaplacianStep : Prop :=
 /-- *The Section 4 obstacle problem is an Appendix A obstacle problem* (lines 3400-3411): almost surely, for all
 `t, ε > 0` with `0 ∈ V^ε(B_ρ) \ V^ε(∂B_ρ)`, the data satisfy `IsObstacleSetting`. Proved (Proofs/Sec4) from
 `EtaProperStep`, `ConsecutiveCellsAdjacentStep` and `GreenKernelLaplacianStep`, except for the field `connected`
-(ESCALATIONS E-c1-2). -/
+([C33]). -/
 def MatedObstacleSettingStep (𝒮 : SpaceFillingSLEModel) : Prop :=
   ∀ γ : ℝ, 0 < γ → γ < 2 → ∀ ρ : ℝ, 0 < ρ → ρ < 1 →
   ∀ (Ω : Type) [MeasurableSpace Ω] (S : MatedCRTEnv Ω), S.IsValid 𝒮 γ →
@@ -514,7 +515,7 @@ def MatedObstacleSettingStep (𝒮 : SpaceFillingSLEModel) : Prop :=
 
 /-- *Connectivity of `V^ε(B_ρ) \ V^ε(∂B_ρ)`*, required only by the field `IsObstacleSetting.connected` (paper line 3339,
 "a finite, connected set of vertices V", applied at line 3406). Not a literature fact and suspected false: a cell inside
-`B_ρ` can be enclosed by cells meeting `∂B_ρ` (ESCALATIONS E-c1-2). Lemmas 4.3-4.5 do not need it; this step disappears
+`B_ρ` can be enclosed by cells meeting `∂B_ρ` ([C33]). Lemmas 4.3-4.5 do not need it; this step disappears
 once the field is weakened (owner A). -/
 def BallInteriorConnectedStep (𝒮 : SpaceFillingSLEModel) : Prop :=
   ∀ γ : ℝ, 0 < γ → γ < 2 → ∀ ρ : ℝ, 0 < ρ → ρ < 1 →
@@ -535,7 +536,7 @@ theorem discreteBasicProperties_of_steps {𝒮 : SpaceFillingSLEModel} (hset : M
   exact matedBasicProperties_fixed hη.1 (hcω ε hε) (hω t ε ht hε) fun h0 a ha =>
     hq _ _ (S.mult_symm ε ω) (hω t ε ht hε h0).locallyFinite (hc ε hε) (hω t ε ht hε h0).finite a ha
 
-/-- **Lemma 4.4** (lemma:discrete-laplacian-bound, line 1697), corrected (E-c1-1), from the steps. -/
+/-- **Lemma 4.4** (lemma:discrete-laplacian-bound, line 1697), corrected ([C7]), from the steps. -/
 theorem discreteLaplacianBoundCorrected_of_steps {𝒮 : SpaceFillingSLEModel} (hset : MatedObstacleSettingStep 𝒮)
     (hcell : AdjacentCellsMeetAeStep 𝒮) : DiscreteLaplacianBoundCorrectedStmt 𝒮 := by
   intro γ hγ hγ2 ρ hρ hρ1 Ω _ S hS
@@ -543,7 +544,7 @@ theorem discreteLaplacianBoundCorrected_of_steps {𝒮 : SpaceFillingSLEModel} (
   intro t ε ht hε
   exact matedLaplacianBound_fixed hη.1 (hcω ε hε) (hω t ε ht hε)
 
-/-- **Lemma 4.5** (lemma:discrete-conservation-of-mass, line 1705), corrected (E-c1-1), from the steps. -/
+/-- **Lemma 4.5** (lemma:discrete-conservation-of-mass, line 1705), corrected ([C7]), from the steps. -/
 theorem discreteConservationOfMassCorrected_of_steps {𝒮 : SpaceFillingSLEModel}
     (hset : MatedObstacleSettingStep 𝒮) (hcell : AdjacentCellsMeetAeStep 𝒮) :
     DiscreteConservationOfMassCorrectedStmt 𝒮 := by

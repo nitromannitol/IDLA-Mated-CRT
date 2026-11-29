@@ -11,7 +11,7 @@ changes N1, `D` open and N3 listed in MatedCRT/Steps/Sec3/DiscretePotentialTight
 
 * `MepsScalingInput` (eq:meps-scaling, BG20 (1.8));
 * `BoundedExitTimeRVStmt` and `ExitTimeUpperBoundStmt` (Lemmas 2.17 and 2.18);
-* `DiscreteHolderContinuityCorrectedStep` (Lemma 3.2 in the corrected form of review-L32);
+* `DiscreteHolderContinuityCorrectedStep` (Lemma 3.2 in the corrected form of `docs/campaign/CORRECTIONS.md` [C6]);
 * `AdjacentCellsMeetAeStep` (the cells of adjacent vertices intersect; DMS14 Lemma 8.8).
 
 `discretePotentialTightnessCorrected_of_boundedExitTime` discharges `AdjacentCellsMeetAeStep` with

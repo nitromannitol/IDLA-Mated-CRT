@@ -5,8 +5,8 @@ import MatedCRT.FirstPass.Derived.ZeroConeLemmaA1Sectors
 /-!
 # The eight sectors of the circle-average zero cone have infinite area almost surely
 
-For the proof of Lemma A.1 of Gwynne–Miller–Sheffield (arXiv:1705.11161, Appendix A; written answer
-58, section 3, first paragraph), this file proves `ae_a1Sector_eq_top`: if the circle-average
+For the proof of Lemma A.1 of Gwynne–Miller–Sheffield (arXiv:1705.11161, Appendix A),
+this file proves `ae_a1Sector_eq_top`: if the circle-average
 embedding `h` of the `0`-quantum cone has an area measure of infinite total mass which is finite on
 compacts, then almost surely the area measure of `h` of each of the eight open sectors `a1Sector j`
 is infinite. This repairs Step 4 of the printed proof: the claim just before (A.13) that the roots whose mass ball
@@ -205,7 +205,7 @@ theorem ae_areaMap_a1Sector_succ_eq_top [IsProbabilityMeasure P] (hγ : γ ∈ I
 
 end ZeroCone
 
-/-- **The eight sectors have infinite area almost surely** (answer 58, section 3, first paragraph).
+/-- **The eight sectors have infinite area almost surely**.
 For the circle-average embedding `h = zeroConeFieldOf γ X₀' b b'` of the `0`-quantum cone, given the
 tail triviality of the whole-plane GFF and the measurable decoder `hD` of the exterior area
 (`exists_extArea_decoder`), if the area measure of `h` almost surely has infinite total mass and is

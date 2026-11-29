@@ -56,7 +56,7 @@ def OdometerBoundMassStmt (𝒮 : SpaceFillingSLEModel) : Prop :=
 polynomially high probability as `ε → 0`: for every `a ∈ Λ^ε_t \ {0}` there is a path `a = a₀ ∼ a₁ ∼ ⋯ ∼ a_m = 0` in
 `Λ^ε_t` with `u^ε_t(a_{i+1}) ≥ u^ε_t(a_i) + log(ε⁻¹)⁻²`.
 
-Review-S (S4): the printed statement takes `a` and the path in `D_ε(t ε⁻¹) = cl(Λ^ε_t)` (eq:cluster-contained-in)
+The printed statement takes `a` and the path in `D_ε(t ε⁻¹) = cl(Λ^ε_t)` (eq:cluster-contained-in)
 for the stopped odometer `u^ε_t`, which is defined on `V^ε(B_ρ)` only; read with `D_ε` the true sandpile cluster it
 is false (when `D_ε(t ε⁻¹) ⊄ V^ε(B_{2ρ})`, which has positive probability, `u^ε_t = 0` at and around its far points).
 The paper's object is the stopped odometer with its own cluster `Λ^ε_t = {u^ε_t > 0}` (`matedDiscreteCluster`,
@@ -73,7 +73,8 @@ def CrudeUpperBoundStmt (𝒮 : SpaceFillingSLEModel) : Prop :=
     p.IsChain fun c d => stoppedOdometer (S.mult ε ω) ε (S.η ω) ρ t c + (Real.log ε⁻¹)⁻¹ ^ 2 ≤
       stoppedOdometer (S.mult ε ω) ε (S.η ω) ρ t d}
 
-/-- **Lemma 7.2, corrected** (E-c3-2): the conclusion for the radii `s ≥ ε^β`, for some `β = β(ρ, γ) > 0`. -/
+/-- **Lemma 7.2, corrected** (`docs/campaign/CORRECTIONS.md` [C8]): the conclusion for the radii `s ≥ ε^β`, for some
+`β = β(ρ, γ) > 0`. -/
 def MassBoundOdometerAboveScaleStmt (𝒮 : SpaceFillingSLEModel) : Prop :=
   ∀ γ : ℝ, 0 < γ → γ < 2 → ∀ ρ : ℝ, 0 < ρ → ρ < 1 → ∃ C c₀ β : ℝ, 0 < C ∧ 0 < c₀ ∧ c₀ < 1 ∧ 0 < β ∧
   ∀ (Ω : Type) [MeasurableSpace Ω] (S : MatedCRTEnv Ω), S.IsValid 𝒮 γ →

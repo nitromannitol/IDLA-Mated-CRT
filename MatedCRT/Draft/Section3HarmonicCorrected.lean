@@ -6,7 +6,7 @@ import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
 
 The frozen `ConvergenceHarmonicFunctionsStmt` is not the corrected statement:
 the latter uses continuous data on the closed disc and projects every exit-cell
-representative onto that disc. See `LEMMA36-REPLACEMENT.md`, lines 105–119 and
+representative onto that disc. See `docs/campaign/LEMMA36-REPLACEMENT.md`, lines 105–119 and
 491–589. The module also defines the exit discrepancy of the same-walk comparison.
 -/
 

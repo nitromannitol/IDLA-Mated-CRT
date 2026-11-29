@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# FIRST PASS: the universal event over the radii (LEMMA68 D3)
+# FIRST PASS: the universal event over the radii (Lemma 6.8)
 
 Two parts.
 (i) Deterministic: a property `Φ` of the radius that is constant on every closed interval free of a finite set `C`

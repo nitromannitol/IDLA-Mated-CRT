@@ -15,7 +15,7 @@ edge:
 `Δ u(a) = deg(a)⁻¹ ∑_b m(a,b) (u(b) - u(a))` (eq:degree-normalized-laplacian, line 776).
 The printed formula sums over the sites `b ∼ a` joined to `a` by an edge, each once; with the edges counted with
 multiplicity, as here, `Δ` is the generator of the simple random walk, which is how the paper uses it
-(lines 784-785; ESCALATIONS, entry "multigraph Laplacian"). For a simple graph (`m ∈ {0, 1}`) both readings agree,
+(lines 784-785). For a simple graph (`m ∈ {0, 1}`) both readings agree,
 and this is the graph Laplacian of Appendix A (line 3341).
 
 For `A ⊆ V`: `∂A` = vertices outside `A` joined by an edge to `A`, `cl(A) = A ∪ ∂A`, `int(A)` = vertices of `A` with

@@ -2,7 +2,7 @@ import MatedCRT.Proofs.Sec6.ConstantOrderLowerBound.Statement
 import MatedCRT.Steps.Sec6.ConstantOrderLowerBoundDiv
 
 /-!
-# Lemma 6.7, route (b) of E-A10 (lemma:constant-order-lower-bound, line 2410)
+# Lemma 6.7 (lemma:constant-order-lower-bound, line 2410)
 
 The proof of Lemma 6.7 from Lemma 6.8 (lines 2449-2461) is deterministic given the map
 (`ConstantOrder.constantOrderLowerBound_core`) and uses the bound `1 - s₂` of Lemma 6.8 at one radius `r` only. With

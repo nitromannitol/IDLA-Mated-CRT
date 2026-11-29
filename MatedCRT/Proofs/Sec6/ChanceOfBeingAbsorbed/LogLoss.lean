@@ -3,7 +3,7 @@ import MatedCRT.Proofs.Sec6.ConstantOrderLowerBound.LogLoss
 import MatedCRT.Steps.Sec6.IterativeBound
 
 /-!
-# Lemma 6.9, route (b) of E-A10 (lemma:chance-of-being-absorbed, line 2626)
+# Lemma 6.9 (lemma:chance-of-being-absorbed, line 2626)
 
 The proof of Lemma 6.9 (lines 2637-2666) applies Lemma 6.7 at one radius `r` and then the Chernoff-type iteration
 (`AbsorptionChernoffStep`, proved as `Absorption.absorptionChernoffStep`), which holds for every absorption
