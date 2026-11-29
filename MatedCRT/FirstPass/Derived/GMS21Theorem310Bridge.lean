@@ -5,8 +5,8 @@ import LatticeProb.Walk.ReflectedGMS.GMS.Theorem310
 # Gwynne–Miller–Sheffield, Theorem 3.10, proved
 
 `GMSTheorem310` (`GMS21Theorem310Form.lean`) copies the statement `ReflectedGMS.GMS.Theorem3_10` of the
-Lattice-Probability file `LatticeProb/Bonanno/ReflectedGMS/GMS/Theorem310Statement.lean`, which Lattice-Probability
-proves as `ReflectedGMS.GMS.theorem3_10` (`LatticeProb/Bonanno/ReflectedGMS/GMS/Theorem310.lean`): Theorem 3.10 of
+Lattice-Probability file `LatticeProb/Walk/ReflectedGMS/GMS/Theorem310Statement.lean`, which Lattice-Probability
+proves as `ReflectedGMS.GMS.theorem3_10` (`LatticeProb/Walk/ReflectedGMS/GMS/Theorem310.lean`): Theorem 3.10 of
 Gwynne–Miller–Sheffield, arXiv:1807.07515, the invariance principle uniform in the starting point. The copied
 definitions have the same bodies as the originals, so the two statements agree by unfolding.
 

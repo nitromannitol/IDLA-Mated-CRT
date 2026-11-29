@@ -6,7 +6,7 @@ MatedCRT/Proofs/Sec1/EnvironmentScaling/GaussianBandProof.lean.
 
 Source: lattice-probability, https://github.com/nitromannitol/Lattice-Probability.git, at commit
 3912597a70dcc6c9b73042abd884a26989341c8d (the pin in lake-manifest.json), file
-LatticeProb/Prob/BrownianMax.lean, lines 1-341 (the whole file; the target is line 247,
+LatticeProb/Prob/BrownianPathLaws/BrownianMax.lean, lines 1-341 (the whole file; the target is line 247,
 measure_exists_abs_sub_ge_le). License: Apache License 2.0 (LICENSE of that repository); the source is
 Copyright 2026 Ahmed Bou-Rabee.
 
@@ -16,8 +16,8 @@ measure_abs_ge_le_exp (l.69), measure_abs_sub_ge_le (l.94), le_four_mul_of_one_s
 measure_grid_max_le (l.142), measure_exists_abs_sub_ge_le (l.247), ae_forall_eq_of_modification (l.325).
 
 Changes to the source text, and nothing else:
-* import LatticeProb.Prob.BrownianTail is replaced by import MatedCRT.Proofs.Probability.BrownianTailCompat;
-  the imports LatticeProb.Prob.Dyadic and LatticeProb.Prob.Ottaviani are kept unchanged;
+* import LatticeProb.Prob.BrownianPathLaws.BrownianTail is replaced by import MatedCRT.Proofs.Probability.BrownianTailCompat;
+  the imports LatticeProb.Prob.BrownianPathLaws.Dyadic and LatticeProb.Prob.BrownianPathLaws.Ottaviani are kept unchanged;
 * namespace LatticeProb becomes MatedCRT.Probability.BrownianMaxCompat, with `open LatticeProb` so that the
   Dyadic and Ottaviani declarations (namespace LatticeProb in those files) resolve as in the source;
 * the two calls of measure_ge_le_exp (source l.84-85) and its docstring reference (l.68) name the ported
@@ -29,7 +29,7 @@ Changes to the source text, and nothing else:
 /-
 The Gaussian maximal estimate for Brownian motion.
 
-`LatticeProb/Prob/BrownianTail.lean` has the tail of the value at a single
+`LatticeProb/Prob/BrownianPathLaws/BrownianTail.lean` has the tail of the value at a single
 time.  What an application needs is the tail of the whole path: the chance that
 a Brownian path ever leaves a band of width `a` before time `T` is again
 Gaussian in `a ^ 2 / T`, with constants that do not depend on anything.

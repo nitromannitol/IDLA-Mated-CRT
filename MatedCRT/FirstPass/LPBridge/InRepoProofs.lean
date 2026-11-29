@@ -19,7 +19,7 @@ are discharged here rather than kept as hypotheses:
 
 * `FrozenLQGMeasureFieldMeasurable` (FirstPass/Frozen/S4S6c.lean): the LQG measure agrees almost surely with a
   `σ(h)`-measurable random measure. Proved through the LatticeProb ambient theorem
-  `LatticeProb.exists_measurable_version_of_lqgArea_ambient` (LatticeProb/Bonanno/LQGMetric/Field/
+  `LatticeProb.exists_measurable_version_of_lqgArea_ambient` (LatticeProb/LQG/Metric/Field/
   LQGMeasureFieldMeasurableAmbient.lean), by the bridge `frozenLQGMeasureFieldMeasurable_viaLP`
   (FirstPass/LPBridge/LQGMeasureFieldMeasurableLP.lean).
 * `FPLQGMeasureLocality` (FirstPass/Frozen/S4S5b.lean): the locality of the `γ`-LQG measure as a measurable functional of

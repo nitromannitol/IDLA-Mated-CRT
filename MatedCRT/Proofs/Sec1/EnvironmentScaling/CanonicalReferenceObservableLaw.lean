@@ -32,8 +32,8 @@ Proved here:
   `hR : DMS14Remark44PostLastZeroLaw` and `0 < γ < 2`. The sublinear growth is discharged in `CanonicalBrownianPathAssembly`.
 
 Credit. `Field.lean`, which supplies `isBMConditionedPositive_unique` and is imported here, imports Leonardo Bonanno's
-LatticeProb modules `LatticeProb.Bonanno.LQGMetric.Field.MeasurableAvg` (the average module: measurable circle averages and
-heat-kernel mollifications) and `LatticeProb.Bonanno.LQGMetric.Field.Measurable` (the field module it imports). Both are
+LatticeProb modules `LatticeProb.LQG.Metric.Field.MeasurableAvg` (the average module: measurable circle averages and
+heat-kernel mollifications) and `LatticeProb.LQG.Metric.Field.Measurable` (the field module it imports). Both are
 adapted from Bonanno's lean-formalizations (github.com/leobon12/lean-formalizations, commit 31e7483). `Field.lean`'s header
 states that its observable-law bridge uses Bonanno's LatticeProb field results via
 `HarmonicBalls.Proofs.Sec8.WholePlaneObservableLaw`. This file does not import those modules directly.

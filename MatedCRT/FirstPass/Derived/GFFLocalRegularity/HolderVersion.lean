@@ -15,7 +15,7 @@ give `E |X x - X y| ^ (2 m) ≤ M_m ‖x - y‖ ^ (2 m θ)`, and the Kolmogorov-
 exponents `p = 2 m` and `q = 2 m θ` in dimension `d = 2` gives Hölder exponents below
 `(q - d) / p = θ - 1 / m`, hence below `θ`.  The Lean proof of the criterion is the one of the
 brownian-motion project of R. Degenne (`exists_modification_holder_iSup`, vendored in
-`LatticeProb.Bonanno.BouRabeeGwynne.Upstream.BrownianMotion.Continuity`).
+`LatticeProb.Prob.BrownianBalls.Upstream.BrownianMotion.Continuity`).
 
 * `hasBoundedCoveringNumber_ball`: the open ball of radius `r` of `ℂ` has covering numbers at most
   `(6 r / ε) ^ 2` at every scale `ε` up to its diameter (Vershynin, *High-Dimensional Probability*,

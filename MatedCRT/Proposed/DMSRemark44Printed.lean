@@ -26,7 +26,7 @@ The printed remark does not state a weak-limit conditioning. The conditioned wea
 remark. The target `DMS14Remark44PostLastZeroLaw` (`DuplantierMillerSheffieldCone2014.lean`) is not used.
 
 Notation: `c(u) = b(u⁺) + d u`; `ℓ = lastZeroR c` is the last zero of `c` (LatticeProb module
-`LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.MatedCRTLastZeroR`, Bonanno's `lastZeroR`); `τ_δ` is the
+`LatticeProb.LQG.MatedCRT.Frozen.MatedCRTLastZeroR`, Bonanno's `lastZeroR`); `τ_δ` is the
 first passage to `δ` (the exit time from `(-∞, δ)` of the MarkovProcess path library, Armstrong);
 Brownian motion is `MarkovProcess.brownianMotion` and the Wiener path law `ProbabilityTheory.IsBrownianReal`
 is the Mathlib predicate used by the target.

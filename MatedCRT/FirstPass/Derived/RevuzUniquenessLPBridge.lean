@@ -9,7 +9,7 @@ import LatticeProb.MeasureTheory.SigmaFiniteLocalizer
 The deterministic ingredients of the Taylor argument for the uniqueness of the Revuz correspondence
 (Fukushima–Oshima–Takeda (2011), proof of Theorem 5.1.4; Revuz–Yor (1999), Chapter X, Theorem 2.6) are general
 real analysis and measure theory, and also live in Lattice-Probability:
-`LatticeProb.Analysis.LogOnePlusSqDyadicTaylor` (the function `φ(y) = log(1 + y²)`, its second-order Taylor bound and
+`LatticeProb.Analysis.AnnuliAndCircleIntegrals.LogOnePlusSqDyadicTaylor` (the function `φ(y) = log(1 + y²)`, its second-order Taylor bound and
 the dyadic Taylor remainders along a difference of nondecreasing continuous functions) and
 `LatticeProb.MeasureTheory.SigmaFiniteLocalizer` (localizers of a σ-finite measure).
 

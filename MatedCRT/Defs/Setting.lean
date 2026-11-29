@@ -10,11 +10,11 @@ import LatticeProb.LQG.MatedCRT.Frozen.IsMatingOfTreesCoupling
 # The random setting: quantum cone, space-filling SLE, the embedded mated-CRT map and LBM
 (Sections 1.1.4, 2.1-2.7, lines 165-205, 402-740)
 
-Uses Leonardo Bonanno's mated-CRT bundle, as ported to Lattice-Probability (`LatticeProb.Bonanno.*`, adapted from
+Uses Leonardo Bonanno's mated-CRT bundle, as ported to Lattice-Probability (`LatticeProb.LQG.*`, adapted from
 Leonardo Bonanno's lean-formalizations, MatedCRTHarmonic, commit 31e7483): `MatedCRTHarmonic.MatedCRT.IsMatingOfTreesCoupling`
-(module `LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.IsMatingOfTreesCoupling`), with `coneField`, `coneRadial` (modules
+(module `LatticeProb.LQG.MatedCRT.Frozen.IsMatingOfTreesCoupling`), with `coneField`, `coneRadial` (modules
 `...Frozen.MatedCRTConeField`, `...Frozen.MatedCRTConeRadial`), `Field` and `Path2`, and Leo's test functions
-`LQGMetric.TestC` (module `LatticeProb.Bonanno.LQGMetric.Statement.Field`).
+`LQGMetric.TestC` (module `LatticeProb.LQG.Metric.Statement.Field`).
 
 ## The map: Definition 1.1
 
