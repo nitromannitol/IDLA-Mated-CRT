@@ -258,7 +258,8 @@ variable {γ : ℝ} {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
   {ηL η η₀ : Ω → C(ℝ, ℂ)} {bm : Ω → Path2}
 
 /-- **The polygonal cell configuration carrying the zero-cone walk** (the construction of the written argument, for the unit-mesh cells of the `0`-quantum cone in the proof of
-Lemma 3.5 of Gwynne–Miller–Sheffield, arXiv:1705.11161). A named step: it is not proved here.
+Lemma 3.5 of Gwynne–Miller–Sheffield, arXiv:1705.11161). It is proved for every mating-of-trees coupling and every `γ ∈ (0, 2)` as
+`zeroConePolygonalConfiguration_holds` (ZeroConePolygonalConfigurationOfCoupling.lean).
 
 For every measurable version `G` of the boundary-length pair of the zero-cone curve there is a map `Φ` from the
 sample and the phase `θ` to the GMS space, almost measurable for `P ⊗ Unif[0, 1]`, such that
