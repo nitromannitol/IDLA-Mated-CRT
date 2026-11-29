@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (LQGMetric/Field/MarkovGermVer2B.lean: `compl_nonempty_of_bdd`
+-- (here `nonempty_compl_of_isBounded`); LQGMetric/Papers/DG/S3D105Sc4.lean: `integral_withDensity_ofReal`)
 import MatedCRT.FirstPass.Derived.ConeAnnulusAreaLawEquivalenceSteps
 import MatedCRT.FirstPass.Derived.ConeAnnulusAreaLawEquivalenceLocalPath
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4c.LocalAreaApprox

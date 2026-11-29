@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (SupercriticalLQGUniqueness/B2/DG20Conc/LaneA3RRate.lean:
+-- `laneA3R_one_lt_log_three` (here `one_lt_log_three`))
 import MatedCRT.Proofs.Sec6.IterativeBound.Arith
 
 /-!

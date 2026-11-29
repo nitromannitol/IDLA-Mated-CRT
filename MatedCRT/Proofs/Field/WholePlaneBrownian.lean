@@ -1,3 +1,4 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (QuantumZipper/Proofs/LQG/PalmFree.lean: `covariance_congr_ae'`)
 import MatedCRT.Proofs.Field.WholePlaneRadial
 import MatedCRT.Proofs.Field.GaussianLaw
 import MarkovProcess.Examples.BrownianMotion

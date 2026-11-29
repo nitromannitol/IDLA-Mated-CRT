@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (MatedCRTHarmonic/GMSMain/MainResultsAdapters.lean:
+-- `energyOn_coe_finset` (here `lfMultigraph_energyOn_coe_finset`))
 import MatedCRT.FirstPass.Derived.AnnulusTestEnergy
 import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.EnergyOn
 

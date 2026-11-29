@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (InteractingSLE/WangWu/ChamberPocket.lean:
+-- `mem_connectedComponentIn_of_mem_closure`; InteractingSLE/Spec/Sec6/Aux36Jordan.lean: `closure_image_ball_eq`)
 import MatedCRT.FirstPass.Derived.WindowDiscMap
 import LatticeProb.Topology.PolishContinuousMap
 import LatticeProb.Topology.ContinuousMapBorel

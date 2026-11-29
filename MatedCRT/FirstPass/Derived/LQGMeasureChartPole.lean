@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (LQGMetric/Papers/GM/S2/SpatialIndepShift.lean:
+-- `testAffinePull_one_comp`)
 import MatedCRT.FirstPass.Derived.LQGMeasureChartRooting
 import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgAffine
 import LatticeProb.Bonanno.LQGMetric.Field.GFFInvariance

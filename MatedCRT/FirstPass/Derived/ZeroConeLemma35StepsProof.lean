@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (MatedCRTHarmonic/IGLaw/OCurveScale.lean:
+-- `IsMatingOfTreesCoupling.curveScaleInvariant` (here `map_curveRescale_exp_lastLevel_zeroCone`))
 import MatedCRT.FirstPass.Derived.GMS21ZeroConeAnnulusRepairProofs
 import MatedCRT.FirstPass.Derived.GMS21LocalCellConfiguration
 import MatedCRT.FirstPass.Derived.UniformStartStoppedBM

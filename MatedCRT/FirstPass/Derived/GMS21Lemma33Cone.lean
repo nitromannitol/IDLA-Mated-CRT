@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (MatedCRTHarmonic/GMCUpper/Model.lean: `gammaConeArea` (here
+-- `quantumConeArea`))
 import MatedCRT.FirstPass.Derived.GMS21Lemma33
 import MatedCRT.FirstPass.Derived.GMS21CanonicalTutteLP
 import MatedCRT.FirstPass.Derived.ConeLQGAreaMeasurable

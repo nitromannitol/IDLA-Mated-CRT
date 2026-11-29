@@ -1,3 +1,6 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (LQGMetric/Field/MarkovNorm.lean: `cov_congr_ae` (here
+-- `covariance_congr_ae'`); InteractingSLE/Spec/ZhanGT4/A5ClearanceProb.lean: `gridPt_mono`;
+-- MatedCRTHarmonic/ConeScaling/Lateral.lean: `latTest` (here `latTest0`))
 import MatedCRT.FirstPass.Derived.ConeOffsetDensityProof
 import LatticeProb.Gauss.GaussianSpaceShift
 import LatticeProb.Gauss.CameronMartinLimitShift

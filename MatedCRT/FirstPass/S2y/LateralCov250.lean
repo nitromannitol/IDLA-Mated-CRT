@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (QuantumZipper/Proofs/GFF/ZeroRegPotential.lean:
+-- `abs_log_max_le_zr` (here `abs_log_max_le`))
 import MatedCRT.Proofs.Field.WholePlaneLateralCov
 import MatedCRT.Proofs.Measurability.ConePairing
 import HarmonicBalls.FirstPass.S11c.ShiftObs11_7

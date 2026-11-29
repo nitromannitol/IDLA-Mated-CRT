@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (QuantumZipper/Proofs/Zipper/BdryAllMapsCore.lean:
+-- `ofReal_max_zero`)
 import MatedCRT.Defs.Setting
 import LatticeProb.Prob.MeasureLiminfTails
 

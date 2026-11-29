@@ -1,3 +1,6 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (MatedCRTHarmonic/GMS4O/Prop48OPhaseCone.lean:
+-- `p48o_map_rotateField_zeroCone` (here `map_rotateField_p48oZeroConeField`), `p48o_ae_circleAvg_rotateField_zeroCone`
+-- (here `ae_circleAvg_rotateField_p48oZeroConeField`))
 import MatedCRT.FirstPass.Derived.ZeroConeAreaCoordinateChangeProof
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4O.Prop48OPhaseCone
 

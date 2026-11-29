@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (InteractingSLE/WangWu/NonBoundaryReconstruct.lean: `aeSigma`;
+-- MatedCRTHarmonic/ConeScaling/FieldDecomp.lean: `ofFunC_apply_of_li` (here `ofFunC_apply_of_locallyIntegrable`))
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA1Tail
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA1Radial
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA1Rotation
