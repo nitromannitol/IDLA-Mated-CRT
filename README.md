@@ -205,14 +205,14 @@ is proved here. They enter as hypotheses of the theorems, not as axioms.
   ([`MatedCRT/External/DMSIntrinsicPastFutureIndependenceLaw.lean`](MatedCRT/External/DMSIntrinsicPastFutureIndependenceLaw.lean)),
   hypothesis `hDMS`.
 
-The other numbered results at the canonical model are stated from `CanonicalHypotheses ν`
-(`MatedCRT/Assembly/Canonical.lean`). Its three fields are the coupling, a comparison of the
+The canonical results in the table marked `H` take `CanonicalHypotheses ν`
+(`MatedCRT/Assembly/Canonical.lean`). Its three fields are the coupling, the comparison of the
 stopped walk and the stopped space-filling SLE in Lévy–Prokhorov distance (the proof of
 Theorem 3.4, case 1, in Gwynne–Miller–Sheffield, arXiv:1705.11161), and the chart forms of
 Berestycki–Gwynne, arXiv:2003.10320, Lemmas 7.20 and 7.21. The proofs of Theorems 1.4 and 1.6
-above derive the second and third fields from the other two inputs, so the theorems do not
-assume them. The declarations `convergenceOfIDLA_canonical` and `convergenceOfDivSandpile_canonical`
-prove the two theorems from `CanonicalHypotheses ν` and are the weaker statements.
+derive the last two fields from the three inputs above, so these two theorems do not assume them.
+The older declarations `convergenceOfIDLA_canonical` and `convergenceOfDivSandpile_canonical`
+prove the two theorems from `CanonicalHypotheses ν`.
 
 ## Corrections
 
@@ -230,12 +230,10 @@ the corrected text and the reason. Examples:
 
 ## Scope
 
-- **Model.** Every statement is for a model `𝒮` of whole-plane space-filling SLE. The main
-  theorems are proved at `ProbeMi.canonicalSLEModel ν`.
 - **Other forms of Theorems 1.4 and 1.6.** For an arbitrary model, `convergenceOfIDLA_conditional`
   and `convergenceOfDivSandpile_conditional`
   ([`MatedCRT/Assembly/Main.lean`](MatedCRT/Assembly/Main.lean)) prove them from the 42 fields of
-  `MainHypotheses 𝒮`. These take more hypotheses than the forms in the table above.
+  `MainHypotheses 𝒮`. These take more hypotheses than the main theorems above.
 - **Probabilities.** "With probability tending to one" for an event of the environment alone uses
   the outer measure of its complement; lower bounds use the inner measure. See
   [`MatedCRT/Draft/Section1.lean`](MatedCRT/Draft/Section1.lean).
@@ -247,24 +245,21 @@ the corrected text and the reason. Examples:
   [`MatedCRTAudit/MainTheorems/Challenge.lean`](MatedCRTAudit/MainTheorems/Challenge.lean) has two
   intentional `sorry`s at the statements.
 - **Standard axioms only.** Six modules under [`MatedCRT/Audit/`](MatedCRT/Audit/)
-  (`CanonicalAxioms`, `MainAxioms`, `CountedAxioms`, `DerivedCountedAxioms`,
-  `MinimalCountedAxioms`, `AppendixBAxioms`) print the axioms of the main theorems, of the
-  numbered results and of their ingredients: 281 reports in all. `CanonicalAxioms.lean` covers
-  the two theorems of the table above. CI fails on any report other than `propext`,
+  print the axioms of the main theorems, of the numbered results and of their ingredients:
+  281 reports in all. `CanonicalAxioms.lean` covers the two main theorems. CI fails on any report other than `propext`,
   `Classical.choice` and `Quot.sound`, and on a wrong number of reports.
 - **Independent check.** The comparator pair
   [`MatedCRTAudit/MainTheorems/`](MatedCRTAudit/MainTheorems/) restates Theorems 1.4 and 1.6 at the
-  canonical model with the premises of `CanonicalHypotheses` as explicit hypotheses. The challenge
-  imports the statement and definition modules, so it is not a mathlib-only restatement.
-  [leanprover/comparator](https://github.com/leanprover/comparator) checks that the statements of
-  challenge and solution agree, that only the three standard axioms are used, and replays the
-  proofs with the Lean kernel and the independent kernel nanoda. The pair states the theorems
-  from `CanonicalHypotheses`, not the forms of the table above.
+  canonical model, with the three fields of `CanonicalHypotheses` as explicit hypotheses, not the
+  three inputs above. The challenge imports the statement and definition modules, so it is not a
+  mathlib-only restatement. [leanprover/comparator](https://github.com/leanprover/comparator)
+  checks that the statements of challenge and solution agree, that only the three standard axioms
+  are used, and replays the proofs with the Lean kernel and the independent kernel nanoda.
 - **Continuous integration.** The **CI** workflow ([`build.yml`](.github/workflows/build.yml))
-  builds the library on hosted runners in up to five consecutive jobs
+  builds the library in up to five consecutive jobs
   ([`build-stage.yml`](.github/workflows/build-stage.yml)), fails on any error or incomplete
-  proof, and runs the axiom audit. It runs on pushes to `main` that change more than
-  documentation, `paper/`, `docs/` or `archive/`, and on manual dispatch. The **Comparator audit**
+  proof, and runs the axiom audit, on pushes to `main` that change more than documentation,
+  `paper/`, `docs/` or `archive/`, and on manual dispatch. The **Comparator audit**
   workflow ([`comparator.yml`](.github/workflows/comparator.yml)) runs the comparator after each
   successful CI run on `main`.
 
@@ -278,10 +273,9 @@ the corrected text and the reason. Examples:
 3. Run `lake exe cache get` for the prebuilt Mathlib, then `lake build`.
 
 Lake fetches the other dependencies, which are pinned in [`lakefile.lean`](lakefile.lean) and
-[`lake-manifest.json`](lake-manifest.json): Mathlib at
-`065356127b1dc0016f66b7283ce0ce2c4055aa55`, and
-[Lattice-Probability](https://github.com/nitromannitol/Lattice-Probability) at
-`d6a62a31b05650082b76dfa6d43f9602023dd948`. To print the axioms of the two main theorems, run
+[`lake-manifest.json`](lake-manifest.json): Mathlib at `065356127b1dc0016f66b7283ce0ce2c4055aa55`
+and [Lattice-Probability](https://github.com/nitromannitol/Lattice-Probability) at
+`d6a62a31b05650082b76dfa6d43f9602023dd948`. To print the axioms of the main theorems, run
 `lake env lean MatedCRT/Audit/CanonicalAxioms.lean`. To build the comparator pair, run
 `lake build MatedCRTAudit`.
 
@@ -324,3 +318,7 @@ Leonardo Bonanno's [`lean-formalizations`](https://github.com/leobon12/lean-form
 *Harmonic functions on mated-CRT maps*, and related papers), through the copies in the `lean-v4.35` line of
 [Lattice-Probability](https://github.com/nitromannitol/Lattice-Probability) (`LatticeProb/Bonanno/`), which name their source modules.
 The harmonic-balls definitions come from [Harmonic-Balls-LQG](https://github.com/nitromannitol/Harmonic-Balls-LQG).
+Four files of the proof of the envelope bounds of Sheffield and Wang are adapted, in whole or in part, from
+Leonardo Bonanno's `lean-formalizations` and name their sources in a header:
+`MatedCRT/FirstPass/Derived/SheffieldWangConstants.lean`, `SheffieldWangConstantsPos.lean`,
+`SheffieldWangDoob.lean` and `SheffieldWangPathLaw.lean`.
