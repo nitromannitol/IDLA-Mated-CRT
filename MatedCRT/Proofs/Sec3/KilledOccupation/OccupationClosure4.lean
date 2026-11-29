@@ -12,7 +12,8 @@ with its hypothesis `hS6` (identification `S.clock = φ` on `[0, σ]`, tex:370-4
 Proved as `KilledOccupation.coneUnitDiskGFFLaw_holds` (RevuzOccupationHolds.lean).
 
 The ordinary Brownian occupation identity is taken in its killed form `KilledBrownianOccupationOnBall` (Step S0,
-tex:48-52, cited classical input). The lintegral form `BrownianOccupationOnBall`, which `hS6_cone` consumes,
+tex:48-52), proved as `KilledOccupation.killedBrownianOccupationOnBall` (KilledBrownianOccupationHolds.lean). The
+lintegral form `BrownianOccupationOnBall`, which `hS6_cone` consumes,
 is obtained from it by `brownianOccupationOnBall_of_killed`, using `lintegral_brownian_occupation_all`
 (BaseClockProof.lean) for all measurable nonnegative integrands; no further input is used.
 -/

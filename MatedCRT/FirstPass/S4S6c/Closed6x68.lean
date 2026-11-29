@@ -21,9 +21,11 @@ other than `FrozenTruncatedQuenchedLawsFixedTime`), whose projections give the D
 Binder status (the same in the three theorems; a binder not used by a theorem is omitted there):
 * `hC : CertifiedReferenceModelCore ν 𝒮`: certified (projections for `hG`, `hE`, `h28`).
 * `hB1 : FPConeWholePlaneFieldLaw`: certified (S4S5b.lean:43, defeq `ConeWholePlaneFieldLawStep`).
-* `hLit : LitExistence`, `hBM : LitWholePlaneBallMass`, `hCC : LitCoordChange`: cited, pending request 60c.
+* `hLit : LitExistence`, `hBM : LitWholePlaneBallMass`: cited, pending request 60c.
+* `hCC : LitCoordChange`: proved as `FirstPass.Derived.litCoordChange_holds` (CoordChangeZero.lean).
 * `hμ`: quantum-cone LQG existence for every `γ ∈ (0,2)`: pending request 60b.
-* `h27 : VolumeGrowthStmt` (6.8 only, Draft Section 2): named input.
+* `h27 : VolumeGrowthStmt` (6.8 only, Draft Section 2): named input, proved as
+  `FirstPass.Derived.volumeGrowthStmt_holds` (CoreExitTimeFromBG20.lean).
 * `hOne : ShellOneTestOrderAeStmt 𝒮` (B1, ShellHoneInst68.lean:158): named input, proof in B1Assembly68.
 * Eps route (`closed_6_7_hU_eps`, `closed_6_8_hU_eps`, `closed_6_9_hU_eps`, `closed_6_x_hU_eps`):
   the same binders with `hOne : ShellOneTestOrderAeEpsStmt 𝒮` (ShellHoneInst68.lean:233: mesh threshold `ε ≤ shellEps0`,
@@ -53,8 +55,10 @@ theorem closed_6_7_hU {𝒮 : SpaceFillingSLEModel} (ν : ℝ → Measure SLEPat
     (Lemma68ShellTop.hU_top hC.greenKernelLowerBound hC.cellSizeEstimate hC.exitTimeUpperBound hLit hBM hCC hB1 hμ hOne)
 
 /-- **Lemma 6.8 (faithful header, localized form), closed from the top assembly.** Binders: `hC` certified (core; its
-`cellSizeEstimate` is the `h28` of 6.8), `hB1` certified, `hLit hBM hCC` cited (60c), `hμ` pending (60b), `h27`
-`VolumeGrowthStmt` named, `hOne` B1. Conclusion: `firstPass_6_8_faithful` (S6d.lean:195). -/
+`cellSizeEstimate` is the `h28` of 6.8), `hB1` certified, `hLit hBM` cited (60c), `hCC` proved as
+`FirstPass.Derived.litCoordChange_holds` (CoordChangeZero.lean), `hμ` pending (60b), `h27` `VolumeGrowthStmt` proved as
+`FirstPass.Derived.volumeGrowthStmt_holds` (CoreExitTimeFromBG20.lean), `hOne` B1. Conclusion: `firstPass_6_8_faithful`
+(S6d.lean:195). -/
 theorem closed_6_8_hU {𝒮 : SpaceFillingSLEModel} (ν : ℝ → Measure SLEPathCode)
     (hC : CertifiedReferenceModelCore ν 𝒮)
     (hLit : MatedCRT.S2VG.LitExistence) (hBM : MatedCRT.S2VG.LitWholePlaneBallMass)
