@@ -9,7 +9,7 @@ require «harmonic-balls-lqg» from "../Harmonic-Balls-LQG"
 
 -- The lean-v4.35 line of Lattice-Probability (LQG, GFF and mated-CRT library adapted from Leonardo Bonanno's lean-formalizations).
 require «lattice-probability» from git
-  "https://github.com/nitromannitol/Lattice-Probability.git" @ "d6a62a31b05650082b76dfa6d43f9602023dd948"
+  "https://github.com/nitromannitol/Lattice-Probability.git" @ "179782dd2d03bd84adbf308f07000660fe7afe1a"
 
 @[default_target]
 lean_lib «MatedCRT» where
