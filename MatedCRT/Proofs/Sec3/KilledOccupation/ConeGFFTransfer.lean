@@ -15,7 +15,9 @@ unit disk, indexed by the circles `closedBall z r ⊆ B_1`, with the circle aver
 `hc` (`HarmonicBalls.IsWholePlaneGFF`, normalized by `h^ℂ_1(0) = 0`) shifted by `-γ · (average of log|·|)`
 (`HarmonicBalls.fieldCircleAverage`). It is an equality in law (`IdentDistrib`), not a pathwise identity.
 
-PENDING TRUTH CHECK (see docs/campaign/FROZEN-PROVENANCE.md): the printed `eq:gff` is a law identity for the
+Proved as `KilledOccupation.coneUnitDiskGFFLaw_holds` (RevuzOccupationHolds.lean).
+
+The printed `eq:gff` is a law identity for the
 restriction `h|_{B_1}` alone. It does not carry the base clock `dA` of the occupation identity
 (`lem:occ-base`, tex:140-151), which the killed-occupation reduction `frozenLBMGreenOccupationRescaled_of_appendixB`
 (OccupationAssembly.lean:178) leaves as a free family. The S6 chain (`hS6`) therefore needs in addition a
@@ -36,7 +38,7 @@ def UnitDiskCircleIndex : Set (ℝ × ℂ) :=
 /-- **eq:gff in circle-average form** (printed source in the module docstring): for every `γ ∈ (0,2)` and every
 valid environment `S` (`S.IsValid 𝒮 γ`), the circle averages of the quantum cone on the unit disk have the law of
 the circle averages of `h^ℂ - γ log|·|` on the unit disk for some whole-plane GFF `hc` normalized by `h^ℂ_1(0)=0`.
-PENDING TRUTH CHECK. -/
+Proved as `KilledOccupation.coneUnitDiskGFFLaw_holds` (RevuzOccupationHolds.lean). -/
 def ConeUnitDiskGFFLaw : Prop :=
   ∀ (𝒮 : SpaceFillingSLEModel) (γ : ℝ), 0 < γ → γ < 2 →
     ∀ (Ω : Type) [MeasurableSpace Ω] (S : MatedCRTEnv Ω), S.IsValid 𝒮 γ →

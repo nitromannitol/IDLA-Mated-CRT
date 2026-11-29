@@ -43,7 +43,10 @@ namespace MatedCRT
 /-! ### The multiplicities of the map are the frontier-side multiplicities of the cells -/
 
 /-- **Step: the edge multiplicities of the mated-CRT map are the frontier-side
-multiplicities of the cells of the space-filling SLE.** PENDING TRUTH CHECK.
+multiplicities of the cells of the space-filling SLE.** Proved by `matingOfTreesCellSideIdentity_of_peanosphere`
+applied to `planarBMNoTwoSidedConePoints` and
+`PeanosphereTriplePoints.correlatedBMPeanosphereTriplePointsNoContinuum_holds` (CellSideOfPeanosphere.lean,
+PlanarBMConePoints/Holds.lean, PeanosphereTriplePoints/PeanosphereTriplePointsHolds.lean).
 
 In a valid environment, for every cell size `ε > 0`, almost surely the multiplicity `S.mult ε` of Definition 1.1 (read
 off the boundary-length pair, `MatedCRTEnv.mult`) equals `cellSideMult ε (S.η)`, the number of frontier sides shared by

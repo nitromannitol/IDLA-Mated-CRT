@@ -871,9 +871,10 @@ agrees in law with `(ℂ, h, 0, ∞)` as a quantum surface, i.e., there is a ran
 Duplantier–Miller–Sheffield, arXiv:1409.7055, Remark 4.4 and Definition 4.10). `zeroConeUniformRootLemmaA4_of_law`
 (`ZeroConeLemmaA4Holds.lean`) proves this statement from its law clause `ZeroConeUniformRootLemmaA4Law`
 (`ZeroConeLemmaA4Existence.lean`), the existence of the squares `Ŝ_m` being proved (`zeroConeInfiniteMass_holds`).
-The law clause is the remaining printed input; it rests on Duplantier–Miller–Sheffield, arXiv:1409.7055,
-Proposition 4.13(ii) (local total-variation convergence to the `0`-quantum cone), which is not formalized.
-PENDING TRUTH CHECK.
+The printed proof of the law clause rests on Duplantier–Miller–Sheffield, arXiv:1409.7055, Proposition 4.13(ii)
+(local total-variation convergence to the `0`-quantum cone). The law clause is proved as
+`zeroConeUniformRootLemmaA4Law_holds` (ZeroConeLemmaA4LawFinal.lean), and this statement by
+`zeroConeUniformRootLemmaA4_of_law` applied to it (ZeroConeLemmaA4Holds.lean).
 
 **Differences from the printed statement.** (A.2) only defines `Ŝ_m`; its existence for every `m ∈ (0, ∞)`
 simultaneously, almost surely, is included here (the first conjunct). GMS give a random constant `C_m` on some
