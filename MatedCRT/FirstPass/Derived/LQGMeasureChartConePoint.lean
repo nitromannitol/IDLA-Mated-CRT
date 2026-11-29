@@ -372,7 +372,7 @@ theorem measure_eq_of_openChartProp (hf : IsMollifier f) {h : LQGMetric.DistC} {
 
 end ConePoint
 
-/-- **The property for the normalized whole-plane GFF.** Given the two cited inputs (`SheffieldWangEnvelope`,
+/-- **The property for the normalized whole-plane GFF.** Given the two inputs (`SheffieldWangEnvelope`,
 `ZeroBoundaryGFFLocalRegularity`), `0 < γ < 2` and a bump function `f`: almost surely the normalized whole-plane GFF
 has the coordinate change on every open set with an atomless measure (its γ-LQG area measure). -/
 theorem ae_openChartPropNoAtom_wholePlane (hE : SheffieldWangEnvelope) (hR : ZeroBoundaryGFFLocalRegularity)

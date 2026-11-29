@@ -21,7 +21,7 @@ Remaining premises:
   `tutteLP_canonical_of_theorem310_quenchedZeroCone_literature` to Theorem 3.10 of Gwynne–Miller–Sheffield,
   proved as `gmsTheorem310`, and the premises of the quenched zero-cone route;
 * `hLQG`: the coordinate change of the LQG measure under conformal charts (`LQGMeasureChartStmt`), proved
-  from the cited input `SheffieldWangEnvelope` by `lqgMeasureChartStmt_of_envelope`;
+  from `SheffieldWangEnvelope` by `lqgMeasureChartStmt_of_envelope`, with `sheffieldWangEnvelope_holds`;
 * `hJ`: the Jordan frontier of the windows for one curve per correlated Brownian pair
   (`WindowFrontierJordanGenuineCurve`), which rests on the same coupling as `hcpl`;
 * `hDMS`: the past/future independence law of Duplantier–Miller–Sheffield, Theorem 1.9

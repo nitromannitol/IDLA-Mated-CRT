@@ -4,7 +4,7 @@ import MatedCRT.FirstPass.Derived.CanonicalCountedFormsOfCouplingClock
 # Theorems 1.4 and 1.6 from the remaining premises
 
 `convergenceOfIDLA_conditional` and `convergenceOfDivSandpile_conditional` (`MatedCRT/Assembly/Main.lean`) prove
-Theorems 1.4 and 1.6 for every space-filling SLE model from the 42 fields of `MainHypotheses`. At the canonical model
+Theorems 1.4 and 1.6 for every space-filling SLE model from the 39 fields of `MainHypotheses`. At the canonical model
 `ProbeMi.canonicalSLEModel ν` (the curve modulo increasing reparametrization, with its Lebesgue-area representative)
 the first-pass route (`docs/campaign/COUNTED.md`) proves them from the three premises collected in
 `CanonicalHypotheses ν`; every other input of that route is proved in this repository, in Harmonic-Balls-LQG or in

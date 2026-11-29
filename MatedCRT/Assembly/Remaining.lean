@@ -25,7 +25,7 @@ import MatedCRT.Assembly.ProvedSteps
 /-!
 # Theorems 1.4 and 1.6 for every model from the fields of `MainHypotheses` that are not proved
 
-Twenty of the 42 fields of `MainHypotheses 𝒮` are proved for every space-filling SLE model `𝒮`:
+Twenty of the 39 fields of `MainHypotheses 𝒮` are proved for every space-filling SLE model `𝒮`:
 
 * Fact 2.2 (`lqgMeasureProperties`): `lqgMeasurePropertiesStmt_of_scaling` from the quantum cone scaling;
 * the existence and restriction steps of Lemma 2.4 (`wholePlaneLogLQGExistence`, `coneRestriction`: the cone field
@@ -62,7 +62,7 @@ Two more hold for every model that satisfies the SLE closure inputs: the rescale
 (`coneEnvironmentScaling`, through `coneEnvironmentScalingUnderSLE_of_scaling`) and Lemma 2.10
 (`degreeMeasureConvergence`, `FirstPass.Derived.degreeMeasureConvergenceStmt_of_envScaling_derived`); and Lemma 2.18
 (`exitTimeUpperBound`) follows from Lemma 2.14 (`FirstPass.Derived.exitTimeUpperBoundStmt_of_greenKernelUpper`).
-`RemainingHypotheses 𝒮` has these closure inputs and the other 19 fields, with the same names and types;
+`RemainingHypotheses 𝒮` has these closure inputs and the other 16 fields, with the same names and types;
 `RemainingHypotheses.toMainHypotheses` supplies the twenty-three, and `convergenceOfIDLA_of_remaining` and
 `convergenceOfDivSandpile_of_remaining` are Theorems 1.4 and 1.6 from `RemainingHypotheses 𝒮`. At the canonical model
 the first-pass route needs three premises only (`MatedCRT/Assembly/Canonical.lean`).
@@ -90,9 +90,6 @@ structure RemainingHypotheses (𝒮 : SpaceFillingSLEModel) : Prop where
   sleModelClosure : SLEModelClosureInput 𝒮
   /-- Lemma 2.4: locality of the cone harmonic balls. -/
   coneHarmonicBallLocality : ConeHarmonicBallLocalityStep
-  /-- Lemmas 2.4, 2.5, Theorems 1.4, 1.6: strict growth of the cone harmonic balls (`T' = T`, not in the
-  paper). -/
-  coneHarmonicBallStrictGrowth : ConeHarmonicBallStrictGrowthStep
   /-- Lemma 2.5, Theorems 1.4, 1.6: the half-ball family is a functional of the field. -/
   coneHalfBallFamilyFunctional : ConeHalfBallFamilyFunctionalStep
   /-- Lemma 3.5: interior estimate. Reduced (`dirichletInteriorStep_of_moduli`) to `DirichletPointwiseStep` and
@@ -100,10 +97,6 @@ structure RemainingHypotheses (𝒮 : SpaceFillingSLEModel) : Prop where
   dirichletInterior : DirichletInteriorStep 𝒮
   /-- Lemma 3.5: boundary estimate. -/
   dirichletBoundary : DirichletBoundaryStep 𝒮
-  /-- Lemma 4.6 (corrected route): local compactness of the odometers. -/
-  odometerLocalCompactnessCorrected : OdometerLocalCompactnessCorrectedStep 𝒮
-  /-- Lemma 4.6 (corrected route): boundary upgrade. -/
-  odometerBoundaryUpgradeCorrected : OdometerBoundaryUpgradeCorrectedStep 𝒮
   /-- Lemma 4.6: measurable selection of the subsequence. -/
   odometerMeasurableSelection : OdometerMeasurableSelectionStep 𝒮
   /-- Proposition 5.1: Lemma 5.3 on `V^ε(Λ_t)`, interior lower bound of the obstacle surplus. Not a field: `StoppedSurplusInteriorStep` is supplied by `stoppedSurplusInterior_of_gap` from the strict obstacle gap
@@ -164,15 +157,12 @@ theorem RemainingHypotheses.toMainHypotheses {𝒮 : SpaceFillingSLEModel} (H : 
     wholePlaneLogLQGExistence := wholePlaneLogLQGExistenceStep_holds
     coneRestriction := ConeRestriction.coneRestrictionStep_holds
     coneHarmonicBallLocality := H.coneHarmonicBallLocality
-    coneHarmonicBallStrictGrowth := H.coneHarmonicBallStrictGrowth
     coneHalfBallFamilyFunctional := H.coneHalfBallFamilyFunctional
     dirichletInterior := H.dirichletInterior
     dirichletBoundary := H.dirichletBoundary
     brownianOutwardExcursionAtExit := frozenBrownianOutwardExcursionAtExit_holds
     lbmPathFunctionalMeasurable := lbmPathFunctionalMeasurableStep_holds 𝒮
     harmonicBallStrictObstacleGap := harmonicBallStrictObstacleGapStep_holds 𝒮
-    odometerLocalCompactnessCorrected := H.odometerLocalCompactnessCorrected
-    odometerBoundaryUpgradeCorrected := H.odometerBoundaryUpgradeCorrected
     odometerMeasurableSelection := H.odometerMeasurableSelection
     stoppedSurplusPole := H.stoppedSurplusPole
     stoppedInteriorGeometry := H.stoppedInteriorGeometry

@@ -54,7 +54,7 @@ This file is regenerated as steps close: a field disappears when its Prop is pro
 namespace MatedCRT
 
 /-- The remaining hypotheses of the conditional proof of Theorems 1.4 and 1.6 for the space-filling SLE model `𝒮`.
-Field counts: (a) 12, (b) 3, (c) 25, (d) 1, (e) 1; total 42.
+Field counts: (a) 12, (b) 3, (c) 22, (d) 1, (e) 1; total 39.
 
 No field is a Draft known false: the Draft Lemma 3.1 (refuted in Lean, `not_discretePotentialTightnessStmt`; see docs/campaign/FROZEN-PROVENANCE.md)
 is no longer consumed, since Lemma 3.3 goes through the almost-sure corrected 3.1 (`uniformConvergenceGreenKernel_final`). The Draft Lemmas 4.4 and 4.5 (refuted in Lean, Audit/CorrectedForms.lean) are used only in their corrected
@@ -107,9 +107,6 @@ structure MainHypotheses (𝒮 : SpaceFillingSLEModel) : Prop where
   coneRestriction : ConeRestrictionStep
   /-- Lemma 2.4: locality of the cone harmonic balls. -/
   coneHarmonicBallLocality : ConeHarmonicBallLocalityStep
-  /-- Lemmas 2.4, 2.5, Theorems 1.4, 1.6: strict growth of the cone harmonic balls (`T' = T`, not in the
-  paper). -/
-  coneHarmonicBallStrictGrowth : ConeHarmonicBallStrictGrowthStep
   /-- Lemma 2.5, Theorems 1.4, 1.6: the half-ball family is a functional of the field. -/
   coneHalfBallFamilyFunctional : ConeHalfBallFamilyFunctionalStep
   /-- Lemma 3.5: interior estimate. Reduced (`dirichletInteriorStep_of_moduli`) to `DirichletPointwiseStep` and
@@ -128,10 +125,6 @@ structure MainHypotheses (𝒮 : SpaceFillingSLEModel) : Prop where
   (eq:strictly-above-in-interior). Replaces `ObstacleClusterInnerApproximationStep`
   (`obstacleClusterInnerApproximation_of_strictGap`). -/
   harmonicBallStrictObstacleGap : HarmonicBallStrictObstacleGapStep 𝒮
-  /-- Lemma 4.6 (corrected route): local compactness of the odometers. -/
-  odometerLocalCompactnessCorrected : OdometerLocalCompactnessCorrectedStep 𝒮
-  /-- Lemma 4.6 (corrected route): boundary upgrade. -/
-  odometerBoundaryUpgradeCorrected : OdometerBoundaryUpgradeCorrectedStep 𝒮
   /-- Lemma 4.6: measurable selection of the subsequence. -/
   odometerMeasurableSelection : OdometerMeasurableSelectionStep 𝒮
   /-- Proposition 5.1: Lemma 5.3 on `V^ε(Λ_t)`, interior lower bound of the obstacle surplus. Not a field: `StoppedSurplusInteriorStep` is supplied by `stoppedSurplusInterior_of_gap` from the strict obstacle gap
