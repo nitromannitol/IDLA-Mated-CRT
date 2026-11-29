@@ -13,14 +13,15 @@ import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.IsMatingOfTreesCoupling
 Uses Leonardo Bonanno's mated-CRT bundle, as ported to Lattice-Probability (`LatticeProb.Bonanno.*`, adapted from
 Leonardo Bonanno's lean-formalizations, MatedCRTHarmonic, commit 31e7483): `MatedCRTHarmonic.MatedCRT.IsMatingOfTreesCoupling`
 (module `LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.IsMatingOfTreesCoupling`), with `coneField`, `coneRadial` (modules
-`...Frozen.MatedCRTConeField`, `...Frozen.MatedCRTConeRadial`), `Field` and `Path2`, and Leo's test functions
+`...Frozen.MatedCRTConeField`, `...Frozen.MatedCRTConeRadial`), `Field` and `Path2`, and Leonardo Bonanno's test
+functions
 `LQGMetric.TestC` (module `LatticeProb.Bonanno.LQGMetric.Statement.Field`).
 
 ## The map: Definition 1.1
 
 The paper defines the mated-CRT map by Definition 1.1, from the boundary-length Brownian pair `(L, R)`. So the
 environment carries this pair, `bm`, and the edge multiplicity of the map with cell size `ε` is
-`MatedCRTEnv.mult S ε ω = bmEdgeCount ε L R` with `(L_t, R_t) = bm ω t`. It agrees with Leo's edge count of
+`MatedCRTEnv.mult S ε ω = bmEdgeCount ε L R` with `(L_t, R_t) = bm ω t`. It agrees with Leonardo Bonanno's edge count of
 `MatedCRTHarmonic.MatedCRT.graph`. The SLE/LQG description (Definition 1.2, `cellMult`) is the same graph a.s. by
 DMS14 Theorem 1.9 / Lemma 8.8 (line 207); this equivalence is not used by any statement, and it is an optional DMS input
 (INPUT-REQUESTS IR-A2). The embedding of Definition 1.2 is used through the cells `η([a - ε, a])` and the positions
@@ -28,7 +29,8 @@ DMS14 Theorem 1.9 / Lemma 8.8 (line 207); this equivalence is not used by any st
 
 ## Whole-plane space-filling SLE: the mating-of-trees coupling
 
-`MatedCRTEnv.IsValid` requires Leo's mating-of-trees coupling (`IsMatingOfTreesCoupling`, 24 fields:
+`MatedCRTEnv.IsValid` requires Leonardo Bonanno's formalization of the mating-of-trees coupling
+(Duplantier–Miller–Sheffield, arXiv:1409.7055, Theorem 1.9; `IsMatingOfTreesCoupling`, 24 fields:
 `docs/campaign/AUDIT-m1.md`)
 for the curve `η`, the pair `bm` and a `γ`-quantum cone whose pairings with test functions are those of our field. It
 gives, among others: `η` is a reparametrization of a whole-plane space-filling SLE_{16/γ²} `ηL` (a measurable
@@ -73,7 +75,8 @@ whole-plane space-filling SLE_{16/γ²} independent of `h` (line 192); parametri
 (Section 2.7, line 712; `HarmonicBalls.IsLQGClock`), which is a time change clock.
 
 The mated-CRT map with cell size `ε` is the multigraph `bmEdgeCount ε L R` on `ℤ` of the pair `(L, R) = bm ω`
-(Definition 1.1); simple random walk on it is `srwLaw`. Leo's walk `LFMultigraph.walkLaw` (an edge-end walk) and
+(Definition 1.1); simple random walk on it is `srwLaw`. Leonardo Bonanno's walk `LFMultigraph.walkLaw` (an edge-end
+walk) and
 `exitGreen` are related to `srwLaw` and `greenFn` by bridges, written in Lattice-Probability.
 
 ## Liouville Brownian motion and the scaling constants
@@ -117,7 +120,7 @@ structure MatedCRTEnv (Ω : Type) [MeasurableSpace Ω] where
   η : Ω → ℝ → ℂ
   /-- The LQG clock `φ` of planar Brownian motion (Liouville Brownian motion is `B_{φ⁻¹(t)}`). -/
   clock : Ω → ContinuousPath ℂ → ℝ≥0 → ℝ
-  /-- The boundary-length pair `t ↦ (L_t, R_t)` of `(h, η)`, a continuous path `ℝ → ℝ × ℝ` (Leo's
+  /-- The boundary-length pair `t ↦ (L_t, R_t)` of `(h, η)`, a continuous path `ℝ → ℝ × ℝ` (Leonardo Bonanno's
   `MatedCRTHarmonic.MatedCRT.Path2`): the two-dimensional Brownian motion of Definition 1.1 (line 170) which
   defines the mated-CRT map. -/
   bm : Ω → C(ℝ, ℝ × ℝ)
@@ -328,7 +331,7 @@ noncomputable def degreeWeightedMeasure (m : ℤ → ℤ → ℕ) (ε : ℝ) (η
 `sup_{v ∈ 𝔸_{r,2r}(z)} ∫_{𝔸_{r,2r}(z)} (log (r/|u - v|) + 1) dμ(u) ≤ C min_{w ∈ 𝔸_{r,2r}(z)} μ(B_{c₀ r}(w))`
 (the minimum is an infimum; the integrand is taken through its positive part in `[0, ∞]`, which only enlarges the
 left side: the event is contained in the event with the signed integrand).
-CORRECTION [C5] (provisional): the printed integrand `log (1/|u - v|) + 1` is not
+CORRECTION [C5]: the printed integrand `log (1/|u - v|) + 1` is not
 scale invariant and makes the event a.s. empty for `r < e^{1-C}/4` (`|u - v| < 4r` on the annulus while
 `B_{c₀ r}(w₀) ⊆ 𝔸_{r,2r}(z)`), so Lemmas 6.4-6.5 are false as printed; the scale-invariant `log (r/|u - v|) + 1` makes
 the step "the probability of `E_r(z)` does not depend on `r` or `z`" (line 2367) true. -/

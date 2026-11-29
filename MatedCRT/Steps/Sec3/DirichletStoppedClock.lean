@@ -10,8 +10,8 @@ open scoped ENNReal NNReal
 
 /-- The all-time continuous dyadic killed-clock limit used in the localization
 of the LBM time change in Lemma 3.4 of the corrected paper, lines 1168–1172.
-This is a proof step, not an assertion of the staged diffusion theorem; no
-written proof of this exact assertion has been supplied. -/
+This is a proof step, not an assertion of the staged diffusion theorem; it is a named
+step, not proved here. -/
 def DirichletStoppedClockConvergenceStep {Ω : Type*} [MeasurableSpace Ω]
     (P : Measure Ω) (U : Set ℂ) (γ : ℝ) (hcirc : Ω → ℝ → ℂ → ℝ)
     (x : ℂ) (G : Ω → ContinuousPath ℂ → ℝ≥0 → ℝ) : Prop :=
