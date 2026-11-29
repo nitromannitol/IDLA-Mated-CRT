@@ -220,7 +220,7 @@ theorem tvDist_massRoot_reroot_le {γ : ℝ} (hγ : γ ≠ 0) {Ω' : Type} [Meas
         ≤ approxLaw P' X₀' ({x | ¬ approxField A x ∈ goodSet γ} ∪
             {x | ¬ 0 < massScale γ (approxField A x) (boxPoint x.2.1)}) := by
           refine measure_mono fun x hx => ?_
-          simp only [mem_compl_iff, mem_setOf_eq, not_and_or] at hx
+          simp only [mem_compl_iff, mem_ofPred_eq, not_and_or] at hx
           exact hx
       _ ≤ approxLaw P' X₀' {x | ¬ approxField A x ∈ goodSet γ} +
             approxLaw P' X₀' {x | ¬ 0 < massScale γ (approxField A x) (boxPoint x.2.1)} := measure_union_le _ _
