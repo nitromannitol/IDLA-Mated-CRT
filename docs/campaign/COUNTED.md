@@ -1040,7 +1040,7 @@ Paths relative to `MatedCRT/FirstPass/Derived/`. DMS14 = Duplantier-Miller-Sheff
   unproved and OPEN: it is not known for the quantum-cone LQG measure, and it fails for some general obstacle measures. No
   theorem of `Assembly/Main.lean` or of the canonical route (`convergenceOfIDLA_canonical`, the results of
   `CanonicalResults.lean`, `convergenceOfIDLA_of_referenceInputs`) uses it. Only the step-form theorems of
-  `Steps/Sec2/`, `Proofs/Sec1/` and `Proofs/Sec2/` (for example `convergenceOfIDLA_of_coneSteps`) still take it as a hypothesis.
+  `Steps/Sec2/`, `Proofs/Measurability/`, `Proofs/Sec1/` and `Proofs/Sec2/` (for example `convergenceOfIDLA_of_coneSteps`) still take it as a hypothesis.
   Its docstring says it is expected from HB22. The global whole-plane form is Problem 4 of Bou-Rabee and Gwynne,
   arXiv:2208.11795 (see `GAPS-SEC2567A.md`); no equivalence with the cone-local step is claimed.
   `MatedCRT/Audit/MainAxioms.lean` prints the axioms of the declarations of the four files (75 lines).
