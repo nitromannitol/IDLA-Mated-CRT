@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (MatedCRTHarmonic/GMSAppA/FieldData.lean:
+-- `indepFun_fst_prodMk_of` (here `indepFun_prodMk_of_indepFun_of_indepFun_prodMk`))
 import MatedCRT.Defs.Setting
 
 /-!

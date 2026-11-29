@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (ReflectedGMS/GMS/WeakConvergenceTransfer.lean:
+-- `setOf_forall_dist_lt_mem_nhds`)
 import MatedCRT.FirstPass.Derived.TemplateEventOpen
 
 /-!

@@ -1,3 +1,6 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (MatedCRTHarmonic/MatedCRT/BrownianG0.lean: `shiftedCoordinate`
+-- (here `backwardCoordinate`); MatedCRTHarmonic/MatedCRT/BrownianLaw.lean: `measurable_lrCoord`;
+-- LQGMetric/Papers/CONF/S3D127F1.lean: `max_sub_max_neg` (here `max_sub_max_neg'`))
 import MatedCRT.Proofs.MatingOfTrees.BrownianLocalMin
 import MatedCRT.FirstPass.Derived.BlockEdgeCount
 import LatticeProb.Prob.BrownianFrequentPositivity

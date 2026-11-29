@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (SupercriticalLQGUniqueness/B2/QPos/P2Coupling.lean:
+-- `integrable_of_abs_le`)
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA4Proof
 import MatedCRT.FirstPass.Derived.ZeroConeAreaCoordinateChangeProof
 

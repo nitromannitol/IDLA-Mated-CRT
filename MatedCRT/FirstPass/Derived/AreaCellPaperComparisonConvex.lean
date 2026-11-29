@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (BouRabeeGwynne/Section3Iteration.lean:
+-- `boundaryAccessible_mono`)
 import MatedCRT.FirstPass.Derived.AreaCellStoppedCollarPaperTransfer
 import MatedCRT.FirstPass.Derived.AreaCellStoppedPathExitCurve
 import LatticeProb.Walk.AccessibleRestrictedPrefixCurveLaw

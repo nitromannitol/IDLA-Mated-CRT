@@ -1,3 +1,4 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (LQGMetric/LFPP/ChainInf.lean: `gaussRat`)
 import MatedCRT.Proofs.Sec5.StoppedExterior
 import MatedCRT.Proofs.Sec1.EnvironmentScaling.CircleProcessSpace
 import MatedCRT.Proposed.PrestonAnalytic2008

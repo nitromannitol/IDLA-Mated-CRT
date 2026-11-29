@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (MatedCRTHarmonic/CellScaling/JointScalingOClock.lean:
+-- `measurableSpace_continuousMap_complex_eq_comap` (here `measurableSpace_continuousMap_eq_comap_coe`))
 import MatedCRT.External.DMSPastFutureIndependence
 import MatedCRT.FirstPass.Derived.WindowChartBGIndependence
 

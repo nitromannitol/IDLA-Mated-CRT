@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (ReflectedGMS/Temporal/CycleDecompositionLaw.lean:
+-- `iIndepFun_fin_two` (here `iIndepFun_fin_two'`))
 import Mathlib
 import LatticeProb.Prob.BrownianExit
 import HarmonicBalls.Defs.Brownian

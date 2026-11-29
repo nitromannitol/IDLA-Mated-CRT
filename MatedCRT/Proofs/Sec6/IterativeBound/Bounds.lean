@@ -1,3 +1,4 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (LQGMetric/Papers/DZZ/S6L61B.lean: `eventually_rpow_le`)
 import MatedCRT.Proofs.Sec6.IterativeBound.Budget
 
 /-!

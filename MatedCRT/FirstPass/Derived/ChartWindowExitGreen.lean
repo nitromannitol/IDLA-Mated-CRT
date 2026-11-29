@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (InteractingSLE/GFF/LocalSets/Basic.lean:
+-- `contDiff_mul_of_tsupport_subset`)
 import MatedCRT.FirstPass.Derived.ChartGreenFunction
 import MatedCRT.FirstPass.Derived.ChartConformalClock
 import HarmonicBalls.Proofs.Potential.LBMExpectedExitTimeGreenHolder

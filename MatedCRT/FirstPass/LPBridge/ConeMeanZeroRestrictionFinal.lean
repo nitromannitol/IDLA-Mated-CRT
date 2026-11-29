@@ -1,3 +1,4 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (LQGMetric/Field/CircleAvgBridge.lean: `covariance_congr_ae`)
 import MatedCRT.FirstPass.LPBridge.ConeMeanZeroRestriction
 import MatedCRT.FirstPass.LPBridge.LateralGaussian
 import LatticeProb.Gauss.GaussianProcessLawExt

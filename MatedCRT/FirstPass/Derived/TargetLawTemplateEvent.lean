@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (ReflectedGMS/Temporal/CycleDecompositionLaw.lean:
+-- `iIndepFun_fin_two`)
 import MatedCRT.FirstPass.Derived.TemplateEventCompactOpen
 import MatedCRT.FirstPass.LPBridge.PlanarBrownianSpace
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianScaling

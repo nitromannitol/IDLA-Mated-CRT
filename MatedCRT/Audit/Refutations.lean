@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (SupercriticalLFPPAS/Proposition51/LowQuantile.lean:
+-- `tendsto_rpow_nhdsGT_zero`)
 import MatedCRT.Audit.CorrectedForms
 import MatedCRT.Proofs.Infra.MatingOfTrees
 import MatedCRT.External.SLE

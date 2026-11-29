@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (LQGMetric/Papers/DFGPS/L3_20SqMain.lean: `half_pow_rpow`;
+-- LQGMetric/Papers/DZZ/S5Sub.lean: `two_pow_rpow_neg` (here `half_pow_rpow`))
 import MatedCRT.Steps.Sec6.ConstantOrderLowerBoundDiv
 
 /-!

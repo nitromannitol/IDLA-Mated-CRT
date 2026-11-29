@@ -1,3 +1,6 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (MatedCRTHarmonic/GMS4O/Prop48OCanonicalFar.lean: `p48oZeroField`
+-- (here `zeroConeFieldOf`); MatedCRTHarmonic/BundleSec4/L46TInputs.lean: `indepFun_zeroConeField_IG_phaseVersion` (here
+-- `exists_zeroConeField_version_indepFun_igCurve`))
 import MatedCRT.FirstPass.Derived.ZeroConeFiniteExpectation
 import MatedCRT.FirstPass.Derived.IGCurveScaleLaw
 import LatticeProb.Bonanno.MatedCRTHarmonic.BundleSec4.L46TInputs
