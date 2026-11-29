@@ -1,8 +1,8 @@
 import MatedCRT.FirstPass.Derived.ProperAreaCurveVersion
 import MatedCRT.FirstPass.Derived.BlockRunningMinTail
 import MatedCRT.FirstPass.Derived.MatingRelation
-import LatticeProb.Topology.ComponentIntervalMarginalTransfer
-import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.IsCorrelatedBM2Unique
+import LatticeProb.Topology.ComponentVisitCodes.ComponentIntervalMarginalTransfer
+import LatticeProb.LQG.MatedCRT.MatedCRT.IsCorrelatedBM2Unique
 
 /-! # Component intervals transferred to a valid environment -/
 

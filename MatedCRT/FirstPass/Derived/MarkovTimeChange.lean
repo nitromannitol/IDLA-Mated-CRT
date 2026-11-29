@@ -1,5 +1,5 @@
 import MatedCRT.External.RevuzTimeChange
-import LatticeProb.Prob.MarkovPathKernelDense
+import LatticeProb.Prob.MarkovAndConditionalLaws.MarkovPathKernelDense
 
 /-!
 # Markovian time-changed planar Brownian motions: Definitions 7.1-7.3 of Berestycki-Gwynne

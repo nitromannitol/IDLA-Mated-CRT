@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ZeroConePolygonalData
-import LatticeProb.Prob.CellConfigIntegerConductanceMoment
+import LatticeProb.Prob.CellConfigurations.CellConfigIntegerConductanceMoment
 
 /-!
 # The polygonal configuration of a unit-mesh datum

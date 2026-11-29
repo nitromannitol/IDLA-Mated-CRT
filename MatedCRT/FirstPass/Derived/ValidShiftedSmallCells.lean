@@ -1,5 +1,5 @@
 import MatedCRT.Proofs.Infra.MatingOfTrees
-import LatticeProb.Topology.ProperCurveSmallCells
+import LatticeProb.Topology.ComponentsOfCompactSets.ProperCurveSmallCells
 
 /-! # Small shifted cells in valid environments -/
 

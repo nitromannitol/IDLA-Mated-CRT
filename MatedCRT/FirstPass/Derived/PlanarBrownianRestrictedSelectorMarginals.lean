@@ -1,4 +1,4 @@
-import LatticeProb.Prob.BrownianRestrictedSelectorMarginals
+import LatticeProb.Prob.BrownianExitEstimates.BrownianRestrictedSelectorMarginals
 import MatedCRT.FirstPass.Derived.BrownianEndpointParameterContinuity
 
 /-! # Restricted selector couplings with exact marginals -/

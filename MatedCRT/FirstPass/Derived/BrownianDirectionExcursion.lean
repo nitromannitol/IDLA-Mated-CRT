@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.LPBridge.ExitRestartLimit
 import MatedCRT.FirstPass.Derived.TargetLawRotation
-import LatticeProb.Prob.PlanarBrownianGermZeroOne
+import LatticeProb.Prob.HittingAndExitTimes.PlanarBrownianGermZeroOne
 
 /-!
 # Directional excursions of the centred planar Brownian law

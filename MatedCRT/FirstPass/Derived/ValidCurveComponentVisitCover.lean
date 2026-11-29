@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ProperAreaCurveVersion
-import LatticeProb.Topology.AreaCurveComponentVisitCover
+import LatticeProb.Topology.AreaParametrizedCurves.AreaCurveComponentVisitCover
 
 /-! # Component interval covers of valid curves -/
 

@@ -1,6 +1,6 @@
 import MatedCRT.Proofs.MatingOfTrees.BrownianLocalMin
 import MatedCRT.FirstPass.Derived.BlockEdgeCount
-import LatticeProb.Prob.BrownianFrequentPositivity
+import LatticeProb.Prob.BrownianPathLaws.BrownianFrequentPositivity
 
 /-!
 # The cell minima of a correlated Brownian coordinate are pairwise distinct

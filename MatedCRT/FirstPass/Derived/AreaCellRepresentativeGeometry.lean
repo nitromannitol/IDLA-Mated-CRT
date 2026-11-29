@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellRepresentative
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS3.Cells
+import LatticeProb.LQG.MatedCRT.GMS3.Cells
 
 /-! # Curve-cell representatives in cellular embeddings -/
 

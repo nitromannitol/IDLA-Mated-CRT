@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.PaperCellMultiplicityFibers
-import LatticeProb.Prob.AnalyticWitnessTransfer
+import LatticeProb.Prob.MeasurableSelection.AnalyticWitnessTransfer
 import LatticeProb.Topology.PolishContinuousMap
 
 /-! # Cell multiplicities from a marked contour marginal -/

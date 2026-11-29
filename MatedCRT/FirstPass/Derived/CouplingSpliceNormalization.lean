@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.CouplingRadialSplice
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.ReplacedArea
+import LatticeProb.LQG.MatedCRT.GMCFacts.ReplacedArea
 
 /-! # Unit-circle normalization of a radial splice -/
 

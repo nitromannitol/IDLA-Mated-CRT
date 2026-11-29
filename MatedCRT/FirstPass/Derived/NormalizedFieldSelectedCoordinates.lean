@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.LPBridge.WholePlaneContinuousVersion
 import HarmonicBalls.Proofs.GFF.CoordinateModification
-import LatticeProb.Bonanno.LQGMetric.Papers.GM.S1.FieldAux
+import LatticeProb.LQG.Metric.Papers.GM.S1.FieldAux
 
 /-! # Selected coordinates of a normalized whole-plane field -/
 

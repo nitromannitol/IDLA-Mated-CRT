@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.LQGMeasureChartStraightenExponent
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Analysis.Pushforward
+import LatticeProb.LQG.QuantumZipper.Proofs.Analysis.Pushforward
 
 /-!
 # Straightening the transported bump: the fixed-scale limit

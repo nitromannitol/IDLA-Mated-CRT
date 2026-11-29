@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.BlockBrownianRescale
 import MatedCRT.FirstPass.Derived.CoreOfRunningMinTailLaw
-import LatticeProb.Prob.BrownianRunningMinCount
+import LatticeProb.Prob.BrownianExcursions.BrownianRunningMinCount
 
 /-!
 # The running-minimum tail of a block of cells (Berestycki-Gwynne, Lemma A.9)

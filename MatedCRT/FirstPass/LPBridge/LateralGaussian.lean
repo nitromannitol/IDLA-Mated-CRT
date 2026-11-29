@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.LPBridge.WholePlaneGFFLateral
 import MatedCRT.FirstPass.LPBridge.RotationalAverage
-import LatticeProb.Analysis.TestFunctionLogIntegrable
-import LatticeProb.Bonanno.LQGMetric.Field.RadialPointRotation
+import LatticeProb.Analysis.AnnuliAndCircleIntegrals.TestFunctionLogIntegrable
+import LatticeProb.LQG.Metric.Field.RadialPointRotation
 
 /-!
 # Gaussianity of the lateral family of the whole-plane GFF (N2)

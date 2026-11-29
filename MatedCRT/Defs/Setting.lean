@@ -4,7 +4,7 @@ import HarmonicBalls.Defs.LBM
 import HarmonicBalls.Defs.Obstacle
 import HarmonicBalls.Draft.Section1
 import HarmonicBalls.Draft.Section5
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.IsMatingOfTreesCoupling
+import LatticeProb.LQG.MatedCRT.Frozen.IsMatingOfTreesCoupling
 
 /-!
 # The random setting: quantum cone, space-filling SLE, the embedded mated-CRT map and LBM

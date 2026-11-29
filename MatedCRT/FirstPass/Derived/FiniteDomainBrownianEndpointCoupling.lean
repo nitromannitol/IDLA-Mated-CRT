@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.FiniteDomainBrownianEndpointComparison
-import LatticeProb.Bonanno.BouRabeeGwynne.FiniteCellCouplingError
+import LatticeProb.Prob.BrownianBalls.FiniteCellCouplingError
 
 /-! Couplings of walk endpoints with planar Brownian exit distributions. -/
 

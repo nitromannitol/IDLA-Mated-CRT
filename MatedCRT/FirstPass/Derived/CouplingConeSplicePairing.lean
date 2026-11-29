@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.CouplingNormalizedRadialReplacement
-import LatticeProb.LQG.ConeSplicePairing
+import LatticeProb.LQG.QuantumCones.ConeSplicePairing
 
 /-! # Cone pairings on a mating-of-trees coupling -/
 

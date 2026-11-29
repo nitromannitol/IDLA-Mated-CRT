@@ -1,8 +1,8 @@
 import MatedCRT.FirstPass.Derived.ConeAreaCurveCode
 import MatedCRT.FirstPass.Derived.ConeBoundaryLengthScale
 import MatedCRT.Proofs.Field.WholePlaneExistence
-import LatticeProb.LQG.RadialUniform
-import LatticeProb.LQG.MatingOfTreesCouplingBoundaryLength
+import LatticeProb.LQG.RadialSplicesAndMarkedRooting.RadialUniform
+import LatticeProb.LQG.MatingOfTrees.Couplings.MatingOfTreesCouplingBoundaryLength
 
 /-!
 # The radial uniform variable of the mating-of-trees coupling of the environment

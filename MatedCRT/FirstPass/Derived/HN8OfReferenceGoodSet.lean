@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.HN8TransferOfGoodSet
 import MatedCRT.FirstPass.Derived.ReferenceEnvMeasurableVersion
-import LatticeProb.Prob.AnalyticImageMeasurableKernel
+import LatticeProb.Prob.MeasurableSelection.AnalyticImageMeasurableKernel
 import LatticeProb.MeasureTheory.RectangleTentUniqueness
 
 /-!

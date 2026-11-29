@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellContainedSourceComparison
-import LatticeProb.Bonanno.BouRabeeGwynne.ActualStoppedLawComparison
+import LatticeProb.Prob.BrownianBalls.ActualStoppedLawComparison
 
 /-! # Actual stopped-law comparison for an area-cell network -/
 

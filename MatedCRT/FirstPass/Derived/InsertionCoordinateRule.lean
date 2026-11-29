@@ -1,6 +1,6 @@
 import HarmonicBalls.FirstPass.LPBridge.M1
 import HarmonicBalls.FirstPass.LPBridge.M4
-import LatticeProb.LQG.LQGSingularScaledLimit
+import LatticeProb.LQG.GaussianMultiplicativeChaos.LQGSingularScaledLimit
 import MatedCRT.FirstPass.Frozen.S2k
 
 /-!

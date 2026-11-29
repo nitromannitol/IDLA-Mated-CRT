@@ -3,8 +3,8 @@ import MatedCRT.FirstPass.Derived.GreenUpperBoundOfInputs
 import MatedCRT.FirstPass.Derived.HarnackRingGeometry
 import MatedCRT.FirstPass.Derived.HarnackUnionBound
 import MatedCRT.FirstPass.Derived.GreenBallGridUnion
-import LatticeProb.Analysis.DyadicInverseSquareSum
-import LatticeProb.LQG.LQGMeasureNonatomicMassPoly
+import LatticeProb.Analysis.PowerAndExponentialBounds.DyadicInverseSquareSum
+import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassPoly
 
 /-!
 # The inverse-square cell sum from ball bounds on the cell sizes

@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.HN8OfRevuzLintegralGlue
-import LatticeProb.Prob.IndependentDetermination
+import LatticeProb.Prob.MarkovAndConditionalLaws.IndependentDetermination
 
 /-!
 # The time-change constant of the joint limit is deterministic, from two independent local recoveries

@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.LocalMeshBoundedDomain
 import MatedCRT.Proofs.Infra.DiscretePotential
-import LatticeProb.Bonanno.MatedCRTHarmonic.Markov.HitTime
+import LatticeProb.LQG.MatedCRT.Markov.HitTime
 
 /-! # Embedded edge bounds for segment-labelled graph walks -/
 

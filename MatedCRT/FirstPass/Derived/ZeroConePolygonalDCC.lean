@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.ReflectedGMS.GeomTop.GMSTopology
+import LatticeProb.Walk.ReflectedGMS.GeomTop.GMSTopology
 
 /-!
 # The pseudometric `d^CC` on the space of cell configurations and measurable limits

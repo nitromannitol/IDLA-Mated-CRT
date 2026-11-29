@@ -1,5 +1,5 @@
 -- Adapted from Leonardo Bonanno's lean-formalizations (QuantumZipper/Proofs/Zipper/AreaWinSWDoob.lean)
-import LatticeProb.Bonanno.QuantumZipper.Proofs.ItoLite.Oscillation
+import LatticeProb.LQG.QuantumZipper.Proofs.ItoLite.Oscillation
 import Mathlib.MeasureTheory.Integral.Layercake
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 

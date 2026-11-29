@@ -2,9 +2,9 @@ import MatedCRT.FirstPass.Derived.SrwWalkLawBridge
 import MatedCRT.FirstPass.S4S6c.TraceFrom68
 import MatedCRT.FirstPass.S4S6c.WindowStop68
 import MatedCRT.FirstPass.S6d.Core68
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.T15CTheorem39
-import LatticeProb.Bonanno.MatedCRTHarmonic.CellFamily.WaypointWalk
-import LatticeProb.Bonanno.MatedCRTHarmonic.WalkSteps.WalkPath
+import LatticeProb.LQG.MatedCRT.GMSMain.T15CTheorem39
+import LatticeProb.LQG.MatedCRT.CellFamily.WaypointWalk
+import LatticeProb.LQG.MatedCRT.WalkSteps.WalkPath
 
 /-!
 # The walk exits the ball before it hits the small circle (Berestycki–Gwynne (2020), Lemma 6.13, last assertion)

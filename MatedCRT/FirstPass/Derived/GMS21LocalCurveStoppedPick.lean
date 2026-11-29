@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.StoppedRayIntervalComparison
 import MatedCRT.FirstPass.Derived.GMS21Theorem310Form
-import LatticeProb.Topology.ReparamDistanceIsometry
+import LatticeProb.Topology.StoppedKnotsAndSegments.ReparamDistanceIsometry
 
 /-!
 # From the local curve metric on unbounded rays to curves stopped at the exit of a disc

@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ExitCdfMedianPos
 import LatticeProb.Prob.NonnegInfimum
-import LatticeProb.Prob.IndependentDetermination
+import LatticeProb.Prob.MarkovAndConditionalLaws.IndependentDetermination
 
 /-!
 # The median of an exit-time distribution function: scaling and measurability

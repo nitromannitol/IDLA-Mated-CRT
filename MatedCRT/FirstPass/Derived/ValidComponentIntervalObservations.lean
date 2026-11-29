@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ValidComponentEndpointObservations
-import LatticeProb.Topology.ComponentVisitEndpoints
+import LatticeProb.Topology.ComponentVisitCodes.ComponentVisitEndpoints
 
 /-! # Selected component intervals and their observations -/
 

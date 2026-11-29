@@ -3,12 +3,12 @@ import MatedCRT.FirstPass.Derived.ValidPeanosphere
 import MatedCRT.FirstPass.Derived.MatedCRTGraphBridge
 import MatedCRT.FirstPass.S3i.LensFloored
 import MatedCRT.FirstPass.SLERef.Reference
-import LatticeProb.LQG.ItineraryRealMesh
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.T15CTheorem39
-import LatticeProb.Bonanno.MatedCRTHarmonic.Implementation.MatedCRTGraphConnected
-import LatticeProb.Bonanno.MatedCRTHarmonic.RouteM.BPointConnected
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.TopoMain
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS3.Cells
+import LatticeProb.LQG.JointWalkWitnessesAndLocalCones.ItineraryRealMesh
+import LatticeProb.LQG.MatedCRT.GMSMain.T15CTheorem39
+import LatticeProb.LQG.MatedCRT.Implementation.MatedCRTGraphConnected
+import LatticeProb.LQG.MatedCRT.RouteM.BPointConnected
+import LatticeProb.LQG.MatedCRT.GMSMain.TopoMain
+import LatticeProb.LQG.MatedCRT.GMS3.Cells
 
 /-!
 # The floored one-sided boundary estimate of Lemma 3.6 on every valid environment, from a reference environment

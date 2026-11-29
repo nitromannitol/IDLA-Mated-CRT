@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Frozen.S3S4
-import LatticeProb.Prob.BrownianOutwardExcursion
-import LatticeProb.Prob.PlanarBrownianGermZeroOne
+import LatticeProb.Prob.HittingAndExitTimes.BrownianOutwardExcursion
+import LatticeProb.Prob.HittingAndExitTimes.PlanarBrownianGermZeroOne
 import HarmonicBalls.Proofs.Sec6.CompactHittingStopping
 import MatedCRT.FirstPass.LPBridge.ExitRestartLimit
 

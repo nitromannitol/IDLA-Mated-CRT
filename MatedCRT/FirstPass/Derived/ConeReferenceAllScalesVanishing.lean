@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ConeReferenceApproximantLocality
-import LatticeProb.LQG.LQGMassFatou
+import LatticeProb.LQG.MassMoments.LQGMassFatou
 
 /-! # Reference-cone approximants at arbitrary dyadic scales -/
 

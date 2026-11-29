@@ -23,7 +23,7 @@ starting point, a Brownian motion on `ℝ ^ d` whose values are measurable at ea
 time and whose every path is continuous.
 -/
 import Mathlib
-import LatticeProb.Prob.ChentsovPiModification
+import LatticeProb.Prob.KolmogorovChentsovContinuity.ChentsovPiModification
 import MatedCRT.LPStaging.Gauss.BrownianCont
 import MatedCRT.LPStaging.Prob.BrownianExit
 import MatedCRT.LPStaging.Prob.BrownianStrongMarkov

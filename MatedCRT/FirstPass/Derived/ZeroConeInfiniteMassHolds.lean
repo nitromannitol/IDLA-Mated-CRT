@@ -2,8 +2,8 @@ import MatedCRT.FirstPass.Derived.ZeroConeInfiniteMassProof
 import MatedCRT.FirstPass.Derived.ZeroConeScaleInvariance
 import MatedCRT.FirstPass.Derived.ZeroConeMassScaling
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA4Existence
-import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCone.OpenSupport
-import LatticeProb.Bonanno.MatedCRTHarmonic.MesoModel.FrozenIdentities
+import LatticeProb.LQG.MatedCRT.LQGCone.OpenSupport
+import LatticeProb.LQG.MatedCRT.MesoModel.FrozenIdentities
 
 /-!
 # The area measure of the `0`-quantum cone has infinite total mass

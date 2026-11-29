@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.CouplingSpliceExteriorCircles
-import LatticeProb.LQG.SpliceInnerCircle
+import LatticeProb.LQG.RadialSplicesAndMarkedRooting.SpliceInnerCircle
 
 /-! # Circle averages in a coupled radial splice -/
 

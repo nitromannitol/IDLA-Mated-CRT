@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.MarkovTimeChangePCAF
-import LatticeProb.Prob.CrossingTimesStrictInverse
+import LatticeProb.Prob.CrossingClocks.CrossingTimesStrictInverse
 
 /-!
 # The regularized half-clock of a Markovian time-changed planar Brownian motion is a good clock

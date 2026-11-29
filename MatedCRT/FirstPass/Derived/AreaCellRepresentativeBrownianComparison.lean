@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.AreaCellRepresentativeSourceComparison
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianStoppedSkeleton
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianFiniteProbability
+import LatticeProb.Prob.BrownianBalls.BrownianStoppedSkeleton
+import LatticeProb.Prob.BrownianBalls.BrownianFiniteProbability
 
 /-! # Area-cell stopped curve comparison with Brownian motion -/
 

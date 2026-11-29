@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.AreaCellConstantStepLaw
 import MatedCRT.FirstPass.Derived.PaperDomainExitClock
-import LatticeProb.LQG.ShiftedGridWalkDilation
+import LatticeProb.LQG.PeanosphereAndShiftedGrids.ShiftedGridWalkDilation
 
 /-! # Scaled area-cell paths and exit clocks -/
 

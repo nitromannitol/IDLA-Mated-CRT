@@ -1,5 +1,5 @@
 import HarmonicBalls.Defs.Laplacian
-import LatticeProb.Analysis.DistributionalLaplacian
+import LatticeProb.Analysis.AnnuliAndCircleIntegrals.DistributionalLaplacian
 
 /-!
 # Bridge: the distributional Laplacian of HarmonicBalls and of the lattice-probability staging

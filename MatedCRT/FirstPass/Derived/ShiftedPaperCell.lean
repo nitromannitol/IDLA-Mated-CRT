@@ -1,6 +1,6 @@
 import MatedCRT.Defs.Map
-import LatticeProb.Topology.CompactCurveRange
-import LatticeProb.LQG.ShiftedGridWalkAnchors
+import LatticeProb.Topology.RandomShiftedCellIntersections.CompactCurveRange
+import LatticeProb.LQG.PeanosphereAndShiftedGrids.ShiftedGridWalkAnchors
 
 /-! # Grid-shifted cells and time-translated curves -/
 

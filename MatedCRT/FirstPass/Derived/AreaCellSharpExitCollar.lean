@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.AreaCellEnvironmentExteriorPaths
 import MatedCRT.FirstPass.Derived.AreaCellNonisolated
 import MatedCRT.FirstPass.Derived.AreaCellLaw
-import LatticeProb.Walk.CellConfigSharpExitCollar
+import LatticeProb.Walk.CellWalks.CellConfigSharpExitCollar
 
 /-! # Sharp exit errors and collars for area-cell walks -/
 

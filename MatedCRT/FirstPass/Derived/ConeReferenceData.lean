@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.LPBridge.WholePlaneContinuousVersion
 import MatedCRT.Defs.QuantumCone
-import LatticeProb.LQG.MassFunctional
-import LatticeProb.LQG.LocalMeasureKernel2
+import LatticeProb.LQG.MeasureConstruction.MassFunctional
+import LatticeProb.LQG.JointWalkWitnessesAndLocalCones.LocalMeasureKernel2
 
 /-!
 # Cone data from a whole-plane GFF and an independent path: definitions, continuity, measurability

@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellCoveredShiftedSelectors
-import LatticeProb.Bonanno.BouRabeeGwynne.SelectedExcursionOscillation
+import LatticeProb.Prob.BrownianBalls.SelectedExcursionOscillation
 
 /-! # Brownian skeleton excursions of the selected-ball scheme have small oscillation
 

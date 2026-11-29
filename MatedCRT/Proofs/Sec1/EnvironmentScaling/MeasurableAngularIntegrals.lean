@@ -1,7 +1,7 @@
 import MatedCRT.Proofs.Sec1.EnvironmentScaling.AngularLogIntegrability
 import MatedCRT.Proofs.Sec1.EnvironmentScaling.GaussianBandProof
 import Mathlib.MeasureTheory.Integral.Prod
-import LatticeProb.Analysis.AngularIntegralMeasurable
+import LatticeProb.Analysis.AnnuliAndCircleIntegrals.AngularIntegralMeasurable
 
 /-!
 # Measurable circle averages of random radial families

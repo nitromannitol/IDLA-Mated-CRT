@@ -1,4 +1,4 @@
-import LatticeProb.Prob.BrownianPointPolarity
+import LatticeProb.Prob.BrownianPathLaws.BrownianPointPolarity
 import MatedCRT.FirstPass.LPBridge.PlanarBrownianSpace
 import MatedCRT.FirstPass.Derived.ReferenceConeEnvironmentLimitClock
 

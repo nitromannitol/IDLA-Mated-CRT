@@ -1,7 +1,7 @@
 import MatedCRT.Steps.Sec2.VolumeGrowthHalf
 import MatedCRT.Proofs.Sec2.VolumeGrowthHalf.WholePlane
 import MatedCRT.Proofs.Sec2.VolumeGrowthHalf.Domination
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.LowerTail
+import LatticeProb.LQG.MatedCRT.GMCFacts.LowerTail
 
 /-!
 # The lower half of Lemma 2.7 from Bonanno's GMS19 Lemma 2.8

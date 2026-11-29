@@ -1,5 +1,5 @@
 import HarmonicBalls.Proofs.Sec6.BrownianScaling
-import LatticeProb.Bonanno.MatedCRTHarmonic.Brownian.OneStep
+import LatticeProb.LQG.MatedCRT.Brownian.OneStep
 
 /-!
 # The one-step window of planar Brownian motion

@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.AreaCellStoppedObservable
 import MatedCRT.FirstPass.Derived.IntegerStoppedCurve
-import LatticeProb.Bonanno.BouRabeeGwynne.DiscreteHarmonicMeasure
+import LatticeProb.Prob.BrownianBalls.DiscreteHarmonicMeasure
 
 /-! # Harmonic measure of finite curve-cell walks -/
 

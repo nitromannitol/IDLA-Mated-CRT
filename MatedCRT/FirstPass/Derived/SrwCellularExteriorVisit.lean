@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.SrwExteriorVisit
-import LatticeProb.Walk.CellularEmbeddingIsometricExterior
+import LatticeProb.Walk.CellWalks.CellularEmbeddingIsometricExterior
 
 /-! # Exterior visits for embedded random walks -/
 

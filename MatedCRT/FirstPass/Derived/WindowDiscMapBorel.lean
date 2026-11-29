@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.WindowDiscMap
 import LatticeProb.Topology.PolishContinuousMap
-import LatticeProb.Topology.ContinuousMapBorel
+import LatticeProb.Topology.ComponentVisitCodes.ContinuousMapBorel
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import Mathlib.Topology.UniformSpace.CompactConvergence

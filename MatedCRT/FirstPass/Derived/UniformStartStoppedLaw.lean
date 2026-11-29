@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.UniformStartStoppedBM
-import LatticeProb.Prob.UniformReparamComparison
+import LatticeProb.Prob.WeakConvergenceAndTightness.UniformReparamComparison
 
 /-!
 # Uniform comparison of the laws of stopped planar Brownian motion from nearby start points

@@ -2,7 +2,7 @@ import MatedCRT.FirstPass.Derived.WindowChartBGIndependence
 import MatedCRT.FirstPass.Derived.WindowChartFieldMeasurable
 import MatedCRT.FirstPass.Derived.ValidCurveFixedTime
 import MatedCRT.FirstPass.Derived.LQGDataEncode
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Analysis.Pushforward
+import LatticeProb.LQG.QuantumZipper.Proofs.Analysis.Pushforward
 
 /-!
 # The chart field of a window is a function of the past (or future) curve-decorated quantum surface

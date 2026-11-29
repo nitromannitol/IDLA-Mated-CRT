@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellShiftedExteriorHit
-import LatticeProb.Walk.CellConfigFiniteExit
+import LatticeProb.Walk.CellWalks.CellConfigFiniteExit
 
 /-! # Shifted finite exits for area-cell walks -/
 

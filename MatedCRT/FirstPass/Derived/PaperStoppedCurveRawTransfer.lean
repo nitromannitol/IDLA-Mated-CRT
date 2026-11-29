@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.S6j.LitUniformStartInvariance
-import LatticeProb.Prob.AEFiniteCurveRawEventTransfer
+import LatticeProb.Prob.StoppedPathExitTrials.AEFiniteCurveRawEventTransfer
 
 /-! # Raw stopped-path events from finite curve laws -/
 

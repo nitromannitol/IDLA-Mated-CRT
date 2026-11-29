@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Frozen.S5k
-import LatticeProb.Prob.FiniteMeasureStandardBorel
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.FiniteMeasureStandardBorel
 
 /-!
 # Bridge: finite measures on a closed disk form a standard Borel space

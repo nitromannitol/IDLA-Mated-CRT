@@ -1,6 +1,6 @@
 import MatedCRT.Defs.Setting
-import LatticeProb.Bonanno.MatedCRTHarmonic.RouteM.PsiBundle
-import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.BrownianPathFacts
+import LatticeProb.LQG.MatedCRT.RouteM.PsiBundle
+import LatticeProb.LQG.MatedCRT.MatedCRT.BrownianPathFacts
 import MatedCRT.Proofs.MatingOfTrees.BrownianLocalMin
 
 /-!

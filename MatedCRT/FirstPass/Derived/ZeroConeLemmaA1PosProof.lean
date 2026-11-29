@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA1Restricted
-import LatticeProb.Prob.ZeroOne
+import LatticeProb.Prob.ErgodicTheorems.ZeroOne
 
 /-!
 # Lemma A.1 and Remark A.2 of Gwynne–Miller–Sheffield for the zero cone and its curve

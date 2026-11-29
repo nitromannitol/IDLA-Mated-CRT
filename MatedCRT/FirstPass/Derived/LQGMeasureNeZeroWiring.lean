@@ -4,7 +4,7 @@ import MatedCRT.FirstPass.Derived.ExitCdfMedianPos
 import MatedCRT.FirstPass.Derived.LevyProkhorovWeakFiniteMeasure
 import MatedCRT.Proofs.LBM.BrownianExitBall
 import MatedCRT.Proofs.Sec4.ConvergenceDivisible.TimeChange
-import LatticeProb.Prob.PairingSymmetricAllTimes
+import LatticeProb.Prob.MarkovAndConditionalLaws.PairingSymmetricAllTimes
 
 /-!
 # Nondegeneracy of the LQG measure and of the exit-time median of Liouville Brownian motion

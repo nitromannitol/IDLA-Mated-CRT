@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellIntegralConductance
-import LatticeProb.Prob.CellConfigRootedMomentMap
+import LatticeProb.Prob.CellConfigurations.CellConfigRootedMomentMap
 
 /-! # Rooted moments of area-cell configuration laws -/
 

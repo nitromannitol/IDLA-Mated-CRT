@@ -3,7 +3,7 @@ import MatedCRT.FirstPass.Derived.RandomWalkToLBMAssembly
 import MatedCRT.FirstPass.Derived.ScalingOfUniformStartHolder
 import MatedCRT.FirstPass.Derived.InterpolatedLawWiring
 import MatedCRT.FirstPass.Derived.WalkFunctionalCompare
-import LatticeProb.Prob.SubsequentialWeakLimit
+import LatticeProb.Prob.WeakConvergenceAndTightness.SubsequentialWeakLimit
 
 /-!
 # Theorem 2.11 (Berestycki-Gwynne Theorem 1.2) from the identification of subsequential limits

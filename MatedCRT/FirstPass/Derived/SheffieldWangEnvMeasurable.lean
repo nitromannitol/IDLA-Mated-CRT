@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.LQGMeasureChartPerturb
 import MatedCRT.FirstPass.Derived.SheffieldWangWindowContinuity
-import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_1Cont
+import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1Cont
 
 /-!
 # Measurability of the envelope densities of a distribution on a disc

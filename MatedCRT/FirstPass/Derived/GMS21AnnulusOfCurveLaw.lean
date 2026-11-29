@@ -4,7 +4,7 @@ import MatedCRT.FirstPass.Derived.BlockExitSkeletonLevyProkhorov
 import MatedCRT.FirstPass.Derived.StopAtExitWalkBound
 import MatedCRT.FirstPass.Derived.EuclideanCurveLawSupport
 import MatedCRT.FirstPass.Derived.TargetLawRotation
-import LatticeProb.Topology.IsotropicTranslatedBrownianCurveLaw
+import LatticeProb.Topology.BrownianCurveLaws.IsotropicTranslatedBrownianCurveLaw
 
 /-!
 # From the Lévy–Prokhorov distance of curve laws to the comparison on an annulus

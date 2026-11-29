@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ExitPointWalkLimit
-import LatticeProb.Prob.CellConfigWalkMeasurable
+import LatticeProb.Prob.CellConfigurations.CellConfigWalkMeasurable
 
 /-!
 # Exit points of the rescaled random walk on almost every cell configuration

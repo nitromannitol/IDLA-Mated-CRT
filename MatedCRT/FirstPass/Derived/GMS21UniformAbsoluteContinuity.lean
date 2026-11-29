@@ -1,5 +1,5 @@
 import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
-import LatticeProb.Prob.FiniteACContiguity
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.FiniteACContiguity
 
 /-!
 # Uniform absolute continuity in the limit (GMS21, Definition 3.2)

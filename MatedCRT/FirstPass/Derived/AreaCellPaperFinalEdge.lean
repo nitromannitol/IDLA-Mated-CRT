@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.AreaCellVertexExitClock
 import MatedCRT.FirstPass.Derived.AreaCellExitPrefixDistance
-import LatticeProb.Walk.CellConfigContinuousExitClock
+import LatticeProb.Walk.CellWalks.CellConfigContinuousExitClock
 
 /-! # Paper exit curves and the final exterior edge -/
 

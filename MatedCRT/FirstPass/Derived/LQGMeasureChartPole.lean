@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.LQGMeasureChartRooting
-import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgAffine
-import LatticeProb.Bonanno.LQGMetric.Field.GFFInvariance
-import LatticeProb.Bonanno.LQGMetric.Field.MeasurableAvg
+import LatticeProb.LQG.Metric.Field.CircleAvgAffine
+import LatticeProb.LQG.Metric.Field.GFFInvariance
+import LatticeProb.LQG.Metric.Field.MeasurableAvg
 
 /-!
 # Moving the root to the origin: the field with a logarithmic singularity

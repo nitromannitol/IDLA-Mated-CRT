@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.EqLawPerOmega
-import LatticeProb.Prob.PathSpaceTightness
+import LatticeProb.Prob.MarkovAndConditionalLaws.PathSpaceTightness
 
 /-!
 # The path modulus of the quenched walk laws from the cone-rescaled stopped walks

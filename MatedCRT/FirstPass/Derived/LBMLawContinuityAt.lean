@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.LBMApproxLevelLimit
 import MatedCRT.FirstPass.Derived.ConeRefApproxClockTail
-import LatticeProb.Prob.GaussianShiftTotalVariation
+import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussianShiftTotalVariation
 
 /-!
 # Continuity in the starting point of the law of the time-changed path

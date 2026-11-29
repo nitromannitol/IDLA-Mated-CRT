@@ -3,7 +3,7 @@ import MatedCRT.FirstPass.Derived.ConeRadialIntegrable
 import MatedCRT.FirstPass.Derived.GFFRadialTwoSided
 import MatedCRT.Proofs.Field.ConeLevelIntegrable
 import LatticeProb.Prob.RadialCircleIntegrable
-import LatticeProb.LQG.LocalMeasureKernel4
+import LatticeProb.LQG.JointWalkWitnessesAndLocalCones.LocalMeasureKernel4
 
 /-!
 # The lateral part of the quantum cone built from a whole-plane GFF and a path

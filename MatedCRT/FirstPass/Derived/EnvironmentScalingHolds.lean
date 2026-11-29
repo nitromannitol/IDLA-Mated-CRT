@@ -4,7 +4,7 @@ import MatedCRT.FirstPass.Derived.CoreGffLowerDerived
 import MatedCRT.FirstPass.Derived.CoreExitTimeFromBG20
 import MatedCRT.FirstPass.Derived.ConeDilationRatioHolds
 import MatedCRT.FirstPass.Closure.Final22
-import LatticeProb.LQG.MatingOfTreesCouplingRescale
+import LatticeProb.LQG.MatingOfTrees.Couplings.MatingOfTreesCouplingRescale
 
 /-!
 # The environment scaling under space-filling SLE, from the quantum cone scaling input

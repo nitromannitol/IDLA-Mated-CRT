@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.LQGMetric.Field.CirclePairing
+import LatticeProb.LQG.Metric.Field.CirclePairing
 import MatedCRT.Proofs.Measurability.CirclePairing
 import MatedCRT.Defs.QuantumCone
 

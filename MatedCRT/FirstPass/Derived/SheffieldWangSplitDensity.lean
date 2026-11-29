@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.SheffieldWangWindowIndep
-import LatticeProb.LQG.LQGMeasure
+import LatticeProb.LQG.MeasureConstruction.LQGMeasure
 import HarmonicBalls.Defs.LQG
 
 set_option autoImplicit false

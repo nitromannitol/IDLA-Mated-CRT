@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.PeanosphereTriplePoints.ShimuraKernelSine
-import LatticeProb.Bonanno.LQGMetric.Field.KilledHeatDens
-import LatticeProb.Bonanno.LQGMetric.Field.KilledHeatSqKer
+import LatticeProb.LQG.Metric.Field.KilledHeatDens
+import LatticeProb.LQG.Metric.Field.KilledHeatSqKer
 
 /-!
 # The boundary layer of the killed interval kernel

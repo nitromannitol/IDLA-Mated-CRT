@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ConeReferenceClockMarkovTransfer
-import LatticeProb.Prob.LimitAfterPositiveTimesShift
+import LatticeProb.Prob.WeakConvergenceAndTightness.LimitAfterPositiveTimesShift
 
 /-!
 # Monotonicity and shift additivity of the limit LQG clock on the good set of paths

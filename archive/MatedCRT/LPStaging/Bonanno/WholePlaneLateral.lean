@@ -3,10 +3,10 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.PosLogEqCircleAverage
 import MatedCRT.LPStaging.Analysis.DistributionalLaplacian
 import MatedCRT.LPStaging.Bonanno.CircleParameter
 import MatedCRT.LPStaging.Bonanno.WholePlaneCov
-import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgBridge
+import LatticeProb.LQG.Metric.Field.CircleAvgBridge
 import MatedCRT.LPStaging.Bonanno.CircleAvgVersion
-import LatticeProb.Bonanno.LQGDimension.LFPP.OscillationAux
-import LatticeProb.Bonanno.LQGMetric.Field.MeasurableAvg
+import LatticeProb.LQG.Dimension.LFPP.OscillationAux
+import LatticeProb.LQG.Metric.Field.MeasurableAvg
 
 /-!
 # Circle averages of the whole-plane covariance kernel

@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellCurveLawMeasurable
-import LatticeProb.Walk.StoppedCurveRelabel
+import LatticeProb.Walk.StoppedCurveLaws.StoppedCurveRelabel
 
 /-! # Stopped polygonal curves on the full area-cell carrier -/
 

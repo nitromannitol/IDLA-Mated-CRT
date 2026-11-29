@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellEnumerationMeasurable
-import LatticeProb.Prob.EnumeratedCellCodeAEModification
+import LatticeProb.Prob.CellSelectorCouplings.EnumeratedCellCodeAEModification
 
 /-! # Almost-everywhere measurability of area-cell codes -/
 

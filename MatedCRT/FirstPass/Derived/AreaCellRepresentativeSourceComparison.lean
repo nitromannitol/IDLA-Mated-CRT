@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellUnrestrictedContinuousCurveLaw
-import LatticeProb.Walk.FiniteSourceSharpMeshCurveLaw
+import LatticeProb.Walk.StoppedCurveLaws.FiniteSourceSharpMeshCurveLaw
 
 /-! # Representative area-cell exit-curve comparison -/
 

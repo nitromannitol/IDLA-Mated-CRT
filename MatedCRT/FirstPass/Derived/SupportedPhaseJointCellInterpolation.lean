@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.CouplingJointCellInterpolation
-import LatticeProb.LQG.CouplingSupportedPhaseEmbedding
+import LatticeProb.LQG.CouplingContactComponents.CouplingSupportedPhaseEmbedding
 
 /-! # Joint environment and interpolated walks with an independent phase -/
 

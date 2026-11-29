@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ConeScaledStoppedLaw
 import MatedCRT.FirstPass.Derived.ConeStoppedWalkJointLaw
-import LatticeProb.Analysis.ReciprocalMesh
+import LatticeProb.Analysis.ReciprocalMeshes.ReciprocalMesh
 
 /-! # Reciprocal mesh scaling of stopped walk laws -/
 

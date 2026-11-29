@@ -3,7 +3,7 @@ import MatedCRT.FirstPass.Derived.AreaCellEndpointStoppedCurve
 import MatedCRT.FirstPass.Derived.AreaCellExitClockCurveLaw
 import MatedCRT.FirstPass.Derived.AreaCellEndpointExitClockCurveLaw
 import MatedCRT.FirstPass.Derived.AreaCellJointExitPoint
-import LatticeProb.Walk.CountableStoppedCurveMeasurable
+import LatticeProb.Walk.StoppedCurveLaws.CountableStoppedCurveMeasurable
 
 /-! # Measurable stopped-curve laws for area-cell walks -/
 

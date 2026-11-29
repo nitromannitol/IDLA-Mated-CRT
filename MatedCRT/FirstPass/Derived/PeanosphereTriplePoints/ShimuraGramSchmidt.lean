@@ -1,5 +1,5 @@
-import LatticeProb.Prob.CorrelatedBMConeTimes
-import LatticeProb.Prob.CorrelatedBMRationalDescent
+import LatticeProb.Prob.ConeVectorDimensions.CorrelatedBMConeTimes
+import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMRationalDescent
 
 -- Adapted from Lattice-Probability (LatticeProb/Prob/CorrelatedBMWhitening.lean and
 -- LatticeProb/Prob/CorrelatedBMRecenter.lean).

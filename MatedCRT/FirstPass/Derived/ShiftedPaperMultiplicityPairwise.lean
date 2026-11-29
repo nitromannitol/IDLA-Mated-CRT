@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ShiftedPaperMultiplicityObservable
-import LatticeProb.Topology.RandomShiftedCellAEComponentArray
+import LatticeProb.Topology.RandomShiftedCellIntersections.RandomShiftedCellAEComponentArray
 
 /-! # Shifted cell multiplicities under pairwise component bounds -/
 

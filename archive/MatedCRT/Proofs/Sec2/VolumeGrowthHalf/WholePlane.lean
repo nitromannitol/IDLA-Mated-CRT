@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSLemma27.Lemma28
+import LatticeProb.LQG.MatedCRT.GMSLemma27.Lemma28
 
 /-!
 # Small LQG balls of a whole-plane GFF, uniformly over `B_{1-δ}`

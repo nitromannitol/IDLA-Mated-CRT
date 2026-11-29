@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.SegmentGraphEdgeBounds
-import LatticeProb.Topology.ReparamDistanceIsometry
+import LatticeProb.Topology.StoppedKnotsAndSegments.ReparamDistanceIsometry
 
 /-! # Euclidean edge bounds for segment-labelled graph walks -/
 

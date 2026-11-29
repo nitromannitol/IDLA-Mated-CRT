@@ -1,6 +1,6 @@
 import Mathlib
 import LatticeProb.Analysis.CorrelatedBMHolder
-import LatticeProb.Bonanno.BouRabeeGwynne.Upstream.BrownianMotion.Continuity.KolmogorovChentsov
+import LatticeProb.Prob.BrownianBalls.Upstream.BrownianMotion.Continuity.KolmogorovChentsov
 
 /-!
 # A locally Hölder version of a Gaussian field on the plane

@@ -1,8 +1,8 @@
 import MatedCRT.Proofs.Sec1.EnvironmentScaling.IGCurveScaling
-import LatticeProb.Prob.UniformModShift
-import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgAffine
-import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgRate
-import LatticeProb.Bonanno.LQGMetric.Papers.GM.S1.Dilate
+import LatticeProb.Prob.WeakConvergenceAndTightness.UniformModShift
+import LatticeProb.LQG.Metric.Field.CircleAvgAffine
+import LatticeProb.LQG.Metric.Field.CircleAvgRate
+import LatticeProb.LQG.Metric.Papers.GM.S1.Dilate
 import Mathlib.Probability.Process.FiniteDimensionalLaws
 import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
 

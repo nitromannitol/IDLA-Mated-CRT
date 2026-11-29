@@ -1,6 +1,6 @@
 import HarmonicBalls.Defs.Laplacian
 import Mathlib.Analysis.InnerProductSpace.Laplacian
-import LatticeProb.Analysis.LaplacianCalculus
+import LatticeProb.Analysis.HessianAndViscosityEstimates.LaplacianCalculus
 
 /-!
 # Local facts about the Laplacian of test functions (Lemma 1 analytic layer)

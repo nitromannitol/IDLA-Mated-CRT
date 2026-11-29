@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.ExitTailInterpWalkLaw
 import MatedCRT.FirstPass.Derived.InterpolatedLawAssembly
 import MatedCRT.FirstPass.Derived.MarkovTimeChange
-import LatticeProb.Prob.StickyPathLimit
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.StickyPathLimit
 
 /-!
 # A subsequential limit of the interpolated walk laws never stays in a ball forever

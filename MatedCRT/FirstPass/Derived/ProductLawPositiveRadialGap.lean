@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ProductLawShiftedCellFiniteBall
-import LatticeProb.Topology.PositiveRadialGap
+import LatticeProb.Topology.StoppedKnotsAndSegments.PositiveRadialGap
 
 /-! # Radial gaps under a product-law realization -/
 

@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.S6j.LitUniformStartInvariance
-import LatticeProb.Prob.ContinuousPathStepTimeCompare
+import LatticeProb.Prob.HittingAndExitTimes.ContinuousPathStepTimeCompare
 
 /-!
 # From the curve distance modulo parametrization to a pointwise bound

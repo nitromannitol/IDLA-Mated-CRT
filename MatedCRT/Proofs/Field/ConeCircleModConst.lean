@@ -1,7 +1,7 @@
 import MatedCRT.Proofs.Measurability.ConePairing
 import MatedCRT.Steps.Sec6.GoodAnnulusPrevalence
-import LatticeProb.Bonanno.LQGMetric.Field.MarkovGermVerPot
-import LatticeProb.Bonanno.LQGMetric.Field.CircleBumpRadial
+import LatticeProb.LQG.Metric.Field.MarkovGermVerPot
+import LatticeProb.LQG.Metric.Field.CircleBumpRadial
 
 /-!
 # Circle-average differences of the quantum cone are determined by the field modulo additive constant

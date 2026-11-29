@@ -1,6 +1,6 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.IsCorrelatedBM2
-import LatticeProb.Bonanno.MatedCRTHarmonic.RouteM.PsiBundle
-import LatticeProb.Bonanno.LQGMetric.Complex.JordanMapCurve
+import LatticeProb.LQG.MatedCRT.Frozen.IsCorrelatedBM2
+import LatticeProb.LQG.MatedCRT.RouteM.PsiBundle
+import LatticeProb.LQG.Metric.Complex.JordanMapCurve
 
 /-!
 # The Jordan frontier of the windows of the genuine space-filling SLE

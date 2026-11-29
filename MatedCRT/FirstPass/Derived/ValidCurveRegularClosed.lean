@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ProperAreaCurveVersion
-import LatticeProb.Topology.AreaCurveRegularClosed
+import LatticeProb.Topology.AreaParametrizedCurves.AreaCurveRegularClosed
 
 /-! # Regular closed segments of a valid space-filling curve -/
 

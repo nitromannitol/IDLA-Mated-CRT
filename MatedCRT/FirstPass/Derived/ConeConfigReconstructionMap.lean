@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.GMS21Lemma33Cone
 import MatedCRT.FirstPass.Derived.CellSideMult
-import LatticeProb.LQG.MassReparamBorel
+import LatticeProb.LQG.MatingOfTrees.Couplings.MassReparamBorel
 
 /-!
 # The reconstruction map of the local configurations of a quantum cone

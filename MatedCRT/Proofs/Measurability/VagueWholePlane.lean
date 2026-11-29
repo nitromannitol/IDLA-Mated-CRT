@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.VagueOpenExist
+import LatticeProb.LQG.QuantumZipper.Proofs.LQG.VagueOpenExist
 
 /-!
 # Vague limits on the whole plane from a countable family of test functions

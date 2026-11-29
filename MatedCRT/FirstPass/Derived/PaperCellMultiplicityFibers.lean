@@ -1,5 +1,5 @@
 import MatedCRT.Defs.Map
-import LatticeProb.Topology.FiberIntersectionComponentCount
+import LatticeProb.Topology.ComponentsOfCompactSets.FiberIntersectionComponentCount
 
 /-! # Cell multiplicities determined by curve fibers -/
 

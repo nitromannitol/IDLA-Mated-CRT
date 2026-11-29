@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.ConeScaleRadiusMeasurable
 import MatedCRT.FirstPass.Derived.ConeLateralDilation
 import MatedCRT.FirstPass.Derived.ConeLateralContinuity
-import LatticeProb.Prob.RandomIndexInvariance
+import LatticeProb.Prob.HittingAndExitTimes.RandomIndexInvariance
 
 /-!
 # The lateral part of a quantum cone at the random scale radius

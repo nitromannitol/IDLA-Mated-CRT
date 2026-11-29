@@ -1,4 +1,4 @@
-import LatticeProb.Analysis.MeasureExtOfSmoothTests
+import LatticeProb.Analysis.LipschitzApproximation.MeasureExtOfSmoothTests
 import MatedCRT.FirstPass.Derived.PlanarBrownianOccupationMeasure
 import MatedCRT.FirstPass.Derived.LimClockOccupationReduction
 

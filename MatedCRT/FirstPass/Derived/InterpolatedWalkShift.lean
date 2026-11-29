@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.InterpolatedWalkPath
-import LatticeProb.Prob.MarkovStepShiftedPath
+import LatticeProb.Prob.MarkovAndConditionalLaws.MarkovStepShiftedPath
 
 /-!
 # The time shift of the interpolated embedded walk at a step time

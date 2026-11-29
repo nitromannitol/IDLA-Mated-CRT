@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.ConeAnnulusAreaLawEquivalenceSteps
-import LatticeProb.Prob.LawAEContinuousDense
+import LatticeProb.Prob.MarkovAndConditionalLaws.LawAEContinuousDense
 import LatticeProb.Gauss.GaussianProcessLawExt
-import LatticeProb.Prob.CameronMartinEquivalence
+import LatticeProb.Prob.GaussianComparisonInequalities.CameronMartinEquivalence
 
 /-!
 # The inner radial path of a quantum cone: measurability and absolute continuity of its law

@@ -1,9 +1,9 @@
 import MatedCRT.FirstPass.Derived.InterpolatedLawAssembly
 import MatedCRT.FirstPass.Derived.SrwReversibleSteps
 import MatedCRT.Proofs.Infra.LocallyFinite
-import LatticeProb.Prob.PathSpaceDUnif
-import LatticeProb.Prob.InterpolatedLaw
-import LatticeProb.Prob.AtomicPairingReplacement
+import LatticeProb.Prob.MarkovAndConditionalLaws.PathSpaceDUnif
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.InterpolatedLaw
+import LatticeProb.Prob.WalkBrownianCoupling.AtomicPairingReplacement
 
 /-!
 # The reversibility pairing of the interpolated walk laws at the degree measure (BG20 Lemma 7.6, step C2)

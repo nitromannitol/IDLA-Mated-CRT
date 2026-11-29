@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.ConeAreaMeasureCode
 import MatedCRT.FirstPass.Derived.ConeAreaNonatomic
-import LatticeProb.LQG.MassReparamBorel
-import LatticeProb.Prob.FiniteOnCompactsPart
+import LatticeProb.LQG.MatingOfTrees.Couplings.MassReparamBorel
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.FiniteOnCompactsPart
 import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
 
 /-!

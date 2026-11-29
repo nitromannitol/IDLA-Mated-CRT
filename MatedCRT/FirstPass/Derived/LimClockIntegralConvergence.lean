@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.LimClockUniform
-import LatticeProb.Prob.StieltjesIntegralConvergence
+import LatticeProb.Prob.QuantilesAndStieltjesMeasures.StieltjesIntegralConvergence
 
 /-!
 # Integrals against the regularized clocks converge to integrals against the limit clock

@@ -3,9 +3,9 @@ import MatedCRT.FirstPass.S6j.CmpEDistPointwise
 import MatedCRT.FirstPass.LPBridge.PlanarBrownianSpace
 import MatedCRT.FirstPass.S6j.ExitTailAssembly
 import MatedCRT.FirstPass.Derived.SrwReversibleSteps
-import LatticeProb.Prob.ContinuousPathStepTimeLower
-import LatticeProb.Prob.ContinuousPathStepTimeStopped
-import LatticeProb.Prob.BrownianStepTimeScaled
+import LatticeProb.Prob.HittingAndExitTimes.ContinuousPathStepTimeLower
+import LatticeProb.Prob.HittingAndExitTimes.ContinuousPathStepTimeStopped
+import LatticeProb.Prob.BrownianPathLaws.BrownianStepTimeScaled
 
 /-!
 # Exit-time lower tail: from the walk event to the Brownian event

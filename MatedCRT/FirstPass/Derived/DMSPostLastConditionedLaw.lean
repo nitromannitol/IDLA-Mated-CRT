@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.DMSPostLastCanonicalLaw
 import MatedCRT.FirstPass.Derived.ConeBMConditionedExists
-import LatticeProb.Prob.IndependentGoodBrownian
-import LatticeProb.Prob.WilliamsUndriftedWeakLimit
+import LatticeProb.Prob.MarkovAndConditionalLaws.IndependentGoodBrownian
+import LatticeProb.Prob.UpcrossingsAndWilliamsDecomposition.WilliamsUndriftedWeakLimit
 
 /-! # The conditioned Brownian post-last-zero law -/
 

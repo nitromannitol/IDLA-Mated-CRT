@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.RegClockIntegralMeasurable
 import MatedCRT.FirstPass.Derived.RegClockAnnealedLimit
 import MatedCRT.Proofs.Sec3.KilledOccupation.ClockOccupationMeasure
-import LatticeProb.Prob.ProductSectionVitali
+import LatticeProb.Prob.WalkBrownianCoupling.ProductSectionVitali
 
 /-!
 # The Brownian expectation of the limiting occupation clock

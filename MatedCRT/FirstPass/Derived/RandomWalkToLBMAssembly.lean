@@ -1,8 +1,8 @@
 import MatedCRT.FirstPass.Derived.WalkInterpIntegralInMeasure
 import MatedCRT.FirstPass.Derived.WalkIntegralMeasurable
 import MatedCRT.FirstPass.Derived.TendstoInProbabilityOfSubseqLaw
-import LatticeProb.Prob.LawFieldEvalConvergence
-import LatticeProb.Prob.ProbabilityMeasureBorel
+import LatticeProb.Prob.MarkovAndConditionalLaws.LawFieldEvalConvergence
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.ProbabilityMeasureBorel
 
 /-!
 # Convergence in probability of the quenched walk integral: assembly

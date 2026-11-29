@@ -1,6 +1,6 @@
 import MatedCRT.Steps.Sec2.LQGMeasureProperties
-import LatticeProb.Analysis.CircleAverageUniformLimit
-import LatticeProb.LQG.MassFunctional
+import LatticeProb.Analysis.AnnuliAndCircleIntegrals.CircleAverageUniformLimit
+import LatticeProb.LQG.MeasureConstruction.MassFunctional
 
 /-!
 # Fact 2.2 III (Weyl scaling) and the circle average approximations of the LQG measure

@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.GMS21LocalCellConfiguration
-import LatticeProb.Prob.CountablePhaseImageLimit
-import LatticeProb.Prob.CountablePhaseTransport
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.CountablePhaseImageLimit
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.CountablePhaseTransport
 
 /-!
 # Lemma 3.3 of Gwynne–Miller–Sheffield: cell configurations from a common reconstruction

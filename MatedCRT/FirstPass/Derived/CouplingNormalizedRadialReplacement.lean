@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.CouplingRadialReplacement
-import LatticeProb.LQG.NormalizedRadialSplice
+import LatticeProb.LQG.RadialSplicesAndMarkedRooting.NormalizedRadialSplice
 
 /-! # Normalized radial replacement on a mating-of-trees coupling -/
 

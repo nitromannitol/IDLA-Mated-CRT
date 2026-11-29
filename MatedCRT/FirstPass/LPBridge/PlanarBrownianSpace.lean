@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.Prob.BrownianExit
+import LatticeProb.Prob.BrownianExitEstimates.BrownianExit
 import HarmonicBalls.Defs.Brownian
 import MarkovProcess.Examples.BrownianMotion
 

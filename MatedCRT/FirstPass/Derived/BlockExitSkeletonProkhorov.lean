@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.BlockExitSkeletonAssembly
-import LatticeProb.Prob.KernelProkhorovChain
+import LatticeProb.Prob.LevyProkhorovDistance.KernelProkhorovChain
 
 /-!
 # The stopped-path comparison from a one-sided Prokhorov bound for the block-exit skeletons

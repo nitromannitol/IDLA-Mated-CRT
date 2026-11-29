@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.LocalMeshSubsequence
-import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.T12P2D
+import LatticeProb.LQG.Metric.Papers.DFGPS.T12P2D
 
 /-! # A common local mesh subsequence for bounded disks -/
 

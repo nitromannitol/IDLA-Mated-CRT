@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.LocalCurveMetricRadiusPick
-import LatticeProb.Topology.IntervalReparamEDist
+import LatticeProb.Topology.UnboundedRayCurveClasses.IntervalReparamEDist
 
 /-! # Finite interval and stopped ray distances -/
 

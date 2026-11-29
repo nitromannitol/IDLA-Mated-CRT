@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ConeShiftedSelectedWalkLaw
 import MatedCRT.FirstPass.Derived.EuclideanCurveLawSupport
-import LatticeProb.Walk.CellConfigVisitPathLaw
+import LatticeProb.Walk.CellWalks.CellConfigVisitPathLaw
 
 /-! # Support of shifted selected walk curves -/
 

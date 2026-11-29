@@ -2,7 +2,7 @@ import MatedCRT.FirstPass.Derived.JordanDomainExteriorRegularityProof
 import MatedCRT.FirstPass.Derived.BrownianBeurling.AvoidanceMeanValue
 import MatedCRT.FirstPass.Derived.BrownianBeurling.MeanValueHarmonic
 import MatedCRT.FirstPass.Derived.BrownianBeurling.ThickeningBarrier
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Thm18.LWBeurlingMain
+import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWBeurlingMain
 
 /-!
 # The Beurling estimate for planar Brownian motion

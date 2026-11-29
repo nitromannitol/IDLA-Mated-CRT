@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ShiftedAreaCellConfig
 import MatedCRT.FirstPass.Derived.JointShiftedMeshMultiplicity
-import LatticeProb.Prob.EnumeratedCellCodeAEModification
+import LatticeProb.Prob.CellSelectorCouplings.EnumeratedCellCodeAEModification
 
 /-! # Codes for shifted area-cell configurations -/
 

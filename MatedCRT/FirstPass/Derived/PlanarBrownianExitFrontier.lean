@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.BrownianExitLawIdentification
-import LatticeProb.Bonanno.BouRabeeGwynne.HarmonicNearClosureBrownianExit
+import LatticeProb.Prob.BrownianBalls.HarmonicNearClosureBrownianExit
 
 /-! # Frontier support of planar Brownian exit laws -/
 

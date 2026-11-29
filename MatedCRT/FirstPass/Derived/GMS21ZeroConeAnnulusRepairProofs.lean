@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.GMS21ZeroConeAnnulusRepair
 import LatticeProb.Topology.PolishContinuousMap
-import LatticeProb.Prob.AnalyticUniversalMeasurable
+import LatticeProb.Prob.MeasurableSelection.AnalyticUniversalMeasurable
 
 /-!
 # The scaling and the measurability steps of the annulus form of Lemma 3.5 of Gwynne–Miller–Sheffield

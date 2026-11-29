@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.WindowChartBG
 import MatedCRT.FirstPass.Derived.ProbabilityMeasurePolish
-import LatticeProb.Prob.CoupledIndependentLimit
-import LatticeProb.Prob.IndepPi
+import LatticeProb.Prob.WalkBrownianCoupling.CoupledIndependentLimit
+import LatticeProb.Prob.ProductMeasuresAndResampling.IndepPi
 
 /-!
 # Independence of the windows (Berestycki–Gwynne (2020), Lemma 7.21) from the independence of the past and future

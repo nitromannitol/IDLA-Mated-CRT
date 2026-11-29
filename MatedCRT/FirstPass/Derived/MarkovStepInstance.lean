@@ -1,10 +1,10 @@
 import MatedCRT.FirstPass.Derived.WalkMarkovStep
 import MatedCRT.FirstPass.Derived.InterpolatedWalkPrefix
-import LatticeProb.Prob.EnvironmentMarkovShift
-import LatticeProb.Prob.MarkovPathKernelAE
-import LatticeProb.Prob.CondExpComapMap
-import LatticeProb.Prob.ProbabilityMeasureBorel
-import LatticeProb.Prob.PathSpaceDUnif
+import LatticeProb.Prob.MarkovAndConditionalLaws.EnvironmentMarkovShift
+import LatticeProb.Prob.MarkovAndConditionalLaws.MarkovPathKernelAE
+import LatticeProb.Prob.MarkovAndConditionalLaws.CondExpComapMap
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.ProbabilityMeasureBorel
+import LatticeProb.Prob.MarkovAndConditionalLaws.PathSpaceDUnif
 
 /-!
 # The Markov step of the interpolated embedded walk, for a sequence of scales (BG20 Lemma 7.4)

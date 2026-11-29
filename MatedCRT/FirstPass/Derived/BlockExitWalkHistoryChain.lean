@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.BlockExitWalkGridLines
-import LatticeProb.Prob.PaddedHistoryLaw
-import LatticeProb.Prob.DependentKernelMap
+import LatticeProb.Prob.CrossingClocks.PaddedHistoryLaw
+import LatticeProb.Prob.WalkBrownianCoupling.DependentKernelMap
 
 /-!
 # The block-exit history of the interpolated walk as a chain on padded histories

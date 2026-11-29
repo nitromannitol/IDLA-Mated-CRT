@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.Prob.MarkovStepShiftedPath
+import LatticeProb.Prob.MarkovAndConditionalLaws.MarkovStepShiftedPath
 import HarmonicBalls.Defs.Brownian
 
 /-!

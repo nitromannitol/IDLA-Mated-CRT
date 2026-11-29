@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.EuclideanCurveLawSupport
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.EpsAProp210
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS3.Theorem14
+import LatticeProb.LQG.MatedCRT.GMSMain.EpsAProp210
+import LatticeProb.LQG.MatedCRT.GMS3.Theorem14
 
 /-! # Unbounded walk curves in a valid environment -/
 

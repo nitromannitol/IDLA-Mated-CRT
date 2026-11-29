@@ -1,8 +1,8 @@
 import MatedCRT.FirstPass.Derived.ExitCoupling
 import MatedCRT.FirstPass.Derived.ExitCouplingPath
 import MatedCRT.FirstPass.Derived.ExitCouplingEvents
-import LatticeProb.Prob.StoppedPathCoupling
-import LatticeProb.Prob.StopPathMeasurable
+import LatticeProb.Prob.LevyProkhorovDistance.StoppedPathCoupling
+import LatticeProb.Prob.StoppedPathExitTrials.StopPathMeasurable
 
 /-!
 # Lévy–Prokhorov distance between the stopped interpolated walks from two nearby vertices

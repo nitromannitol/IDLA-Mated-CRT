@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.LQGMetric.Field.ZeroBoundary
-import LatticeProb.Bonanno.QuantumZipper.LQG.Measures
+import LatticeProb.LQG.Metric.Field.ZeroBoundary
+import LatticeProb.LQG.QuantumZipper.LQG.Measures
 import HarmonicBalls.Defs.LQG
 
 /-!

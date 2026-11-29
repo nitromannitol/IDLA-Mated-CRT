@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.EnvScalingRadius
 import MatedCRT.Proofs.Sec1.EnvironmentScaling
-import LatticeProb.Bonanno.LQGMetric.Field.AffinePullScale
+import LatticeProb.LQG.Metric.Field.AffinePullScale
 
 /-!
 # The rescaled field `h^b` is a function of `h`

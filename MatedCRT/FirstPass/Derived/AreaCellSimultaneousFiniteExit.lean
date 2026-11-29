@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellSimultaneousExteriorVisit
-import LatticeProb.Walk.CellConfigFiniteExit
+import LatticeProb.Walk.CellWalks.CellConfigFiniteExit
 
 /-! # Simultaneous finite exit for area-parametrized cell walks -/
 

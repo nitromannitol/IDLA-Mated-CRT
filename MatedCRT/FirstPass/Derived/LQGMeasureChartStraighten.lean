@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.LQGMeasureChartSmooth
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.BasicsUnivalent
+import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsUnivalent
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Complex.RealDeriv

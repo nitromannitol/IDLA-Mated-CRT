@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.CurveMultEventTransfer
-import LatticeProb.Prob.MapApplyStandardBorel
+import LatticeProb.Prob.MeasurableSelection.MapApplyStandardBorel
 import LatticeProb.Topology.PolishContinuousMap
 
 /-!

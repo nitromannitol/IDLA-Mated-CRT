@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ZeroConeTailOfLemmaA1
-import LatticeProb.Bonanno.MatedCRTHarmonic.IGLaw.OConeZero
-import LatticeProb.Bonanno.MatedCRTHarmonic.IGLaw.OConeScale
+import LatticeProb.LQG.MatedCRT.IGLaw.OConeZero
+import LatticeProb.LQG.MatedCRT.IGLaw.OConeScale
 
 /-!
 # Scale invariance of the `0`-quantum cone at its mass scales

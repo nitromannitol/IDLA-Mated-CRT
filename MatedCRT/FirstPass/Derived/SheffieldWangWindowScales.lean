@@ -1,4 +1,4 @@
-import LatticeProb.LQG.GMCRatioLimit
+import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCRatioLimit
 
 /-!
 # Circle approximations along the scales `2^{-k/N}`

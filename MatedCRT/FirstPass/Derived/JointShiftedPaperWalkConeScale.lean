@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.JointShiftedPaperWalkBadMesh
-import LatticeProb.LQG.JointShiftedWalkConeScaleMesh
+import LatticeProb.LQG.JointWalkWitnessesAndLocalCones.JointShiftedWalkConeScaleMesh
 
 /-! # Paper walk witnesses at cone scales -/
 

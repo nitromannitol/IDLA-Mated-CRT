@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.AreaCellTwoRootFiniteExpectation
 import MatedCRT.FirstPass.Derived.AreaCellConductanceRows
-import LatticeProb.Prob.CellConfigRootedEnumeration
+import LatticeProb.Prob.CellConfigurations.CellConfigRootedEnumeration
 
 /-! # Rooted conductance sums of area-cell configurations -/
 

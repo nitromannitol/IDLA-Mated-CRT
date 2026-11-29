@@ -1,10 +1,10 @@
 import MatedCRT.FirstPass.Derived.LQGMeasureChartSmooth
 import MatedCRT.FirstPass.Derived.HN9OfChartField
 import MatedCRT.Proofs.Measurability.VagueWholePlane
-import LatticeProb.Bonanno.LQGMetric.Field.RandomDistVersion
-import LatticeProb.Bonanno.LQGMetric.Field.Measurable
-import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.Measurability
-import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.VagueUniqueOn
+import LatticeProb.LQG.Metric.Field.RandomDistVersion
+import LatticeProb.LQG.Metric.Field.Measurable
+import LatticeProb.LQG.QuantumZipper.Proofs.LQG.Measurability
+import LatticeProb.LQG.QuantumZipper.Proofs.LQG.VagueUniqueOn
 import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
 
 /-!

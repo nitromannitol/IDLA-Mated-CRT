@@ -2,7 +2,7 @@ import MatedCRT.FirstPass.Derived.ZeroConeLemmaA4LawShrink
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA4LawPartition
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA4LawHelpers
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA4LawDefs
-import LatticeProb.Prob.GaussianShiftTotalVariation
+import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussianShiftTotalVariation
 
 /-!
 # Re-rooting at the uniform point of the capped square

@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ProperAreaCurveVersion
-import LatticeProb.Topology.ProperAreaCurveFrontier
-import LatticeProb.Topology.CurveComponentFrontier
+import LatticeProb.Topology.AreaParametrizedCurves.ProperAreaCurveFrontier
+import LatticeProb.Topology.ComponentVisitCodes.CurveComponentFrontier
 
 /-! # Frontiers of area-parametrized curve segments -/
 

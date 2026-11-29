@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.Analysis.CircleAverageRadialContinuity
+import LatticeProb.Analysis.AnnuliAndCircleIntegrals.CircleAverageRadialContinuity
 
 /-!
 # Continuity of the circle average of a radial function

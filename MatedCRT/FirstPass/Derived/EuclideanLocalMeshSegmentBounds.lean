@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.LocalMeshSegmentGraphBounds
-import LatticeProb.Topology.ReparamDistanceIsometry
+import LatticeProb.Topology.StoppedKnotsAndSegments.ReparamDistanceIsometry
 
 /-! # Euclidean joint local mesh and segment graph bounds -/
 

@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.NormalizedGFFCoordinateBridge
-import LatticeProb.LQG.FieldIndependentInsertedTrace
+import LatticeProb.LQG.CircleAverageApproximants.FieldIndependentInsertedTrace
 
 /-! # Independent traces for normalized whole-plane fields -/
 

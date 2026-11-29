@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.LBMPathRestart
 import MatedCRT.FirstPass.Derived.ConeReferenceClockMarkovTransfer
 import MatedCRT.Proofs.Sec3.IntegralConvergenceGreenFunction.CutoffPathUniform
-import LatticeProb.Prob.KernelTVContraction
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.KernelTVContraction
 
 /-!
 # Restarting the approximate Liouville Brownian motion at a deterministic time

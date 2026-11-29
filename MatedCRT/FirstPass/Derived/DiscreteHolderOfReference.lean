@@ -5,10 +5,10 @@ import MatedCRT.FirstPass.Derived.MatedCRTGraphBridge
 import MatedCRT.FirstPass.Frozen.S3S4
 import MatedCRT.FirstPass.SLERef.Reference
 import LatticeProb.LQG.Theorem15DiscreteBoundaryGood
-import LatticeProb.Bonanno.MatedCRTHarmonic.Implementation.MatedCRTGraphConnected
-import LatticeProb.Bonanno.MatedCRTHarmonic.RouteM.BPointConnected
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.TopoMain
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS3.Cells
+import LatticeProb.LQG.MatedCRT.Implementation.MatedCRTGraphConnected
+import LatticeProb.LQG.MatedCRT.RouteM.BPointConnected
+import LatticeProb.LQG.MatedCRT.GMSMain.TopoMain
+import LatticeProb.LQG.MatedCRT.GMS3.Cells
 
 /-!
 # Lemma 3.2 (corrected; GMS19 Theorem 3.9) on every valid environment, from a reference environment

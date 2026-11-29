@@ -1,9 +1,9 @@
 import MatedCRT.FirstPass.Derived.PeanosphereTriplePoints.ShimuraSteps
 import MatedCRT.FirstPass.Derived.PeanosphereTriplePoints.ShimuraReflection
-import LatticeProb.Prob.BrownianMax
-import LatticeProb.Prob.CorrelatedBMRationalDescent
-import LatticeProb.Prob.CorrelatedBMWindowIndependence
-import LatticeProb.Prob.CorrelatedBMRecenter
+import LatticeProb.Prob.BrownianPathLaws.BrownianMax
+import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMRationalDescent
+import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMWindowIndependence
+import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMRecenter
 import LatticeProb.Analysis.CorrelatedBMHolder
 
 /-!

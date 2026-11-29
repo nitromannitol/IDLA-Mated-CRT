@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellExactRoot
-import LatticeProb.Prob.CellConfigCellDiameterSublinear
+import LatticeProb.Prob.CellConfigurations.CellConfigCellDiameterSublinear
 
 /-! # Rooted sums for area-parametrized cells -/
 

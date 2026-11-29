@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.InterpolatedLawWiring
 import MatedCRT.FirstPass.Derived.InterpolatedWalkShift
-import LatticeProb.Prob.StoppedPathCoupling
+import LatticeProb.Prob.LevyProkhorovDistance.StoppedPathCoupling
 
 /-!
 # The interpolated embedded walk stopped at a step time depends on a finite prefix of the walk

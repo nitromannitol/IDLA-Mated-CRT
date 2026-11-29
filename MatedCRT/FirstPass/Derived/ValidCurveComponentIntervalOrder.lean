@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ProperAreaCurveVersion
-import LatticeProb.Topology.AreaCurveComponentIntervalOrder
+import LatticeProb.Topology.AreaParametrizedCurves.AreaCurveComponentIntervalOrder
 
 /-! # Interval order for components of valid curves -/
 

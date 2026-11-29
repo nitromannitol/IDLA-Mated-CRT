@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AnnealedWalksStartLawIntegral
-import LatticeProb.Prob.ConditionalLawCloseJointConvergence
+import LatticeProb.Prob.MarkovAndConditionalLaws.ConditionalLawCloseJointConvergence
 
 /-!
 # Joint convergence of the datum and the annealed embedded walk

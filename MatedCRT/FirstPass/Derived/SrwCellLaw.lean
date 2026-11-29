@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.SrwFinCylinder
 import MatedCRT.FirstPass.Derived.SrwCellTransition
 import MatedCRT.FirstPass.Derived.SrwCellDegree
-import LatticeProb.Walk.CellConfigLawRelabel
+import LatticeProb.Walk.CellWalks.CellConfigLawRelabel
 
 /-! # Multigraph random-walk laws relabelled by cells -/
 

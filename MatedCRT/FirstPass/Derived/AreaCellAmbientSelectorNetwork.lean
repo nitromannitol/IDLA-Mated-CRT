@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellFiniteNetworkPreparation
-import LatticeProb.Walk.SelectorBallOuterContainment
+import LatticeProb.Walk.ExcursionSkeletonCollars.SelectorBallOuterContainment
 
 /-! # Ambient area-cell networks for selector balls -/
 

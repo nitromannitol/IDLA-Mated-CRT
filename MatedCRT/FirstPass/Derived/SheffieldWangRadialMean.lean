@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.LQGMeasureChartPerturb
-import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_1Radial
+import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1Radial
 import Mathlib.Analysis.Complex.Harmonic.MeanValue
 import Mathlib.Topology.TietzeExtension
 

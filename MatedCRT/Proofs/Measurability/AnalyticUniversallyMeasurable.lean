@@ -1,5 +1,5 @@
 import MatedCRT.Proposed.PrestonAnalytic2008
-import LatticeProb.Prob.AnalyticUniversalMeasurable
+import LatticeProb.Prob.MeasurableSelection.AnalyticUniversalMeasurable
 
 /-!
 # Analytic subsets of Polish spaces are universally measurable

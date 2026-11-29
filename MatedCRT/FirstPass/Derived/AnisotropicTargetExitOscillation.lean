@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.AnisotropicTargetBallClock
-import LatticeProb.Prob.WeakPathExitOscillationProbability
-import LatticeProb.Prob.ConvergesWeaklyInCMapping
+import LatticeProb.Prob.WeakConvergenceAndTightness.WeakPathExitOscillationProbability
+import LatticeProb.Prob.HittingAndExitTimes.ConvergesWeaklyInCMapping
 
 /-! # Neighboring ball exits for anisotropic Brownian limits -/
 

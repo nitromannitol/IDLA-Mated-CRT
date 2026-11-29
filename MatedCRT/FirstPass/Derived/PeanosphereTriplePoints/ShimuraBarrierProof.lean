@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.PeanosphereTriplePoints.ShimuraBarrierPlanar
 import MatedCRT.FirstPass.Derived.CanonicalBrownianPathLaw
 import MatedCRT.FirstPass.Derived.PeanosphereTriplePoints.ShimuraSteps
-import LatticeProb.Prob.BrownianPathCoords
+import LatticeProb.Prob.BrownianExitEstimates.BrownianPathCoords
 
 /-!
 # The killed interval kernel near the lower barrier

@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.BoundaryPairDecoder
-import LatticeProb.LQG.MatingOfTreesCouplingMerge
+import LatticeProb.LQG.MatingOfTrees.Couplings.MatingOfTreesCouplingMerge
 
 /-!
 # The boundary-length decoder of a reference valid environment, read on another valid environment

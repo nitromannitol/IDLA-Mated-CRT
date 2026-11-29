@@ -1,10 +1,10 @@
 import MatedCRT.FirstPass.Derived.PeanosphereTriplePoints.ShimuraSteps
 import MatedCRT.FirstPass.Derived.PeanosphereTriplePoints.ShimuraGramSchmidt
-import LatticeProb.Prob.CorrelatedBMConeTimes
-import LatticeProb.Prob.CorrelatedBMWindowIndependence
-import LatticeProb.Prob.CorrelatedBMRecenter
-import LatticeProb.Prob.BrownianDriftSmallBall
-import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.IsCorrelatedBM2Unique
+import LatticeProb.Prob.ConeVectorDimensions.CorrelatedBMConeTimes
+import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMWindowIndependence
+import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMRecenter
+import LatticeProb.Prob.BrownianMotionWithDrift.BrownianDriftSmallBall
+import LatticeProb.LQG.MatedCRT.MatedCRT.IsCorrelatedBM2Unique
 
 /-!
 # Shimura's Lemma 2 from the barrier statements

@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ValidPeanosphere
-import LatticeProb.Bonanno.MatedCRTHarmonic.RouteM.Compose
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.EpsAProp210
+import LatticeProb.LQG.MatedCRT.RouteM.Compose
+import LatticeProb.LQG.MatedCRT.GMSMain.EpsAProp210
 
 /-!
 # Template separation for the mated-CRT map of a valid environment

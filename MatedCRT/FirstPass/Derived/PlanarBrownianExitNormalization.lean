@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.BrownianExitLawIdentification
-import LatticeProb.Prob.BrownianCenteredExitEndpoint
+import LatticeProb.Prob.BrownianExitEstimates.BrownianCenteredExitEndpoint
 
 set_option autoImplicit false
 noncomputable section

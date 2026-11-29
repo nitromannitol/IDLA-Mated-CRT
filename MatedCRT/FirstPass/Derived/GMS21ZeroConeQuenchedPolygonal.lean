@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.GMS21ZeroConeAnnulusQuenched
-import LatticeProb.Topology.TranslatedCurveLawUniformContinuity
+import LatticeProb.Topology.BrownianCurveLaws.TranslatedCurveLawUniformContinuity
 
 /-!
 # The quenched unit-scale convergence for the zero-cone cells from a polygonal cell configuration

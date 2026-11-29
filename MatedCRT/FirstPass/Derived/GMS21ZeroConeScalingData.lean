@@ -6,7 +6,7 @@ import MatedCRT.FirstPass.Derived.CellIntersectionScaling
 import MatedCRT.FirstPass.Derived.GMS21ScaleChangeInProbability
 import MatedCRT.FirstPass.Derived.SrwReversibleSteps
 import MatedCRT.Proofs.Infra.MatingOfTrees
-import LatticeProb.LQG.CoupledClockedCellEmbedding
+import LatticeProb.LQG.CouplingContactComponents.CoupledClockedCellEmbedding
 
 /-!
 # The shifted zero-cone data at mesh `1/n` and their unit-mesh rescalings

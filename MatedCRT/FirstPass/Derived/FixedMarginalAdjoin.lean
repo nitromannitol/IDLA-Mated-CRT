@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.Prob.ContinuousMappingAECont
+import LatticeProb.Prob.HittingAndExitTimes.ContinuousMappingAECont
 
 /-!
 # Joint convergence in law with a Borel function of a coordinate of fixed law

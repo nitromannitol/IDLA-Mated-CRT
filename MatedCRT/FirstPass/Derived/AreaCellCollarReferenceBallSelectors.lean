@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellNestedBallContainment
-import LatticeProb.Walk.CollarReferenceBallSelectors
+import LatticeProb.Walk.ExcursionSkeletonCollars.CollarReferenceBallSelectors
 
 /-! # Collar selectors on area-cell network sequences -/
 

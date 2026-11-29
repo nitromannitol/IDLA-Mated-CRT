@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.S2y.ConeRadialCodes
-import LatticeProb.Analysis.CircleLogIntegrals
+import LatticeProb.Analysis.AnnuliAndCircleIntegrals.CircleLogIntegrals
 
 /-!
 # Internal angular integrability on the circles of a quantum cone

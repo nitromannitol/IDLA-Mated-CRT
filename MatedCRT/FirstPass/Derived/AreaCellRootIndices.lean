@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ValidAreaCellConfiguration
-import LatticeProb.Bonanno.ReflectedGMS.GMS.CodingValid
+import LatticeProb.Walk.ReflectedGMS.GMS.CodingValid
 
 /-! # Integer labels of cells meeting compact sets -/
 

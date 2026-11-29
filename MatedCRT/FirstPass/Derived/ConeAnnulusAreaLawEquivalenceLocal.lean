@@ -1,8 +1,8 @@
 import MatedCRT.FirstPass.Derived.ConeAnnulusAreaLawEquivalenceLocalMeasure
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4c.BundleAreaFinite
-import LatticeProb.Bonanno.MatedCRTHarmonic.MesoModel.FrozenIdentities
-import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCoord.Transform
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.ConeArea4G
+import LatticeProb.LQG.MatedCRT.GMS4c.BundleAreaFinite
+import LatticeProb.LQG.MatedCRT.MesoModel.FrozenIdentities
+import LatticeProb.LQG.MatedCRT.LQGCoord.Transform
+import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea4G
 
 /-!
 # Locality of the area measure of a quantum cone on an annulus

@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.RegClockOccupationIdentity
 import HarmonicBalls.FirstPass.LPBridge.M1
 import LatticeProb.Gauss.GFFAffineInvariance
-import LatticeProb.LQG.GMCL1Rate
+import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCL1Rate
 
 /-!
 # The dyadic increment of the regularized clock along a fixed path

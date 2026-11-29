@@ -2,8 +2,8 @@ import MatedCRT.FirstPass.Derived.HN8OfRevuzLintegralGlue
 import MatedCRT.FirstPass.Derived.CanonicalNormalizedLaw
 import MatedCRT.FirstPass.Derived.CanonicalHasReferenceEnvironments
 import MatedCRT.FirstPass.SLERef.CanonicalScaleInvariance
-import LatticeProb.LQG.CouplingFixedTimeFiber
-import LatticeProb.Bonanno.MatedCRTHarmonic.IGLaw.OPositiveRadii
+import LatticeProb.LQG.MatingOfTrees.Couplings.CouplingFixedTimeFiber
+import LatticeProb.LQG.MatedCRT.IGLaw.OPositiveRadii
 
 /-!
 # Normalized law, closure properties and reference environments of the canonical model from couplings

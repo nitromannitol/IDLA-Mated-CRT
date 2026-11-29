@@ -1,8 +1,8 @@
-import LatticeProb.Prob.BrownianModulus
-import LatticeProb.Prob.CorrelatedBMConeTimes
-import LatticeProb.Prob.CorrelatedBMSeparatedHalves
-import LatticeProb.Prob.CorrelatedBMRecenter
-import LatticeProb.Prob.CorrelatedBMForwardPositive
+import LatticeProb.Prob.BrownianPathLaws.BrownianModulus
+import LatticeProb.Prob.ConeVectorDimensions.CorrelatedBMConeTimes
+import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMSeparatedHalves
+import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMRecenter
+import LatticeProb.Prob.CorrelatedBrownianBarriers.CorrelatedBMForwardPositive
 
 /-!
 # No two-sided cone point of planar Brownian motion for one symmetric wedge

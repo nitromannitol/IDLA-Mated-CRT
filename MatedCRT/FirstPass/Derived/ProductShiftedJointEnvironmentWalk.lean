@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ProductShiftedGeneralCodeLaw
-import LatticeProb.Probability.MapRestrictSubtype
+import LatticeProb.Prob.ProductMeasuresAndResampling.MapRestrictSubtype
 
 /-! # Joint general environment and selected walk laws -/
 

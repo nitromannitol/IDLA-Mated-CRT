@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.AreaCellFiniteNeighbors
 import MatedCRT.FirstPass.Derived.AreaCellStepPMF
-import LatticeProb.Prob.FiniteConductanceStepLaw
+import LatticeProb.Prob.FiniteConductanceRegions.FiniteConductanceStepLaw
 
 /-! # Finite restrictions of the curve-cell walk -/
 

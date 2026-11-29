@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.AreaCellStoppedCollarPaperTransfer
 import MatedCRT.FirstPass.Derived.AreaCellStoppedPathExitCurve
-import LatticeProb.Walk.AccessibleRestrictedPrefixCurveLaw
-import LatticeProb.Walk.StoppedCurveRelabel
+import LatticeProb.Walk.StoppedCurveLaws.AccessibleRestrictedPrefixCurveLaw
+import LatticeProb.Walk.StoppedCurveLaws.StoppedCurveRelabel
 import MatedCRT.FirstPass.Derived.AreaCellNonisolated
 
 /-! # Diameter-controlled curve comparison for accessible restricted cell walks -/

@@ -1,8 +1,8 @@
 import MatedCRT.Proofs.Field.Translation
 import MatedCRT.Proofs.Field.WholePlaneGMCBridge
-import LatticeProb.Bonanno.LQGDimension.LFPP.OscillationAux
-import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgBridge
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.LowerTail
+import LatticeProb.LQG.Dimension.LFPP.OscillationAux
+import LatticeProb.LQG.Metric.Field.CircleAvgBridge
+import LatticeProb.LQG.MatedCRT.GMCFacts.LowerTail
 
 /-!
 # Whole-plane GFF circle averages in the GMC interface

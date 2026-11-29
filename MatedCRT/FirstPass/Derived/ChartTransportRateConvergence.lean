@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.ChartTransportedMeasure
 import MatedCRT.FirstPass.Derived.ChartTransportMeasurable
 import MatedCRT.FirstPass.Derived.DiscCanonicalRate
-import LatticeProb.LQG.CompactBallLimitPower
+import LatticeProb.LQG.CircleAverageApproximants.CompactBallLimitPower
 
 /-!
 # Convergence of the transported approximating rates

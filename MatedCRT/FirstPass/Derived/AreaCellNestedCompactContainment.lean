@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.AreaCellNestedNetworkSequence
 import MatedCRT.FirstPass.Derived.AreaCellInjectivePositionSequence
-import LatticeProb.Walk.IndexedCompactOuterContainment
+import LatticeProb.Walk.ExcursionSkeletonCollars.IndexedCompactOuterContainment
 
 /-! # Compact domains on nested area-cell networks -/
 

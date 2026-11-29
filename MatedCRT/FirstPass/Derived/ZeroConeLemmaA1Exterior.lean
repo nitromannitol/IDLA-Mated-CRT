@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA1Tail
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA1Root
 import MatedCRT.FirstPass.Derived.ConeAnnulusAreaLawEquivalenceLocalMeasure
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4c.LocalAreaMeasurable
+import LatticeProb.LQG.MatedCRT.GMS4c.LocalAreaMeasurable
 
 /-!
 # Exterior versions of the area and of the local observation

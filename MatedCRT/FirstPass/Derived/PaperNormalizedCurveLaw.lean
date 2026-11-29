@@ -1,8 +1,8 @@
 import MatedCRT.FirstPass.Derived.PaperBallClockPrefix
 import MatedCRT.FirstPass.Derived.EuclideanCurveLawSupport
 import MatedCRT.FirstPass.Derived.ExitTimeCdfConvergence
-import LatticeProb.Prob.NormalizedPrefixCurve
-import LatticeProb.Prob.BallClockOscillationEvent
+import LatticeProb.Prob.StoppedPathExitTrials.NormalizedPrefixCurve
+import LatticeProb.Prob.StoppedPathExitTrials.BallClockOscillationEvent
 
 /-! # Laws of normalized exit curves -/
 

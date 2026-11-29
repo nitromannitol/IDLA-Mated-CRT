@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.PlanarBrownianStoppingTimeTrial
 import MatedCRT.FirstPass.Derived.ContinuousPathVisitTimes
 import LatticeProb.Prob.GeometricTrialsFrequently
-import LatticeProb.Prob.BrownianPointPolarity
+import LatticeProb.Prob.BrownianPathLaws.BrownianPointPolarity
 import MatedCRT.FirstPass.LPBridge.PlanarBrownianSpace
 
 /-!

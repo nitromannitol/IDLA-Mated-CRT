@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ConeReferenceData
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.RadialProcess
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.ReplacedDefs
+import LatticeProb.LQG.MatedCRT.GMCFacts.RadialProcess
+import LatticeProb.LQG.MatedCRT.GMCFacts.ReplacedDefs
 
 /-! # Reference cone radial correction -/
 

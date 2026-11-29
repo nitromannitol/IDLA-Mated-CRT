@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.LPBridge.PlanarBrownianSpace
-import LatticeProb.Prob.BrownianChainInBall
+import LatticeProb.Prob.BrownianPathLaws.BrownianChainInBall
 
 /-!
 # Chains of displacement times of planar Brownian motion inside a ball

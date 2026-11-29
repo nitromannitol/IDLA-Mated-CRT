@@ -2,7 +2,7 @@ import MatedCRT.FirstPass.Derived.OptionalTimePastVariable
 import MatedCRT.FirstPass.Derived.RationalPathExtension
 import MatedCRT.FirstPass.Derived.MarkovTimeChangeIdentification
 import MatedCRT.FirstPass.Derived.RevuzMarkovAgainstClock
-import LatticeProb.Prob.MarkovPathKernelDense
+import LatticeProb.Prob.MarkovAndConditionalLaws.MarkovPathKernelDense
 
 /-!
 # The Markov property of the time change of planar Brownian motion by a PCAF clock

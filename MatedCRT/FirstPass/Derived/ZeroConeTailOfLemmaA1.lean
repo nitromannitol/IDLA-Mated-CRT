@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ZeroConeFiniteExpectation
 import MatedCRT.FirstPass.Derived.IGCurveScaleLaw
-import LatticeProb.Bonanno.MatedCRTHarmonic.BundleSec4.L46TInputs
+import LatticeProb.LQG.MatedCRT.BundleSec4.L46TInputs
 
 /-!
 # Ergodicity modulo scaling of the shifted zero-cone configuration from Lemma A.1

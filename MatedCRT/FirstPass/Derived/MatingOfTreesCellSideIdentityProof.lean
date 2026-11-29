@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.WindowChartBGDiscreteLawIntrinsic
 import MatedCRT.FirstPass.Derived.ValidPeanosphere
 import MatedCRT.FirstPass.Derived.BlockCellMinInjective
-import LatticeProb.LQG.PeanosphereContactContinuity
+import LatticeProb.LQG.PeanosphereAndShiftedGrids.PeanosphereContactContinuity
 
 /-!
 # The multiplicities of the mated-CRT map are the frontier-side multiplicities of the cells

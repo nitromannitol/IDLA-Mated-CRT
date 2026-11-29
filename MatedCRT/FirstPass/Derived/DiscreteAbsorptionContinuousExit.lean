@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ExitDecomposition
-import LatticeProb.Walk.ConstantStepPrefix
+import LatticeProb.Walk.GraphClocks.ConstantStepPrefix
 
 /-! # Continuous exit curves and discrete absorption -/
 

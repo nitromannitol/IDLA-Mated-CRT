@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ValidAreaCellConfiguration
-import LatticeProb.Bonanno.ReflectedGMS.GMS.LineConnectedMeasurable
+import LatticeProb.Walk.ReflectedGMS.GMS.LineConnectedMeasurable
 
 /-! # Line connectivity of area-cell configuration laws -/
 

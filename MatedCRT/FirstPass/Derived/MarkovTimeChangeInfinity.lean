@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.MarkovTimeChange
 import MatedCRT.FirstPass.LPBridge.PlanarBrownianSpace
-import LatticeProb.Prob.MarkovPathNoLimit
+import LatticeProb.Prob.MarkovAndConditionalLaws.MarkovPathNoLimit
 
 /-!
 # The time change of a Markovian time-changed Brownian motion is unbounded

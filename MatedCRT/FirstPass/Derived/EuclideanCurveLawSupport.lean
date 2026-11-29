@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.EuclideanRaySupport
-import LatticeProb.Topology.UnboundedRayCurveLaw
+import LatticeProb.Topology.UnboundedRayCurveClasses.UnboundedRayCurveLaw
 
 /-! # Unbounded support of Euclidean path laws -/
 

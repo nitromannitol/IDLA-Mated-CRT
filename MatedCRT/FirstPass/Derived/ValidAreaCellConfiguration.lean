@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ValidAreaCellConnectivity
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.EpsAProp210
+import LatticeProb.LQG.MatedCRT.GMSMain.EpsAProp210
 
 /-! # Area-cell configurations in valid environments -/
 

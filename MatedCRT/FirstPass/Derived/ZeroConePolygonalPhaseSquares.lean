@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ZeroConePolygonalPhaseClock
-import LatticeProb.Prob.DyadicCellMass
+import LatticeProb.Prob.CellConfigurations.DyadicCellMass
 
 /-!
 # Root squares of the area measure and its tilt by a bump

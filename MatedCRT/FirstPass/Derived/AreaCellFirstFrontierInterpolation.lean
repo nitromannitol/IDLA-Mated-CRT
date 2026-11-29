@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellFirstFrontierContainment
-import LatticeProb.Walk.CellConfigInnerBoundary
+import LatticeProb.Walk.CellWalks.CellConfigInnerBoundary
 
 /-! # Interpolation through the first frontier cell -/
 

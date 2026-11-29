@@ -2,8 +2,8 @@ import MatedCRT.FirstPass.Derived.LevyProkhorovWeakFiniteMeasure
 import MatedCRT.FirstPass.Derived.DegreeCutoffLevyProkhorov
 import MatedCRT.FirstPass.Derived.DegreeCutoffMeasurable
 import MatedCRT.FirstPass.Derived.InterpolatedLawAssembly
-import LatticeProb.Prob.ConvergingTogetherProjection
-import LatticeProb.Prob.ProbabilityMeasureSeparable
+import LatticeProb.Prob.MarkovAndConditionalLaws.ConvergingTogetherProjection
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.ProbabilityMeasureSeparable
 
 /-!
 # The walk-side tuple converges in law (Berestycki–Gwynne, proof of Lemma 7.6)

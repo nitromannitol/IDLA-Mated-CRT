@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ConeAnnulusAreaLawEquivalenceOuterNull
-import LatticeProb.Bonanno.QuantumZipper.Proofs.RS.TransienceCanon
+import LatticeProb.LQG.QuantumZipper.Proofs.RS.TransienceCanon
 
 /-!
 # The outer radial window of the cone: measurability and absolute continuity of the laws

@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ConeLQGAreaMeasurable
-import LatticeProb.Bonanno.MatedCRTHarmonic.ConeScaling.FieldLaw
+import LatticeProb.LQG.MatedCRT.ConeScaling.FieldLaw
 
 /-!
 # The LQG area measure of the γ-quantum cone is almost surely measurable

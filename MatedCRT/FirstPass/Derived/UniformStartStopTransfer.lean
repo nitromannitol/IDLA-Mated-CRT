@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.UniformStartStoppedBM
 import MatedCRT.FirstPass.Derived.StopAtExitGoodEventBM
-import LatticeProb.Prob.UniformReparamComparison
+import LatticeProb.Prob.WeakConvergenceAndTightness.UniformReparamComparison
 
 /-!
 # Uniform transfer of path bounds to planar Brownian motion stopped at the exit of a disc

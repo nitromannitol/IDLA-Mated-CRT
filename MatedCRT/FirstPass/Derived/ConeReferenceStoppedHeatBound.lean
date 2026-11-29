@@ -1,8 +1,8 @@
 import MatedCRT.FirstPass.Derived.NormalizedFieldGivenVanishing
 import MatedCRT.FirstPass.Derived.ConeReferenceData
 import MatedCRT.FirstPass.Derived.PlanarBrownianStoppedOccupationBound
-import LatticeProb.LQG.CircleAverageCorrectionBallPower
-import LatticeProb.Analysis.GaussianBallMassPower
+import LatticeProb.LQG.CircleAverageApproximants.CircleAverageCorrectionBallPower
+import LatticeProb.Analysis.GaussianBallMasses.GaussianBallMassPower
 
 /-!
 # Stopped heat bound for the dyadic approximants of the reference cone

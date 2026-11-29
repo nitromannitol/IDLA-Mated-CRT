@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ShiftedPaperCellScaling
-import LatticeProb.Topology.HomeomorphComponentCount
+import LatticeProb.Topology.ComponentsOfCompactSets.HomeomorphComponentCount
 
 /-! # Scaling of cell intersection multiplicities -/
 

@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ZeroConePolygonalQuarterTurnBase
 import MatedCRT.FirstPass.Derived.ZeroConePolygonalPremises
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4O.Prop48OPhase
+import LatticeProb.LQG.MatedCRT.GMS4O.Prop48OPhase
 
 /-!
 # The rotation law of the zero-cone curve

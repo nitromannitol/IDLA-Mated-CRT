@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.RevuzRegularize
-import LatticeProb.Prob.OccupationMeasureKernel
+import LatticeProb.Prob.QuantilesAndStieltjesMeasures.OccupationMeasureKernel
 
 /-!
 # The occupation kernel of the regularized clock is measurable

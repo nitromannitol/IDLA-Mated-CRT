@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ZeroConePolygonalConfig
 import MatedCRT.FirstPass.Derived.CellSideMult
-import LatticeProb.Bonanno.ReflectedGMS.GMS.CodeMeasurableLocal
+import LatticeProb.Walk.ReflectedGMS.GMS.CodeMeasurableLocal
 
 /-!
 # Covariance of the polygonal construction under isometries and integer relabelling

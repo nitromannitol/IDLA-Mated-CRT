@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellConfig
-import LatticeProb.Topology.CompactCurveRange
+import LatticeProb.Topology.RandomShiftedCellIntersections.CompactCurveRange
 
 /-! # Measurability of compact curve cells -/
 

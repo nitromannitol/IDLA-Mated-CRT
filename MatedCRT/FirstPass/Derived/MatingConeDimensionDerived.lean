@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.MatingConePairDimension
 import MatedCRT.FirstPass.Derived.MatingTriplePointsAssembly
-import LatticeProb.Prob.CorrelatedBMSubcriticalDirectPair
+import LatticeProb.Prob.ConeVectorDimensions.CorrelatedBMSubcriticalDirectPair
 
 /-! # Dimension of cone triple points -/
 

@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.ConeReferenceIndependentPullback
 import MatedCRT.FirstPass.LPBridge.WholePlaneContinuousVersion
 import HarmonicBalls.Proofs.GFF.CoordinateModification
-import LatticeProb.Bonanno.LQGMetric.Papers.GM.S1.FieldAux
+import LatticeProb.LQG.Metric.Papers.GM.S1.FieldAux
 
 /-! # A reference cone from an independent normalized field -/
 

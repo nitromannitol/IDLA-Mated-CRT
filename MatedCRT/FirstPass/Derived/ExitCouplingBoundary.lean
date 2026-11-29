@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ExitCouplingGlue
 import MatedCRT.FirstPass.S4S6c.GreenTest68
-import LatticeProb.Prob.PathLawsStayNear
+import LatticeProb.Prob.LevyProkhorovDistance.PathLawsStayNear
 
 /-!
 # Stopped interpolated walks that stay near their starting vertex

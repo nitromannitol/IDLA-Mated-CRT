@@ -1,4 +1,4 @@
-import LatticeProb.Prob.BrownianDriftConditionedWeakLimit
+import LatticeProb.Prob.BrownianMotionWithDrift.BrownianDriftConditionedWeakLimit
 import MatedCRT.Defs.QuantumCone
 import MatedCRT.FirstPass.LPBridge.ExitRestartCanonical
 

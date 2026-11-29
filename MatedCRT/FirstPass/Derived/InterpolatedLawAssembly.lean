@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.InterpolatedLawWiring
 import MatedCRT.Proofs.Sec4.SubsequentialProperties.ObstacleApproximation
-import LatticeProb.Prob.InterpolatedLawRandom
-import LatticeProb.Prob.ProbabilityMeasureBorel
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.InterpolatedLawRandom
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.ProbabilityMeasureBorel
 
 /-!
 # The interpolated quenched walk law as a random continuous map (Theorem 2.11, BG20 Theorem 1.2)

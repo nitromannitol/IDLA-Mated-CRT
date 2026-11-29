@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.JointBallStoppedBrownianProbability
-import LatticeProb.Prob.ProbabilityMeasureDistance
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.ProbabilityMeasureDistance
 import MarkovProcess.Path.Polish
 
 /-! # Measurability of stopped Brownian law distances -/

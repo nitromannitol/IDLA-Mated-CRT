@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.SheffieldWangGlue
-import LatticeProb.Bonanno.LQGMetric.Field.StandardBorelRange
-import LatticeProb.Bonanno.LQGMetric.Papers.GM.S1.FieldAux
-import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.MarkovNorm
+import LatticeProb.LQG.Metric.Field.StandardBorelRange
+import LatticeProb.LQG.Metric.Papers.GM.S1.FieldAux
+import LatticeProb.LQG.Metric.Papers.DFGPS.MarkovNorm
 
 /-!
 # Gluing a zero-boundary field into a whole-plane field

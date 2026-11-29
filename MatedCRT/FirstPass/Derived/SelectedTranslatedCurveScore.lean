@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.SelectedVertexScoreTransfer
-import LatticeProb.Topology.TranslatedCurveLawUniformContinuity
+import LatticeProb.Topology.BrownianCurveLaws.TranslatedCurveLawUniformContinuity
 
 /-! # Selected starting points and translated curve laws -/
 

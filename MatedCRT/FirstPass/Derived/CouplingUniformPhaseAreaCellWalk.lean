@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.CouplingPhaseAreaCellWalk
-import LatticeProb.Prob.UniformModShift
+import LatticeProb.Prob.WeakConvergenceAndTightness.UniformModShift
 
 /-! # Area-cell walks under uniform phase laws -/
 

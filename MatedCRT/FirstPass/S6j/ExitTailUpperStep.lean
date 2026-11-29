@@ -2,8 +2,8 @@ import MatedCRT.FirstPass.S6j.ExitTailUpperWalk
 import MatedCRT.FirstPass.S6j.CmpEDistPointwise
 import MatedCRT.FirstPass.Derived.StopAtExitNested
 import MatedCRT.Proofs.Sec3.IntegralConvergenceGreenFunction.WalkContinuity
-import LatticeProb.Prob.ContinuousPathStepTimeChain
-import LatticeProb.Prob.ContinuousPathStepTimeStay
+import LatticeProb.Prob.HittingAndExitTimes.ContinuousPathStepTimeChain
+import LatticeProb.Prob.HittingAndExitTimes.ContinuousPathStepTimeStay
 
 /-!
 # The per-environment step of the upper tail of the exit time (BG20 Lemma 6.10)

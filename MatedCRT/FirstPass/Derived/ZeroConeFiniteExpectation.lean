@@ -1,8 +1,8 @@
 import MatedCRT.FirstPass.Derived.GMSConditionTwoImpliesFive
 import MatedCRT.FirstPass.Derived.ZeroConeRootFiniteExpectation
-import LatticeProb.Prob.CellConfigRootedMomentMap
-import LatticeProb.Prob.CellConfigRootedEnumeration
-import LatticeProb.Prob.CorrelatedBMContourFiber
+import LatticeProb.Prob.CellConfigurations.CellConfigRootedMomentMap
+import LatticeProb.Prob.CellConfigurations.CellConfigRootedEnumeration
+import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMContourFiber
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
 /-!

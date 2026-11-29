@@ -2,7 +2,7 @@ import MatedCRT.FirstPass.Derived.SheffieldWangSplit
 import MatedCRT.FirstPass.Derived.SheffieldWangWindowLimits
 import MatedCRT.FirstPass.Derived.SheffieldWangWindowScales
 import MatedCRT.FirstPass.Derived.SheffieldWangWindowDetermining
-import LatticeProb.LQG.GMCDyadicLimit
+import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDyadicLimit
 
 /-!
 # The window limits of the whole-plane Gaussian free field

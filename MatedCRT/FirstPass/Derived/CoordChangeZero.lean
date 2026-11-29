@@ -1,7 +1,7 @@
 import HarmonicBalls.FirstPass.LPBridge.M1
 import HarmonicBalls.FirstPass.LPBridge.M4
-import LatticeProb.LQG.LQGMeasureInputs
-import LatticeProb.LQG.GMCRatioLimitMeasure
+import LatticeProb.LQG.MeasureConstruction.LQGMeasureInputs
+import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCRatioLimitMeasure
 import MatedCRT.FirstPass.S2VG.Literature
 
 /-!

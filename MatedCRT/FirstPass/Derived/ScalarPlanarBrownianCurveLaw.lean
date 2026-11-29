@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.StandardBrownianCurveLaw
-import LatticeProb.Topology.StandardBrownianCurveSupport
+import LatticeProb.Topology.BrownianCurveLaws.StandardBrownianCurveSupport
 
 /-! # Scalar Brownian motion on local curve classes -/
 

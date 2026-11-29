@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.DMSWilliamsPostLastPath
 import MatedCRT.FirstPass.Derived.CanonicalBrownianPathLaw
-import LatticeProb.Prob.BrownianPathCoords
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W6Meas
+import LatticeProb.Prob.BrownianExitEstimates.BrownianPathCoords
+import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W6Meas
 
 /-! # Canonical law of the post-last-zero path -/
 

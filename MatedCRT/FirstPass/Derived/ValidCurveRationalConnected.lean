@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ProperAreaCurveVersion
-import LatticeProb.Topology.AreaCurveRationalConnected
+import LatticeProb.Topology.AreaParametrizedCurves.AreaCurveRationalConnected
 
 /-! # Connected segment interiors of valid curves -/
 

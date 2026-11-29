@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.ShiftedAreaCellMultiplicityCode
-import LatticeProb.Topology.RandomShiftedCellComponentCount
+import LatticeProb.Topology.RandomShiftedCellIntersections.RandomShiftedCellComponentCount
 
 /-! # Codes of shifted area cells with component-count conductances -/
 

@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.BrownianBlockExitSeparatedTransfer
 import MatedCRT.FirstPass.Derived.BrownianBlockExitChainError
-import LatticeProb.Prob.KernelHistoryFirstStep
+import LatticeProb.Prob.MarkovAndConditionalLaws.KernelHistoryFirstStep
 
 /-!
 # Separated walk histories from the block-exit chain comparison

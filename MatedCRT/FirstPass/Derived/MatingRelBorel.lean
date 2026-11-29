@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.MatingRelation
-import LatticeProb.LQG.MatingOfTreesCouplingMerge
+import LatticeProb.LQG.MatingOfTrees.Couplings.MatingOfTreesCouplingMerge
 import LatticeProb.Topology.PolishContinuousMap
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 

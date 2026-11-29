@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ConeUnstoppedWalkFamily
 import MatedCRT.FirstPass.Derived.ConeScaledStoppedLaw
-import LatticeProb.Analysis.ReciprocalMesh
+import LatticeProb.Analysis.ReciprocalMeshes.ReciprocalMesh
 
 /-! # Reciprocal mesh scaling of whole embedded walk families -/
 

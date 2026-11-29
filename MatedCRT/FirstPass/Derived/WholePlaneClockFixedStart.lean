@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.LQGClockApproxMeasurable
 import HarmonicBalls.Defs.Brownian
-import LatticeProb.Prob.UniformLimitAfterPositiveTimes
-import LatticeProb.Bonanno.LQGMetric.Statement.Field
+import LatticeProb.Prob.WeakConvergenceAndTightness.UniformLimitAfterPositiveTimes
+import LatticeProb.LQG.Metric.Statement.Field
 
 /-!
 # Local convergence of the dyadic clocks from the fixed-start annealed statement

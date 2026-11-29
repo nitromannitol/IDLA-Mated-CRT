@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.MarkovTimeChange
 import MatedCRT.FirstPass.Derived.LQGApproxPathKernel
 import MatedCRT.Proofs.LBM.TimeChangeContinuity
-import LatticeProb.Prob.MarkovTimeScale
+import LatticeProb.Prob.MarkovAndConditionalLaws.MarkovTimeScale
 
 /-!
 # The Liouville Brownian motion path laws define a time-changed Brownian motion

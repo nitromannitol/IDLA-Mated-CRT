@@ -1,5 +1,5 @@
 import MatedCRT.Proofs.Sec1.EnvironmentScaling.ReferenceConeRadialCircleFixed
-import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCone.AreaBridge
+import LatticeProb.LQG.MatedCRT.LQGCone.AreaBridge
 
 /-!
 # The reference cone radial-circle identity, derived

@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ConeReferenceData
-import LatticeProb.Analysis.TestFunctionLogIntegrable
-import LatticeProb.LQG.ConeReplacementPairing
+import LatticeProb.Analysis.AnnuliAndCircleIntegrals.TestFunctionLogIntegrable
+import LatticeProb.LQG.QuantumCones.ConeReplacementPairing
 
 /-! # Reference cone pairings for arbitrary tests -/
 

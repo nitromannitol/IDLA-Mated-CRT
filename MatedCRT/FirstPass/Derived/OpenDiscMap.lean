@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.WindowDiscMapBorel
-import LatticeProb.Topology.MeasurableCurveComponent
+import LatticeProb.Topology.ComponentVisitCodes.MeasurableCurveComponent
 
 /-!
 # Normalized conformal maps of the open disc onto a window domain

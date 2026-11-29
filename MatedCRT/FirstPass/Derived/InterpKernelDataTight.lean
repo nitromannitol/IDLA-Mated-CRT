@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.InterpKernelTight
-import LatticeProb.Prob.TightnessProduct
-import LatticeProb.Prob.TightnessPushforward
+import LatticeProb.Prob.WeakConvergenceAndTightness.TightnessProduct
+import LatticeProb.Prob.WeakConvergenceAndTightness.TightnessPushforward
 
 /-!
 # Joint tightness of a Polish datum and the interpolated quenched walk laws

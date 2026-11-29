@@ -1,5 +1,5 @@
 import MatedCRT.Proofs.Infra.DiscretePotential
-import LatticeProb.Bonanno.ReflectedGMS.GMS.Theorem116Statement
+import LatticeProb.Walk.ReflectedGMS.GMS.Theorem116Statement
 
 /-! # Multigraph degree and cell conductance -/
 

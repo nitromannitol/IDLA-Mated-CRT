@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellContinuousExitCurveLaw
-import LatticeProb.Topology.CurveSpaceComparison
+import LatticeProb.Topology.ComponentVisitCodes.CurveSpaceComparison
 
 /-! # Source-space laws of continuous area-cell exit curves -/
 

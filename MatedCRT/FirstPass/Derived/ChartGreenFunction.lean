@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.ChartTransportMeasurable
 import HarmonicBalls.Defs.Green
-import LatticeProb.Bonanno.LQGMetric.Complex.HarmonicComp
+import LatticeProb.LQG.Metric.Complex.HarmonicComp
 import Mathlib.Analysis.Complex.RemovableSingularity
 import Mathlib.Analysis.Calculus.Deriv.Inverse
 

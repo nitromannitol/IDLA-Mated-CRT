@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.ConeMeasureSingularWeight
-import LatticeProb.LQG.LQGBallMassRatioUniform
-import LatticeProb.LQG.LQGBallMassBoundsOfNegMoment
-import LatticeProb.LQG.LQGMeasureNonatomicMassPoly
+import LatticeProb.LQG.MassMoments.LQGBallMassRatioUniform
+import LatticeProb.LQG.MassMoments.LQGBallMassBoundsOfNegMoment
+import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassPoly
 import HarmonicBalls.FirstPass.LPBridge.M1
 import HarmonicBalls.FirstPass.LPBridge.M4
 

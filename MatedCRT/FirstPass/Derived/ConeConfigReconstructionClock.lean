@@ -1,4 +1,4 @@
-import LatticeProb.LQG.MassReparamBorel
+import LatticeProb.LQG.MatingOfTrees.Couplings.MassReparamBorel
 
 /-!
 # The inverse mass clock along a curve on one time block

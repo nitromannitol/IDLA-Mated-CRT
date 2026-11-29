@@ -1,8 +1,8 @@
 import MatedCRT.FirstPass.Derived.ConeReferenceIsCone
 import HarmonicBalls.FirstPass.LPBridge.M4
-import LatticeProb.LQG.LQGLimitContinuousPerturbation
-import LatticeProb.LQG.MassFunctional
-import LatticeProb.LQG.LocalMeasureKernel2
+import LatticeProb.LQG.MeasureConstruction.LQGLimitContinuousPerturbation
+import LatticeProb.LQG.MeasureConstruction.MassFunctional
+import LatticeProb.LQG.JointWalkWitnessesAndLocalCones.LocalMeasureKernel2
 
 /-!
 # The γ-LQG measure of the explicit cone data

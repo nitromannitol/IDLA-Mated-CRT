@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.LocalMeshJointSubsequence
 import MatedCRT.Proofs.Infra.DiscretePotential
-import LatticeProb.Bonanno.MatedCRTHarmonic.Markov.HitTime
+import LatticeProb.LQG.MatedCRT.Markov.HitTime
 
 /-! # Joint local mesh and segment graph edge bounds -/
 

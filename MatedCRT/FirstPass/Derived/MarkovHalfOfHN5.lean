@@ -8,7 +8,7 @@ import MatedCRT.FirstPass.Derived.MaxCellDiamTendsto
 import MatedCRT.FirstPass.Derived.InterpolatedLawAssembly
 import MatedCRT.FirstPass.Derived.InterpolatedLawWiring
 import MatedCRT.FirstPass.Derived.LBMReversibilityOfLimit
-import LatticeProb.Prob.TightnessOfContinuousFunctional
+import LatticeProb.Prob.WeakConvergenceAndTightness.TightnessOfContinuousFunctional
 
 /-!
 # The Markov property of the subsequential limits of the interpolated walk laws

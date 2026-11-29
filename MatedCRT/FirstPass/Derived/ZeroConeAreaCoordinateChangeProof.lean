@@ -1,10 +1,10 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCoord.Main
-import LatticeProb.Analysis.CircleLogIntegrals
+import LatticeProb.LQG.MatedCRT.LQGCoord.Main
+import LatticeProb.Analysis.AnnuliAndCircleIntegrals.CircleLogIntegrals
 import LatticeProb.Prob.RadialCircleIntegrable
-import LatticeProb.LQG.AreaCurveMassMeasurable
-import LatticeProb.Analysis.VagueLimitSequence
-import LatticeProb.Bonanno.MatedCRTHarmonic.IGLaw.OConeZero
-import LatticeProb.LQG.AreaReparamMeasurable
+import LatticeProb.LQG.MatingOfTrees.Couplings.AreaCurveMassMeasurable
+import LatticeProb.Analysis.VagueLimits.VagueLimitSequence
+import LatticeProb.LQG.MatedCRT.IGLaw.OConeZero
+import LatticeProb.LQG.MatingOfTrees.Couplings.AreaReparamMeasurable
 import MatedCRT.FirstPass.Derived.ZeroConeQuantumCurveCovarianceProof
 
 /-!

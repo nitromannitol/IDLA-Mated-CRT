@@ -1,5 +1,5 @@
 import MatedCRT.Proofs.Sec3.ConvergenceNormalizedExitTime.CenteredNormalizedPotential
-import LatticeProb.Analysis.LaplacianCalculus
+import LatticeProb.Analysis.HessianAndViscosityEstimates.LaplacianCalculus
 
 /-! Translation of test functions and the planar Laplacian. -/
 

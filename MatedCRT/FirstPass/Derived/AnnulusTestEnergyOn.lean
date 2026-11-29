@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AnnulusTestEnergy
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.EnergyOn
+import LatticeProb.LQG.MatedCRT.Frozen.EnergyOn
 
 /-!
 # The annulus test function has finite-sum energy at most the energy of the harmonic extension

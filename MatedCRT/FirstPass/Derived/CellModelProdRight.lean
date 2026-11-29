@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSLemma27.Lemma27
+import LatticeProb.LQG.MatedCRT.GMSLemma27.Lemma27
 
 /-!
 # Enlarging the sample space of a GMS19 cell model

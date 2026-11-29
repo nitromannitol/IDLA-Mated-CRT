@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.AreaCellUnitBallBufferedMesh
 import MatedCRT.FirstPass.Derived.AreaCellRepresentative
 import MatedCRT.FirstPass.Derived.AreaCellFiniteStep
-import LatticeProb.Walk.CellNetworkLocalPreExitMesh
+import LatticeProb.Walk.RepresentativeStoppedLaws.CellNetworkLocalPreExitMesh
 
 /-! # Pre-exit mesh of finite area-cell walks -/
 

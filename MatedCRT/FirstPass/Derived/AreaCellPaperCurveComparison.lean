@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.AreaCellSourceContinuousCurveLaw
-import LatticeProb.Walk.SourceStoppedCurveLawComparison
+import LatticeProb.Walk.StoppedCurveLaws.SourceStoppedCurveLawComparison
 
 /-! # Comparison of area-cell stopped-curve laws -/
 

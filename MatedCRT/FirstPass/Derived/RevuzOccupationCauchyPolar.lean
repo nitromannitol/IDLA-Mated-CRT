@@ -1,5 +1,5 @@
 import MatedCRT.FirstPass.Derived.RevuzOccupationHolds
-import LatticeProb.Prob.CauchyPointPolar
+import LatticeProb.Prob.LevelPassageProcess.CauchyPointPolar
 
 /-!
 # Theorems 1.4 and 1.6 with the polarity of points for the Cauchy level process supplied

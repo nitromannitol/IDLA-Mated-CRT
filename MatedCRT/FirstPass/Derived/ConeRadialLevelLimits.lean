@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.ConeRadialDivergence
 import MatedCRT.FirstPass.Derived.ConeScaleRadiusSpec
 import MatedCRT.Proofs.Sec1.EnvironmentScaling.RadialLogMajorantProof
-import LatticeProb.Prob.ContinuousPathLaw
+import LatticeProb.Prob.HittingAndExitTimes.ContinuousPathLaw
 
 /-!
 # Almost sure regularity of the radial level function of a quantum cone
