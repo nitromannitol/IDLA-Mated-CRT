@@ -13,7 +13,7 @@ open Filter Topology
 
 namespace MatedCRT.S3c
 
-/-- **Deterministic thinning** (C11): a positive sequence tending to zero has a polynomially summable subsequence. -/
+/-- **Deterministic thinning** ([C11]): a positive sequence tending to zero has a polynomially summable subsequence. -/
 theorem exists_polySummable_thinning {σ₀ : ℕ → ℝ} (hpos : ∀ n, 0 < σ₀ n) (hlim : Tendsto σ₀ atTop (𝓝 0)) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ IsPolySummableScales (fun k => σ₀ (φ k)) := by
   have hhalf : (0 : ℝ) < 1 / 2 := by norm_num

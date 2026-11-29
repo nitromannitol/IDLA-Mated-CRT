@@ -5,7 +5,7 @@ import MatedCRT.Steps.Sec3.DiscretePotentialTightness
 /-!
 # Lemma 3.7: normalized expected exit time
 
-The Green potential below uses the normalization of correction C1. The open
+The Green potential below uses the normalization of correction [C1]. The open
 steps separate its continuum Dirichlet identification, local convergence in
 the ball, and control near the boundary. In particular, the local step must
 use Lemma 3.3 directly away from the pole; it does not use Lemma 3.2.

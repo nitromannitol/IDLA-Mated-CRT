@@ -260,7 +260,7 @@ theorem measurable_coneCouplingPairing (γ : ℝ) {hC : Ω → (ℂ → ℝ) →
 
 end CoupledField
 
-/-- **The coupled cone field is a whole-plane GFF** (step C4). Let `(hC, hcirc)` be the circle average embedding of a
+/-- **The coupled cone field is a whole-plane GFF**. Let `(hC, hcirc)` be the circle average embedding of a
 `γ`-quantum cone under `P`. There is a measurable `P`-null set `N` of samples (containing those whose circle averages
 are not continuous) such that the coupled field built from the cone with `N` removed and an independent standard
 Brownian motion `w`, with pairings `coneCouplingPairing` and circle averages `coneGFFCircle`, is a whole-plane GFF

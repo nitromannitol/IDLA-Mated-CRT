@@ -20,12 +20,12 @@ process (BG20 Lemma 7.6, without Lemma 7.7).
 
 The proof follows BG20 Section 7.2:
 
-* (C2) the discrete reversibility identity `deg(x) p_n(x, y) = deg(y) p_n(y, x)` makes the
+* the discrete reversibility identity `deg(x) p_n(x, y) = deg(y) p_n(y, x)` makes the
   reversibility pairing `Φ_{f,g,t}(ν^ε, P̃^ε)` at the cutoff degree measure tend to `0` in probability
   at the lattice times `t_n = ⌊m_{ε_n} s⌋ / m_{ε_n}`;
-* (C3) `(ν^{ε_n}, P̃^{ε_n}, t_n)` converges in law to the image of `ν` under
+* `(ν^{ε_n}, P̃^{ε_n}, t_n)` converges in law to the image of `ν` under
   `(d, P) ↦ (6 ψ μX d, P, s)`;
-* (C4) by continuous mapping the pairing of the limit vanishes almost surely
+* by continuous mapping the pairing of the limit vanishes almost surely
   (`LatticeProb.ae_reversibilityPairing_eq_zero_of_tendsto_law`); at the cutoff-weighted measure
   `6 ψ μ_h` it is `6 (∫ f E_{P_z}[g(X_s)] dμ_h - ∫ g E_{P_z}[f(X_s)] dμ_h)`; a countable family of test
   functions and the rational times give the swap invariance at every time

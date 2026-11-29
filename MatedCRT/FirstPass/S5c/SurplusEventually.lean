@@ -1,9 +1,9 @@
 import MatedCRT.FirstPass.S5c.PathwiseSurplus
 
 /-!
-# FIRST PASS, Lemma 5.3 (B2 outcome): the pathwise surplus bound holds eventually along the mesh sequence
+# FIRST PASS, Lemma 5.3 (outcome): the pathwise surplus bound holds eventually along the mesh sequence
 
-Along a mesh sequence `ε_k → 0` (the B2 subsequence), the pathwise surplus bound `surplus_bound_of_threshold`
+Along a mesh sequence `ε_k → 0` (the subsequence), the pathwise surplus bound `surplus_bound_of_threshold`
 (PathwiseSurplus.lean:22) holds for every depth vertex of the discrete cluster, for all large `k`. The fixed hypotheses are the
 continuum data `L = Λ_t`, `Q`, `δ`, `δ1`, the threshold `τ` of the mass-threshold lemma and the floor `b` at one scale `s`. The
 mesh-dependent hypotheses of the pathwise bound are supplied eventually in `k`: the mesh scalings (MeshScale.lean), the error
@@ -18,7 +18,7 @@ open MeasureTheory Set Metric Filter Topology
 open scoped ENNReal
 open _root_.HarmonicBalls
 
-/-- **Eventual pathwise surplus bound** (B2 outcome): see the module docstring. -/
+/-- **Eventual pathwise surplus bound** (outcome): see the module docstring. -/
 theorem surplus_eventually_of_threshold {μ : Measure ℂ} {L Q : Set ℂ} {ρ t s κ b Cm δ δ1 : ℝ} {τ : ℝ≥0∞}
     {m : ℕ → ℤ → ℤ → ℕ} {ε mε : ℕ → ℝ} {η : ℝ → ℂ} {e : ℕ → ℝ}
     (ht : 0 < t) (hs : 0 < s) (hκ : 0 < κ) (hb : 0 < b) (hCm : 0 < Cm) (hδ : 0 < δ)

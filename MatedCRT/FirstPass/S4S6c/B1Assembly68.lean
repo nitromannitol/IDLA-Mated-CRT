@@ -22,7 +22,7 @@ import MatedCRT.FirstPass.S4S6c.WalkLoc68
 # The one-test bound and the shell order at one radius, at one regular environment
 
 `shellOneTest_at_of_goodEnv_loc` gives, at one radius `r` and at one environment `ω` with `RegularEnvAt68`, the two
-conjuncts of the B1 conclusion `ShellOneTestOrderAeStmt` (ShellHoneInst68.lean:159): the one-test bound `ShellOneTestAt`
+conjuncts of the conclusion `ShellOneTestOrderAeStmt` (ShellHoneInst68.lean:159): the one-test bound `ShellOneTestAt`
 and the shell order `ShellOrderAe`, for the window radius `Rf = winRf S ρ ζ C r ω` of the environment `ω`. The one-test
 bound is the leaf `shellOneTest_of_direct_ae_rcell_stopFin_rho` (HoneLeafAe68.lean) at `ω`, with `m := S.mult ε ω`,
 `η := S.η ω`, `μ := S.μ ω`, `Kset := fillCells ε (S.η ω) i.Θ` and `τU := vExitTime (killed …)`; the shell order is the
@@ -69,7 +69,7 @@ noncomputable def leafPre (ε : ℝ) (η : ℝ → ℂ) (Θ F0 A : Finset ℤ) (
     (vExitTime (killed ε η Θ F0 r))
 
 /-- **The regular environment at one environment `ω` and one scale `ε`.** The r-free
-almost-sure inputs of the B1 assembly, gathered at `ω`: the eps-event `ω ∈ meshEvent` (Green lower bound, cell size and
+almost-sure inputs of the assembly, gathered at `ω`: the eps-event `ω ∈ meshEvent` (Green lower bound, cell size and
 exit time at `ε`), the curve escapes both ends, the multiplicities are locally finite with consecutive edges (every
 `ε'`), `η ω` is continuous, `μ ω` has no atoms and is finite on compacts, and the degree and closed-cell adjacency
 facts of `hb` hold at `ε`, and the open cells of adjacent edges meet at every `ε'` (`Lemma68ShellEnvAe.map_cells_meet_ae`,

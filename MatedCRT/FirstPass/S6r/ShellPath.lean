@@ -113,7 +113,7 @@ lemma cell_subset_fillCells {Θ : Finset ℤ} {k : ℤ} (hk : k ∈ Θ) :
     cell ε η k ⊆ fillCells ε η ↑Θ :=
   Set.subset_biUnion_of_mem (u := cell ε η) (Finset.mem_coe.2 hk)
 
-/-- B2 (one inclusion): the cells of the thickening `K + B_r` outside `Θ` lie in the killed set `U`, when
+/-- (One inclusion): the cells of the thickening `K + B_r` outside `Θ` lie in the killed set `U`, when
 `F0 ⊇ {dd < r}` (named hypothesis of the assembly). Uses `cellVertices_thickening_eq`. -/
 lemma cellVertices_thickening_sdiff_subset_killed {Θ F0 : Finset ℤ} {r : ℝ} (hη : Continuous η)
     (hε : 0 < ε) (hF0 : ∀ v : ℤ, dd ε η Θ v < r → v ∈ F0) :
@@ -132,7 +132,7 @@ variable {ε : ℝ} {η : ℝ → ℂ}
 /-- The four shell-order inequalities of `exitQ_le_pow` (S4S6c/WalkBridge68) for the `ShellOmega` times
 `T k = shellExit k`, `L k = testEnd k` on one path `x` with intersecting consecutive cells `hadj` and finite exits (`hfin`), the
 hitting shells found by `bad_path_crosses_all_shells`, and the shell chain `shell_chain_pathwise`.
-Named inputs: `hF0` (`F0 ⊇ {dd < r}`, B2), `hmesh` (mesh on all cells), `hstart`, `hfin`, `hzE` (eligibility). -/
+Named inputs: `hF0` (`F0 ⊇ {dd < r}`), `hmesh` (mesh on all cells), `hstart`, `hfin`, `hzE` (eligibility). -/
 theorem shell_ineqs_path {Θ F0 : Finset ℤ} {r s d h : ℝ} {R : ℂ → ℝ} {Elig : ℂ → Prop} {n : ℕ} {x : ℕ → ℤ}
     (hη : Continuous η) (hε : 0 < ε) (hr : 0 < r) (hs : 0 < s) (hs4 : s ≤ r / 4000) (hd : 0 < d)
     (hh : h ≤ d / 100) (hds : d / 100 ≤ s / 100) (hΘne : Θ.Nonempty)

@@ -9,7 +9,7 @@ import MatedCRT.Proofs.Measurability.ConeRescaledCircle
 The rescaled pair of Lemma 2.6, `(circleProcess (rescaledCircle … R_b …), globalFamilyProcess (rescaledFamily (Λ ω) R_b b))`,
 is a.e. measurable. The rescaled family is decoded from a measurable version of the global family at the random point
 `R̃ ω * p.2` (`mem_iff_proxy_of_regular`, `measurableSet_exists_proxy`), using that `x ∈ R⁻¹ Λ_{bt}` iff `R x ∈ Λ_{bt}`.
-The circle part is `coneRescaledCircleAEMeasurableStep_of_pos`. Uses B2 (`coneGlobalFamilyAEMeasurable_of_stopped`).
+The circle part is `coneRescaledCircleAEMeasurableStep_of_pos`. Uses `coneGlobalFamilyAEMeasurable_of_stopped`.
 -/
 
 open MeasureTheory Set Filter Topology Metric

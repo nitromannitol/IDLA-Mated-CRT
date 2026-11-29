@@ -10,8 +10,9 @@ import MatedCRT.FirstPass.SLERef.Code
 and the quantum-area-parametrized curve `η`; both triples are equal in law after the similarity, and the scaling
 `η(b ·)` is taken with the quantum-area clock.
 
-`FPSimilarityTransferCorrected` is stated for a model `𝒮` (its binder `(𝒮 : SpaceFillingSLEModel)`), so it is a
-per-model hypothesis. Its external content enters only through `SLEReferenceExistsInput`
+`FPSimilarityTransferCorrected` is stated for a fixed model `𝒮` (its binder `(𝒮 : SpaceFillingSLEModel)`); it is not
+claimed for every model, so it is a per-model hypothesis.
+Its external content enters only through `SLEReferenceExistsInput`
 (`MatedCRT/FirstPass/Frozen/SLERef.lean`).
 -/
 

@@ -3,7 +3,7 @@ import MatedCRT.Proofs.MatingOfTrees.AdjacentCells
 import MatedCRT.Proofs.Sec4.ConvergenceDivisible.DegreeMeasurable
 
 /-!
-# Local finiteness and measurability of the cutoff degree measure (BG20 Lemma 7.6, step C2)
+# Local finiteness and measurability of the cutoff degree measure (BG20 Lemma 7.6)
 
 Two inputs of the convergence of the reversibility pairing at the cutoff degree measure
 `ν^ε = Σ_x ε deg^ε(x) ψ(η(εx)) δ_{η(εx)}` are supplied here for every valid environment.
@@ -77,7 +77,7 @@ theorem ae_isLocallyFiniteMult_of_isValid {𝒮 : SpaceFillingSLEModel} {γ : �
   exact isLocallyFiniteMult_of_cells_meet hap.1 hp hε (hmeet ε hε)
 
 /-- **The reversibility pairing at the cutoff degree measure tends to `0` in probability, for every valid
-environment** (BG20 Lemma 7.6 without Lemma 7.7, step C2): `tendstoInMeasure_reversibilityPairing_degreeCutoffMeasure`
+environment** (BG20 Lemma 7.6 without Lemma 7.7): `tendstoInMeasure_reversibilityPairing_degreeCutoffMeasure`
 with the convergence of the cell diameters and the local finiteness supplied by `hdiam_of_isValid` and
 `ae_isLocallyFiniteMult_of_isValid`. -/
 theorem tendstoInMeasure_reversibilityPairing_degreeCutoffMeasure_of_walkLaw {𝒮 : SpaceFillingSLEModel} {γ : ℝ}
@@ -100,7 +100,7 @@ theorem tendstoInMeasure_reversibilityPairing_degreeCutoffMeasure_of_walkLaw {�
     (ae_isLocallyFiniteMult_of_isValid hS) hfb hfl hgb hgl hψ hψc hψ0 hψ1 hε0 hε htT htN hEqLaw hmass
 
 /-- **The reversibility pairing at the cutoff degree measure tends to `0` in probability, from Lemma 2.10, for every
-valid environment** (BG20 Lemma 7.6 without Lemma 7.7, step C2):
+valid environment** (BG20 Lemma 7.6 without Lemma 7.7):
 `tendstoInMeasure_reversibilityPairing_degreeCutoffMeasure_of_D27` with the convergence of the cell diameters and the
 local finiteness supplied by `hdiam_of_isValid` and `ae_isLocallyFiniteMult_of_isValid`, for `γ ∈ (0, 2)`. -/
 theorem tendstoInMeasure_reversibilityPairing_degreeCutoffMeasure_of_D27_of_walkLaw

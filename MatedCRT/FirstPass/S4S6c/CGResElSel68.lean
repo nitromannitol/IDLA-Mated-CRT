@@ -7,7 +7,7 @@ import MatedCRT.FirstPass.S4S6c.HoneCellGoodSelPw68
 /-!
 # The CG-residual pointwise premises: `resEl_pt`, `resStopFin_pt`, `resSel_pt`
 
-Step A. For one environment `ω`, one radius `r` and one scale `ε`, each residual of `ShellPtPremCG` (ShellCoreCG68.lean
+For one environment `ω`, one radius `r` and one scale `ε`, each residual of `ShellPtPremCG` (ShellCoreCG68.lean
 l.337-509) holds from the individual ω-level clauses it uses, given as named binders with the exact types of
 `ShellPtPremCG`, plus the `FullAdmAt` premise. The global full-support clause of `ShellPtPremCG` is never used.
 
@@ -125,7 +125,7 @@ theorem hEl_fixedOmega_ball {γ ρ s1 c0W : ℝ}
     (τU := vExitTime (killed ε (S.η ω) i.Θ i.F0 r)) (ρmesh := Lemma68HoneCellGood.rhoCell68 ρ)
     hηω hε hr0 hrρ hd hds hs4 hNs rfl hgap hmω hF0eq h0 hKb hRf hPath k hk
 
-/-- **Step A, `ShellCGResEl` (`resEl_pt`).** The leaf centres are eligible, for one environment `ω` at one radius `r`,
+/-- **`ShellCGResEl` (`resEl_pt`).** The leaf centres are eligible, for one environment `ω` at one radius `r`,
 from the clauses of `ShellPtPremCG` that `hEl_fixedOmega_ball` uses (`hmesh` from the cell clause of `meshEventR`,
 `hεcell` from `shellKCG_eps_cell`) and the `FullAdmAt` premise. -/
 theorem resEl_pt {γ ω₀ α ζ ρ CG CE C q0 R s₀ ε r : ℝ} {Ω : Type} [MeasurableSpace Ω]
@@ -164,7 +164,7 @@ theorem resEl_pt {γ ω₀ α ζ ρ CG CE C q0 R s₀ ε r : ℝ} {Ω : Type} [M
   exact hEl_fixedOmega_ball S hρ1 hζ0 hζ1 hq0 hq0c hs₀ hε hr0 hrρ hrA i ω hmesh hgap' hηω hcurveω hadjω
     (hmult ε hε) hFA
 
-/-- **Step A, `ShellCGResStopFin` (`resStopFin_pt`).** The shell exit lands in a finite set, from `hstopFin_pw_g`
+/-- **`ShellCGResStopFin` (`resStopFin_pt`).** The shell exit lands in a finite set, from `hstopFin_pw_g`
 (StopFinPw68.lean:83) with `htend` from the curve clause and `hloc` from the multiplicity clause at `ε`. -/
 theorem resStopFin_pt {γ ζ ρ CG C s₀ ε r : ℝ} {Ω : Type} [MeasurableSpace Ω]
     (S : MatedCRTEnv Ω) (ω : Ω) (i : Lemma68Config.Config68)
@@ -182,7 +182,7 @@ theorem resStopFin_pt {γ ζ ρ CG C s₀ ε r : ℝ} {Ω : Type} [MeasurableSpa
   MatedCRT.Lemma68StopFinPw.hstopFin_pw_g (s1 := shellS1CG γ CG) (c0W := shellC0 CG) S ω i hε hs₀
     (MatedCRT.Lemma68Geometry.tendsto_cocompact_of_escapes hcurveω) (hmult ε hε).1 hdeg hFA
 
-/-- **Step A, `ShellCGResSel` (`resSel_pt`).** The eligible centres carry good annulus events, from `hsel_fixedOmega_g`
+/-- **`ShellCGResSel` (`resSel_pt`).** The eligible centres carry good annulus events, from `hsel_fixedOmega_g`
 (HoneCellGoodSelPw68.lean:125) with `K := shellKCG` (so `K.c0 = shellC0 CG`), `hwin` from the window clause at
 `dyadicD r = (1/2)^k`. The named hypothesis `hCCG : C ≤ CG` is NOT derivable from `ShellPtPremCG` (report). -/
 theorem resSel_pt {γ ω₀ ζ ρ CG C s₀ ε r : ℝ} {Ω : Type} [MeasurableSpace Ω]
@@ -204,7 +204,7 @@ theorem resSel_pt {γ ω₀ ζ ρ CG C s₀ ε r : ℝ} {Ω : Type} [MeasurableS
   exact hsel_fixedOmega_g (c0W := shellC0 CG) S (shellKCG γ ρ ω₀ ζ CG hγ0 hγ2 hρ0 hρ1 hω₀ hζ0 hζ1 hCG)
     rfl ω i hwin hCCG hFA
 
-/-- **Step B, `ShellCGResEl` (`shellCGResEl_holds`).** The residual holds for every `𝒮`: the clauses of the new
+/-- **`ShellCGResEl` (`shellCGResEl_holds`).** The residual holds for every `𝒮`: the clauses of the new
 `ShellPtPremCG` (b51e0dc) feed `resEl_pt`; the mesh membership is `countingMeshEventR_meshR`. -/
 theorem shellCGResEl_holds (𝒮 : SpaceFillingSLEModel) : ShellCGResEl 𝒮 := by
   intro γ ω₀ α ζ ρ CG CE β C q0 R s₀ ε r Ω _ S Ew ω i hpre hFA
@@ -214,7 +214,7 @@ theorem shellCGResEl_holds (𝒮 : SpaceFillingSLEModel) : ShellCGResEl 𝒮 := 
   exact resEl_pt S ω i hγ0 hγ2 hω₀ hω2ζ hCG hζ0 hζ1 hρ0 hρ1 hq0 hq0c hrR hRρ hRA hs₀ hε hεe hr10
     (countingMeshEventR_meshR hmeshω) hgap hηω hcurve hmult hadj hFA
 
-/-- **Step B, `ShellCGResStopFin` (`shellCGResStopFin_holds`).** The residual holds for every `𝒮`, from `resStopFin_pt`. -/
+/-- **`ShellCGResStopFin` (`shellCGResStopFin_holds`).** The residual holds for every `𝒮`, from `resStopFin_pt`. -/
 theorem shellCGResStopFin_holds (𝒮 : SpaceFillingSLEModel) : ShellCGResStopFin 𝒮 := by
   intro γ ω₀ α ζ ρ CG CE β C q0 R s₀ ε r Ω _ S Ew ω i hpre hFA
   obtain ⟨_h1, _h2, _h3, _h4, _h5, _h6, _h7, _h8, _h9, _h10, _h11, _h12, _h13, _h14, _h15, _h16, _h17, _h18, _h19,
@@ -222,7 +222,7 @@ theorem shellCGResStopFin_holds (𝒮 : SpaceFillingSLEModel) : ShellCGResStopFi
     hdeg, _h40, _h41, _h42, _h43⟩ := hpre
   exact resStopFin_pt S ω i hε hs₀ hcurve hmult hdeg hFA
 
-/-- **Step B, `ShellCGResSel` (`shellCGResSel_of_hCCG`).** The residual holds from `resSel_pt` given the named
+/-- **`ShellCGResSel` (`shellCGResSel_of_hCCG`).** The residual holds from `resSel_pt` given the named
 hypothesis `hCCG : C ≤ CG` under `ShellPtPremCG`. This ordering is NOT a clause of `ShellPtPremCG` and not a binder of
 `ShellOneTestPointwiseCGRStmt`; it is the premise `hCCG` of `hsel_fixedOmega_g` (HoneCellGoodSelPw68.lean:125). -/
 theorem shellCGResSel_of_hCCG (𝒮 : SpaceFillingSLEModel)

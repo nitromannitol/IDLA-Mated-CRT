@@ -13,7 +13,7 @@ import MatedCRT.Steps.Infra.MatingOfTrees
   `ε u^ε` on `V(D)` and the Hölder data on `V(∂D)`. A vertex of `V(∂D) \ V(D)` is replaced by a vertex of `V(D)` whose
   cell contains the same boundary point (`exists_mem_cellVertices_of_mem_closure`).
 * `tightnessEquicontinuityStep_of_steps`: almost surely, the events of Lemmas 2.17, 2.18 and 3.2 (corrected) hold at
-  all small scales of `e` (Borel-Cantelli, N3), hence eventually along `E(ω)`. The random `χ, C'` of the "moreover"
+  all small scales of `e` (Borel-Cantelli, [C11]), hence eventually along `E(ω)`. The random `χ, C'` of the "moreover"
   part are handled by the countable family `χ_i = 1/(i+1)`, `C'_N = N + 1`.
 -/
 
@@ -28,7 +28,7 @@ theorem eventually_mem_of_range {α : Type*} {e : ℕ → ℝ} (he : ∀ j, 0 < 
     (h : ∀ᶠ j in atTop, x ∈ G (e j)) : ∀ᶠ n in atTop, x ∈ G (ε n) :=
   eventually_of_range (Q := fun r => x ∈ G r) he hεe hε0 h
 
-/-- **Borel-Cantelli along random scales with values in polynomially summable scales** (N3): an event of polynomially
+/-- **Borel-Cantelli along random scales with values in polynomially summable scales** ([C11]): an event of polynomially
 high probability holds, almost surely, at `E(ω, n)` for all large `n`. -/
 theorem ae_eventually_mem_along {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {G : ℝ → Set Ω}
     (hG : PolyHighProb P G) {e : ℕ → ℝ} (he : IsPolySummableScales e) {E : Ω → ℕ → ℝ}

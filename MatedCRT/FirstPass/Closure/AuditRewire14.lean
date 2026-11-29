@@ -49,7 +49,8 @@ theorem coneHarmonicBallsUpToFixedTimeCorrected_of_canonical
   obtain ⟨hfam, hEq⟩ := huniq
   exact ⟨halfBallTime (μ ω), hpos, Λ ω, hfam, hstop, hEq⟩
 
-/-- Theorem closed_1_4_p3 without the paper-step binders (audit B4): the `closed_1_4_derived_p2` conclusion with `hnj`, `hcan`, `hcl`, `h24c`, `hcan6`, `hcell` derived. -/
+/-- Theorem closed_1_4_p3 without the paper-step binders (docs/campaign/AUDIT-R1-RESPONSES.md, row B4):
+the `closed_1_4_derived_p2` conclusion with `hnj`, `hcan`, `hcl`, `h24c`, `hcan6`, `hcell` derived. -/
 theorem closed_1_4_p3
     {𝒮 : SpaceFillingSLEModel}
     (ν : ℝ → Measure SLEPathCode)
@@ -139,7 +140,8 @@ theorem closed_1_4_p3
   have h24c : ConeHarmonicBallsUpToFixedTimeCorrectedStmt := coneHarmonicBallsUpToFixedTimeCorrected_of_canonical hcan6
   exact MatedCRT.Phase2.closed_1_4_derived_p2 (𝒮 := 𝒮) (ν := ν) (hC := hC) (hscale := hscale) (hsc := hsc) (hrp := hrp) (hind := hind) (hEnvS := hEnvS) (hm := hm) (hdeg := hdeg) (hBG := hBG) (h28 := h28) (h29 := h29) (h210 := h210) (h214 := h214) (h216 := h216) (h51 := h51) (hH := hH) (h0 := h0) (h2 := h2) (hV := hV) (hR := hR) (hcone := hcone) (hrevuz := hrevuz) (h23 := h23) (hdiv := hdiv) (hF3 := hF3) (hexc := hexc) (hsup := hsup) (hmodel := hmodel) (hFL := hFL) (hstd := hstd) (hGBC := hGBC) (hconf := hconf) (hK := hK) (hE := hE) (hE1 := hE1) (hE2 := hE2) (h22 := h22) (hG15 := hG15) (h32 := h32) (h611 := h611) (h82 := h82) (hI2 := hI2) (hSup := hSup) (hCons := hCons) (hMono := hMono) (hCompat := hCompat) (hBdry := hBdry) (hEx := hEx) (hThm11 := hThm11) (hProp56 := hProp56) (hloc := hloc) (hSC := hSC) (hnj := hnj) (hcan := hcan) (hcl := hcl) (hcan6 := hcan6) (h24c := h24c) (hcell := hcell)
 
-/-- Theorem closed_1_6_p3 without the paper-step binders (audit B4): the `closed_1_6_derived_p2` conclusion with `hnj`, `hcan`, `hcl`, `h24c`, `hcan6`, `hcell` derived. -/
+/-- Theorem closed_1_6_p3 without the paper-step binders (docs/campaign/AUDIT-R1-RESPONSES.md, row B4):
+the `closed_1_6_derived_p2` conclusion with `hnj`, `hcan`, `hcl`, `h24c`, `hcan6`, `hcell` derived. -/
 theorem closed_1_6_p3
     {𝒮 : SpaceFillingSLEModel}
     (ν : ℝ → Measure SLEPathCode)

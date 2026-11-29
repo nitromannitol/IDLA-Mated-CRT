@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.S5c.CoverCore
 
 /-!
-# FIRST PASS, Lemma 5.3: the filled discrete cluster eventually covers a compact core (B2 cover, pathwise)
+# FIRST PASS, Lemma 5.3: the filled discrete cluster eventually covers a compact core (cover, pathwise)
 
 Along a sequence of meshes `ε_k` (the deterministic subsequence), if a compact set `K` lies in
 `{surplus floor}` at one scale `s` with level `b > 0` (Floor.lean, eventually in the index), and the rescaled discrete least

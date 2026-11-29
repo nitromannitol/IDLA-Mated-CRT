@@ -15,9 +15,9 @@ This file turns that bound into the probability statement `probTendsToOne_guard_
 is therefore no longer needed.
 
 Named inputs (Props, not proved here): `ConcreteGuardInputStmt 𝒮` only, namely the per-state test inputs
-`StateTestInputs` (C4) and the cell-size mesh condition `hmesh` (cells meeting `B_ρ` have diameter at most
+`StateTestInputs` and the cell-size mesh condition `hmesh` (cells meeting `B_ρ` have diameter at most
 `Delta p r / 100` for `r ≥ 10 ε^ω₀`), each on events `E ε ∩ G` with `P(E ε)ᶜ → 0` and `P(Gᶜ) = 0`.
-Derived here: the containment C12 (`Lemma68Config.probTendsToOne_lemma68_concrete`, which proves C12 from
+Derived here: the containment (`Lemma68Config.probTendsToOne_lemma68_concrete`, which proves it from
 `Lemma68Concrete.concreteC12_killed`), the environment regularity (`Uniform68Env.ae_envInputs`: continuity and
 properness of `η`, adjacency of cells), the local finiteness and consecutive adjacency of the multiplicities
 (`Uniform68Env.envAt`), and the cap `R ≤ ρ/100` (by replacing `R` and `dd` with their minima with `ρ/100`).
@@ -70,10 +70,10 @@ theorem ae_envRegular {𝒮 : SpaceFillingSLEModel} {γ : ℝ} {Ω : Type} [Meas
 /-- Named input (probabilistic content of `StateTestInputs` and of the cell-size mesh, for each valid environment):
 there
 are a radius `dd` and events `E`, `G` with `P(E)` tending to one and `P(Gᶜ) = 0`, on which the per-state inputs
-`StateTestInputs` (C4) and the mesh condition `hmesh` (cells meeting `B_ρ` have diameter at most
+`StateTestInputs` and the mesh condition `hmesh` (cells meeting `B_ρ` have diameter at most
 `min (Delta p r / 100) (c0 * Delta p r)` for `r ≥ 10 ε^ω₀`, the form of `Lemma68Config.probTendsToOne_lemma68_concrete`)
 hold, with the guard radius `α ε = 10 ε^ω₀`. Not proved here. The regularity of `η`, the local
-finiteness of the multiplicities and the containment C12 are derived (see `guardProb_of_concrete`). -/
+finiteness of the multiplicities and the containment are derived (see `guardProb_of_concrete`). -/
 def ConcreteGuardInputStmt (𝒮 : SpaceFillingSLEModel) : Prop :=
   ∀ γ : ℝ, 0 < γ → γ < 2 → ∃ ω₀ : ℝ, 0 < ω₀ ∧ ∀ ρ : ℝ, 0 < ρ → ρ < 1 →
   ∃ R ζ p qStar q0 c0 : ℝ, 0 < R ∧ R ≤ ρ / 4 ∧ R ≤ Lemma68Cutoff.rAmp q0 ζ ∧ R ≤ (1000 : ℝ) ^ (-1 / ζ) ∧

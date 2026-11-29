@@ -32,7 +32,7 @@ open MatedCRT.Lemma68ShellPath MatedCRT.Lemma68WalkBridge MatedCRT.Lemma68ChainA
 open MatedCRT.Lemma68OmegaStop MatedCRT.Lemma68ExitAe MatedCRT.Lemma68ShellIdent
 
 /-- **`hrz` at one radius.** The binder `hrz : r ≤ countThreshold ζ` of the one-radius assembly follows from the
-radius cutoff `hRA : r ≤ rAmp q₀ ζ` and the B1 bound `hq0c` on `q₀`, by `radius_le_countThreshold_of_oneTest`
+radius cutoff `hRA : r ≤ rAmp q₀ ζ` and the bound `hq0c` on `q₀`, by `radius_le_countThreshold_of_oneTest`
 (ShellHoneInst68.lean:213) with `R = r`; the bound `q₀ ≤ 1` is `q0_le_one_of_shellChone` (HoneSetup68.lean:59). -/
 theorem hrz_of_rAmp {q0 CE CG ζ r : ℝ} (hq0 : 0 < q0)
     (hq0c : q0 ≤ (1 / 4 : ℝ) ^ 2 / (4 * shellChone68 CE CG)) (hζ0 : 0 < ζ) (hζ1 : ζ < 1 / 2)

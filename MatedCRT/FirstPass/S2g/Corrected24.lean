@@ -16,7 +16,7 @@ stopping time `T = halfBallTime`). It is assembled from
 * `firstPass_2_4_canonical_of_steps` (`S2g.lean`): the measurability and uniqueness reduction, which uses the closure step
   and `VolumeGrowthStmt`.
 
-The proof is an application; the hypotheses are the exact remaining inputs. The N1-N3 items of the earlier report
+The proof is an application; the hypotheses are the exact remaining inputs. The items of the earlier report
 (`RadiusThreeQuartersBoundaryNull`, clauses of `ConePathwiseHalfBallInputs`) are not hypotheses of
 `coneCanonicalHalfBallStep_of_draft`, so they are moot for this assembly. -/
 
@@ -24,7 +24,8 @@ open MeasureTheory Set Filter Topology Metric HarmonicBalls
 
 namespace MatedCRT
 
-/-- **`ConeHalfBallClosureInsideStep` from the route-B inputs.** The whole-plane volume growth (B1) and the
+/-- **`ConeHalfBallClosureInsideStep` from the route-B inputs.** The whole-plane volume growth (B1 in
+docs/campaign/Prop42Closure.md) and the
 plateau scale invariance (fact (1)) are proved inside `coneHalfBallClosureInsideStep_fp` from `hI2` and the frozen coordinate
 rule `hK`. The remaining inputs are `hloc`, `hEx`, `hSC`, the volume growth `hVG` (`VolumeGrowthStmt`), and the two NEW
 steps `hE` (the frozen whole-plane existence input `FrozenLQGMeasureExistenceInsertion`, discharging `WholePlaneLQGModelStep`

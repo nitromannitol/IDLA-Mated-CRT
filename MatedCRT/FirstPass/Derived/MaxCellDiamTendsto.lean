@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.Derived.DegreeCutoffMassTight
 
 /-!
-# The cell diameters near `B_R` tend to `0` in probability (BG20 Lemma 7.6, step C2)
+# The cell diameters near `B_R` tend to `0` in probability (BG20 Lemma 7.6)
 
 Let `S` be a valid environment and `ε_n → 0`. Almost surely the space-filling curve `η` is continuous and proper
 (`η(t) → ∞` as `|t| → ∞`, `IsValid.ae_tendsto_cocompact`). For such a curve the times `t` with
@@ -162,7 +162,7 @@ theorem hmass_of_degreeMeasureConvergence_of_isValid {𝒮 : SpaceFillingSLEMode
   hmass_of_degreeMeasureConvergence hD27 hγ hγ2 hS hae hψ hψc hψ0 hε0 hε (hdiam_of_isValid hS hae hε)
 
 /-- **The reversibility pairing at the cutoff degree measure tends to `0` in probability, for every valid
-environment** (BG20 Lemma 7.6 without Lemma 7.7, step C2): `tendstoInMeasure_reversibilityPairing_degreeCutoffMeasure`
+environment** (BG20 Lemma 7.6 without Lemma 7.7): `tendstoInMeasure_reversibilityPairing_degreeCutoffMeasure`
 with the convergence of the cell diameters supplied by `hdiam_of_isValid`. -/
 theorem tendstoInMeasure_reversibilityPairing_degreeCutoffMeasure_of_isValid {𝒮 : SpaceFillingSLEModel} {γ : ℝ}
     {S : MatedCRTEnv Ω} (hS : S.IsValid 𝒮 γ) {η' : Ω → C(ℝ, ℂ)} (hae : ∀ᵐ ω ∂S.P, ⇑(η' ω) = S.η ω)
@@ -185,7 +185,7 @@ theorem tendstoInMeasure_reversibilityPairing_degreeCutoffMeasure_of_isValid {�
     hε0 hε htT htN hEqLaw (hdiam_of_isValid hS hae hε) hmass
 
 /-- **The reversibility pairing at the cutoff degree measure tends to `0` in probability, from Lemma 2.10, for every
-valid environment** (BG20 Lemma 7.6 without Lemma 7.7, step C2):
+valid environment** (BG20 Lemma 7.6 without Lemma 7.7):
 `tendstoInMeasure_reversibilityPairing_degreeCutoffMeasure_of_D27` with the convergence of the cell diameters
 supplied by `hdiam_of_isValid`, for `γ ∈ (0, 2)`. -/
 theorem tendstoInMeasure_reversibilityPairing_degreeCutoffMeasure_of_D27_of_isValid {𝒮 : SpaceFillingSLEModel}

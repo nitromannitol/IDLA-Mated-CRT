@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# FIRST PASS, Lemma 5.3: deterministic subsequence and Borel-Cantelli (B2)
+# FIRST PASS, Lemma 5.3: deterministic subsequence and Borel-Cantelli
 
 No measurable selection of the threshold `τ` is needed. From convergence to zero of the level-`k` failure
 probabilities along `ε → 0`, a deterministic sequence `ε_k → 0` with summable failure bounds `P(Bad_k(ε_k)) ≤ 2^{-k}` is chosen;
@@ -32,7 +32,7 @@ theorem exists_subseq_of_tendsto_zero {a : ℕ → ℝ → ℝ≥0∞} (ha : ∀
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
     tendsto_one_div_add_atTop_nhds_zero_nat (fun k => (hε1 k).1.le) (fun k => (hε1 k).2.le)
 
-/-- **Borel-Cantelli, geometric form** (B2): if `P(Bad_k) ≤ 2^{-k}` for every `k`, then almost surely `ω ∉ Bad_k` for all
+/-- **Borel-Cantelli, geometric form**: if `P(Bad_k) ≤ 2^{-k}` for every `k`, then almost surely `ω ∉ Bad_k` for all
 large `k`. No measurability of the sets is used. -/
 theorem ae_eventually_not_mem_of_geometric {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} (Bad : ℕ → Set Ω)
     (hB : ∀ k, P (Bad k) ≤ (2⁻¹ : ℝ≥0∞) ^ k) : ∀ᵐ ω ∂P, ∀ᶠ k in atTop, ω ∉ Bad k := by
@@ -42,7 +42,7 @@ theorem ae_eventually_not_mem_of_geometric {Ω : Type*} [MeasurableSpace Ω] {P 
     simp
   exact ne_top_of_le_ne_top hfin (ENNReal.tsum_le_tsum hB)
 
-/-- **Subsequence Borel-Cantelli** (B2, the form used): if for each level `k` the failure
+/-- **Subsequence Borel-Cantelli** (the form used): if for each level `k` the failure
 probabilities `P(Bad ε k)` tend to zero as `ε ↓ 0` (convergence in probability), there is a deterministic `ε_k → 0` such
 that almost surely `ω ∉ Bad (ε_k) k` for all large `k`. The threshold is never selected as a function of `ω`. -/
 theorem exists_subseq_ae_eventually_good {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} (Bad : ℝ → ℕ → Set Ω)

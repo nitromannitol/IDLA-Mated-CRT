@@ -3,13 +3,13 @@ import MatedCRT.Proofs.Sec3.KilledOccupation.ClockIdentificationConcrete
 /-!
 # Two-parameter Cauchy bound for the regularized clock
 
-Step B2 of the transfer of thm:occ-main to the cone. The regularized clocks `φ_ε` and `φ_ε'`
+The transfer of thm:occ-main to the cone. The regularized clocks `φ_ε` and `φ_ε'`
 (`regClock`) are compared through the Brownian-weighted clock: with `ennDist` the extended distance
 `|a - b| = (a - b) + (b - a)` on `ℝ≥0∞`, the sup-distance `clockDistPair ε ε' = sup_s |φ_ε(s) - φ_ε'(s)|` satisfies
 `clockDistPair ε ε' ≤ clockDistD ε + clockDistD ε'` (`clockDistPair_le`, triangle inequality). Hence convergence in
 measure of `clockDistD` as `ε → 0` gives convergence in measure of `clockDistPair` as `(ε, ε') → (0, 0)` along
 `𝓝[>] 0 ×ˢ 𝓝[>] 0` (`tendsto_clockDistPair_of_clockDistD`). This is the Cauchy property used to choose a
-deterministic subsequence in the Borel-Cantelli step B2.
+deterministic subsequence in the Borel-Cantelli step.
 -/
 
 open MeasureTheory Set Filter Topology MarkovProcess

@@ -298,7 +298,7 @@ lemma integrable_radial_mul_circle [IsProbabilityMeasure P] (h : IsWholePlaneGFF
     ring
   exact integrable_radial_mul h hF hFae hφ (h.measurable_circle r 0 hr) (memLp_two_circle h hr 0) hYsq
 
-/-- **N1 (zero cross-covariance of the lateral part).** For a test function `φ` supported in `B_1` and a circle
+/-- **Zero cross-covariance of the lateral part.** For a test function `φ` supported in `B_1` and a circle
 average `h_r(0)` of positive radius, the lateral pairing `hC φ - ∫ φ(x) h_{|x|}(0) dx` is uncorrelated with
 `h_r(0)` (Duplantier-Sheffield 2011, Section 3.1; the covariance of `h_{|x|}(0)` with `h_r(0)` is the circle-circle
 kernel `log max(|x|,1) + log max(r,1) - log max(r,|x|)`, integrated against `φ`). -/
@@ -545,7 +545,7 @@ section RadialCovariance
 
 variable {P : Measure Ω} {hC : Ω → (ℂ → ℝ) → ℝ} {hcirc : Ω → ℝ → ℂ → ℝ}
 
-/-- **N3 (covariance of the radial integrals).** For test functions `φ, ψ` supported in `B_1`,
+/-- **Covariance of the radial integrals.** For test functions `φ, ψ` supported in `B_1`,
 `Cov(∫ φ(x) h_{|x|}(0) dx, ∫ ψ(y) h_{|y|}(0) dy)` is the double integral of `φ(x) ψ(y)` against the circle-circle
 kernel `log max(|x|,1) + log max(|y|,1) - log max(|x|,|y|)` (Duplantier-Sheffield 2011, Section 3.1, eq. (3.2)). -/
 theorem covariance_radialIntegral [IsProbabilityMeasure P] (h : IsWholePlaneGFF P hC hcirc)

@@ -6,8 +6,7 @@ import HarmonicBalls.Proofs.Sec2.PolyHighProb
 /-!
 # Environment events of the one-test hone, from the Draft statements
 
-Answering blocker B2.
-rules that the binders `hGreen`,
+Rules that the binders `hGreen`,
 `hCountGood`, `hGrLow`, `hlf`, `hcons` need no External Prop:
 
 * `hGreen`: the good event `greenLowerGoodEvent` (Lemma 2.16, lower Green bound) is the body of

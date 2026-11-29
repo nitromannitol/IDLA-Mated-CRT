@@ -57,7 +57,7 @@ lemma ofReal_sq_toNat_le (τ : ℕ∞) :
   | top => simp
   | coe n => simp [ENNReal.ofReal_pow, ENNReal.ofReal_natCast]
 
-/-- Walk-level second moment: `E_b[V_occ²] ≤ E_b[τ_ID²] = exitTimeMoment ID b 2` (B5 (B17), first inequality). -/
+/-- Walk-level second moment: `E_b[V_occ²] ≤ E_b[τ_ID²] = exitTimeMoment ID b 2` (first inequality). -/
 lemma lintegral_occCount_sq_le (m : ℤ → ℤ → ℕ) (A ID : Set ℤ) (b : ℤ) :
     ∫⁻ w, ENNReal.ofReal (occCount A (fun w => (vExitTime ID w).toNat) w ^ 2) ∂(srwLaw m b)
       ≤ exitTimeMoment m ID b 2 := by

@@ -19,7 +19,7 @@ with them in hand. The corrections they rest on are listed in `docs/campaign/COR
 
 * `corrected ⇒ Draft`: 5.2 (`GeneralIDLALowerBoundRelaxedStep`), 6.3 (`AbelianIDLAAnyStartStep`, proved).
 * `Draft ⇒ corrected`: 3.2, 4.4, 4.5, 6.7 (b), 6.8 (b), 6.9 (local rate and (b)), 7.2 (above scale).
-* neither: 3.1 (`D` open and polynomially summable scales weaken it; the `ε⁻¹`-scaled Hölder data (N1) strengthen
+* neither: 3.1 (`D` open and polynomially summable scales weaken it; the `ε⁻¹`-scaled Hölder data ([C10]) strengthen
   it). Both forms imply their common part `DiscretePotentialTightnessOnOpenStmt`.
 * False as drafted, proved here: Lemmas 4.4 and 4.5. Each forces `μ_h(B_ρ) = ∞` almost surely
   (`discreteLaplacianBound_ae_measure_ball_eq_top`, `discreteConservationOfMass_ae_measure_ball_eq_top`), which
@@ -89,7 +89,7 @@ theorem discretePotentialTightnessOnOpen_of_draft (h : DiscretePotentialTightnes
   exact he.1 j
 
 /-- The corrected Lemma 3.1 implies the common part: for `ε < 1` the unscaled Hölder data `C' (ε ∨ |·|)^χ` are
-`ε⁻¹`-scaled data `C' ε⁻¹ (ε ∨ |·|)^χ` (N1 strengthens the "moreover" part). -/
+`ε⁻¹`-scaled data `C' ε⁻¹ (ε ∨ |·|)^χ` ([C10] strengthens the "moreover" part). -/
 theorem discretePotentialTightnessOnOpen_of_corrected (h : DiscretePotentialTightnessCorrectedStmt 𝒮) :
     DiscretePotentialTightnessOnOpenStmt 𝒮 := by
   intro γ hγ hγ2 ρ hρ hρ1 Ω _ S hS D hDρ hDo hDc e he E u C hEm hEe hE0 hu hCm hCpos hlap hbd

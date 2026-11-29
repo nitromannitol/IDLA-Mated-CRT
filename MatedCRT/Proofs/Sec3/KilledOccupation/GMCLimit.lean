@@ -167,7 +167,7 @@ lemma gmcCutDensity_eq_of_lt {γ ρ ρ₂ : ℝ} (hρ : ρ < ρ₂) {H : ℝ →
 /-- **Vague convergence of the cut-off approximations.** If the field `H` has continuous circle averages on
 `(0, ∞) × ℂ`-restrictions to the index set `ψ`, and `μ` is its LQG measure (vague limit along the dyadic
 scales), then the cut-off approximations `gmcApproxCut γ ρ ρ₂ k ψ` are eventually finite on compact sets and
-converge vaguely to `μ.withDensity χ`. Steps B1–B5 of the same transfer. -/
+converge vaguely to `μ.withDensity χ`. -/
 theorem gmcApproxCut_finite_and_isVagueLimitOn_of_continuous {γ ρ ρ₂ : ℝ} (hρρ₂ : ρ < ρ₂)
     (hρ₂ : ρ₂ < 1) {H : ℝ → ℂ → ℝ} {ψ : UnitDiskCircleIndex → ℝ} (hψ : Continuous ψ)
     (hH : ∀ q : UnitDiskCircleIndex, ψ q = H q.1.1 q.1.2) {μ : Measure ℂ} (hL : IsLQGLimit γ H μ)
@@ -176,7 +176,7 @@ theorem gmcApproxCut_finite_and_isVagueLimitOn_of_continuous {γ ρ ρ₂ : ℝ}
       QuantumZipper.IsVagueLimitOn univ (fun k => gmcApproxCut γ ρ ρ₂ k ψ)
         (μ.withDensity fun x => ENNReal.ofReal (gmcCutoff ρ ρ₂ x)) := by
   have := hL.isLocallyFiniteMeasure
-  -- B2: for all large `k`, the dyadic scale is below `1 - ρ₂`, and the density is the field's density.
+  -- For all large `k`, the dyadic scale is below `1 - ρ₂`, and the density is the field's density.
   have ht : Tendsto (fun k : ℕ => dyadicScale k) atTop (𝓝 0) := by
     unfold dyadicScale
     exact tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
@@ -185,7 +185,7 @@ theorem gmcApproxCut_finite_and_isVagueLimitOn_of_continuous {γ ρ ρ₂ : ℝ}
   have hstar : ∀ᶠ k in atTop, ∀ x, gmcCutDensity γ ρ ρ₂ k ψ x =
       gmcCutoff ρ ρ₂ x * (dyadicScale k ^ (γ ^ 2 / 2) * Real.exp (γ * H (dyadicScale k) x)) :=
     hk₀.mono fun k hk x => gmcCutDensity_eq_of_lt hρρ₂ hψ hH hk x
-  -- B3: integrals against the approximations agree with the LQG approximations weighted by the cut-off.
+  -- Integrals against the approximations agree with the LQG approximations weighted by the cut-off.
   have hB3 : ∀ f : ℂ → ℝ, ∀ᶠ k in atTop,
       ∫ z, f z ∂(gmcApproxCut γ ρ ρ₂ k ψ) =
         ∫ z, f z * gmcCutoff ρ ρ₂ z ∂(volume.withDensity fun z =>
@@ -207,7 +207,7 @@ theorem gmcApproxCut_finite_and_isVagueLimitOn_of_continuous {γ ρ ρ₂ : ℝ}
     rw [hk z]
     ring
   have hχ : Measurable (gmcCutoff ρ ρ₂) := (continuous_gmcCutoff ρ ρ₂).measurable
-  -- B4: the vague limit property of the cut-off LQG measure.
+  -- The vague limit property of the cut-off LQG measure.
   have hlim : QuantumZipper.IsVagueLimitOn univ (fun k => gmcApproxCut γ ρ ρ₂ k ψ)
       (μ.withDensity fun x => ENNReal.ofReal (gmcCutoff ρ ρ₂ x)) := by
     refine ⟨by rw [compl_univ, measure_empty], ?_, ?_⟩
@@ -230,7 +230,7 @@ theorem gmcApproxCut_finite_and_isVagueLimitOn_of_continuous {γ ρ ρ₂ : ℝ}
         ring
       rw [hmeq]
       exact Tendsto.congr' ((hB3 f).mono fun k hk => hk.symm) hlimL
-  -- B5: the approximations are finite on compact sets for large `k`.
+  -- The approximations are finite on compact sets for large `k`.
   have hfin : ∀ K, IsCompact K → ∀ᶠ k in atTop, gmcApproxCut γ ρ ρ₂ k ψ K < ∞ := by
     intro K hK
     filter_upwards [hstar] with k hk
@@ -251,8 +251,7 @@ theorem gmcApproxCut_finite_and_isVagueLimitOn_of_continuous {γ ρ ρ₂ : ℝ}
 
 /-- **Cut-off GMC limit as the cut-off LQG measure.** If the field `H` has continuous circle averages on
 `(0, ∞) × ℂ`-restrictions to the index set `ψ`, and `μ` is its LQG measure (vague limit along the dyadic
-scales), then the measurable limit `gmcLimit γ ρ ρ₂ ψ` equals `μ.withDensity χ`. Steps B1–B6 of
-the same transfer. -/
+scales), then the measurable limit `gmcLimit γ ρ ρ₂ ψ` equals `μ.withDensity χ`. -/
 theorem gmcLimit_eq_withDensity_of_continuous {γ ρ ρ₂ : ℝ} (hρρ₂ : ρ < ρ₂) (hρ₂ : ρ₂ < 1)
     {H : ℝ → ℂ → ℝ} {ψ : UnitDiskCircleIndex → ℝ} (hψ : Continuous ψ)
     (hH : ∀ q : UnitDiskCircleIndex, ψ q = H q.1.1 q.1.2) {μ : Measure ℂ} (hL : IsLQGLimit γ H μ)
@@ -271,7 +270,7 @@ theorem ae_gmcLimit_eq_withDensity {Ω : Type*} [MeasurableSpace Ω] {P : Measur
     ∀ᵐ ω ∂P, gmcLimit γ ρ ρ₂ (fun q : UnitDiskCircleIndex => hε ω q.1.1 q.1.2) =
       (μ ω).withDensity fun x => ENNReal.ofReal (gmcCutoff ρ ρ₂ x) := by
   filter_upwards [hμ, hcont] with ω hL hc
-  -- B1: the restriction of the field to the index set is continuous.
+  -- The restriction of the field to the index set is continuous.
   have hψc : Continuous (fun q : UnitDiskCircleIndex => hε ω q.1.1 q.1.2) :=
     hc.comp_continuous continuous_subtype_val (fun q => ⟨q.2.1, Set.mem_univ _⟩)
   exact gmcLimit_eq_withDensity_of_continuous hρρ₂ hρ₂ hψc (fun _ => rfl) hL

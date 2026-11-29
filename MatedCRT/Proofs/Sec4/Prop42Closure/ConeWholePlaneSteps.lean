@@ -2,7 +2,8 @@ import MatedCRT.Proofs.Sec2.ConeFamilyMeasurable.ContactEvent
 
 /-! # Named Step Props for the transfer of the premature-contact event (closure of Proposition 4.2)
 
-Equality of local cone and `h^γ` laws excludes the same event for the cone. The volume-growth inputs (B1) and the whole-plane
+Equality of local cone and `h^γ` laws excludes the same event for the cone. The volume-growth inputs (B1 in
+docs/campaign/Prop42Closure.md) and the whole-plane
 model (B2) are named Step Props, and fact (2) is stated for the fields exactly as IDLA eq. (2.4) states it
 (`eq:gff`, paper line 443: `h|_{B_1} =_d (h^ℂ - γ log|·|)|_{B_1}`).
 

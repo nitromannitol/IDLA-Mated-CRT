@@ -9,7 +9,8 @@ satisfies `R_k / 4 < rhoCell - rho_c` on the prefix set, almost surely for `k �
 
 * the selected test radius satisfies `R_k ≤ d ^ a` (`d = dyadicD r`, `a = shortExp ζ`), because the centre is
   eligible (`shortEligible`) and the radius selector obeys `Rf z ≤ d ^ a` there (`windowRfT_rangeShortEligible`
-  in the B1 instance); the centre eligibility is almost sure on the prefix (`HoneGoodEventAe68.hEl_ae_of_walk`);
+  in the B1 instance, `B1Assembly68.lean`); the centre eligibility is almost sure on the prefix
+  (`HoneGoodEventAe68.hEl_ae_of_walk`);
 * the deterministic cutoff `d ^ a < rhoCell - rho_c` (a hypothesis here).
 
 Nothing else is used: `R_k / 4 ≤ R_k^+ / 4 ≤ d ^ a < rhoCell - rho_c` with `0 ≤ d ^ a`.

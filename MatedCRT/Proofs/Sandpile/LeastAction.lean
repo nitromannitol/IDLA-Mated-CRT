@@ -38,8 +38,9 @@ theorem normOdometer_le (w : ℤ → ℝ) (hw : w ∈ admissible m M) (a : ℤ) 
   exact csInf_le (bddBelow_values a) ⟨w, hw, rfl⟩
 
 /-- Local finiteness makes the pointwise infimum a stabilizing function. The
-argument follows the proof for obstacle supersolutions in Leo's
-`MatedCRT/Proofs/SecA/DiscreteObstacle.lean`. -/
+argument follows the proof for obstacle supersolutions in
+`MatedCRT/Proofs/SecA/DiscreteObstacle.lean`, which follows the corrected paper
+(`paper/idla_mated_crt-corrected.tex`, the discrete obstacle problem). -/
 theorem normOdometer_mem_admissible (hlf : IsLocallyFiniteMult m)
     (hne : (admissible m M).Nonempty) : sandpileNormOdometer m M ∈ admissible m M := by
   refine ⟨normOdometer_nonneg hne, fun a => ?_⟩

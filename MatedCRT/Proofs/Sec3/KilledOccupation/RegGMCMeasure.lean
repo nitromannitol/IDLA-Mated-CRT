@@ -3,14 +3,14 @@ import MatedCRT.Proofs.Sec3.KilledOccupation.RegClockFun
 /-!
 # Regularized Gaussian multiplicative chaos measure, measurable in the circle-average family
 
-Step B3 of the transfer of thm:occ-main: the regularized Gaussian multiplicative chaos measure
+The transfer of thm:occ-main: the regularized Gaussian multiplicative chaos measure
 `ε^{γ²/2} e^{γ h_ε(x)} dx` on the ball `B_ρ`, where `h_ε` is the circle-average representative
-`circleAverageRep` of step B1 (`RegClockFun.lean`). It is the B1 construction with the clock integrand
+`circleAverageRep` (`RegClockFun.lean`). It is the construction with the clock integrand
 `ε^{γ²/2} exp(γ ψ̃(ε, b_u))` replaced by Lebesgue measure on the ball.
 
 The file proves only the definition and the joint measurability: `(ψ, x) ↦ regGMCDensity γ ε ψ x` is measurable,
 and `ψ ↦ regGMCMeasure γ ε ρ ψ` is measurable for the σ-algebra of the Borel-measure valued maps (evaluations on
-measurable sets). The limit of these measures as `ε → 0` (the Gaussian multiplicative chaos limit Γ of B3) is not
+measurable sets). The limit of these measures as `ε → 0` (the Gaussian multiplicative chaos limit Γ) is not
 stated here.
 
 The density is a nonnegative measurable function, and the measure is `withDensity` of the restriction of Lebesgue
@@ -24,12 +24,14 @@ open scoped ENNReal NNReal
 
 namespace MatedCRT.KilledOccupation
 
-/-- Step B3 of the transfer of thm:occ-main: the regularized GMC density `x ↦ ε^{γ²/2} e^{γ h_ε(x)}` for the circle-average family `ψ`,
-with `h_ε(x) = circleAverageRep ψ ε x` the circle-average representative of step B1. -/
+/-- The transfer of thm:occ-main: the regularized GMC density `x ↦ ε^{γ²/2} e^{γ h_ε(x)}` for the circle-average
+family `ψ`,
+with `h_ε(x) = circleAverageRep ψ ε x` the circle-average representative. -/
 noncomputable def regGMCDensity (γ ε : ℝ) (ψ : UnitDiskCircleIndex → ℝ) (x : ℂ) : ℝ≥0∞ :=
   ENNReal.ofReal (ε ^ (γ ^ 2 / 2) * Real.exp (γ * circleAverageRep ψ ε x))
 
-/-- Step B3 of the transfer of thm:occ-main: the regularized Gaussian multiplicative chaos measure `ε^{γ²/2} e^{γ h_ε(x)} dx` on the ball
+/-- The transfer of thm:occ-main: the regularized Gaussian multiplicative chaos measure `ε^{γ²/2} e^{γ h_ε(x)} dx` on
+the ball
 `B_ρ(0)`, for the circle-average family `ψ` (Duplantier-Sheffield; Berestycki-Powell), given by `withDensity` of
 Lebesgue measure restricted to the ball. -/
 noncomputable def regGMCMeasure (γ ε ρ : ℝ) (ψ : UnitDiskCircleIndex → ℝ) : Measure ℂ :=

@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # FIRST PASS: measurability of the quenched exit probability by cylinders (Lemma 6.8)
 
-The cylinder argument (B1.1-B1.6) for the hypothesis `hΦ`
+The cylinder argument for the hypothesis `hΦ`
 of `S6e/Universal.lean`. Paths are `ℕ → ℤ`; `p ω u v : ℝ≥0∞` are the transition weights of the quenched walk
 (measurable in `ω` by `Lemma68MeasurableInputs.transition_measurable`, a named hypothesis); `U ω, A ω ⊆ ℤ` are the
 admissible and target vertex sets, with measurable memberships `{ω | v ∈ U ω}`. Nothing is assumed about the
@@ -22,22 +22,22 @@ namespace Lemma68Walk
 /-- The cylinder of the first `N + 1` coordinates equal to the word `w`. -/
 def cyl (N : ℕ) (w : Fin (N + 1) → ℤ) : Set (ℕ → ℤ) := {x | ∀ k : Fin (N + 1), x k = w k}
 
-/-- The exit event of B1: `x_n ∈ A` for every `n < τ_U(x)`, where `τ_U(x) = inf {n : x_n ∉ U}`; equivalently
+/-- The exit event: `x_n ∈ A` for every `n < τ_U(x)`, where `τ_U(x) = inf {n : x_n ∉ U}`; equivalently
 `n < τ_U(x)` iff `x_k ∈ U` for all `k ≤ n`. -/
 def exitEvent (U A : Set ℤ) : Set (ℕ → ℤ) := {x | ∀ n : ℕ, (∀ k ≤ n, x k ∈ U) → x n ∈ A}
 
-/-- The word `w` of length `N + 1` satisfies the exit condition up to time `N` (B1.3). -/
+/-- The word `w` of length `N + 1` satisfies the exit condition up to time `N`. -/
 def goodWord (U A : Set ℤ) (N : ℕ) (w : Fin (N + 1) → ℤ) : Prop :=
   ∀ n : Fin (N + 1), (∀ k : Fin (N + 1), k ≤ n → w k ∈ U) → w n ∈ A
 
-/-- The finite-horizon event `E_N` of B1.2, as a condition on the first `N + 1` coordinates. -/
+/-- The finite-horizon event `E_N`, as a condition on the first `N + 1` coordinates. -/
 def finiteEvent (U A : Set ℤ) (N : ℕ) : Set (ℕ → ℤ) := {x | goodWord U A N (fun k : Fin (N + 1) => x k)}
 
-/-- The cylinder probability `W_{N,w}` of B1.4: `1[w_0 = a] ∏_{k<N} p(w_k, w_{k+1})`. -/
+/-- The cylinder probability `W_{N,w}`: `1[w_0 = a] ∏_{k<N} p(w_k, w_{k+1})`. -/
 noncomputable def cylWeight (p : ℤ → ℤ → ℝ≥0∞) (a : ℤ) (N : ℕ) (w : Fin (N + 1) → ℤ) : ℝ≥0∞ :=
   if w 0 = a then ∏ k : Fin N, p (w k.castSucc) (w k.succ) else 0
 
-/-- The sum `q_N` of B1.5: `∑_w I_{N,w} W_{N,w}`. -/
+/-- The sum `q_N`: `∑_w I_{N,w} W_{N,w}`. -/
 noncomputable def exitWeight (p : ℤ → ℤ → ℝ≥0∞) (a : ℤ) (U A : Set ℤ) (N : ℕ) : ℝ≥0∞ :=
   ∑' w : Fin (N + 1) → ℤ, if goodWord U A N w then cylWeight p a N w else 0
 
@@ -118,7 +118,7 @@ lemma measure_finiteEvent {p : ℤ → ℤ → ℝ≥0∞} {a : ℤ} {P : Measur
     rw [hset, measure_empty]
     simp [hg]
 
-/-- (B1, deterministic core) For a quenched walk with transition weights `p` from `a`, the exit probability
+/-- (deterministic core) For a quenched walk with transition weights `p` from `a`, the exit probability
 `P(τ_U-exit event)` is the infimum over `N` of the cylinder sums `q_N` (continuity from above of `P`). -/
 theorem quenched_exit_eq_iInf {p : ℤ → ℤ → ℝ≥0∞} {a : ℤ} {P : Measure (ℕ → ℤ)} (hP : IsQuenchedWalk p a P)
     (U A : Set ℤ) : P (exitEvent U A) = ⨅ N : ℕ, exitWeight p a U A N := by
@@ -160,7 +160,7 @@ lemma measurable_exitWeight {Ω : Type*} [MeasurableSpace Ω] {p : Ω → ℤ �
   exact Measurable.tsum fun w =>
     Measurable.ite (measurableSet_goodWord hU hA N w) (measurable_cylWeight hp a N w) measurable_const
 
-/-- (B1, measurable core, cylinder argument) If the transition weights are measurable in `ω`, the admissible and
+/-- (measurable core, cylinder argument) If the transition weights are measurable in `ω`, the admissible and
 target memberships are measurable, and `P ω` is the quenched walk of `p ω` from `a`, then `ω ↦ P ω (exit event)` is
 measurable. No finiteness of `U ω` and no almost-sure finiteness of the exit time is used. -/
 theorem measurable_quenchedExit {Ω : Type*} [MeasurableSpace Ω] {p : Ω → ℤ → ℤ → ℝ≥0∞}
@@ -173,7 +173,7 @@ theorem measurable_quenchedExit {Ω : Type*} [MeasurableSpace Ω] {p : Ω → �
   rw [h]
   exact Measurable.iInf fun N => measurable_exitWeight hp a hU hA N
 
-/-- (B1, the event `hΦ` at a fixed radius) The event `{ω | P ω (exit event) ≤ c}` is measurable. -/
+/-- (the event `hΦ` at a fixed radius) The event `{ω | P ω (exit event) ≤ c}` is measurable. -/
 theorem measurableSet_quenchedExit_le {Ω : Type*} [MeasurableSpace Ω] {p : Ω → ℤ → ℤ → ℝ≥0∞}
     (hp : ∀ u v : ℤ, Measurable fun ω => p ω u v) {a : ℤ} {U A : Ω → Set ℤ}
     (hU : ∀ v : ℤ, MeasurableSet {ω | v ∈ U ω}) (hA : ∀ v : ℤ, MeasurableSet {ω | v ∈ A ω})

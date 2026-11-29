@@ -4,7 +4,7 @@ import MatedCRT.FirstPass.S4d.RegDecode
 /-!
 # Glueing stopped families into the global family (FIRST PASS, S4d, deterministic)
 
-Deterministic content of the B2 argument. For a global cone family `Λg` and
+Deterministic content of the argument. For a global cone family `Λg` and
 stopped families `Λs n` (horizons `b n * Ts n`, rescalings `x ↦ R n x`, `R n > 0`) on the same measure `μ`:
 * the stopped family agrees with the global one at every time below its horizon (obstacle characterization; equation
   (4.10));

@@ -244,7 +244,7 @@ theorem div_bound_of_phi {η : ℝ → ℂ} (hη : Continuous η) {ε : ℝ} (h�
   rw [hset, h12]
   exact h
 
-/-- **Relation (bridge §5, Lemma 6.8 to Lemma 6.7).** Instance of the Proofs-tree reduction `constantOrderLowerBound_core`
+/-- **Relation (Lemma 6.8 to Lemma 6.7).** Instance of the Proofs-tree reduction `constantOrderLowerBound_core`
 with the sparsity constant `L = s₁ r^{2β}/ε` and `s₂ = 1/2`. The Steps `hW`, `hN` are the named step props;
 `hcell`, `hUfin`, `hexit` are the almost-sure inputs of the reduction; `hPhi` is the quenched boundary-start bound. -/
 theorem relation_of_phi {η : ℝ → ℂ} {m : ℤ → ℤ → ℕ} {ε βm r s₁ : ℝ}

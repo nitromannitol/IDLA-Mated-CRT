@@ -6,9 +6,9 @@ import MatedCRT.FirstPass.S4d.RescaleGap
 Probabilistic part of the fixed-time union `Λ_t = ⋃_{0<s<t} Λ_s` a.s. (`StrictGapFixedTimeUnionStep`). For a cone family `Λ` and `t > 0`, `E_t = {Λ_t ≠ ⋃_{0<s<t} Λ_s}`.
 
 Two explicit named steps (see docs/campaign/COUNTED.md):
-* `ConeGlobalFamilyPairAEMeasurableStep` (B2): the pair (circle averages, global family process) is
+* `ConeGlobalFamilyPairAEMeasurableStep`: the pair (circle averages, global family process) is
   a.e. measurable.
-* `ConeRescaledPairAEMeasurableStep` (B2R): the rescaled pair of Lemma 2.6 is a.e. measurable.
+* `ConeRescaledPairAEMeasurableStep`: the rescaled pair of Lemma 2.6 is a.e. measurable.
   It is NOT a consequence of the law equality: in this Mathlib `Measure.map f μ` for a non-a.e.-measurable `f` is a
   Dirac mass (`Measure.map_of_not_aemeasurable_of_ne_zero`), not `0`, so the law equality in `ConeScaleInvarianceStmt`
   does not by itself give measurability of the rescaled pair. Frozen `FrozenConeScalingLaw` gives only the
@@ -23,8 +23,8 @@ open MeasureTheory Set Filter Topology Metric
 
 namespace MatedCRT
 
-/-- **B2, explicit named step (see docs/campaign/COUNTED.md).** For every cone field and every family `Λ` that is a.s. a cone harmonic
-ball family, the pair `(circle averages, global family process)` is a.e. measurable. Quantified as the
+/-- **Explicit named step (see docs/campaign/COUNTED.md).** For every cone field and every family `Λ` that is a.s. a
+cone harmonic ball family, the pair `(circle averages, global family process)` is a.e. measurable. Quantified as the
 `ConeScaleInvarianceStmt` (Lemma 2.6) hypotheses. -/
 def ConeGlobalFamilyPairAEMeasurableStep : Prop :=
   ∀ γ : ℝ, 0 < γ → γ < 2 → ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) (hC : Ω → (ℂ → ℝ) → ℝ)

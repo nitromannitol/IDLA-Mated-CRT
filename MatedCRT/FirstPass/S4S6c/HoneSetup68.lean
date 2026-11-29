@@ -7,7 +7,7 @@ import MatedCRT.FirstPass.S4S6c.ShellHoneInst68
 import MatedCRT.FirstPass.S6r.Count
 
 /-!
-# Setup discharges of the leaf binders at the fixed-radius B1 setting
+# Setup discharges of the leaf binders at the fixed-radius B1 setting (`B1Assembly68.lean`)
 
 * `hRr_fixedOmega` and `hRr_fixedOmega'`: the radius bound `r ^ 2 ≤ Rf (shellCentre …) ≤ 1` along the walk, for every
   `k ≤ n` with `n + 1 ≤ shellCount r (dyadicD r ^ shortExp ζ)`, at ONE environment `ω`. No almost-sure quantifier in `ω`

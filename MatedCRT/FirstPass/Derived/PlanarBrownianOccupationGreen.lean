@@ -113,7 +113,7 @@ theorem integral_logPotential_exitTime_ball {z y : ℂ} {r : ℝ} (hy : y ∈ ba
   rw [hL, hswap]
   exact integral_congr_ae hae
 
-/-- **Killed occupation identity for smooth tests (B6).** For `y ∈ B_r(z)` and `g` smooth with compact
+/-- **Killed occupation identity for smooth tests.** For `y ∈ B_r(z)` and `g` smooth with compact
 support, `E_y ∫_0^τ g(𝓑_s) ds = 2 ∫ G_{B_r(z)}(y, x) g(x) dx`. -/
 theorem integral_occupation_exitTime_ball_eq_greenFunction {z y : ℂ} {r : ℝ} (hy : y ∈ ball z r)
     {g : ℂ → ℝ} (hg : ContDiff ℝ ∞ g) (hgc : HasCompactSupport g) :

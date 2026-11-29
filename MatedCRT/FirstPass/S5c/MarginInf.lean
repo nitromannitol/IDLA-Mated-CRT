@@ -13,7 +13,7 @@ Put
 
 Then `min 1 β ≤ marginInf D I A` when `A ≥ β` on the compact core (the uniform positive margin of the fixed-index gap), and
 `marginInf D I A ≤ A x` for every `x ∈ K_δ` (approximate `x` by points of `D ∩ I`, continuity of `A` on `B̄_ρ`).
-This is the pathwise inequality (4.1) of the three-inputs note, with the dyadic selection B2 replaced by the countable
+This is the pathwise inequality (4.1) of the three-inputs note, with the dyadic selection replaced by the countable
 infimum; the measurability of `marginInf` is a separate step (see the notes).
 
 Terminology: Duplantier-Sheffield and Berestycki-Powell (the cluster `Λ_t` as a harmonic ball), Armitage-Gardiner (majorant).

@@ -33,7 +33,7 @@ open scoped ENNReal NNReal
 namespace MatedCRT
 
 /-- **Lemma 3.1, corrected, with the quantifier order of [C11]** (lemma:discrete-potential-tightness, paper line 976 of
-paper/idla_mated_crt-corrected.tex; corrections [C3], [C10], [C11], N1 and N3 of docs/campaign/CORRECTIONS.md).
+paper/idla_mated_crt-corrected.tex; corrections [C3], [C10] and [C11] of docs/campaign/CORRECTIONS.md).
 
 [C11] (docs/campaign/CORRECTIONS.md): "The printed random input sequence precedes a high-probability extraction. First
 thin each deterministic sequence deterministically, then allow measurable random subsubsequences and countable families on

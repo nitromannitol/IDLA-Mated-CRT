@@ -1,15 +1,15 @@
 import MatedCRT.FirstPass.S4S6c.PrintedTest68
 
 /-!
-# The Green lower bound `hG` of the per-test bound of Lemma 6.8 (B11-B13)
+# The Green lower bound `hG` of the per-test bound of Lemma 6.8
 
 The test window `W y = I(B_{R/4}(x))` (interior vertices, `x = η(y)`) is killed on leaving the interior of the
 disk. The expected visits `G_{W y}(y, b)` are bounded below through the Green kernel lower bound of the paper
 (Draft `GreenKernelLowerBoundStmt`, Lemma 2.16, cited from Berestycki-Gwynne BG20 Lemma 4.4), used at radius `R/8`:
 * domain monotonicity of the expected visits (`visitsBeforeExit_le_of_subset`), via `vExitTime` monotone in the domain;
 * the inclusion `I(B_{R/8}(x)) ⊆ I(B_{R/4}(x))` from the cell-diameter bound `diam(H_k) ≤ c₀R` (`interiorCellVertices_mono_of_radius`);
-* the distance bound `|η(v) - x| < 2 c₀ R` for `v ∈ V(B_{c₀R}(x))` (`cell_dist_lt`, eq. (B7)), which makes the clipped factor
-  at least `1/(16 c₀)` and hence `C_G⁻¹ log(1/(16 c₀)) - 1 ≥ 1` for `c₀ ≤ e^{-2C_G}/16` (B12, B13).
+* the distance bound `|η(v) - x| < 2 c₀ R` for `v ∈ V(B_{c₀R}(x))` (`cell_dist_lt`), which makes the clipped factor
+  at least `1/(16 c₀)` and hence `C_G⁻¹ log(1/(16 c₀)) - 1 ≥ 1` for `c₀ ≤ e^{-2C_G}/16`.
 The Green lower bound and the cell-diameter bound enter as explicit hypotheses (Draft Lemma 2.16 at the vertex, and the
 cell-size event Draft `CellSizeEstimateStmt`).
 -/
@@ -87,7 +87,7 @@ theorem vertexPoint_mem_cell {η : ℝ → ℂ} {ε : ℝ} (hε : 0 < ε) (k : �
     vertexPoint ε η k ∈ cell ε η k :=
   ⟨ε * k, ⟨by nlinarith, le_rfl⟩, rfl⟩
 
-/-- Cells of diameter at most `c₀ R` meeting `B_{R/8}(x)` avoid the sphere `∂B_{R/4}(x)` (eq. (B11)), hence
+/-- Cells of diameter at most `c₀ R` meeting `B_{R/8}(x)` avoid the sphere `∂B_{R/4}(x)`, hence
 `I(B_{R/8}(x)) ⊆ I(B_{R/4}(x))` for `c₀ < 1/8`. -/
 theorem interiorCellVertices_mono_of_radius {η : ℝ → ℂ} (hη : Continuous η) {ε R c0 : ℝ} {x : ℂ}
     (hR : 0 < R) (hc0' : c0 < 1 / 8)
@@ -107,7 +107,7 @@ theorem interiorCellVertices_mono_of_radius {η : ℝ → ℂ} (hη : Continuous
     have hc : c0 * R < 1 / 8 * R := mul_lt_mul_of_pos_right hc0' hR
     linarith
 
-/-- **Green lower bound at the test window (B11-B13).** Let `x = η(y)`, `R > 0`, `0 < c₀ < 1/8`,
+/-- **Green lower bound at the test window.** Let `x = η(y)`, `R > 0`, `0 < c₀ < 1/8`,
 `c₀ ≤ e^{-2C}/16` and `ε ≤ 16 c₀`. Assume the cell-diameter bound `diam H_k ≤ c₀R` on the cells meeting `B_{R/4}(x)`, and
 the Green kernel lower bound of Draft Lemma 2.16 (`GreenKernelLowerBoundStmt`, at the start `y`, radius `R/8`, target `b`).
 Then for each target `b ∈ V(B_{c₀R}(x))` the expected visits to `b` before exit of `I(B_{R/4}(x))` are at least `1/2`. -/
@@ -128,7 +128,7 @@ theorem hG_of_green {m : ℤ → ℤ → ℕ} {η : ℝ → ℂ} {ε R c0 C : �
   have hpos16 : 0 < 16 * c0 := by linarith
   have hRne : R ≠ 0 := hR.ne'
   have hc0ne : c0 ≠ 0 := hc0.ne'
-  -- (B7): the vertex point of `b` is within `2 c₀ R` of `x`
+  -- the vertex point of `b` is within `2 c₀ R` of `x`
   have hb' : (cell ε η b ∩ ball x (c0 * R)).Nonempty := hb
   have hdb : diam (cell ε η b) ≤ c0 * R :=
     hdiam b (hb'.mono (inter_subset_inter_right _ (ball_subset_ball (by nlinarith))))
@@ -139,7 +139,7 @@ theorem hG_of_green {m : ℤ → ℤ → ℕ} {η : ℝ → ℂ} {ε R c0 C : �
   have hle : ‖x - vertexPoint ε η b‖ ≤ 2 * c0 * R := by
     rw [hnorm]
     linarith [show 2 * c0 * R = c0 * R + c0 * R by ring]
-  -- the clipped factor is at least `1 / (16 c₀)` (B12)
+  -- the clipped factor is at least `1 / (16 c₀)`
   have hεinv : 1 / (16 * c0) ≤ ε⁻¹ := by
     have h1 : ε⁻¹ = 1 / ε := (one_div ε).symm
     rw [h1]
@@ -199,7 +199,7 @@ theorem ofReal_half : ENNReal.ofReal (1 / 2) = (1 / 2 : ℝ≥0∞) := by
 
 /-- Cells of diameter at most `c₀R` that meet `B_{R/4}(x)` and a ball `B_s(x)` with `s + c₀R < R/4` lie in the interior
 window `I(B_{R/4}(x))`: the cell of a vertex of `V(B_s(x))` lies within `s + c₀R < R/4` of `x`, so it misses the sphere
-`∂B_{R/4}(x)` (B11). -/
+`∂B_{R/4}(x)`. -/
 theorem cellVertices_sub_interior {η : ℝ → ℂ} (hη : Continuous η) {ε R c0 s : ℝ} {x : ℂ}
     (hR : 0 < R) (hc0 : 0 ≤ c0) (hsc : s + c0 * R < R / 4)
     (hdiam : ∀ k : ℤ, (cell ε η k ∩ ball x (R / 4)).Nonempty → diam (cell ε η k) ≤ c0 * R) :
@@ -219,10 +219,10 @@ theorem cellVertices_sub_interior {η : ℝ → ℂ} (hη : Continuous η) {ε R
   have hsph : dist w x = R / 4 := mem_sphere.mp hw2
   linarith
 
-/-- **Per-test bound of Lemma 6.8 with the Green lower bound derived (B4, B11-B13).** Let `x = η(y)`
+/-- **Per-test bound of Lemma 6.8 with the Green lower bound derived.** Let `x = η(y)`
 be the start of a test window, `B_{c₀R}(x)` the target ball, `W y = I(B_{R/4}(x))` the window. Given the ball-mass
 bound, the sparsity of `A`, the cell-diameter bound and the Draft Lemma 2.16 conjunct at every target, the walk from `y`
-stays in `A` until it exits `W y` with probability at most `1 - q₀ (1 + log(1/r))⁻²`. The second moment `hmom` (B5) stays
+stays in `A` until it exits `W y` with probability at most `1 - q₀ (1 + log(1/r))⁻²`. The second moment `hmom` stays
 an explicit hypothesis. -/
 theorem stayIn_le_printed_green {μ : Measure ℂ} {η : ℝ → ℂ} {m : ℤ → ℤ → ℕ} {W : ℤ → Set ℤ} {A : Set ℤ}
     {y : ℤ} {ε R r mr s1 β C0 C1 L Sr c0 C : ℝ} {Aset : Finset ℤ}

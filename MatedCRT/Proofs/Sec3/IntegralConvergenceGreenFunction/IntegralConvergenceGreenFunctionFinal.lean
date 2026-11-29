@@ -9,7 +9,7 @@ open, stated as explicit hypotheses:
 * `hscale`, `h17`, `h18`, `h211`, `hcell`: the cited scaling, exit-time and random-walk inputs of the Draft (as in
   `integralConvergenceGreenFunction_of_inputs_pathStepProved`);
 * `hrevuz`: the Revuz identity `LBMGreenOccupationStep`;
-* `hdet`: the deterministic fixed-time step `TruncatedDetFixedTimeStep` (D1, route PROOF-REPAIRS-G §G4; open);
+* `hdet`: the deterministic fixed-time step `TruncatedDetFixedTimeStep` (route PROOF-REPAIRS-G §G4; open);
 * `hexc`: `BrownianOutwardExcursionAtExitStep` (carried as a hypothesis).
 
 Proved in this directory and used here: the environment-dependent truncated path integrals are measurable

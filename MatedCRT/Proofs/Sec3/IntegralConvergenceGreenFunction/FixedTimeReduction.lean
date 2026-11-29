@@ -11,7 +11,7 @@ import MatedCRT.Proofs.Sec3.IntegralConvergenceGreenFunction.LBMExitTimeIntegrab
 
 `truncatedOccupationFixedTimeStep_of_det` proves `TruncatedOccupationFixedTimeStep 𝒮` (the step of Lemma 3.4 for
 environment-dependent test functions) from two named steps:
-* `TruncatedDetFixedTimeStep 𝒮` (D1): the convergence in probability of the discrete truncated occupation to the
+* `TruncatedDetFixedTimeStep 𝒮`: the convergence in probability of the discrete truncated occupation to the
   continuum one for deterministic bounded continuous Hölder test functions on the ball (the route of
   PROOF-REPAIRS-G §G4: sandwich of the discrete exit between exits from the disks of radii `r ± δ`); open;
 * `TruncatedFixedTimeIntegrableStep 𝒮` (H2): for environment-dependent Hölder test functions, the truncated path
@@ -42,7 +42,7 @@ def TruncatedPathIntegrable {Ω : Type} [MeasurableSpace Ω] (S : MatedCRTEnv Ω
     (fun t : ℝ => F ω (rescaledLBMPath (S.clock ω) S.m₀ b t.toNNReal))
     (Ioc (0 : ℝ) (min T (pathExitTime (ball z r) (rescaledLBMPath (S.clock ω) S.m₀ b)).toReal))
 
-/-- **Deterministic fixed-time step (D1)**: for a deterministic bounded continuous Hölder test function `g` on the ball,
+/-- **Deterministic fixed-time step**: for a deterministic bounded continuous Hölder test function `g` on the ball,
 the discrete truncated occupation `(mε)⁻¹ Σ_{n < ⌊T mε⌋} g(η(X_n)) 1{n < τ^ε_int}` converges in probability to the
 continuum truncated occupation `∫_{(0, T ∧ τ_B]} g(B^{LBM}_t) dt`. Open (route: PROOF-REPAIRS-G §G4). -/
 def TruncatedDetFixedTimeStep (𝒮 : SpaceFillingSLEModel) : Prop :=
@@ -157,7 +157,7 @@ theorem tendstoInProbability_congr_nhdsGT {Ω : Type*} [MeasurableSpace Ω] {P :
     simp only [Set.mem_ofPred_eq, hε ω]
   exact ⟨key h, key (h.mono fun ε hε ω => (hε ω).symm)⟩
 
-/-- **Reduction of the truncated fixed-time step (E1).** Given the deterministic step D1 and the continuum integrability
+/-- **Reduction of the truncated fixed-time step.** Given the deterministic step and the continuum integrability
 H2 (and the cited scaling input `MepsScalingInput 𝒮`), the environment-dependent convergence
 `TruncatedOccupationFixedTimeStep 𝒮` holds. -/
 theorem truncatedOccupationFixedTimeStep_of_det {𝒮 : SpaceFillingSLEModel}

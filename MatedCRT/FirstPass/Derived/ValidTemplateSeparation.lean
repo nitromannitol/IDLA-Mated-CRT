@@ -5,7 +5,7 @@ import LatticeProb.LQG.MatedCRT.GMSMain.EpsAProp210
 /-!
 # Template separation for the mated-CRT map of a valid environment
 
-Step (C2) of the disconnection estimate behind the invariance principle of
+The disconnection estimate behind the invariance principle of
 Gwynne-Miller-Sheffield (Lemma 3.14 (a)), on the discrete side.
 
 For a cellular embedding `H` of the mated-CRT map with cell size `ε` whose cells are the cells

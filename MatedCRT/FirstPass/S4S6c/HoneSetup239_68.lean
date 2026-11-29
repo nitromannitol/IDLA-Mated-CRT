@@ -143,7 +143,7 @@ theorem hstart_of_fullAdmAt {γ ρ s₀ ε : ℝ} {Ω : Type} [MeasurableSpace �
   exact cell_meets_frontier_thickening hε hηω hΘ hr hFA.2.1.1 hFA.2.1.2
 
 /-- **`hRr_ae_setup` in the `FullAdmAt (sparsityS₁ γ)` form, with `hrle`, `hstart` and `hηc` discharged.**
-The binders are the B1 parameters on `q₀` (`0 < q₀`, `q₀ ≤ (1/4)²/(4 shellChone68 C_E C_G)`, `r ≤ rAmp q₀ ζ`, which
+The binders are the parameters on `q₀` (`0 < q₀`, `q₀ ≤ (1/4)²/(4 shellChone68 C_E C_G)`, `r ≤ rAmp q₀ ζ`, which
 give `hrle` in `hRr_fixedOmega'`) and the mesh binder `hmesh` (the `r`-dependent `CellDiamLe … univ`, not localized:
 `hstart` is `hstart_of_fullAdmAt`, `hηc` is `Lemma68Inputs.ae_continuous_of_isValid`. -/
 theorem hRr_ae_setup_final {𝒮 : SpaceFillingSLEModel} {γ ρ : ℝ} (hγ0 : 0 < γ) (hγ2 : γ < 2)

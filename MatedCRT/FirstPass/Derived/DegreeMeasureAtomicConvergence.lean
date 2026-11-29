@@ -141,8 +141,8 @@ theorem abs_integral_atomicDegreeMeasure_sub_le {m : ℤ → ℤ → ℕ} {ε : 
     _ = θ * (ε * ∑ k ∈ t, (matedDeg m k : ℝ)) := by rw [← Finset.sum_mul]; ring
     _ ≤ θ * ∫ x, χ x ∂degreeWeightedMeasure m ε η μ := mul_le_mul_of_nonneg_left hmass hθ
 
-/-- **The cutoff atomic degree measure converges to `6 ψ μ_h`** (C3 of the reversibility argument;
-BG20 Corollary A.6 transferred from `μ^ε_h` to the atomic measure). On a valid environment, assume
+/-- **The cutoff atomic degree measure converges to `6 ψ μ_h`** (BG20 Corollary A.6 transferred from `μ^ε_h` to the
+atomic measure). On a valid environment, assume
 Lemma 2.10 for it (`∫ g dμ^ε_h → 6 ∫ g dμ_h` in probability for continuous compactly supported `g`)
 and that the diameters of the cells meeting each ball `B_{R+1}` tend to `0` in probability. Let
 `ψ ≥ 0` be continuous with compact support and `W ε ω` a.s. the vertices `k` with

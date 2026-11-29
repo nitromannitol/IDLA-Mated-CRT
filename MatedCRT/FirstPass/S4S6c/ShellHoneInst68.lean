@@ -214,7 +214,7 @@ theorem radius_le_countThreshold_of_oneTest {q0 ζ R r : ℝ} (hq0 : 0 < q0) (hq
     (hζ1 : ζ < 1 / 2) (hRA : R ≤ Lemma68Cutoff.rAmp q0 ζ) (hr : r ≤ R) : r ≤ countThreshold ζ :=
   hr.trans (hRA.trans (Lemma68ChainGlue.rAmp_le_countThreshold hq0 hq1 hζ0 hζ1))
 
-/-- **The leaf constants at the B1 parameters.** `K = shellK68 γ ρ ω₀ ζ` has
+/-- **The leaf constants at the parameters.** `K = shellK68 γ ρ ω₀ ζ` has
 `K.s1 = sparsityS1 γ` (the coefficient of `FullAdmAt`), `K.βm = chosenBetaMinus γ = (2+γ)²/2+1`, `K.c0 = shellC068 = exp(-2)/32`
 and `K.ω = ω₀`. All four are definitional, so `K` is determined by the binders of `ShellOneTestOrderAeStmt`. -/
 theorem shellK68_params (γ ρ ω₀ ζ : ℝ) (hγ0 : 0 < γ) (hγ2 : γ < 2) (hρ0 : 0 < ρ) (hρ1 : ρ < 1)

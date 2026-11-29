@@ -19,7 +19,8 @@ Proof of the first conjunct (`exitVertex_mem_ball_of_sphere`):
 
 Proof of the second conjunct (`eps_pow_le_eighth_of_radius`): `R ≥ d ≥ r² ≥ 100 ε^{2ω₀}` and `2ω₀ < K.ω`.
 
-Named inputs (all already binders of the B1 chain, none new): the walk inputs of `walk_inputs_ae` (`hp`, `hedge`, `hlf`,
+Named inputs (all already binders of the B1 chain (`B1Assembly68.lean`), none new): the walk inputs of `walk_inputs_ae`
+(`hp`, `hedge`, `hlf`,
 `hcons`, `hst`), `hdeg` (`hb_ae_of_walk`), `hmesh` (the grid mesh `CellDiamLe (d/100) univ` of `hEl_ae_of_walk`), `hF0`,
 `h0`, `hKb`, `hRf`, `hr10`, `hω0`, and the gap `hgap : ρ ≤ ρmom`. The hit-cell interiority `hhit` of `hb_ae_of_walk` is
 not an input: it is derived from `hmesh` and `d ≤ Rf` (`shellHit_interior_of_mesh`, HoneExitGeom68). The core lemma

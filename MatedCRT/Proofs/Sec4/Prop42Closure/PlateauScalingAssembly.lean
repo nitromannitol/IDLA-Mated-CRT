@@ -23,7 +23,8 @@ hypotheses, each a `Prop` in full:
 * locality: `hLoc : LQGMeasureLocalityFunctionalStep` (`LQGMeasureFunctional.lean:42`);
 * cone transfer: `hFL : ConeWholePlaneFieldLawStep`, `hB2 : WholePlaneLQGModelStep`, `hVG : VolumeGrowthStmt` (IDLA Lemma 2.7);
 * the Harmonic-Balls inputs `hloc`, `hEx`, `hSC` of the reduction.
-The whole-plane volume growth input `WholePlaneVolumeGrowthAeStep` (B1) is not a further input: it follows from I2
+The whole-plane volume growth input `WholePlaneVolumeGrowthAeStep` (B1 in docs/campaign/Prop42Closure.md) is not a
+further input: it follows from I2
 (`wholePlaneVolumeGrowthAeStep_of_allScales`).
 
 Strict growth is not an input here. `HarmonicBallStrictObstacleGapStep` (`DivSandpileLowerBound/Final.lean:32`) is the

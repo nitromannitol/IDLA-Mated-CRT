@@ -1,7 +1,7 @@
 import MatedCRT.Proofs.Sec3.KilledOccupation.RegClockFun
 
 /-!
-# Agreement of the circle-average representative with a continuous family (step B1 of the transfer of thm:occ-main)
+# Agreement of the circle-average representative with a continuous family (the transfer of thm:occ-main)
 
 For a family `ψ` of circle averages indexed by `UnitDiskCircleIndex` which is continuous, the circle-average
 representative `ψ̃(ε, x) = circleAverageRep ψ ε x` of `regClockFun` equals `ψ(ε, x)` at every index point `(ε, x)`.
@@ -53,7 +53,7 @@ lemma unitDiskCircleIndex_eq_inter :
     rw [dist_zero_right]
     linarith
 
-/-- The index set `UnitDiskCircleIndex` of the circle averages is open in `ℝ × ℂ` (step B1 of the transfer of thm:occ-main). -/
+/-- The index set `UnitDiskCircleIndex` of the circle averages is open in `ℝ × ℂ` (the transfer of thm:occ-main). -/
 lemma isOpen_unitDiskCircleIndex : IsOpen UnitDiskCircleIndex := by
   rw [unitDiskCircleIndex_eq_inter]
   exact (isOpen_lt continuous_const continuous_fst).inter
@@ -110,7 +110,7 @@ lemma continuousAt_circleValueAt {ψ : UnitDiskCircleIndex → ℝ} (hψ : Conti
     exact hψ
   exact hcon.continuousAt (isOpen_unitDiskCircleIndex.mem_nhds hq)
 
-/-- **Step B1 (circle-average representative on the index set).** If the family `ψ` of circle averages is
+/-- **Circle-average representative on the index set.** If the family `ψ` of circle averages is
 continuous on `UnitDiskCircleIndex`, then `ψ̃(ε, x) = ψ(ε, x)` at every index point `(ε, x)`: the representative
 is the limit superior of the dyadic evaluations, which converge to `ψ(ε, x)` by continuity. -/
 theorem circleAverageRep_eq_of_continuous {ψ : UnitDiskCircleIndex → ℝ} (hψ : Continuous ψ) {ε : ℝ} {x : ℂ}

@@ -36,7 +36,7 @@ lemma Icc_subset_closure_ratInt {ε : ℝ} (hε : 0 < ε) (k : ℤ) :
   rintro y ⟨hy, ⟨q, rfl⟩⟩
   exact ⟨q, ⟨hy.1.le, hy.2.le⟩, rfl⟩
 
-/-- (B2.1, density) For a continuous `h : ℝ → ℝ≥0∞`, the infimum over the rational points of `I_k` equals the infimum
+/-- (Density) For a continuous `h : ℝ → ℝ≥0∞`, the infimum over the rational points of `I_k` equals the infimum
 over `I_k`. This is the step that turns the countable formulas (3)-(4) into infima over the cell. -/
 lemma iInf_ratInt_eq {h : ℝ → ℝ≥0∞} (hh : Continuous h) {ε : ℝ} (hε : 0 < ε) (k : ℤ) :
     ⨅ q : ratInt ε k, h ((q : ℚ) : ℝ) = ⨅ s ∈ Icc (ε * ((k : ℝ) - 1)) (ε * k), h s := by
@@ -107,7 +107,7 @@ lemma thickening_eq_add_ball (r : ℝ) (K : Set ℂ) : Metric.thickening r K = K
     rw [dist_eq_norm, add_sub_cancel_left]
     exact hy
 
-/-- (B2.1 (9), literal form) `V(K + B_r) = {k : d_k < r}` with `K + B_r = fillCells ε η Θ + ball 0 r`. -/
+/-- (Literal form) `V(K + B_r) = {k : d_k < r}` with `K + B_r = fillCells ε η Θ + ball 0 r`. -/
 theorem cellVertices_add_ball_eq {η : ℝ → ℂ} (hη : Continuous η) {ε : ℝ} (hε : 0 < ε) (Θ : Finset ℤ)
     (r : ℝ) :
     cellVertices ε η (fillCells ε η ↑Θ + Metric.ball (0 : ℂ) r) =
@@ -115,7 +115,7 @@ theorem cellVertices_add_ball_eq {η : ℝ → ℂ} (hη : Continuous η) {ε : 
   rw [← thickening_eq_add_ball]
   exact cellVertices_thickening_eq hη hε Θ r
 
-/-- (B2.1, density, supremum form) For a continuous `h : ℝ → ℝ≥0∞`, the supremum over the rational points of `I_k`
+/-- (Density, supremum form) For a continuous `h : ℝ → ℝ≥0∞`, the supremum over the rational points of `I_k`
 equals the supremum over `I_k`; this turns the countable formula (4) into a supremum over the cell. -/
 lemma iSup_ratInt_eq {h : ℝ → ℝ≥0∞} (hh : Continuous h) {ε : ℝ} (hε : 0 < ε) (k : ℤ) :
     ⨆ q : ratInt ε k, h ((q : ℚ) : ℝ) = ⨆ s ∈ Icc (ε * ((k : ℝ) - 1)) (ε * k), h s := by
@@ -154,7 +154,7 @@ theorem ae_cellVertices_add_ball_eq {Ω : Type*} [MeasurableSpace Ω] {P : Measu
       {k : ℤ | cellDist ε (η ω) Θ k < ENNReal.ofReal r} :=
   hae.mono fun _ h => cellVertices_add_ball_eq h hε Θ r
 
-/-- (B2.1 density step, general form) For a dense range `φ` and a continuous `F`, the infimum of `F ∘ φ` equals the
+/-- (Density step, general form) For a dense range `φ` and a continuous `F`, the infimum of `F ∘ φ` equals the
 infimum of `F`. -/
 lemma iInf_denseRange_eq {α β : Type*} [TopologicalSpace β] {φ : α → β} (hφ : DenseRange φ) {F : β → ℝ≥0∞}
     (hF : Continuous F) : ⨅ a, F (φ a) = ⨅ x, F x := by
@@ -166,7 +166,7 @@ lemma iInf_denseRange_eq {α β : Type*} [TopologicalSpace β] {φ : α → β} 
     exact iInf_le (fun a => F (φ a)) a
   exact hle hmem
 
-/-- The rational pairs are dense in `ℂ` (B2.1 (5)): the map `(a, b) ↦ a + i b` from `ℚ × ℚ` has dense range. -/
+/-- The rational pairs are dense in `ℂ`: the map `(a, b) ↦ a + i b` from `ℚ × ℚ` has dense range. -/
 lemma denseRange_ratPair : DenseRange (fun z : ℚ × ℚ => Complex.mk (z.1 : ℝ) (z.2 : ℝ)) := by
   have hg : DenseRange (Prod.map ((↑) : ℚ → ℝ) ((↑) : ℚ → ℝ)) :=
     DenseRange.prodMap Rat.denseRange_cast Rat.denseRange_cast
@@ -174,7 +174,7 @@ lemma denseRange_ratPair : DenseRange (fun z : ℚ × ℚ => Complex.mk (z.1 : �
   have hc : Continuous fun p : ℝ × ℝ => Complex.mk p.1 p.2 := Complex.equivRealProdCLM.symm.continuous
   exact DenseRange.comp hs.denseRange hg hc
 
-/-- (B2.1 (5)) For a continuous `η`, the infimum over the rational parameters of the cell `I_k` of the distance from
+/-- For a continuous `η`, the infimum over the rational parameters of the cell `I_k` of the distance from
 `ζ` to `η q` is the distance from `ζ` to the cell `H_k = η(I_k)`. -/
 lemma iInf_ratInt_edist_eq {η : ℝ → ℂ} (hη : Continuous η) {ε : ℝ} (hε : 0 < ε) (ζ : ℂ) (k : ℤ) :
     ⨅ q : ratInt ε k, edist ζ (η ((q : ℚ) : ℝ)) = Metric.infEDist ζ (cell ε η k) := by

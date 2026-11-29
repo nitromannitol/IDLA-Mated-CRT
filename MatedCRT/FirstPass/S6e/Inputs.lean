@@ -8,7 +8,7 @@ import MatedCRT.Defs.Setting
 (`Defs/Setting.lean:105`) and `MatedCRTEnv.IsValid` (`Defs/Setting.lean:141`) carry no measurability of the
 curve `η` at rational times, of the transition weights, or of the escape of `η` from `∞`. The measurable
 realization of the SLE/LQG environment (Bou-Rabee-Gwynne §1.1.4, §2.4; Miller-Sheffield IG IV) supplies these facts.
-They are collected in ONE named structure, taken as an explicit hypothesis by the B1/B2 statements, and are
+They are collected in ONE named structure, taken as an explicit hypothesis by the statements, and are
 NOT a validity field of `IsValid`: an implication from `IsValid 𝒮 γ` for an unconstrained `𝒮` would be unjustified,
 since `IsSLE` is an arbitrary predicate.
 -/
@@ -30,7 +30,7 @@ the walk at the mesh `ε`:
 * `eta_rat_measurable`: `ω ↦ η ω q` is measurable at every rational time `q` (evaluations at deterministic times);
 * `transition_measurable`: each transition weight `ω ↦ p ω u v` is measurable;
 * `eta_escapes`: almost surely `η ω` escapes both ends.
-This is ONE named hypothesis (a structure of Prop fields) for the B1 and B2 statements; it is not frozen. -/
+This is ONE named hypothesis (a structure of Prop fields) for the statements; it is not frozen. -/
 structure Lemma68MeasurableInputs {Ω : Type} [MeasurableSpace Ω] (S : MatedCRTEnv Ω)
     (p : Ω → ℤ → ℤ → ℝ≥0∞) : Prop where
   eta_rat_measurable : ∀ q : ℚ, Measurable (fun ω => S.η ω (q : ℝ))

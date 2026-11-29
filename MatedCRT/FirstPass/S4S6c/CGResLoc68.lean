@@ -9,7 +9,7 @@ import MatedCRT.FirstPass.S6r.KilledExitAe
 /-!
 # The residual `ShellCGResLoc`, pointwise
 
-Step A: at ONE environment point `ω`, the body of `ShellCGResLoc` (`ShellCoreCG68.lean`) after its two premises
+At ONE environment point `ω`, the body of `ShellCGResLoc` (`ShellCoreCG68.lean`) after its two premises
 (`CellDiamLe` on `ball 0 (rhoCell68 ρ)` and `FullAdmAt`) follows from individual clauses of `ShellPtPremCG` and from
 one named input `htest`: the finiteness of the test ends `testEnd ≠ ⊤` on the shell chain, almost surely in the walk.
 No almost-sure quantifier over `ω` is used, and the full-support clause is not used.
@@ -33,7 +33,7 @@ open MatedCRT.Lemma68ShellPath MatedCRT.Lemma68Geometry
 namespace MatedCRT
 namespace Lemma68CGResLoc
 
-/-- Step A of the residual `ShellCGResLoc` at one environment point `ω` (Duplantier-Sheffield shell chain,
+/-- The residual `ShellCGResLoc` at one environment point `ω` (Duplantier-Sheffield shell chain,
 Armstrong-Kuusi-Mourrat shell order). The binders are the clauses of `ShellPtPremCG` that the proof uses, the
 named input `htest`, and the two premises of the residual (`hmesh`, `hFA`). -/
 theorem resLoc_pt {γ ω₀ ζ ρ CG CE C q0 R s₀ ε r : ℝ} {Ω : Type} [MeasurableSpace Ω] (S : MatedCRTEnv Ω)

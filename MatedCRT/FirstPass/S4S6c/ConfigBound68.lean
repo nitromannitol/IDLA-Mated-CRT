@@ -2,7 +2,7 @@ import MatedCRT.FirstPass.S4S6c.Chain68
 import MatedCRT.FirstPass.S4S6c.TailWindow68
 
 /-!
-# One window configuration of the printed Lemma 6.8 (D1-D2)
+# One window configuration of the printed Lemma 6.8
 
 For one configuration (a cluster `F = fillCells Θ` in the plane, cells of diameter `d < r/2`, the test windows `Wt y`
 and regions `Aof y` of the successive tests, the good event `Good` of legal trajectories) this file proves the

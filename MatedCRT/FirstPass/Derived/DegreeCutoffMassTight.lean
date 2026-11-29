@@ -4,7 +4,7 @@ import MatedCRT.FirstPass.LPBridge.LQGTestIntegralMeasurable
 import MatedCRT.Draft.Section2
 
 /-!
-# The mass of the cutoff degree measure is bounded in probability (BG20 Lemma 7.6, step C2)
+# The mass of the cutoff degree measure is bounded in probability (BG20 Lemma 7.6)
 
 Let `S` be a valid environment, `ψ ≥ 0` a continuous compactly supported cutoff with `supp ψ ⊆ B̄_R`, and
 `ν^ε = Σ_x ε deg^ε(x) ψ(η(εx)) δ_{η(εx)}` the cutoff degree measure (`degreeCutoffMeasure`). Each cell `H^ε_x` has
@@ -231,7 +231,7 @@ theorem hmass_of_degreeMeasureConvergence {𝒮 : SpaceFillingSLEModel}
         ring
 
 /-- **The reversibility pairing at the cutoff degree measure tends to `0` in probability, from Lemma 2.10**
-(BG20 Lemma 7.6 without Lemma 7.7, step C2). `tendstoInMeasure_reversibilityPairing_degreeCutoffMeasure` with the
+(BG20 Lemma 7.6 without Lemma 7.7). `tendstoInMeasure_reversibilityPairing_degreeCutoffMeasure` with the
 bound in probability on the mass of `ν^{ε_n}` supplied by Lemma 2.10 (`DegreeMeasureConvergenceStmt`) through
 `hmass_of_degreeMeasureConvergence`, for `γ ∈ (0, 2)`. -/
 theorem tendstoInMeasure_reversibilityPairing_degreeCutoffMeasure_of_D27 {𝒮 : SpaceFillingSLEModel}

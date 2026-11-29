@@ -8,7 +8,8 @@ import MatedCRT.FirstPass.Phase2Rewire
 import MatedCRT.FirstPass.S4x8
 
 /-!
-# Core forms of the counted results that bind the full certified reference model (audit finding B5)
+# Core forms of the counted results that bind the full certified reference model
+(audit finding B5 in docs/campaign/AUDIT-R1-RESPONSES.md)
 
 Audit finding B5: conjunct 17 of `CertifiedReferenceModel`
 (`FrozenTruncatedQuenchedLawsFixedTime`, `FirstPass/SLERef/Certified.lean:71`) is the quenched truncated-occupation

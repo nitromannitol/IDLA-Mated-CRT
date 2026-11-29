@@ -4,7 +4,7 @@ import LatticeProb.Analysis.AnnuliAndCircleIntegrals.TestFunctionLogIntegrable
 import LatticeProb.LQG.Metric.Field.RadialPointRotation
 
 /-!
-# Gaussianity of the lateral family of the whole-plane GFF (N2)
+# Gaussianity of the lateral family of the whole-plane GFF
 
 For a whole-plane GFF `(hC, hcirc)` and a test function `φ` supported in the unit disc, the lateral pairing
 `hC φ - ∫ φ(x) h_{|x|}(0) dx` is a Gaussian process in `φ`. The proof replaces `φ` by its rotational average
@@ -231,7 +231,7 @@ lemma isTestFunction_avgRot_ball {φ : ℂ → ℝ} (hφ : IsTestFunction (Metri
   obtain ⟨h1, h2, h3⟩ := hφ
   exact avgRot_test h1 h2 h3
 
-/-- **N2.** The lateral pairings `hC φ - ∫ φ(x) h_{|x|}(0) dx` of a whole-plane GFF, indexed by test
+/-- The lateral pairings `hC φ - ∫ φ(x) h_{|x|}(0) dx` of a whole-plane GFF, indexed by test
 functions supported in the unit disc, form a Gaussian process. -/
 theorem isGaussianProcess_lateral_ball [IsProbabilityMeasure P] (h : IsWholePlaneGFF P hC hcirc) :
     IsGaussianProcess (fun (φ : {φ : ℂ → ℝ // IsTestFunction (Metric.ball (0 : ℂ) 1) φ}) (ω : Ω) =>
@@ -256,7 +256,7 @@ theorem isGaussianProcess_lateral_ball [IsProbabilityMeasure P] (h : IsWholePlan
     ae_radialIntegral_eq hFae (avgRot φ.1)] with ω h1 h2 h3
   rw [h1, h3, ← h2]
 
-/-- **N2 (mean-zero form).** The lateral pairings `hC φ - ∫ φ(x) h_{|x|}(0) dx` of a whole-plane GFF, indexed by
+/-- **Mean-zero form.** The lateral pairings `hC φ - ∫ φ(x) h_{|x|}(0) dx` of a whole-plane GFF, indexed by
 mean-zero test functions supported in the unit disc, form a Gaussian process. -/
 theorem isGaussianProcess_lateral [IsProbabilityMeasure P] (h : IsWholePlaneGFF P hC hcirc) :
     IsGaussianProcess (fun (φ : {φ : ℂ → ℝ // IsTestFunction (Metric.ball (0 : ℂ) 1) φ ∧ ∫ x, φ x = 0})

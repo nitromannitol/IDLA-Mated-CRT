@@ -10,7 +10,7 @@ import MatedCRT.Proofs.Sec1.ConeScaleRadius
 `StrictGapFixedTimeUnionStep 𝒮` from the Draft statements `h24` (Lemma 2.4), `h25`
 (Lemma 2.5), the stopped measurability step `hfam` (supplied by `coneFamilyAEMeasurable_proved` in the assembly), `h26`
 (Lemma 2.6, `ConeScaleInvarianceStmt`, explicit paper dependency) and the quantum-cone scaling input `hscale`, which gives
-the positivity of the cone scale radii. The measurability of the global and rescaled pairs is proved (B2, B2R).
+the positivity of the cone scale radii. The measurability of the global and rescaled pairs is proved.
 
 The core `strictGapFixedTimeUnionStep_of_exists` uses only the existence clause `ConeStoppedBaseExistsFP4` of Lemma 2.4.
 The Draft entry point `strictGapFixedTimeUnionStep_of_steps` and the provider entry point

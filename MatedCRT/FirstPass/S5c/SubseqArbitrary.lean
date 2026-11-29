@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.S5c.SubseqBorelCantelli
 
 /-!
-# FIRST PASS, Lemma 5.3: subsequence along an arbitrary mesh sequence (B2 criterion, pure probability)
+# FIRST PASS, Lemma 5.3: subsequence along an arbitrary mesh sequence (pure probability)
 
 The argument uses the criterion: from any deterministic mesh sequence tending to zero, one can select a
 subsequence along which the failure probabilities are summable (convergence in probability permits this). Here: given
@@ -14,7 +14,7 @@ namespace MatedCRT.S5c
 open MeasureTheory Filter Topology Set
 open scoped ENNReal
 
-/-- **Subsequence along an arbitrary sequence** (B2 criterion): see the module docstring. -/
+/-- **Subsequence along an arbitrary sequence**: see the module docstring. -/
 theorem exists_subseq_ae_eventually_good_of_seq {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     (Bad : ℝ → ℕ → Set Ω) (hbad : ∀ k : ℕ, Tendsto (fun ε => P (Bad ε k)) (𝓝[>] 0) (𝓝 0))
     (x : ℕ → ℝ) (hpos : ∀ n, 0 < x n) (hx : Tendsto x atTop (𝓝 0)) :

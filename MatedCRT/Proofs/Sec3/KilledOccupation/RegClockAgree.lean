@@ -2,7 +2,7 @@ import MatedCRT.Proofs.Sec3.KilledOccupation.CircleAverageRepAgree
 import MatedCRT.Proofs.Sec3.KilledOccupation.ClockIdentificationConcrete
 
 /-!
-# Regularized clock of the shifted field equals the circle-average clock (step B1 of the transfer of thm:occ-main)
+# Regularized clock of the shifted field equals the circle-average clock
 
 The field of the quantum cone on the unit disk is `h = g − γ log|·|` with `g` the whole-plane GFF (eq:occ-field of
 `paper/appendix-occupation-C16.tex`). Its circle averages are `HarmonicBalls.fieldCircleAverage γ hc ε x =
@@ -26,7 +26,7 @@ open scoped ENNReal NNReal
 
 namespace MatedCRT.KilledOccupation
 
-/-- **Step B1 (continuity of the shifted-field circle averages).** If the circle averages `hc r z` of the whole-plane
+/-- **Continuity of the shifted-field circle averages.** If the circle averages `hc r z` of the whole-plane
 GFF are continuous on `ℝ_{>0} × ℂ`, then so are the circle averages `fieldCircleAverage α₀ hc r z` of the shifted
 field `h = g − α₀ log|·|`. The proof uses the closed form `circleAverage (log ‖·‖) z r = log r + log⁺(‖z‖ / r)` for
 `r ≠ 0` (Jensen's formula with centre `0`). -/
@@ -51,7 +51,7 @@ theorem continuousOn_fieldCircleAverage {α₀ : ℝ} {hc : ℝ → ℂ → ℝ}
   refine ContinuousOn.congr ?_ hform
   exact ContinuousOn.sub h (ContinuousOn.mul continuousOn_const (ContinuousOn.add hlog hposlog))
 
-/-- **Step B2 (regularized clock of the shifted field).** For the family of circle averages of the shifted field
+/-- **Regularized clock of the shifted field.** For the family of circle averages of the shifted field
 `h = g − γ log|·|`, the clock `regClockFun` of `RegClockFun` equals the clock `regClock` of
 `ClockIdentificationConcrete`, under the continuity of that family on the index set `UnitDiskCircleIndex`, and the
 path `b` stays in the index set up to the exit time. The time measures `timeLeb` and `lebNN` coincide. -/
@@ -69,7 +69,7 @@ theorem regClockFun_eq_regClock (γ ε : ℝ) (hc : ℝ → ℂ → ℝ)
   simp only [regDensity]
   rw [hcirc]
 
-/-- **Step B3 (regularized clock from continuity on the positive radii).** The conclusion of `regClockFun_eq_regClock`
+/-- **Regularized clock from continuity on the positive radii.** The conclusion of `regClockFun_eq_regClock`
 under the hypothesis that the whole-plane GFF circle averages `hc` are continuous on `ℝ_{>0} × ℂ`, the form given by
 the a.s. continuity of the GFF circle averages (`IsWholePlaneGFF.ae_continuousOn_circle`). -/
 theorem regClockFun_eq_regClock_of_continuousOn (γ ε : ℝ) (hc : ℝ → ℂ → ℝ)

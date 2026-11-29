@@ -2,18 +2,18 @@ import MatedCRT.FirstPass.S4S6c.SuccessiveExitStop
 import MatedCRT.FirstPass.S4S6c.AmplCutoff
 
 /-!
-# The tail bound of the printed Lemma 6.8 from the test-level inputs (D1-D2)
+# The tail bound of the printed Lemma 6.8 from the test-level inputs
 
 The argument bounds the
 probability that the walk stays in `A` during every local test window `[T_j, T_{j+1})` by `(1 - q(r))^N`, with
-`q(r) = q₀ / (1 + log (1/r))²` (C16) and `N = ⌊r / (100 s)⌋ ≥ r^(-ζ) / 200` (D1), `ζ = p/2 - 1 ∈ (0, 1/2)`.
+`q(r) = q₀ / (1 + log (1/r))²` and `N = ⌊r / (100 s)⌋ ≥ r^(-ζ) / 200`, `ζ = p/2 - 1 ∈ (0, 1/2)`.
 This file proves the arithmetic and the event inclusion around that chain. The NEW inputs are *named hypotheses*:
 
-* `hc` : the one-test bound `P_y(stay in A during the test window) ≤ 1 - q(r)` for every state `y ∈ Y` (C15-C16,
-  strong Markov at `S_j` and eq. (15) of Lemma 3);
-* `hSY` : the state at the start of each test lies in `Y` on the event that the earlier tests are passed (C3);
+* `hc` : the one-test bound `P_y(stay in A during the test window) ≤ 1 - q(r)` for every state `y ∈ Y`
+  (strong Markov at `S_j` and eq. (15) of Lemma 3);
+* `hSY` : the state at the start of each test lies in `Y` on the event that the earlier tests are passed;
 * `hwin` : on the good trajectories, every test window `[T_j, T_{j+1})` with `j < N` is contained in the time before
-  the exit of `U` (C12, C11).
+  the exit of `U`.
 
 Under these, `printed68_tail_bound` gives `P(walk stays in A until exit of U) ≤ 1/2` (the printed Lemma 6.8 with `s₂ = 1/2`).
 -/
@@ -76,7 +76,7 @@ theorem exp_tail_le_cutoff {q0 ζ r : ℝ} (hq0 : 0 < q0) (hr : 0 < r) (hr1 : r 
       _ ≤ q0 / (1 + Real.log (1 / r)) ^ 2 * N := mul_le_mul_of_nonneg_left hN hqN
   linarith
 
-/-- **The tail bound of the printed Lemma 6.8** (D1-D2): the walk started at `a` stays in `A` until
+/-- **The tail bound of the printed Lemma 6.8**: the walk started at `a` stays in `A` until
 it exits `U` with probability at most `1/2`, given the named test-level inputs `hc`, `hSY`, `hwin`, and the good event
 `Good` of quenched probability one. -/
 theorem printed68_tail_bound (m : ℤ → ℤ → ℕ) (a : ℤ) (W : ℤ → Set ℤ) (A U : Set ℤ)

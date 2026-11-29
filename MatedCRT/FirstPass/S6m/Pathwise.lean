@@ -72,7 +72,7 @@ theorem pathwise_containment {ε r ρ δ s d : ℝ} {η : ℝ → ℂ} (hη : Co
         have := mul_le_mul_of_nonneg_right hjN hs0.le
         linarith
       obtain ⟨hl, hu⟩ := abs_le.1 (h2.trans hP)
-      -- (C7): the distance of x_j to K
+      -- the distance of x_j to K
       have hinf_lo : r / 2 - d - 3 * r / 100 ≤ Metric.infDist (vertexPoint ε η (x t)) (fillCells ε η (↑Θ : Set ℤ)) := by
         linarith [hstart.1, hstart.2]
       have hinf_hi : Metric.infDist (vertexPoint ε η (x t)) (fillCells ε η (↑Θ : Set ℤ)) ≤ r / 2 + d + 3 * r / 100 := by
@@ -140,7 +140,7 @@ theorem pathwise_containment {ε r ρ δ s d : ℝ} {η : ℝ → ℂ} (hη : Co
         intro n h1 h2
         have := hk_in (n - t) (by omega)
         rwa [show t + (n - t) = n by omega] at this
-      -- (C10) inside the window
+      -- inside the window
       have hdist_in : ∀ n, t ≤ n → n < t + k → dist (vertexPoint ε η (x n)) (vertexPoint ε η (x t)) < 3 * s := by
         intro n h1 h2
         have hmemI : x n ∈ interiorCellVertices ε η (ball (z (x t)) (2 * R (x t))) := by
@@ -153,7 +153,7 @@ theorem pathwise_containment {ε r ρ δ s d : ℝ} {η : ℝ → ℂ} (hη : Co
         have h4 := dist_triangle (vertexPoint ε η (x n)) (z (x t)) (vertexPoint ε η (x t))
         have hzc'' : dist (z (x t)) (vertexPoint ε η (x t)) ≤ δ / 100 := hz (x t)
         linarith
-      -- (C10) at the exit vertex
+      -- at the exit vertex
       have hv_bound : dist (vertexPoint ε η (x (t + k))) (vertexPoint ε η (x t)) < 3 * s := by
         obtain ⟨k₁, hk₁⟩ : ∃ k₁, k = k₁ + 1 := ⟨k - 1, by omega⟩
         have hu : x (t + k₁) ∈ W (x t) := hk_in k₁ (by omega)

@@ -35,7 +35,7 @@ theorem ae_forall_eventually_mem_range {Ω : Type*} [MeasurableSpace Ω] {P : Me
   intro E hEe hEt
   exact eventually_of_range (Q := fun r => ω ∈ G r) he.1 hEe hEt hω
 
-/-- **Lemma 3.1, equicontinuity with a common event** (C11). For a deterministic polynomially summable scale sequence
+/-- **Lemma 3.1, equicontinuity with a common event** ([C11]). For a deterministic polynomially summable scale sequence
 `e` there is one probability-one event `Ω₀`, chosen before the domain and the data, such that for every connected open
 domain `D ⊆ B_ρ`, every `σ(h,η)`-measurable `E` with values in `range e` tending to zero and every `u`, `C` satisfying the
 hypotheses of Lemma 3.1, the asymptotic vertex equicontinuity of `u^ε` holds at every `ω ∈ Ω₀`: on compacts of `D`, and

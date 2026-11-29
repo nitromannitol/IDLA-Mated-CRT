@@ -6,7 +6,7 @@ import MatedCRT.FirstPass.S6e.Inputs
 /-!
 # FIRST PASS: the geometric quantities of Lemma 6.8
 
-Formulas (2)-(6) (B2.1-B2.4) and (9).
+Formulas (2)-(6) and (9).
 Fixed mesh `ε > 0`; a vertex is an integer `k`, its cell is `H_k = cell ε η k = η([ε(k-1), εk])` (`MatedCRT.cell`),
 and `D_k = I_k ∩ ℚ` (`ratInt`). The quantities are given by their countable formulas (3)-(6), with
 values in `ℝ≥0∞` (an empty infimum is `⊤`, an empty supremum `0`):
@@ -15,7 +15,7 @@ values in `ℝ≥0∞` (an empty infimum is `⊤`, an empty supremum `0`):
 * `capRadius ε η B` = `c_B` (formula (5));
 * `ballMeetCriterion ε η ρ k` = `k ∈ V(B_ρ)` (formula (6)).
 The countable formulas are measurable in `ω` whenever `ω ↦ η ω q` is measurable at every rational `q` (no regularity
-event is needed for measurability). Their agreement with the geometric definitions for continuous `η` (B2.1 (1)-(2))
+event is needed for measurability). Their agreement with the geometric definitions for continuous `η`
 is NOT proved in this file. Finiteness of `V(B_ρ)` uses properness, which follows from `CurveEscapesBothEnds`.
 -/
 

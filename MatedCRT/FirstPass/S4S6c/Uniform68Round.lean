@@ -5,7 +5,7 @@ import Mathlib
 
 The printed argument uses the Borel rounding map
 `Q_δ(x₁, x₂) = g (⌊x₁/g + 1/2⌋, ⌊x₂/g + 1/2⌋)` with the grid spacing `g = g_δ = δ/100`, and states
-`|Q_δ(x) - x| ≤ g/√2 < g` (eq (C2)). The Lean statement below proves the weaker bound `≤ g`, which is
+`|Q_δ(x) - x| ≤ g/√2 < g`. The Lean statement below proves the weaker bound `≤ g`, which is
 what the trace bound `hctr : dist (ctr v) (vertexPoint v) ≤ g` of `Uniform68.config_exit_lower_bound` needs.
 The grid centre `z_j = Q_δ(η(X_{T_j}))` of the good radii is `gridRound`.
 

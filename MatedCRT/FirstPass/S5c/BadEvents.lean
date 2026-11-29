@@ -14,7 +14,7 @@ namespace MatedCRT.S5c
 open MeasureTheory Set Metric Filter Topology HarmonicBalls
 open scoped ENNReal
 
-/-- **Polynomially high probability gives vanishing failure** (B2): if `PolyHighProb P E`, then `P (E r)ᶜ → 0` as `r ↓ 0`. -/
+/-- **Polynomially high probability gives vanishing failure**: if `PolyHighProb P E`, then `P (E r)ᶜ → 0` as `r ↓ 0`. -/
 theorem tendsto_compl_of_polyHighProb {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {E : ℝ → Set Ω}
     (h : PolyHighProb P E) : Tendsto (fun r => P (E r)ᶜ) (𝓝[>] 0) (𝓝 0) := by
   obtain ⟨p, hp, C, r₀, hr₀, hbound⟩ := h
@@ -33,7 +33,8 @@ theorem tendsto_compl_of_polyHighProb {Ω : Type*} [MeasurableSpace Ω] {P : Mea
   · filter_upwards [Ioo_mem_nhdsGT hr₀] with r hr
     exact hbound r hr.1 hr.2
 
-/-- **Finite unions** (B2): if each of the events `A i ε`, `i ≤ k`, has probability tending to zero as `ε ↓ 0`, so does their union. -/
+/-- **Finite unions**: if each of the events `A i ε`, `i ≤ k`, has probability tending to zero as `ε ↓ 0`,
+so does their union. -/
 theorem tendsto_measure_biUnion_range_zero {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} (A : ℕ → ℝ → Set Ω) (k : ℕ)
     (hA : ∀ i ≤ k, Tendsto (fun ε => P (A i ε)) (𝓝[>] 0) (𝓝 0)) :
     Tendsto (fun ε => P (⋃ i ∈ Finset.range (k + 1), A i ε)) (𝓝[>] 0) (𝓝 0) := by

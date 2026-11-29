@@ -3,7 +3,7 @@ import MatedCRT.Proofs.Sec3.KilledOccupation.BaseClockBinders
 import MatedCRT.Proofs.Sec3.KilledOccupation.BaseClockProof
 
 /-!
-# Measurable regularized occupation clock (step B1 of the transfer of thm:occ-main)
+# Measurable regularized occupation clock
 
 For a family `ψ` of circle averages indexed by `UnitDiskCircleIndex` and a path `b : ContinuousPath ℂ`, the
 regularized occupation clock of eq:occ-clock is
@@ -42,12 +42,12 @@ noncomputable def dyadicGridPoint (n : ℕ) (k : ℤ × ℤ × ℤ) : ℝ × ℂ
   ((k.1 : ℝ) / 2 ^ n, ⟨(k.2.1 : ℝ) / 2 ^ n, (k.2.2 : ℝ) / 2 ^ n⟩)
 
 /-- The circle-average representative `ψ̃(ε, x)`: the limit superior along `n` of the values of `ψ` at the dyadic
-approximants `dyadicGridPoint n (dyadicRound n (ε, x))` of `(ε, x)` (step B1 of the transfer of thm:occ-main). -/
+approximants `dyadicGridPoint n (dyadicRound n (ε, x))` of `(ε, x)`. -/
 noncomputable def circleAverageRep (ψ : UnitDiskCircleIndex → ℝ) (ε : ℝ) (x : ℂ) : ℝ :=
   limsup (fun n : ℕ => circleValueAt ψ (dyadicGridPoint n (dyadicRound n (ε, x)))) atTop
 
 /-- The regularized occupation clock `Ψ_ε(ψ, b)(s) = ∫_0^{s ∧ σ(b)} ε^{γ²/2} exp(γ ψ̃(ε, b_u)) du`, with Lebesgue
-measure `lebNN` on `ℝ≥0` (step B1; eq:occ-clock). -/
+measure `lebNN` on `ℝ≥0` (eq:occ-clock). -/
 noncomputable def regClockFun (γ ε : ℝ) (ψ : UnitDiskCircleIndex → ℝ) (σ : ContinuousPath ℂ → ℝ≥0)
     (b : ContinuousPath ℂ) (s : ℝ≥0) : ℝ≥0∞ :=
   ∫⁻ u in Icc (0 : ℝ≥0) (min s (σ b)),
@@ -145,7 +145,7 @@ lemma regClock_eq_lintegral (γ ε : ℝ) (σ : ContinuousPath ℂ → ℝ≥0) 
   · simp [Set.indicator, regClockIntegrand, h]
   · simp [Set.indicator, regClockIntegrand, h]
 
-/-- **Step B1 (measurability of the regularized clock).** For a measurable exit time `σ`, the map
+/-- **Measurability of the regularized clock.** For a measurable exit time `σ`, the map
 `(ψ, b) ↦ Ψ_ε(ψ, b)(s)` is measurable for the product of the cylinder σ-algebra on `UnitDiskCircleIndex → ℝ` and the
 Borel σ-algebra on `ContinuousPath ℂ`. -/
 theorem measurable_regClockFun (γ ε : ℝ) (σ : ContinuousPath ℂ → ℝ≥0) (hσ : Measurable σ) (s : ℝ≥0) :
@@ -163,7 +163,7 @@ lemma measurable_toNNReal_pathExitTime_ball (z : ℂ) (r : ℝ) :
     Measurable fun b : ContinuousPath ℂ => (pathExitTime (ball z r) b).toNNReal :=
   ENNReal.measurable_toNNReal.comp (measurable_pathExitTime_ball z r)
 
-/-- **Step B1 for the exit time of a ball.** Joint measurability of `(ψ, b) ↦ Ψ_ε(ψ, b)(s)` with
+/-- **For the exit time of a ball.** Joint measurability of `(ψ, b) ↦ Ψ_ε(ψ, b)(s)` with
 `σ(b) = (pathExitTime (ball z r) b).toNNReal`. -/
 theorem measurable_regClockFun_ball (γ ε : ℝ) (z : ℂ) (r : ℝ) (s : ℝ≥0) :
     Measurable fun p : (UnitDiskCircleIndex → ℝ) × ContinuousPath ℂ =>

@@ -11,7 +11,7 @@ For a legal walk `x` started at a frontier vertex `b`: `P v` is the vertex point
 centre (`z_j = Q_δ(x_j)`, within `g` of `P v`), `rad v` the test radius (`R_j`), `Wt v = I(B_{2 rad v}(ctr v))` the inner
 test window, and `T_{j+1} = T_j + (first exit time of Wt (x_{T_j}) from the shifted path)`.
 
-The induction (C6): `dist(P(x_{T_j}), P b) ≤ 3 j s` for `j ≤ N`, with `N s ≤ r/100`. It uses the finiteness of each window
+The induction: `dist(P(x_{T_j}), P b) ≤ 3 j s` for `j ≤ N`, with `N s ≤ r/100`. It uses the finiteness of each window
 exit (the path input `hfinW`, an almost sure property of the Good event) and gives the three hypotheses of
 `ConfigBound68.frontier_half` which are deterministic:
 
@@ -121,7 +121,7 @@ theorem test_step {H : ℤ → Set ℂ} {m : ℤ → ℤ → ℕ} {P : ℤ → �
     have h3 := dist_comm c (P (w 0))
     linarith
 
-/-- **Band induction (C6).** On a legal path `x` from the frontier vertex `b`, with the window exits finite
+/-- **Band induction.** On a legal path `x` from the frontier vertex `b`, with the window exits finite
 on the band (`hfinW`), the test times satisfy `dist(P(x_{T_j}), P b) ≤ 3 j s` for `j ≤ N`, and `T_j` is finite. -/
 theorem band_induction {H : ℤ → Set ℂ} {m : ℤ → ℤ → ℕ} {F : Set ℂ} {P ctr : ℤ → ℂ} {rad : ℤ → ℝ}
     {Wt : ℤ → Set ℤ} {r ρ s d g : ℝ} {N : ℕ} {b : ℤ} {x : ℕ → ℤ} {τ : ℕ → (ℕ → ℤ) → ℕ∞}
@@ -193,7 +193,7 @@ theorem band_induction {H : ℤ → Set ℂ} {m : ℤ → ℤ → ℕ} {F : Set 
       rw [hfinal]
       linarith
 
-/-- **C3 facts for `ConfigBound68`.** Under the hypotheses of `band_induction`: every test time `T_j`, `j < N`, is finite,
+/-- **Facts for `ConfigBound68`.** Under the hypotheses of `band_induction`: every test time `T_j`, `j < N`, is finite,
 and `x_{T_j} ∈ Y` (`ConfigBound68.frontier_half`, `hfin` and `hYvis`). -/
 theorem band_facts {H : ℤ → Set ℂ} {m : ℤ → ℤ → ℕ} {F : Set ℂ} {P ctr : ℤ → ℂ} {rad : ℤ → ℝ}
     {Wt : ℤ → Set ℤ} {r ρ s d g : ℝ} {N : ℕ} {b : ℤ} {x : ℕ → ℤ} {τ : ℕ → (ℕ → ℤ) → ℕ∞}

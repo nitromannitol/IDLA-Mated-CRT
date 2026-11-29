@@ -6,7 +6,7 @@ import MatedCRT.Proofs.Sec3.ConvergenceNormalizedExitTime.AeTightnessCompactness
 
 The sequential criterion `asymptotic_modulus_of_mesh_sequences` (FilterModulus.lean) only needs mesh
 sequences with `ε_n < 2^{-n}`: the bad meshes of the contradiction argument can be chosen that small. Such
-sequences are polynomially summable, which is what the corrected Lemma 3.1 (N3) and the Borel-Cantelli
+sequences are polynomially summable, which is what the corrected Lemma 3.1 ([C11]) and the Borel-Cantelli
 argument for the size bound of Step 1 need. This gives the interior convergence of Lemma 3.7, and with the
 boundary layer (DiscreteBoundaryLayer.lean) Lemma 3.7 itself.
 -/

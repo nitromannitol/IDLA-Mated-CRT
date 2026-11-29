@@ -83,7 +83,7 @@ theorem exitEvent_subset_passSet (W : ℤ → Set ℤ) (A U : Set ℤ) (N : ℕ)
     show x (k + n) ∈ A
     exact hB' (k + n) (natCast_lt_vExitTime_iff.1 h2)
 
-/-- (Step D, successive form) Almost surely `T_N < τ_U` implies that the exit event lies in `S_N`. -/
+/-- (successive form) Almost surely `T_N < τ_U` implies that the exit event lies in `S_N`. -/
 theorem exitEvent_ae_le_passSet {ν : Measure (ℕ → ℤ)} (W : ℤ → Set ℤ) (A U : Set ℤ) (N : ℕ)
     (hC12 : ∀ᵐ x ∂ν, exitSchedule W N x < vExitTime U x) :
     Lemma68Walk.exitEvent U A ≤ᵐ[ν] passSet W A N := by

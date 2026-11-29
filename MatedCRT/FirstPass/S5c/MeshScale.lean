@@ -1,19 +1,19 @@
 import MatedCRT.External.SLE
 
 /-!
-# FIRST PASS, Lemma 5.3: mesh scaling along a sequence (B2 plumbing)
+# FIRST PASS, Lemma 5.3: mesh scaling along a sequence
 
 From the external input `MepsScalingInput` (External/SLE.lean:63; the median of the embedded exit time satisfies
 `C⁻¹ ε⁻¹ ≤ m_ε ≤ C ε⁻¹` for small `ε`), along any sequence of positive meshes `ε_k → 0` we get eventually
 `0 < m_{ε_k}` and `1 ≤ m_{ε_k} ε_k C`. These are the hypotheses `hmε` and `hCmε` of `surplus_bound_of_threshold`
-(PathwiseSurplus.lean:22) along the B2 subsequence.
+(PathwiseSurplus.lean:22) along the subsequence.
 -/
 
 namespace MatedCRT.S5c
 
 open MeasureTheory Filter Topology
 
-/-- **Mesh scaling along a sequence** (B2): see the module docstring. -/
+/-- **Mesh scaling along a sequence**: see the module docstring. -/
 theorem mesh_scale_eventually {𝒮 : SpaceFillingSLEModel} (hM : MepsScalingInput 𝒮) {γ : ℝ} (hγ0 : 0 < γ)
     (hγ2 : γ < 2) (Ω : Type) [MeasurableSpace Ω] (S : MatedCRTEnv Ω) (hS : S.IsValid 𝒮 γ) :
     ∃ C : ℝ, 1 < C ∧ ∀ ε : ℕ → ℝ, (∀ k, 0 < ε k) → Tendsto ε atTop (𝓝 0) →

@@ -29,7 +29,7 @@ open Lemma68Scales
 def sevenAdicIn (δ : ℝ) : Set ℝ :=
   {ρ | ∃ m : ℤ, ρ = (7 : ℝ) ^ (-m) ∧ δ ≤ ρ ∧ ρ ≤ Real.sqrt δ}
 
-/-- The values a selected radius can take: the default `δ` or a seven-adic radius in `[δ, √δ]` (A4, C1). -/
+/-- The values a selected radius can take: the default `δ` or a seven-adic radius in `[δ, √δ]`. -/
 def selectable (δ : ℝ) : Set ℝ :=
   insert δ (sevenAdicIn δ)
 
@@ -83,7 +83,7 @@ lemma cand_mem_sevenAdicIn {δ : ℝ} (hδ : 0 < δ) {k : ℕ} (hk : (k : ℤ) �
   exact ⟨nMinus δ + (k : ℤ), rfl, h1, h2⟩
 
 open Classical in
-/-- (A5, C1) The first-good-radius choice: the first candidate `cand k` (`k < K`) whose good event `good k` holds;
+/-- The first-good-radius choice: the first candidate `cand k` (`k < K`) whose good event `good k` holds;
 the default `δ` when no candidate is good. -/
 noncomputable def firstGoodRadius (δ : ℝ) (cand : ℕ → ℝ) (K : ℕ) (good : ℕ → Prop) : ℝ :=
   if h : ∃ k, k < K ∧ good k then cand (Nat.find h) else δ
@@ -99,7 +99,7 @@ lemma firstGoodRadius_mem {δ : ℝ} {cand : ℕ → ℝ} {K : ℕ} {good : ℕ 
   · exact Set.mem_insert_of_mem _ (hcand _ (Nat.find_spec h).1)
   · exact Set.mem_insert _ _
 
-/-- (A4 + A5, N2) The first-good-radius choice over the A4 candidates `cand δ k`, `k < numCand δ`, is selectable. -/
+/-- The first-good-radius choice over the candidates `cand δ k`, `k < numCand δ`, is selectable. -/
 lemma firstGood_cand_mem {δ : ℝ} (hδ : 0 < δ) (good : ℕ → Prop) :
     firstGoodRadius δ (cand δ) (numCand δ) good ∈ selectable δ := by
   apply firstGoodRadius_mem
@@ -125,7 +125,7 @@ lemma delta_pos (p r : ℝ) : 0 < Delta p r := by
   unfold Delta
   positivity
 
-/-- (N2, (20)-(21); C17 `hR`) For `0 < p`, `0 < r < 1`, a selectable radius with default `Δ(r)` satisfies
+/-- (`hR`) For `0 < p`, `0 < r < 1`, a selectable radius with default `Δ(r)` satisfies
 `0 < R ≤ 1` and `r^p/2 < R`. -/
 lemma selectable_delta_bounds {p r ρ : ℝ} (hp : 0 < p) (hr0 : 0 < r) (hr1 : r < 1)
     (hρ : ρ ∈ selectable (Delta p r)) : 0 < ρ ∧ ρ ≤ 1 ∧ r ^ p / 2 < ρ := by
@@ -137,14 +137,14 @@ lemma selectable_delta_bounds {p r ρ : ℝ} (hp : 0 < p) (hr0 : 0 < r) (hr1 : r
   have hs1 : Real.sqrt (Delta p r) ≤ 1 := by simpa using Real.sqrt_le_sqrt hΔ1
   exact ⟨lt_of_lt_of_le hΔ0 h1, h2.trans hs1, lt_of_lt_of_le hlow h1⟩
 
-/-- (C17 `hR`) If every selected radius `R j ω` is selectable with default `Δ(r)`, then the hypothesis `hR` of
+/-- (`hR`) If every selected radius `R j ω` is selectable with default `Δ(r)`, then the hypothesis `hR` of
 `C17_le_pow` holds (surely, hence almost surely). -/
 lemma hR_of_selectable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) {p r : ℝ} (hp : 0 < p) (hr0 : 0 < r)
     (hr1 : r < 1) (R : ℕ → Ω → ℝ) (hsel : ∀ j ω, R j ω ∈ selectable (Delta p r)) :
     ∀ j, ∀ᵐ ω ∂μ, 0 < R j ω ∧ R j ω ≤ 1 ∧ r ^ p / 2 < R j ω :=
   fun j => ae_of_all μ fun ω => selectable_delta_bounds hp hr0 hr1 (hsel j ω)
 
-/-- (N2 selection of `R_j`, C17 `hR`) The radii `R j ω` selected by the first-good-radius choice over the A4 candidates,
+/-- (Selection of `R_j`, `hR`) The radii `R j ω` selected by the first-good-radius choice over the A4 candidates,
 with default `Δ(r)`, satisfy the hypothesis `hR` of `C17_le_pow` almost surely. The good events `good j k ω` are
 arbitrary here (A5 supplies their measurability and probability bounds, not used for the range). -/
 lemma hR_firstGood {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) {p r : ℝ} (hp : 0 < p) (hr0 : 0 < r)
@@ -156,9 +156,9 @@ lemma hR_firstGood {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) {p r : �
   rw [hR_def]
   exact firstGood_cand_mem (delta_pos p r) _
 
-/-- (C17 with the selected radii) The induction `P(H_N) ≤ (1 - q(r))^N` of `C17_le_pow`, with the radii `R j ω`
-selected by the first-good-radius choice over the A4 candidates (default `Δ(r)`), so that `hR` is proved. The only
-remaining input is the step bound `hstep` (C15, from B5 (B18) and the strong Markov property at `S_j`). -/
+/-- (With the selected radii) The induction `P(H_N) ≤ (1 - q(r))^N` of `C17_le_pow`, with the radii `R j ω`
+selected by the first-good-radius choice over the candidates (default `Δ(r)`), so that `hR` is proved. The only
+remaining input is the step bound `hstep` (from the strong Markov property at `S_j`). -/
 theorem C17_le_pow_selected {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (m : ℕ → MeasurableSpace Ω) (hmono : Monotone m)
     (hm : ∀ j, m j ≤ mΩ) {G : ℕ → Set Ω} (hG : ∀ j, MeasurableSet (G j))

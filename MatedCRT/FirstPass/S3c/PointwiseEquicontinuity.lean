@@ -25,7 +25,7 @@ def PointwiseTightnessData {Ω : Type} [MeasurableSpace Ω] (S : MatedCRTEnv Ω)
       |matedLaplacian (S.mult (E ω n) ω) (u ω n) a| ≤ C ω) ∧
     (∀ n, ∀ a ∈ cellVertices (E ω n) (S.η ω) D, |u ω n a| ≤ C ω / E ω n)
 
-/-- **Equicontinuity step of Lemma 3.1, samplewise** (C11): one event `Ω₀` serves every domain; at every `ω ∈ Ω₀`
+/-- **Equicontinuity step of Lemma 3.1, samplewise** ([C11]): one event `Ω₀` serves every domain; at every `ω ∈ Ω₀`
 the data satisfying `PointwiseTightnessData` at `ω` are equicontinuous on compacts of `D` (and on `cl(D)` under the
 "moreover" hypotheses). -/
 theorem tightness_equicontinuity_pointwise {𝒮 : SpaceFillingSLEModel} (h217 : BoundedExitTimeRVStmt)

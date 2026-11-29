@@ -6,7 +6,9 @@ import MatedCRT.External.QuantumCone
 # `ConeFieldScalingStep` (internal, eq:quantum-cone-scaling), from the cited law identity
 
 `ConeFieldScalingStep` is an internal
-obligation, a named hypothesis (see docs/campaign/COUNTED.md). The input is `QuantumConeScalingInput` (DMS14 Proposition
+obligation, a named hypothesis (see docs/campaign/COUNTED.md); it is proved as
+`MatedCRT.LQGMeasure.coneFieldScalingStep_holds` (MatedCRT/FirstPass/S2y/ConeFieldScalingHolds.lean).
+The input is `QuantumConeScalingInput` (DMS14 Proposition
 4.13(i), arXiv:1409.7055v4), proved as `FirstPass.Derived.quantumConeScalingInput_derived`
 (QuantumConeScalingDerived.lean), which gives the law identity of the circle average processes.
 

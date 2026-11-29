@@ -6,7 +6,7 @@ import LatticeProb.Prob.TotalVariationAndPhaseConvergence.InterpolatedLaw
 import LatticeProb.Prob.WalkBrownianCoupling.AtomicPairingReplacement
 
 /-!
-# The reversibility pairing of the interpolated walk laws at the degree measure (BG20 Lemma 7.6, step C2)
+# The reversibility pairing of the interpolated walk laws at the degree measure (BG20 Lemma 7.6)
 
 Let `S` be a valid environment, `η'` a version of its curve, and for a cell size `ε > 0` let
 `Q^ε(x)` be the quenched laws of the interpolated embedded walks (`walkPathLaw`) and `P̃^ε = interpWalkLaw S η' ε`
@@ -366,7 +366,7 @@ theorem abs_reversibilityPairing_degreeCutoffMeasure_le (S : MatedCRTEnv Ω) (η
 /-! ### Convergence in probability -/
 
 /-- **The reversibility pairing at the cutoff degree measure tends to `0` in probability** (BG20 Lemma 7.6 without
-Lemma 7.7, step C2). Let `S` be a valid environment, `η'` a version of its curve, `ε_n → 0⁺`, and
+Lemma 7.7). Let `S` be a valid environment, `η'` a version of its curve, `ε_n → 0⁺`, and
 `t_n ≤ T` lattice times of the walks (`m_{ε_n} t_n ∈ ℕ`). Assume that the maps are almost surely locally finite, that
 the walk laws are equicontinuous in law (`hEqLaw`: for all `R` and `a > 0` there is `δ > 0` with
 `P[ω^{ε_n}_R(δ) > a] ≤ a` eventually), that the cell diameters near `B_{R+1}` tend to

@@ -16,7 +16,7 @@ open scoped ENNReal NNReal
 
 namespace MatedCRT.S3c
 
-/-- **Lemma 3.1, selection with a common event** (C11). For a deterministic polynomially summable scale sequence `e`
+/-- **Lemma 3.1, selection with a common event** ([C11]). For a deterministic polynomially summable scale sequence `e`
 there is one probability-one event `Ω₀`, chosen before the domain and the data. For every connected open `D ⊆ B_ρ`, every
 `σ(h,η)`-measurable `E` with values in `range e` tending to zero, and every `u`, `C` satisfying the hypotheses of Lemma 3.1,
 there is a `σ(h,η)`-measurable subsequence `Φ` such that, at every `ω ∈ Ω₀`, `E ∘ Φ` converges as needed: `ū^ε → ū`

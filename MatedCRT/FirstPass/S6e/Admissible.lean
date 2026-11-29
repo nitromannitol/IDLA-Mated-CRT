@@ -9,7 +9,7 @@ import MatedCRT.FirstPass.S6e.Universal
 For a configuration `(Θ, F0, A, a)` (finite
 vertex sets `Θ` (the filled set), `F0 = F` (the branch), `A` (the target set), a vertex `a`) and constants `s1, βm`
 of (14)-(15), the radius-dependent predicate is
-`Φ x := Admissible x → P(exit event of U_x, A) ≤ 1/2` (B1 probability), with `U_x = killed x = {v ∈ F0 : d_v < x} \ Θ`
+`Φ x := Admissible x → P(exit event of U_x, A) ≤ 1/2`, with `U_x = killed x = {v ∈ F0 : d_v < x} \ Θ`
 and `Admissible x` the conjunction of (12) for `a`, `A ⊆ U_x`, and the sparsity (15).
 The guard `α ≤ x ≤ β` of (17) is included in `PhiG`, so that `hconst` of `Universal.forall_Icc_of_rat_and_crit` holds
 for the exact type. The critical set (16) is finite; `d_v, M_a, c_B` are the real parts of the countable formulas
@@ -114,7 +114,7 @@ lemma mem_critSet_tRad {ε : ℝ} {η : ℝ → ℂ} {Θ F0 A : Finset ℤ} {a :
   unfold critSet
   exact Or.inr (Set.mem_iUnion₂.2 ⟨B, Finset.mem_powerset.2 hB, Or.inr rfl⟩)
 
-/-- (B2, `hconst` of `forall_Icc_of_rat_and_crit`, exact type) If `r ≤ s` and `[r, s]` avoids the critical set, then
+/-- (`hconst` of `forall_Icc_of_rat_and_crit`, exact type) If `r ≤ s` and `[r, s]` avoids the critical set, then
 the guarded predicate takes the same truth value at `r` and `s`. -/
 theorem PhiG_iff_of_avoid {ε : ℝ} {η : ℝ → ℂ} {Θ F0 A : Finset ℤ} {a : ℤ} {s1 βm α β : ℝ}
     {P : Measure (ℕ → ℤ)} {r s : ℝ} (hrs : r ≤ s)
@@ -203,7 +203,7 @@ lemma measurableSet_admissible {η : Ω → ℝ → ℂ} (hη : ∀ q : ℚ, Mea
 
 /-- (The stronger interface) For a measurable radius `R`, the predicate `ω ↦ Φ ω (R ω)`
 is measurable: the admissibility is a Boolean combination of threshold events, and the exit probability at `R(ω)` is
-measurable by the cylinder argument of B1 (`Walk.measurableSet_quenchedExit_le`) applied to the variable killed set. -/
+measurable by the cylinder argument (`Walk.measurableSet_quenchedExit_le`) applied to the variable killed set. -/
 theorem measurableSet_Phi {η : Ω → ℝ → ℂ} (hη : ∀ q : ℚ, Measurable fun ω => η ω (q : ℝ))
     {p : Ω → ℤ → ℤ → ℝ≥0∞} (hp : ∀ u v : ℤ, Measurable fun ω => p ω u v)
     {P : Ω → Measure (ℕ → ℤ)} {a : ℤ} (hP : ∀ ω, IsQuenchedWalk (p ω) a (P ω))

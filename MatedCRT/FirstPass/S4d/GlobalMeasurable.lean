@@ -159,7 +159,7 @@ theorem coneStoppedBaseExists_of_draft (h24 : ConeHarmonicBallsUpToFixedTimeStmt
   obtain ⟨T, hT, Λ', h1, h2, -⟩ := hω
   exact ⟨T, hT, Λ', h1, h2⟩
 
-/-- **B2: the global family process is a.e. measurable** (`ConeGlobalFamilyAEMeasurableStep`). From the
+/-- **The global family process is a.e. measurable** (`ConeGlobalFamilyAEMeasurableStep`). From the
 stopped measurability theorem `ConeFamilyAEMeasurableStep` (conjunctions 1 and 2), Lemma 2.4 and Lemma 2.5, with the
 weights `b n = n + 1`. -/
 theorem coneGlobalFamilyAEMeasurable_of_exists {γ : ℝ} (hγ : 0 < γ) (hγ2 : γ < 2)
@@ -229,7 +229,7 @@ theorem coneGlobalFamilyAEMeasurable_of_exists {γ : ℝ} (hγ : 0 < γ) (hγ2 :
       ((n : ℝ) + 1)) (Tn n ω))
     hFae hRae hpr hhor
 
-/-- **B2 with the Draft Lemma 2.4 (`coneGlobalFamilyAEMeasurable_of_stopped`, signature unchanged for FixedTimeFinal,
+/-- **With the Draft Lemma 2.4 (`coneGlobalFamilyAEMeasurable_of_stopped`, signature unchanged for FixedTimeFinal,
 RescaledMeasurable and S2z.lean:71).** The Draft is used only through `coneStoppedBaseExists_of_draft`. -/
 theorem coneGlobalFamilyAEMeasurable_of_stopped {γ : ℝ} (hγ : 0 < γ) (hγ2 : γ < 2)
     {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]

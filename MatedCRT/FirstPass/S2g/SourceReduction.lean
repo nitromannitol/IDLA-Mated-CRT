@@ -23,8 +23,7 @@ Proved here, deterministic or Draft-level:
 
 Not hypotheses here: `ae_conePathwiseHalfBallInputs_of_draft` (below) proves `HalfBallBoundaryNull` from the radius-1 Draft
 statement `ClusterBoundaryMeasureZeroStmt` (`frontier_null_of_radius_one`), and all clauses of `ConePathwiseHalfBallInputs`
-(the Hausdorff continuity, clause 4; the family identification, clauses 7-8; the mass clause 6), so the earlier N1-N3 items
-are moot. -/
+(the Hausdorff continuity, clause 4; the family identification, clauses 7-8; the mass clause 6). -/
 
 open MeasureTheory Set Filter Topology Metric HarmonicBalls
 

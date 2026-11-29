@@ -1,7 +1,7 @@
 import MatedCRT.Proofs.Sec3.KilledOccupation.RegClockFun
 
 /-!
-# Limit occupation clock `Ψ(ψ, b)(s)` (step B2 of the transfer of thm:occ-main)
+# Limit occupation clock `Ψ(ψ, b)(s)`
 
 For a sequence of regularization parameters `ε = (ε_k)_{k ∈ ℕ}`, a family `ψ` of circle averages and a path `b`,
 the regularized occupation clock `Ψ_{ε_k}(ψ, b)(q)` of `regClockFun` is defined for every rational time `q ≥ 0`.
@@ -21,12 +21,12 @@ open scoped ENNReal NNReal
 namespace MatedCRT.KilledOccupation
 
 /-- The limit occupation clock `Ψ(ψ, b)(s) = inf_{q ∈ ℚ≥0, q > s} limsup_k Ψ_{ε_k}(ψ, b)(q)`, where
-`Ψ_{ε_k}` is the regularized clock `regClockFun` at parameter `ε_k` (step B2 of the transfer of thm:occ-main). -/
+`Ψ_{ε_k}` is the regularized clock `regClockFun` at parameter `ε_k`. -/
 noncomputable def limClockFun (γ : ℝ) (ε : ℕ → ℝ) (ψ : UnitDiskCircleIndex → ℝ) (σ : ContinuousPath ℂ → ℝ≥0)
     (b : ContinuousPath ℂ) (s : ℝ≥0) : ℝ≥0∞ :=
   ⨅ q : {q : ℚ≥0 // s < (q : ℝ≥0)}, Filter.limsup (fun k => regClockFun γ (ε k) ψ σ b (q.1 : ℝ≥0)) Filter.atTop
 
-/-- **Step B2 (measurability of the limit clock).** For a measurable exit time `σ`, the map
+/-- **Measurability of the limit clock.** For a measurable exit time `σ`, the map
 `(ψ, b) ↦ Ψ(ψ, b)(s)` is measurable for the product of the cylinder σ-algebra on `UnitDiskCircleIndex → ℝ` and the
 Borel σ-algebra on `ContinuousPath ℂ`. -/
 theorem measurable_limClockFun (γ : ℝ) (ε : ℕ → ℝ) (σ : ContinuousPath ℂ → ℝ≥0) (hσ : Measurable σ) (s : ℝ≥0) :

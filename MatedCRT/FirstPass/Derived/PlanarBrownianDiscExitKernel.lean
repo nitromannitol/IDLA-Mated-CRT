@@ -123,7 +123,7 @@ theorem integral_newtonKernel_exitTime_ball_of_notMem_closedBall {z x y : ℂ} {
     (fun w hw => hh w (ball_subset_closedBall hw)) (fun _ _ => rfl) hy).trans ?_
   rw [greenFunction_of_notMem_right (fun h => hx (ball_subset_closedBall h)), sub_zero]
 
-/-- **Exit average of the Newtonian kernel on a disc (B5).** For `y ∈ B_r(z)` and a pole `x` off
+/-- **Exit average of the Newtonian kernel on a disc.** For `y ∈ B_r(z)` and a pole `x` off
 the circle `∂B_r(z)` with `x ≠ y`, `E_y N(𝓑_τ, x) = N(y, x) - G_{B_r(z)}(y, x)`. -/
 theorem integral_newtonKernel_exitTime_ball {z x y : ℂ} {r : ℝ} (hy : y ∈ ball z r)
     (hxs : x ∉ sphere z r) (hxy : x ≠ y) :

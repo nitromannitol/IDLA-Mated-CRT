@@ -33,7 +33,7 @@ variable {ε : ℝ} {η : ℝ → ℂ}
 /-- The four shell-order inequalities of `exitQ_le_pow` (S4S6c/WalkBridge68) for the `ShellOmega` times
 `T k = shellExit k`, `L k = testEnd k` on one path `x` with intersecting consecutive cells `hadj` and finite exits (`hfin`), the
 hitting shells found by `bad_path_crosses_all_shells`, and the shell chain `shell_chain_pathwise`.
-Named inputs: `hF0` (`F0 ⊇ {dd < r}`, B2), `hdiam` (mesh on the walk's cells up to its exit time) and `hmeshShell`
+Named inputs: `hF0` (`F0 ⊇ {dd < r}`), `hdiam` (mesh on the walk's cells up to its exit time) and `hmeshShell`
 (mesh on the shell balls), which replace the universal `hmesh`, `hstart`, `hfin`, `hzE` (eligibility). -/
 theorem shell_ineqs_path_meshBall {Θ F0 : Finset ℤ} {r s d h : ℝ} {R : ℂ → ℝ} {Elig : ℂ → Prop} {n : ℕ} {x : ℕ → ℤ}
     (hη : Continuous η) (hε : 0 < ε) (hr : 0 < r) (hs : 0 < s) (hs4 : s ≤ r / 4000) (hd : 0 < d)

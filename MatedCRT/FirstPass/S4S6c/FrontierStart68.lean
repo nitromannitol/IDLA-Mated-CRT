@@ -4,7 +4,7 @@ import MatedCRT.FirstPass.S4S6c.FrontierSeparation
 /-!
 # Frontier starts, the rounding map and cell diameters of the printed Lemma 6.8
 
-Deterministic inputs of `BandInduction68` (C5):
+Deterministic inputs of `BandInduction68`:
 
 * `start_dist_of_frontier`: a frontier vertex `b` of `U₁ = thickening (r/2) F` (a cell meeting `∂U₁`) has
   `|dist(P b, F) - r/2| ≤ d`, where `d` bounds the cell diameter (hypothesis `hstart` of `BandInduction68`).

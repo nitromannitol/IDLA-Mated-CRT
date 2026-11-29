@@ -1,7 +1,7 @@
 import MatedCRT.FirstPass.S5c.Core
 
 /-!
-# FIRST PASS, Lemma 5.3: the exterior mass of the filled cluster tends to zero (B2 outcome, deterministic)
+# FIRST PASS, Lemma 5.3: the exterior mass of the filled cluster tends to zero (outcome, deterministic)
 
 On a fixed outcome (the step `M_k := μ_h(U_{ε_k} \ Λ_t) → 0`): let `L = Λ_t` be open and bounded
 with `μ L = t` and `U_k` the filled discrete clusters with `μ(U_k) ≤ t` (eq. (7)). If every compact core `K_δ` of `L`
@@ -77,7 +77,8 @@ lemma exterior_le_interior_complement {μ : Measure ℂ} {L U : Set ℂ} (hL : I
       _ ≤ _ := hcov
   exact ENNReal.le_of_add_le_add_left hX hle
 
-/-- **Exterior mass tends to zero** (B2 outcome, deterministic): if `μ L = t < ∞`, the filled clusters `U_k` have `μ(U_k) ≤ t`,
+/-- **Exterior mass tends to zero** (outcome, deterministic): if `μ L = t < ∞`, the filled clusters `U_k` have
+`μ(U_k) ≤ t`,
 and every core `K_{1/(j+1)}` lies in `U_k` for all large `k`, then `μ(U_k \ L) → 0`. -/
 theorem exterior_mass_tendsto_zero_of_cover {μ : Measure ℂ} {L : Set ℂ} {ρ t : ℝ} {U : ℕ → Set ℂ}
     (hL : IsOpen L) (hLball : L ⊆ closedBall (0 : ℂ) ρ) (hLc : Lᶜ.Nonempty) (hμL : μ L = ENNReal.ofReal t)

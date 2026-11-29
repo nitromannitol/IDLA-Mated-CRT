@@ -771,7 +771,7 @@ theorem shellHit_interior_of_cellDiam {ε : ℝ} {η : ℝ → ℂ} (hε : 0 < �
 /-- **`hb` almost surely from the mesh and the window radius.** This replaces
 `hb_ae_valid_centre`: the hit-cell interiority `hhit` is no longer named. It follows from `hmesh` (the grid mesh
 `CellDiamLe ε (S.η ω) (d / 100)`) and `hR` (the window radius at the shell centre is at least `d`, which holds where the
-centre is eligible for the window). The guard `G` is a predicate of the environment; in the B1 application it is
+centre is eligible for the window). The guard `G` is a predicate of the environment; in the application it is
 `ω ∈ E ∧ FullAdmAt`. The centre is `shellCentre` with the family `Kset ω`, `Rf ω`, `τU ω`. -/
 theorem hb_ae_valid_centre_mesh {𝒮 : SpaceFillingSLEModel} {γ : ℝ} (hγ0 : 0 < γ) (hγ2 : γ < 2)
     {Ω : Type} [MeasurableSpace Ω] (S : MatedCRTEnv Ω) (hS : S.IsValid 𝒮 γ)

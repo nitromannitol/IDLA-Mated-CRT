@@ -28,7 +28,7 @@ The forms `closed_1_4_quantumConeScaling_coneDimension_canonical_of_coupling_tut
 
 Remaining premises:
 * `hcpl`: the mating-of-trees coupling (Duplantier–Miller–Sheffield, arXiv:1409.7055, Theorem 1.9), package P1;
-* `hpoly`: the polygonal cell configuration of the walk of the zero-cone cells, package N2 (IDLA-B);
+* `hpoly`: the polygonal cell configuration of the walk of the zero-cone cells;
 * `hE`: `SheffieldWangEnvelope`, the envelope statement of Sheffield–Wang (2016), stated in
   `LQGMeasureChartInputs.lean` and proved as `sheffieldWangEnvelope_holds`;
 * `hJ`: the Jordan frontier of the windows for one curve per correlated Brownian pair,

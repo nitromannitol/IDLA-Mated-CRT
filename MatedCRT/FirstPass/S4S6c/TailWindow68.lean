@@ -2,7 +2,7 @@ import MatedCRT.FirstPass.S4S6c.TailBound68
 import MatedCRT.FirstPass.S4S6c.WindowStop68
 
 /-!
-# The tail bound of the printed Lemma 6.8 with a centre gate (D1-D2)
+# The tail bound of the printed Lemma 6.8 with a centre gate
 
 `TailBound68.printed68_tail_bound` needs the availability `x k ∈ Y` on every state of `S N`, including walks that are
 not legal trajectories, where the geometry gives no information. Here the gate is built into the test region:

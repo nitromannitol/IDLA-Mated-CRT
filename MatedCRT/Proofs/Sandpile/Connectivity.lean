@@ -9,8 +9,9 @@ open Set Finset Classical
 variable {m : ℤ → ℤ → ℕ} {M : ℝ}
 
 /-- The set of vertices which emit mass is preconnected. The component
-removal argument follows Leo's proof for obstacle clusters in
-`MatedCRT/Proofs/SecA/DiscreteObstacle.lean`. -/
+removal argument follows the proof for obstacle clusters in
+`MatedCRT/Proofs/SecA/DiscreteObstacle.lean`, which follows the corrected paper
+(`paper/idla_mated_crt-corrected.tex`, the discrete obstacle problem). -/
 theorem odometer_support_preconnected (hlf : IsLocallyFiniteMult m)
     (hsymm : ∀ a b, m a b = m b a) (hloop : ∀ a, m a a = 0)
     (hne : (admissible m M).Nonempty) :

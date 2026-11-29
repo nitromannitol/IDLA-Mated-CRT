@@ -6,7 +6,7 @@ import Mathlib
 For open sets `U s`, increasing in `s` and regular
 (`interior (closure (U s)) = U s`, the regular openness of harmonic balls; Armitage-Gardiner, Sec. 1), the jump event
 `{U_t ≠ ⋃_{0<s<t} U_s}` is decided by countably many coordinates `1_{d ∈ U_s}` with `d ∈ D` (a countable dense set) and
-`s ∈ {t} ∪ ℚ`. Such events are measurable in the product σ-algebra on paths (B3). The naive jump event is not: its
+`s ∈ {t} ∪ ℚ`. Such events are measurable in the product σ-algebra on paths. The naive jump event is not: its
 quantifier over the points of the plane is uncountable.
 
 Chain: `ratBallCover` (countable cover), `strictGap_jump_iff` (witness
@@ -136,7 +136,7 @@ theorem strictGap_jump_iff {U : ℝ → Set ℂ} {t : ℝ} (ht : 0 < t)
     have hiq' : U i ⊆ U q := hmono (Set.mem_Ioi.2 hi.1) (Set.mem_Ioi.2 hq0) (le_of_lt hiq)
     exact hnq q hq0 hqt (hKi.trans hiq')
 
-/-- The jump event in countable-coordinate form (B3): for regular increasing open families, the jump at `t` is the
+/-- The jump event in countable-coordinate form: for regular increasing open families, the jump at `t` is the
 existence of a cover element `closedBall p r` (centre `p ∈ D`, rational radius `r > 0`) inside `U_t` and outside every
 `U_q`, `q ∈ ℚ ∩ (0,t)`. Each `K ⊆ U_s` is the proxy `ProxySub`. -/
 theorem strictGap_jump_iff_proxy {U : ℝ → Set ℂ} {t : ℝ} (ht : 0 < t)
@@ -174,7 +174,7 @@ theorem measurableSet_imp_const {Ω : Type*} [MeasurableSpace Ω] (c : Prop) {S 
     exact MeasurableSet.univ
 
 /-- Measurability of the countable-coordinate proxy `ProxySub D (U ω) p r`, in an abstract measurable space: only the
-memberships `d ∈ U ω` for the countably many `d ∈ D` enter (B3). -/
+memberships `d ∈ U ω` for the countably many `d ∈ D` enter. -/
 theorem measurableSet_proxySub {Ω : Type*} [MeasurableSpace Ω] {D : Set ℂ} (hDc : D.Countable)
     {U : Ω → Set ℂ} (hU : ∀ d ∈ D, MeasurableSet {ω | d ∈ U ω}) (p : ℂ) (r : ℝ) :
     MeasurableSet {ω | ProxySub D (U ω) p r} := by
@@ -216,7 +216,7 @@ theorem measurableSet_proxySub {Ω : Type*} [MeasurableSpace Ω] {D : Set ℂ} (
   rw [heq]
   exact MeasurableSet.iUnion fun n => MeasurableSet.iInter fun d => himp n d
 
-/-- The jump event in countable-coordinate form is measurable in an abstract measurable space (B3): it is a countable
+/-- The jump event in countable-coordinate form is measurable in an abstract measurable space: it is a countable
 Boolean combination of the memberships `d ∈ U ω s`, `d ∈ D`, `s ∈ {t} ∪ ℚ`. -/
 theorem measurableSet_strictGapProxyEvent {Ω : Type*} [MeasurableSpace Ω] {D : Set ℂ} (hDc : D.Countable)
     {U : Ω → ℝ → Set ℂ} (hU : ∀ s : ℝ, ∀ d ∈ D, MeasurableSet {ω | d ∈ U ω s}) (t : ℝ) :

@@ -26,10 +26,10 @@ Binder status (the same in the three theorems; a binder not used by a theorem is
 * `hμ`: quantum-cone LQG existence for every `γ ∈ (0,2)`: pending request 60b.
 * `h27 : VolumeGrowthStmt` (6.8 only, Draft Section 2): named input, proved as
   `FirstPass.Derived.volumeGrowthStmt_holds` (CoreExitTimeFromBG20.lean).
-* `hOne : ShellOneTestOrderAeStmt 𝒮` (B1, ShellHoneInst68.lean:158): named input, proof in B1Assembly68.
+* `hOne : ShellOneTestOrderAeStmt 𝒮` (ShellHoneInst68.lean:158): named input, proof in B1Assembly68.
 * Eps route (`closed_6_7_hU_eps`, `closed_6_8_hU_eps`, `closed_6_9_hU_eps`, `closed_6_x_hU_eps`):
   the same binders with `hOne : ShellOneTestOrderAeEpsStmt 𝒮` (ShellHoneInst68.lean:233: mesh threshold `ε ≤ shellEps0`,
-  exponent antecedents, radius cutoff). B1 in the old form gives it by `shellOneTestOrderAeEpsStmt_of_old` (ShellHoneInst68).
+  exponent antecedents, radius cutoff). The old form gives it by `shellOneTestOrderAeEpsStmt_of_old` (ShellHoneInst68).
 
 Terminology: Armstrong-Kuusi-Mourrat (good annuli, shell order), Duplantier-Sheffield (quantum cone, LQG measure),
 Berestycki-Powell (LQG measure), Armitage-Gardiner (balls, Green functions).
@@ -41,7 +41,8 @@ open scoped ENNReal
 namespace MatedCRT
 
 /-- **Lemma 6.7 (faithful header), closed from the top assembly.** Binders: `hC` certified (core), `hB1` certified,
-`hLit hBM hCC` cited (60c), `hμ` pending (60b), `hOne` B1. Conclusion: `firstPass_6_7_faithful` (S6d.lean:160). -/
+`hLit hBM` cited (60c), `hCC` proved as `FirstPass.Derived.litCoordChange_holds` (CoordChangeZero.lean), `hμ` pending
+(60b), `hOne`. Conclusion: `firstPass_6_7_faithful` (S6d.lean:160). -/
 theorem closed_6_7_hU {𝒮 : SpaceFillingSLEModel} (ν : ℝ → Measure SLEPathCode)
     (hC : CertifiedReferenceModelCore ν 𝒮)
     (hLit : MatedCRT.S2VG.LitExistence) (hBM : MatedCRT.S2VG.LitWholePlaneBallMass)
@@ -57,7 +58,7 @@ theorem closed_6_7_hU {𝒮 : SpaceFillingSLEModel} (ν : ℝ → Measure SLEPat
 /-- **Lemma 6.8 (faithful header, localized form), closed from the top assembly.** Binders: `hC` certified (core; its
 `cellSizeEstimate` is the `h28` of 6.8), `hB1` certified, `hLit hBM` cited (60c), `hCC` proved as
 `FirstPass.Derived.litCoordChange_holds` (CoordChangeZero.lean), `hμ` pending (60b), `h27` `VolumeGrowthStmt` proved as
-`FirstPass.Derived.volumeGrowthStmt_holds` (CoreExitTimeFromBG20.lean), `hOne` B1. Conclusion: `firstPass_6_8_faithful`
+`FirstPass.Derived.volumeGrowthStmt_holds` (CoreExitTimeFromBG20.lean), `hOne`. Conclusion: `firstPass_6_8_faithful`
 (S6d.lean:195). -/
 theorem closed_6_8_hU {𝒮 : SpaceFillingSLEModel} (ν : ℝ → Measure SLEPathCode)
     (hC : CertifiedReferenceModelCore ν 𝒮)
@@ -74,7 +75,8 @@ theorem closed_6_8_hU {𝒮 : SpaceFillingSLEModel} (ν : ℝ → Measure SLEPat
     h27 hC.cellSizeEstimate
 
 /-- **Lemma 6.9 (faithful header), closed from the top assembly.** Binders: `hC` certified (core), `hB1` certified,
-`hLit hBM hCC` cited (60c), `hμ` pending (60b), `hOne` B1. Conclusion: `firstPass_6_9_faithful` (S6d.lean:114). -/
+`hLit hBM` cited (60c), `hCC` proved as `FirstPass.Derived.litCoordChange_holds` (CoordChangeZero.lean), `hμ` pending
+(60b), `hOne`. Conclusion: `firstPass_6_9_faithful` (S6d.lean:114). -/
 theorem closed_6_9_hU {𝒮 : SpaceFillingSLEModel} (ν : ℝ → Measure SLEPathCode)
     (hC : CertifiedReferenceModelCore ν 𝒮)
     (hLit : MatedCRT.S2VG.LitExistence) (hBM : MatedCRT.S2VG.LitWholePlaneBallMass)
@@ -159,7 +161,8 @@ from the named binder `hBG : BerestyckiGwynneConeBallMassStmt` (Proposed/Beresty
 `FirstPass/Closure/Theorem14d.lean` (its `hBG`). The old theorems `closed_6_7/8/9_hU_eps` are kept unchanged. -/
 
 /-- **Lemma 6.7 (faithful header), Eps route, named-field variant.** Binders: the Draft inputs `hG` (Lemma 2.16),
-`h28` (Lemma 2.8) and `hE` (Lemma 2.18) as separate binders; `hLit hBM hCC` cited (60c); `hB1` certified; `hμ` named
+`h28` (Lemma 2.8) and `hE` (Lemma 2.18) as separate binders; `hLit hBM` cited (60c); `hCC` proved as
+`FirstPass.Derived.litCoordChange_holds` (CoordChangeZero.lean); `hB1` certified; `hμ` named
 (LitConeLQG68, pending truth check); `hOne` the Eps form (ShellHoneInst68.lean:233). Conclusion: `firstPass_6_7_faithful`. -/
 theorem closed_6_7_hU_eps_fields {𝒮 : SpaceFillingSLEModel}
     (hG : GreenKernelLowerBoundStmt 𝒮) (h28 : CellSizeEstimateStmt 𝒮) (hE : ExitTimeUpperBoundStmt 𝒮)

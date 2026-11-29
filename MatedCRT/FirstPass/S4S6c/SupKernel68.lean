@@ -4,7 +4,7 @@ import MatedCRT.FirstPass.S4S6c.Lemma1Kernel
 # The potential supremum of the exit-moment bound from Lemma 1
 
 with `D = B_{R/4}(x)`, `E = B_{ε^α}(D)`, `x` in the
-annulus `A = A_{R,2R}(z)` and `E ⊂ A` (B6), the supremum over the centre `v ∈ D` of the log-potential integral of the
+annulus `A = A_{R,2R}(z)` and `E ⊂ A`, the supremum over the centre `v ∈ D` of the log-potential integral of the
 Draft Lemma 2.18 statement (`ExitTimeUpperBoundStmt`, `ENNReal.ofReal (Real.log (1 / ‖v - u‖) + 1)`) is at most the
 Lemma 1 bound `C₁ (1 + log(1/R)) m`, with `C₁ = C (1 + (log 4 - 1)) / (1 - log 2)`.
 

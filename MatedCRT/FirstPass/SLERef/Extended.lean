@@ -111,7 +111,8 @@ taken explicitly by the consumers that rescale `IsSLE`, or supplied by `Certifie
 /-- The corrected extended reference package for one law family `ν`: `SLEReferenceInput ν` and the
 seven analytic clauses `MepsScalingClause`, `DegreeBoundClause`, `CellSizeEstimateClause`,
 `CountingMeasureConvergenceClause`, `DegreeMeasureConvergenceClause`, `FrozenConeScalingClause`,
-`FrozenLBMGreenOccupationClause`. No closure clause. It depends on the chosen `ν`. -/
+`FrozenLBMGreenOccupationClause`. No closure clause. It depends on the chosen `ν`. `SLEReferenceInput` carries the
+exit-time clause for unrestricted `D`, and `CountingMeasureConvergenceClause` departs from the printed clause. -/
 def SLEReferenceExtendedCorrectedInput (ν : ℝ → Measure SLEPathCode) : Prop :=
   SLEReferenceInput ν ∧ MepsScalingClause ν ∧ DegreeBoundClause ν ∧ CellSizeEstimateClause ν ∧
     CountingMeasureConvergenceClause ν ∧ DegreeMeasureConvergenceClause ν ∧

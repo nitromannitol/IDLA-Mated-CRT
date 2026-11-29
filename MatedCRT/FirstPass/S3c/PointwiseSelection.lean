@@ -18,7 +18,7 @@ open scoped ENNReal NNReal
 
 namespace MatedCRT.S3c
 
-/-- **Lemma 3.1, selection with samplewise admissibility** (C11): one probability-one event `Ω₀`, chosen before the
+/-- **Lemma 3.1, selection with samplewise admissibility** ([C11]): one probability-one event `Ω₀`, chosen before the
 domain and the data; for every connected open `D ⊆ B_ρ` and every measurable data `E, u, C`, there is a measurable
 subsequence `Φ` such that at every `ω ∈ Ω₀` at which the data are admissible (`PointwiseTightnessData`), `Φ ω` is strictly
 increasing and the conclusion holds. -/

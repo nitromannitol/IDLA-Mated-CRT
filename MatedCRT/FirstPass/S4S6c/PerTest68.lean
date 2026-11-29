@@ -9,7 +9,7 @@ The per-test bound of the printed Lemma 6.8 in the form consumed by `TailBound68
 
 Inputs:
 * the cell geometry: the test vertex `y` has its cell of diameter `≤ R/100` and meeting the sphere `∂B_{4R/3}(z)`
-  (B5, cell-size bound; the good event supplies the diameter bound);
+  (cell-size bound; the good event supplies the diameter bound);
 * the good-annulus bound `hF` with constant `Cg` and the mass `mr`(Lemma 1 hypothesis);
 * the Draft Lemma 2.18 `N = 2` exit-time instance `hexit` with constant `Cd` (EXTERNAL, Draft `ExitTimeUpperBoundStmt`);
 * the radius bound `r^p/2 < R` with `p ≤ 3`, which gives `1 + log(1/R) ≤ 3 (1 + log(1/r))`.
@@ -131,7 +131,7 @@ theorem printed_test_bound {μ : Measure ℂ} [SFinite μ] {η : ℝ → ℂ} {m
   have hC1pos : 0 < C1 := by rw [hC1def]; exact div_pos (mul_pos hCg ha0) hκ
   have hCdC0 : Cd ≤ C0 * (1 + Real.log (1 / r)) := by
     rw [hC0def, div_mul_cancel₀ _ hpos1.ne']
-  -- the Lemma 1 potential bound at the test vertex (B5, eq (21)) with the radius bound (C16)
+  -- the Lemma 1 potential bound at the test vertex with the radius bound
   have hLR := one_add_log_inv_le_three hr hr1 hp hR hRpow
   have hS : (⨆ v ∈ ball (vertexPoint ε η y) (R / 4), ∫⁻ u in thickening δ (ball (vertexPoint ε η y) (R / 4)),
       ENNReal.ofReal (Real.log (1 / ‖v - u‖) + 1) ∂μ) ≤ ENNReal.ofReal (C1 * L * mr) := by

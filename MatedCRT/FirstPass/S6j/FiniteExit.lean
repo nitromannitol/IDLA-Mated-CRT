@@ -197,7 +197,7 @@ theorem ae_nextExitSchedule_lt_top_of_finite (m : ℤ → ℤ → ℕ) (a : ℤ)
 
 /-- `hstep_concrete` with the successive exit schedule as the random times `τ j = T_j`: the finiteness input `hfin` is
 discharged by `ae_nextExitSchedule_lt_top_of_finite`. The remaining inputs are `hq0`, `hq1` (`qStar ≤ 1`, the printed
-constant of C15), `hR` (the test radius), and `hpt` (the per-state printed test bound at `X_{T_j}`, `printed_test_bound`). -/
+constant), `hR` (the test radius), and `hpt` (the per-state printed test bound at `X_{T_j}`, `printed_test_bound`). -/
 theorem hstep_of_schedule (m : ℤ → ℤ → ℕ) (a : ℤ) (W : ℕ → ℤ → Set ℤ) (A : Set ℤ) (H : ℕ → Set (ℕ → ℤ))
     (R : ℕ → (ℕ → ℤ) → ℝ) {qStar : ℝ} (hq0 : 0 ≤ qStar) (hq1 : qStar ≤ 1)
     (hlf : IsLocallyFiniteMult m) (hcons : ∀ k : ℤ, m k (k + 1) ≠ 0) (hW : ∀ (j : ℕ) (y : ℤ), (W j y).Finite)

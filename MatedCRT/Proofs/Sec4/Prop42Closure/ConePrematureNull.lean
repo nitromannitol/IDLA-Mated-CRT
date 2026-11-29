@@ -13,7 +13,8 @@ Target `ConePrematureContactNullStep` (`HalfBallClosure.lean:59`).
 Let `E` be the measurable set of measures with premature half-ball contact of the raw `3/4`-clusters
 (`exists_measurable_halfBallPrematureContact`, `ContactEvent.lean:11`). The argument is:
 
-* (A) on the cone, almost surely `μ ∈ E` iff the raw clusters of `μ` have premature contact (volume growth, B1 cone);
+* (A) on the cone, almost surely `μ ∈ E` iff the raw clusters of `μ` have premature contact (volume growth, B1 cone in
+docs/campaign/Prop42Closure.md);
 * (B) restriction to `B_1` does not change the event (`halfBallPrematureContact_restrict_iff`, `volumeGrowth_restrict_ball_one`);
 * (C) fact (2) for the restricted LQG measures transfers `P[μ|_{B_1} ∈ E]` to the whole-plane model (`IdentDistrib.measure_mem_eq`);
 * (D) on the whole plane, the premature event is null: almost surely it forces the half-plateau `1/2` of the chosen global

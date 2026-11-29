@@ -10,7 +10,7 @@ import MatedCRT.FirstPass.S6r.ShortWindowHV
   whose binders are kept as explicit hypotheses: `hLit` (`LitExistence`), `hBM` (`LitWholePlaneBallMass`),
   `hCC` (`LitCoordChange`), `hB1` (`ConeWholePlaneFieldLawStep`), `hμ` (quantum-cone LQG existence);
 * the shell core `hcore := Lemma68ShellHoneInst.shellChainCoreStmt_of_oneTestOrder hOne`, where the one-test
-  order input `hOne : ShellOneTestOrderAeStmt 𝒮` (B1, ShellHoneInst68.lean:158) is kept as ONE named hypothesis;
+  order input `hOne : ShellOneTestOrderAeStmt 𝒮` (ShellHoneInst68.lean:158) is kept as ONE named hypothesis;
 * the Draft inputs `hG hC hE` of `uniformConstantOrderLowerBound_of_chain` (through `hU_of_core`, ShellChainCore68.lean).
 
 This file is new because ShellHoneInst68 imports ShellChainCore68 and ShellChainCore68 must not import the S6r tree.
@@ -23,9 +23,9 @@ open scoped ENNReal
 namespace MatedCRT
 namespace Lemma68ShellTop
 
-/-- **hU from the Draft inputs, the window prevalence and the one-test order input (B1).** The binders are the
+/-- **hU from the Draft inputs, the window prevalence and the one-test order input.** The binders are the
 exact remaining inputs: `hG hC hE` (Draft), `hLit hBM hCC hB1 hμ` (the literature and cone steps of
-`hprev_of_shortWindow_noH0V`), and `hOne` (B1, `ShellOneTestOrderAeStmt`). -/
+`hprev_of_shortWindow_noH0V`), and `hOne` (`ShellOneTestOrderAeStmt`). -/
 theorem hU_top {𝒮 : SpaceFillingSLEModel} (hG : GreenKernelLowerBoundStmt 𝒮) (hC : CellSizeEstimateStmt 𝒮)
     (hE : ExitTimeUpperBoundStmt 𝒮)
     (hLit : MatedCRT.S2VG.LitExistence) (hBM : MatedCRT.S2VG.LitWholePlaneBallMass)
