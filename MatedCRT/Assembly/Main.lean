@@ -28,6 +28,15 @@ import MatedCRT.Steps.Sec5.MeanValueInequality
 import MatedCRT.Steps.Sec5.IDLALowerBound
 import MatedCRT.Proofs.Sec5.LLowerBound.OfEvents
 import MatedCRT.Proofs.Sec5.MeanValueInequality.NormalizedStep
+import MatedCRT.Assembly.ConeProvedSteps
+import MatedCRT.Steps.Sec1.Convergence
+import MatedCRT.FirstPass.S1c
+import MatedCRT.FirstPass.Derived.ConeRadialDivergence
+import MatedCRT.FirstPass.Derived.DiscGreenCentre
+import MatedCRT.FirstPass.LPBridge.UniversalMeasurability
+import MatedCRT.FirstPass.LPBridge.LQGTestIntegralMeasurable
+import MatedCRT.Proofs.Sec4.SubsequentialProperties.PreparedInputs
+import MatedCRT.Proofs.Sec4.ConvergenceDivisible.Prepared
 import MatedCRT.Proofs.Sec5.MeanValueInequality.SurplusSteps
 import MatedCRT.Proofs.Measurability.EnvSigma
 import MatedCRT.Proofs.Sec6.AnnulusHit.Main
@@ -105,20 +114,19 @@ variable {𝒮 : SpaceFillingSLEModel}
 
 /-! ## Section 2 -/
 
-/-- **Lemma 2.4** (`coneHarmonicBallsUpToFixedTime_final`: the whole-plane harmonic balls from the [BG22] Drafts). -/
-theorem coneHarmonicBallsUpToFixedTime (H : MainHypotheses 𝒮) : ConeHarmonicBallsUpToFixedTimeStmt :=
-  coneHarmonicBallsUpToFixedTime_final H.harmonicBallsDraftInputs H.wholePlaneLogLQGExistence H.coneRestriction
-    H.coneHarmonicBallLocality H.coneHarmonicBallStrictGrowth
+/-- **Lemma 2.4** (`coneHarmonicBallsUpToFixedTimeStmt_holds`: the harmonic balls of the cone up to the half-ball
+time). -/
+theorem coneHarmonicBallsUpToFixedTime (_H : MainHypotheses 𝒮) : ConeHarmonicBallsUpToFixedTimeStmt :=
+  coneHarmonicBallsUpToFixedTimeStmt_holds
 
-/-- **Lemma 2.5** (`coneScaleInvarianceUpToFixedTime_of_scaleRadiusPos`, with `coneScaleRadiusPosStep_of_input`). -/
-theorem coneScaleInvarianceUpToFixedTime (H : MainHypotheses 𝒮) : ConeScaleInvarianceUpToFixedTimeStmt :=
-  coneScaleInvarianceUpToFixedTime_of_scaleRadiusPos H.quantumConeScaling H.lqgMeasureProperties
-    (coneScaleRadiusPosStep_of_input H.quantumConeScaling) H.coneHarmonicBallStrictGrowth H.coneHalfBallFamilyFunctional
+/-- **Lemma 2.5** (`coneScaleInvarianceUpToFixedTimeStmt_holds`: scale invariance of the cone harmonic balls up to the
+half-ball time). -/
+theorem coneScaleInvarianceUpToFixedTime (_H : MainHypotheses 𝒮) : ConeScaleInvarianceUpToFixedTimeStmt :=
+  coneScaleInvarianceUpToFixedTimeStmt_holds
 
-/-- The families of Lemmas 2.4, 2.5 are random variables (`coneFamilyAEMeasurableStep_of_inputs`). -/
-theorem coneFamilyAEMeasurable (H : MainHypotheses 𝒮) : ConeFamilyAEMeasurableStep :=
-  coneFamilyAEMeasurableStep_of_inputs H.quantumConeScaling H.coneHarmonicBallStrictGrowth H.lqgMeasureProperties
-    (coneScaleRadiusPosStep_of_input H.quantumConeScaling) H.coneHalfBallFamilyFunctional
+/-- The families of Lemmas 2.4, 2.5 are random variables (`coneFamilyAEMeasurableStep_holds`). -/
+theorem coneFamilyAEMeasurable (_H : MainHypotheses 𝒮) : ConeFamilyAEMeasurableStep :=
+  coneFamilyAEMeasurableStep_holds
 
 /-- **Theorem 2.3** (`coneHarmonicBalls_of_steps`). -/
 theorem coneHarmonicBalls (H : MainHypotheses 𝒮) : ConeHarmonicBallsStmt :=
@@ -182,11 +190,12 @@ theorem convergenceNormalizedExitTime (H : MainHypotheses 𝒮) : ConvergenceNor
 theorem equibounded (H : MainHypotheses 𝒮) : EquiboundedStmt 𝒮 :=
   equibounded_of_steps (discreteBasicProperties 𝒮) H.boundedExitTimeRV H.exitTimeUpperBound H.mepsScaling
 
-/-- **Lemma 4.6** (`subsequentialConvergence_of_corrected`: through the corrected Lemma 3.1, no Lemma 4.4). -/
-theorem subsequentialConvergence (H : MainHypotheses 𝒮) : SubsequentialConvergenceStmt 𝒮 :=
-  subsequentialConvergence_of_corrected 𝒮 H.equibounded H.discretePotentialTightnessCorrected
-    H.discreteDirichletProblem H.odometerLocalCompactnessCorrected H.odometerBoundaryUpgradeCorrected
-    H.odometerMeasurableSelection
+/-- **Lemma 4.6**, corrected form (`subsequentialConvergencePrepared_of_estimates`: the prepared event, from the
+corrected Lemmas 3.2 and 4.4). -/
+theorem subsequentialConvergencePrepared (H : MainHypotheses 𝒮) : SubsequentialConvergencePreparedStmt 𝒮 :=
+  subsequentialConvergencePrepared_of_estimates 𝒮 H.mepsScaling H.equibounded (discreteLaplacianBoundCorrected 𝒮)
+    H.discreteDirichletProblem H.exitTimeUpperBound H.discreteHolderContinuityCorrected H.convergenceNormalizedExitTime
+    H.boundedExitTimeRV H.volumeGrowth
 
 /-- **Lemma 4.8** (`subsequentialProperties_of_inputs`: no step; `OdometerDistributionalLimitCorrectedStep`
 proved from Lemma 3.3). -/
@@ -202,9 +211,9 @@ theorem convergenceDivisibleEventMeasurable (H : MainHypotheses 𝒮) : Converge
   have h24 := H.coneHarmonicBallsUpToFixedTime
   apply convergenceDivisibleEventMeasurableStep_of_coneFamilyAEMeasurable <;> assumption
 
-/-- **Theorem 4.1** (`convergenceDivisible_of_steps`, with `obstacleLimitUniqueness`). -/
+/-- **Theorem 4.1** (`convergenceDivisible_of_prepared`, with `obstacleLimitUniqueness`). -/
 theorem convergenceDivisible (H : MainHypotheses 𝒮) : ConvergenceDivisibleStmt 𝒮 :=
-  convergenceDivisible_of_steps 𝒮 H.subsequentialProperties H.subsequentialConvergence
+  convergenceDivisible_of_prepared 𝒮 H.subsequentialProperties H.subsequentialConvergencePrepared
     (obstacleLimitUniqueness 𝒮) H.convergenceDivisibleEventMeasurable
 
 /-- **Proposition 4.2** (`divSandpileLowerBound_prop42`, Proofs/Sec4/Prop42Closure/Assembly.lean, the printed form of
@@ -350,17 +359,23 @@ theorem iDLAConstrainedConvergence (H : MainHypotheses 𝒮) : IDLAConstrainedCo
 end MainHypotheses
 
 /-- **Theorem 1.4** (convergence of IDLA), conditional on `MainHypotheses 𝒮`: Proposition 8.1 and the scaling
-argument of Section 8.1 (`convergenceOfIDLA_of_coneSteps`). -/
+argument of Section 8.1 (`convergenceOfIDLA_of_steps`, with `scaledClusterExitTimeStep_fp`). -/
 theorem convergenceOfIDLA_conditional (𝒮 : SpaceFillingSLEModel) (H : MainHypotheses 𝒮) :
     ConvergenceOfIDLAStmt 𝒮 :=
-  convergenceOfIDLA_of_coneSteps 𝒮 H.iDLAConstrainedConvergence H.coneEnvironmentScaling H.quantumConeScaling
-    H.lqgMeasureProperties H.coneHarmonicBallStrictGrowth H.coneHalfBallFamilyFunctional
+  convergenceOfIDLA_of_steps 𝒮 H.iDLAConstrainedConvergence H.coneEnvironmentScaling harmonicBallFamilyScalingStep
+    (coneScaleRadiusStep_of_input H.quantumConeScaling)
+    (scaledClusterExitTimeStep_fp frozenConeRadialDivergenceCorrected_holds
+      frozenUniversalMeasurabilityOfAnalytic_holds frozenLQGTestIntegralMeasurable_holds
+      frozenDiskGreenNonnegCont_holds)
 
 /-- **Theorem 1.6** (convergence of the divisible sandpile), conditional on `MainHypotheses 𝒮`
-(`convergenceOfDivSandpile_of_coneSteps`). -/
+(`convergenceOfDivSandpile_of_steps`, with `scaledClusterExitTimeStep_fp`). -/
 theorem convergenceOfDivSandpile_conditional (𝒮 : SpaceFillingSLEModel) (H : MainHypotheses 𝒮) :
     ConvergenceOfDivSandpileStmt 𝒮 :=
-  convergenceOfDivSandpile_of_coneSteps 𝒮 H.iDLAConstrainedConvergence H.coneEnvironmentScaling
-    H.quantumConeScaling H.lqgMeasureProperties H.coneHarmonicBallStrictGrowth H.coneHalfBallFamilyFunctional
+  convergenceOfDivSandpile_of_steps 𝒮 H.iDLAConstrainedConvergence H.coneEnvironmentScaling
+    harmonicBallFamilyScalingStep (coneScaleRadiusStep_of_input H.quantumConeScaling)
+    (scaledClusterExitTimeStep_fp frozenConeRadialDivergenceCorrected_holds
+      frozenUniversalMeasurabilityOfAnalytic_holds frozenLQGTestIntegralMeasurable_holds
+      frozenDiskGreenNonnegCont_holds)
 
 end MatedCRT

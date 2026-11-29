@@ -1,5 +1,6 @@
 import MatedCRT.Assembly.Remaining
 import MatedCRT.Assembly.Canonical
+import MatedCRT.Assembly.ConeProvedSteps
 import MatedCRT.FirstPass.Derived.GreenKernelUpperOfReference
 import MatedCRT.FirstPass.Derived.ResistanceBoundOfReference
 import MatedCRT.FirstPass.Derived.DiscreteHolderOfReference
@@ -68,13 +69,13 @@ The geometry and margin steps of Proposition 5.1 hold for every model (`StoppedG
 `StoppedCode.stoppedInteriorMeasurableStep_holds`: the harmonic ball `Λ_t` is a Borel function of a field-measurable
 version of `μ_h`, through the Lusin-Souslin decoder of the obstacle problem). With them the pole step follows from these
 inputs (`ReferenceInputs.stoppedSurplusPole`), and the number of missing sites follows from Proposition 4.2
-(`ReferenceInputs.stoppedMissingSites`), hence the layer step (`ReferenceInputs.stoppedLayerPotential`). The remaining
-fields are the three open steps collected in `OpenStepHypotheses 𝒮`; the locality step of Lemma 2.4 holds with no
-hypothesis (`coneHarmonicBallLocalityStep_holds`), and so does the step of Lemma 2.5 that the family of Lemma 2.4 is a
-measurable functional of the field (`ConeFamilyFunctional.coneHalfBallFamilyFunctionalStep_holds`). At the canonical
-model `ProbeMi.canonicalSLEModel ν`, `ReferenceInputs` follows from the premises `CanonicalHypotheses ν`
-(`MatedCRT/Assembly/Canonical.lean`), so the certified reference model holds there, and `MainHypotheses` holds there
-from `CanonicalHypotheses ν` and `OpenStepHypotheses`.
+(`ReferenceInputs.stoppedMissingSites`), hence the layer step (`ReferenceInputs.stoppedLayerPotential`). The locality
+step of Lemma 2.4 holds with no hypothesis (`coneHarmonicBallLocalityStep_holds`), and so does the step of Lemma 2.5
+that the family of Lemma 2.4 is a measurable functional of the field
+(`ConeFamilyFunctional.coneHalfBallFamilyFunctionalStep_holds`); with them every field of `RemainingHypotheses 𝒮` is a
+theorem. At the canonical model `ProbeMi.canonicalSLEModel ν`, `ReferenceInputs` follows from the premises
+`CanonicalHypotheses ν` (`MatedCRT/Assembly/Canonical.lean`), so the certified reference model holds there, and
+`MainHypotheses` holds there from `CanonicalHypotheses ν`.
 
 ## Main statements
 
@@ -84,12 +85,10 @@ from `CanonicalHypotheses ν` and `OpenStepHypotheses`.
 * `ReferenceHypotheses.toRemainingHypotheses`: `RemainingHypotheses 𝒮` from `ReferenceHypotheses 𝒮 ν`.
 * `convergenceOfIDLA_of_referenceInputs`, `convergenceOfDivSandpile_of_referenceInputs`: Theorems 1.4 and 1.6 for
   every model from `ReferenceInputs 𝒮 ν` alone, by the counted forms `closed_1_4_quantumConeScaling_coneDimension`
-  and `closed_1_6_quantumConeScaling_coneDimension` with Theorem 2.11 (`ReferenceInputs.randomWalkToLBM`); the open
-  steps are not used.
+  and `closed_1_6_quantumConeScaling_coneDimension` with Theorem 2.11 (`ReferenceInputs.randomWalkToLBM`).
 * `convergenceOfIDLA_of_reference`, `convergenceOfDivSandpile_of_reference`: Theorems 1.4 and 1.6 through
   `MainHypotheses`, from `ReferenceHypotheses 𝒮 ν`.
-* `mainHypotheses_canonical`: `MainHypotheses (ProbeMi.canonicalSLEModel ν)` from `CanonicalHypotheses ν` and
-  `OpenStepHypotheses (ProbeMi.canonicalSLEModel ν)`.
+* `mainHypotheses_canonical`: `MainHypotheses (ProbeMi.canonicalSLEModel ν)` from `CanonicalHypotheses ν`.
 -/
 
 set_option autoImplicit false
@@ -97,32 +96,6 @@ set_option autoImplicit false
 open MeasureTheory
 
 namespace MatedCRT
-
-/-- **Lemma 2.3** (harmonic balls of the quantum cone), with no hypothesis. -/
-theorem coneHarmonicBallsStmt_holds : ConeHarmonicBallsStmt :=
-  closed_2_3_lp_derivedInputs FirstPass.Derived.quantumConeScalingInput_derived
-
-/-- **Lemma 2.4** (Draft form: the harmonic balls of the cone up to the half-ball time, with the uniqueness of the
-time), with no hypothesis. -/
-theorem coneHarmonicBallsUpToFixedTimeStmt_holds : ConeHarmonicBallsUpToFixedTimeStmt :=
-  coneHarmonicBallsUpToFixedTimeStmt_of_canonical coneCanonicalHalfBallStep_holds coneHalfBallClosureInsideStep_holds
-
-/-- **Lemma 2.5** (Draft form: scale invariance of the cone harmonic balls up to the half-ball time), with no
-hypothesis. -/
-theorem coneScaleInvarianceUpToFixedTimeStmt_holds : ConeScaleInvarianceUpToFixedTimeStmt :=
-  coneScaleInvarianceUpToFixedTimeStmt_of_canonical coneCanonicalHalfBallStep_holds
-    coneHalfBallClosureInsideStep_holds (closed_2_5_lp_derivedInputs FirstPass.Derived.quantumConeScalingInput_derived)
-    (coneRescaledHalfBallHorizonUnique_fp coneCanonicalHalfBallStep_holds coneHalfBallClosureInsideStep_holds
-      (FirstPass.Derived.coneRescaledMeasureIsConeFieldInput_of_scaling
-        FirstPass.Derived.quantumConeScalingInput_derived))
-
-/-- The family of Lemma 2.4 is almost surely a measurable function of the field (`ConeFamilyAEMeasurableStep`), with
-no hypothesis. -/
-theorem coneFamilyAEMeasurableStep_holds : ConeFamilyAEMeasurableStep :=
-  coneFamilyAEMeasurableStep_of_numbered_results coneHarmonicBallsUpToFixedTimeStmt_holds
-    coneScaleInvarianceUpToFixedTimeStmt_holds FirstPass.Derived.volumeGrowthStmt_holds
-    FirstPass.Derived.quantumConeScalingInput_derived
-    (lqgMeasurePropertiesStmt_of_scaling FirstPass.Derived.quantumConeScalingInput_derived)
 
 /-- **The locality step of Lemma 2.4** (`ConeHarmonicBallLocalityStep`), with no hypothesis. The event
 `HasConeHarmonicBallsUpToHalfBall` of a stopped family of Lemma 2.4 has probability one both for the quantum cone
@@ -149,20 +122,6 @@ theorem coneHarmonicBallLocalityStep_holds : ConeHarmonicBallLocalityStep := by
       _root_.HarmonicBalls.Closure.closure_5_8_derivedInputs43.{0} γ hγ hγ2 Ω P hC hcirc μ hP hgff hlqg] with ω hω
     exact iff_of_true hω (Set.mem_univ _)
 
-/-- The three open steps: three fields of `MainHypotheses 𝒮`, with the same names and types. The locality step of
-Lemma 2.4 is proved (`coneHarmonicBallLocalityStep_holds`), and so are the functional step of Lemma 2.5
-(`ConeFamilyFunctional.coneHalfBallFamilyFunctionalStep_holds`) and the steps of Proposition 5.1: the geometry and
-margin steps for every model, the pole step `stoppedSurplusPole` and the layer step `stoppedLayerPotential` from
-`ReferenceInputs` (`ReferenceInputs.stoppedSurplusPole`, `ReferenceInputs.stoppedLayerPotential`). -/
-structure OpenStepHypotheses (𝒮 : SpaceFillingSLEModel) : Prop where
-  /-- Lemmas 2.4, 2.5, Theorems 1.4, 1.6: strict growth of the cone harmonic balls (`T' = T`, not in the
-  paper). -/
-  coneHarmonicBallStrictGrowth : ConeHarmonicBallStrictGrowthStep
-  /-- Lemma 4.6 (corrected route): local compactness of the odometers. -/
-  odometerLocalCompactnessCorrected : OdometerLocalCompactnessCorrectedStep 𝒮
-  /-- Lemma 4.6 (corrected route): boundary upgrade. -/
-  odometerBoundaryUpgradeCorrected : OdometerBoundaryUpgradeCorrectedStep 𝒮
-
 /-- A model `𝒮` with normalized space-filling SLE law `ν`, the SLE closure inputs, valid environments on `ℝ`, the
 uniform-start invariance principle and the chart forms of Berestycki-Gwynne, Lemmas 7.20 and 7.21. -/
 structure ReferenceInputs (𝒮 : SpaceFillingSLEModel) (ν : ℝ → Measure SLEPathCode) : Prop where
@@ -177,11 +136,9 @@ structure ReferenceInputs (𝒮 : SpaceFillingSLEModel) (ν : ℝ → Measure SL
   /-- The chart forms of Berestycki-Gwynne, Lemmas 7.20 and 7.21. -/
   chartField : BG20ChartFieldInput 𝒮
 
-/-- `ReferenceInputs 𝒮 ν` and the open steps. -/
+/-- `ReferenceInputs 𝒮 ν`: the hypotheses of the main theorems for every model, with no further field. -/
 structure ReferenceHypotheses (𝒮 : SpaceFillingSLEModel) (ν : ℝ → Measure SLEPathCode) : Prop
-    extends ReferenceInputs 𝒮 ν where
-  /-- The open steps. -/
-  steps : OpenStepHypotheses 𝒮
+    extends ReferenceInputs 𝒮 ν
 
 namespace ReferenceInputs
 
@@ -308,14 +265,11 @@ theorem ReferenceHypotheses.toRemainingHypotheses {𝒮 : SpaceFillingSLEModel} 
     sleModelClosure := H.sleModelClosure
     discreteHolderContinuityCorrected := H.toReferenceInputs.discreteHolderContinuityCorrected
     coneHarmonicBallLocality := coneHarmonicBallLocalityStep_holds
-    coneHarmonicBallStrictGrowth := H.steps.coneHarmonicBallStrictGrowth
     coneHalfBallFamilyFunctional := ConeFamilyFunctional.coneHalfBallFamilyFunctionalStep_holds
     dirichletInterior := dirichletInteriorStep_of_draft H.toReferenceInputs.discreteDirichletProblem
       FirstPass.Derived.volumeGrowthStmt_holds
     dirichletBoundary := dirichletBoundaryStep_of_draft H.toReferenceInputs.discreteDirichletProblem
       FirstPass.Derived.volumeGrowthStmt_holds
-    odometerLocalCompactnessCorrected := H.steps.odometerLocalCompactnessCorrected
-    odometerBoundaryUpgradeCorrected := H.steps.odometerBoundaryUpgradeCorrected
     odometerMeasurableSelection :=
       odometerMeasurableSelectionStep_of_prepared H.toReferenceInputs.subsequentialConvergencePrepared
     stoppedSurplusPole := H.toReferenceInputs.stoppedSurplusPole
@@ -337,16 +291,14 @@ theorem convergenceOfDivSandpile_of_reference (𝒮 : SpaceFillingSLEModel) (ν 
   convergenceOfDivSandpile_of_remaining 𝒮 H.toRemainingHypotheses
 
 /-- **Theorem 1.4** (convergence of IDLA) for every model, from `ReferenceInputs 𝒮 ν` alone: the counted form
-`closed_1_4_quantumConeScaling_coneDimension` with Theorem 2.11 from `ReferenceInputs.randomWalkToLBM`. The open
-steps `OpenStepHypotheses 𝒮` are not used. -/
+`closed_1_4_quantumConeScaling_coneDimension` with Theorem 2.11 from `ReferenceInputs.randomWalkToLBM`. -/
 theorem convergenceOfIDLA_of_referenceInputs (𝒮 : SpaceFillingSLEModel) (ν : ℝ → Measure SLEPathCode)
     (H : ReferenceInputs 𝒮 ν) : ConvergenceOfIDLAStmt 𝒮 :=
   closed_1_4_quantumConeScaling_coneDimension ν H.law H.sleModelClosure H.uniformStart H.referenceEnvironments
     H.randomWalkToLBM
 
 /-- **Theorem 1.6** (convergence of the divisible sandpile) for every model, from `ReferenceInputs 𝒮 ν` alone: the
-counted form `closed_1_6_quantumConeScaling_coneDimension` with Theorem 2.11 from `ReferenceInputs.randomWalkToLBM`.
-The open steps `OpenStepHypotheses 𝒮` are not used. -/
+counted form `closed_1_6_quantumConeScaling_coneDimension` with Theorem 2.11 from `ReferenceInputs.randomWalkToLBM`. -/
 theorem convergenceOfDivSandpile_of_referenceInputs (𝒮 : SpaceFillingSLEModel) (ν : ℝ → Measure SLEPathCode)
     (H : ReferenceInputs 𝒮 ν) : ConvergenceOfDivSandpileStmt 𝒮 :=
   closed_1_6_quantumConeScaling_coneDimension ν H.law H.sleModelClosure H.uniformStart H.referenceEnvironments
@@ -369,11 +321,10 @@ theorem referenceInputs_canonical (ν : ℝ → Measure SLEPathCode) (H : Canoni
       (Sec1.wholePlane_fixedStart_strictMono_of_oneStart FirstPass.Derived.gaussianClock_oneStart hfix)
     chartField := H.chartField }
 
-/-- `ReferenceHypotheses` at the canonical model from `CanonicalHypotheses ν` and the open steps. -/
-theorem referenceHypotheses_canonical (ν : ℝ → Measure SLEPathCode) (H : CanonicalHypotheses ν)
-    (hS : OpenStepHypotheses (ProbeMi.canonicalSLEModel ν)) :
+/-- `ReferenceHypotheses` at the canonical model from `CanonicalHypotheses ν`. -/
+theorem referenceHypotheses_canonical (ν : ℝ → Measure SLEPathCode) (H : CanonicalHypotheses ν) :
     ReferenceHypotheses (ProbeMi.canonicalSLEModel ν) ν :=
-  { referenceInputs_canonical ν H with steps := hS }
+  { referenceInputs_canonical ν H with }
 
 /-- **The certified reference model at the canonical model** from `CanonicalHypotheses ν`. -/
 theorem certifiedReferenceModel_canonical (ν : ℝ → Measure SLEPathCode) (H : CanonicalHypotheses ν) :
@@ -381,9 +332,9 @@ theorem certifiedReferenceModel_canonical (ν : ℝ → Measure SLEPathCode) (H 
   (referenceInputs_canonical ν H).certifiedReferenceModel
 
 /-- **The hypotheses of the main theorems at the canonical model**: `MainHypotheses (ProbeMi.canonicalSLEModel ν)`
-from `CanonicalHypotheses ν` and the open steps. -/
-theorem mainHypotheses_canonical (ν : ℝ → Measure SLEPathCode) (H : CanonicalHypotheses ν)
-    (hS : OpenStepHypotheses (ProbeMi.canonicalSLEModel ν)) : MainHypotheses (ProbeMi.canonicalSLEModel ν) :=
-  (referenceHypotheses_canonical ν H hS).toRemainingHypotheses.toMainHypotheses
+from `CanonicalHypotheses ν`. -/
+theorem mainHypotheses_canonical (ν : ℝ → Measure SLEPathCode) (H : CanonicalHypotheses ν) :
+    MainHypotheses (ProbeMi.canonicalSLEModel ν) :=
+  (referenceHypotheses_canonical ν H).toRemainingHypotheses.toMainHypotheses
 
 end MatedCRT
