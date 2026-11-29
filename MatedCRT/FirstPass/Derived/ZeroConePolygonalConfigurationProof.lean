@@ -51,9 +51,9 @@ theorem zeroConePolygonalConfiguration_of_inputs
   zeroConePolygonalConfiguration_of_clauses D hγ (zeroConeCircleAverageLemmaA1_of_lemmaA4Law γ hγ hLaw)
     (zeroConeUniformRootLemmaA4_of_law γ hγ hLaw) (spaceFillingSLESimilarityLaw D hγ) hP2
     measurableSet_record_eq
-    (fun H₀ hq k hC z => isSimilar_polygonalConfig_curveCode H₀ hq k hC z)
-    (fun H₀ hK _ hA1 hS hA4 hper hG =>
+    (fun H₀ _ hq k _ hC z => isSimilar_polygonalConfig_curveCode H₀ hq k hC z)
+    (fun H₀ hK _ hA1 hS hA4 hper _ hG =>
       ergodicModuloScaling_polygonalConfig_of_measurable D hγ H₀ hK hA1 hS hA4 hper hG)
-    (fun H₀ hK hA4 hS hG => exactSquareRerooting_polygonal D hγ H₀ hA4 hS hK hG)
+    (fun H₀ hK hA4 hS _ hG => exactSquareRerooting_polygonal D hγ H₀ hA4 hS hK hG)
 
 end MatedCRT.ZeroConePolygonal
