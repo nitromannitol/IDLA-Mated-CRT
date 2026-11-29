@@ -15,6 +15,9 @@ import MatedCRT.FirstPass.Derived.ConeAnnulusAreaLawEquivalenceHolds
 import MatedCRT.FirstPass.Derived.LQGMeasureChartMain
 import MatedCRT.FirstPass.Derived.PeanosphereTriplePoints.PeanosphereTriplePointsHolds
 import MatedCRT.FirstPass.Derived.GMS21Theorem310Bridge
+import MatedCRT.FirstPass.Derived.SheffieldWangEnvelopeHolds
+import MatedCRT.FirstPass.Derived.ZeroConeLemmaA4LawFinal
+import MatedCRT.FirstPass.Derived.ZeroConePolygonalConfigurationHolds
 
 /-!
 # Axiom audit of the derived counted forms
@@ -116,3 +119,12 @@ Each line must print only `propext`, `Classical.choice` and `Quot.sound`.
 
 -- The triple points of the Peanosphere curves of the correlated Brownian pair contain no continuum.
 #print axioms MatedCRT.PeanosphereTriplePoints.correlatedBMPeanosphereTriplePointsNoContinuum_holds
+
+-- The envelope bounds of Sheffield–Wang (2016), proof of Theorem 1.2.
+#print axioms MatedCRT.sheffieldWangEnvelope_holds
+
+-- The law clause of Lemma A.4 of Gwynne–Miller–Sheffield, arXiv:1705.11161.
+#print axioms MatedCRT.zeroConeUniformRootLemmaA4Law_holds
+
+-- The polygonal configuration of the zero cone from the law clause of Lemma A.4.
+#print axioms MatedCRT.ZeroConePolygonal.zeroConePolygonalConfiguration_of_lemmaA4Law
