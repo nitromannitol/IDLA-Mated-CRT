@@ -50,7 +50,7 @@ theorem closed_1_4_quantumConeScaling_coneDimension_canonical_of_coupling_jordan
     (hJ : WindowFrontierJordanGenuineCurve) (hDMS : DMSIntrinsicPastFutureIndependenceLaw ν) :
     ConvergenceOfIDLAStmt (ProbeMi.canonicalSLEModel ν) :=
   closed_1_4_quantumConeScaling_coneDimension_canonical_of_coupling_envelope_polygonal ν hcpl
-    (fun γ hγ {P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm} D =>
+    (fun γ hγ {_ _ _ _ _ _ _ _ _ _ _ _ _} D =>
       ZeroConePolygonal.zeroConePolygonalConfiguration_of_lemmaA4Law D hγ
       (zeroConeUniformRootLemmaA4Law_holds γ hγ))
     sheffieldWangEnvelope_holds hJ hDMS
@@ -66,7 +66,7 @@ theorem closed_1_6_quantumConeScaling_coneDimension_canonical_of_coupling_jordan
     (hJ : WindowFrontierJordanGenuineCurve) (hDMS : DMSIntrinsicPastFutureIndependenceLaw ν) :
     ConvergenceOfDivSandpileStmt (ProbeMi.canonicalSLEModel ν) :=
   closed_1_6_quantumConeScaling_coneDimension_canonical_of_coupling_envelope_polygonal ν hcpl
-    (fun γ hγ {P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm} D =>
+    (fun γ hγ {_ _ _ _ _ _ _ _ _ _ _ _ _} D =>
       ZeroConePolygonal.zeroConePolygonalConfiguration_of_lemmaA4Law D hγ
       (zeroConeUniformRootLemmaA4Law_holds γ hγ))
     sheffieldWangEnvelope_holds hJ hDMS
