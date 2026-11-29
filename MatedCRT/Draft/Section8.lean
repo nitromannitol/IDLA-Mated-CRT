@@ -15,8 +15,8 @@ open scoped ENNReal NNReal
 
 /-- **Proposition 8.1** (prop:IDLA-constrained-convergence, line 3270). For each `δ ∈ (0, ρ)` and `t > 0`, on the
 event `{t < T}`, except on an event of probability tending to `0` as `ε → 0`, `B⁻_δ(Λ_t) ⊆ 𝒳̄_ε(t ε⁻¹) ⊆ B⁺_δ(Λ_t)`
-for `𝒳 ∈ {A, D}`: both the IDLA cluster (after `⌊t ε⁻¹⌋` walkers; annealed outer probability `MatedCRTEnv.idlaProb`,
-review-S (S5)) and the divisible sandpile cluster (mass `t ε⁻¹`). -/
+for `𝒳 ∈ {A, D}`: both the IDLA cluster (after `⌊t ε⁻¹⌋` walkers; annealed outer probability `MatedCRTEnv.idlaProb`) and
+the divisible sandpile cluster (mass `t ε⁻¹`). -/
 def IDLAConstrainedConvergenceStmt (𝒮 : SpaceFillingSLEModel) : Prop :=
   ∀ γ : ℝ, 0 < γ → γ < 2 → ∀ ρ : ℝ, 0 < ρ → ρ < 1 →
   ∀ (Ω : Type) [MeasurableSpace Ω] (S : MatedCRTEnv Ω), S.IsValid 𝒮 γ →

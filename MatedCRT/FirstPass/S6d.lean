@@ -133,7 +133,7 @@ theorem firstPass_6_9_faithful (𝒮 : SpaceFillingSLEModel) (hU : UniformConsta
 Correction [C26] supplies this form with `s₁ = s₁(ρ,γ)` and `s₂ = 1/2`;
 only `dd` may depend on `s₀`. The body is that of `FaithfulConstantOrderLowerBoundDivStmt`; `s₁, s₂` are chosen after
 `ρ` and before `s₀`. "Exits through A" is read as "the walk belongs to A at every time strictly before its exit from the
-indicated vertex set" (LEMMA68.md verdict).
+indicated vertex set" (`docs/campaign/CORRECTIONS.md` [C30]).
 
 This is the exact missing clause of `firstPass_6_8_faithful`. `UniformConstantOrderLowerBoundStmt` (the 6.7 body) does
 not imply it: the 6.8 event assumes only local smallness of `A` (for every ball of radius `r`), starts in

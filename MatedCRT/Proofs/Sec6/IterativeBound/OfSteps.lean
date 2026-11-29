@@ -172,7 +172,7 @@ theorem iterativeBound_of_steps (𝒮 : SpaceFillingSLEModel) (h69 : ChanceOfBei
         (fun b hb => (h28ω b hb).2) Θ hΘ1 hΘ2 δ₀ hδ₀ (hδ₀'.trans_le (min_le_left _ _))
         (hδ₀'.trans_le (min_le_right _ _)) j hj a ha
 
-/-- **Lemma 6.10** from the drafted Lemma 6.9 (which implies its E-A10 (b) form) and the other steps. -/
+/-- **Lemma 6.10** from the drafted Lemma 6.9 and the other steps. -/
 theorem iterativeBound_of_steps' (𝒮 : SpaceFillingSLEModel) (h69 : ChanceOfBeingAbsorbedStmt 𝒮)
     (h63 : AbelianIDLAAnyStartStep 𝒮) (h28 : CellSizeEstimateStmt 𝒮) (hadj : AdjacentCellsMeetStep 𝒮)
     (hsrw : SrwPathStep) (henv : FieldSigmaMeasurableStep 𝒮) (hq : QuenchedIterationStep) :

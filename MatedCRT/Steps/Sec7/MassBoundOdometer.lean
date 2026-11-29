@@ -10,7 +10,7 @@ import MatedCRT.Proofs.WalkPotential.GreenFirstStep
 /-!
 # Lemma 7.2 (lemma:mass-bound-odometer, line 2991; proof lines 3000-3032): correction and steps
 
-## The printed statement fails below the scale of Lemma 2.16 (ESCALATIONS E-c3-2)
+## The printed statement fails below the scale of Lemma 2.16 (`docs/campaign/CORRECTIONS.md` [C8])
 
 `MassBoundOdometerStmt` (MatedCRT/Draft/Section7.lean) quantifies over all `s > 0`; the printed proof applies
 Lemma 2.16 at the radius `s`, which needs `s ≥ ε^{ω₀}`, and it needs `V^ε(B_{𝐜₀ s}(z))` inside

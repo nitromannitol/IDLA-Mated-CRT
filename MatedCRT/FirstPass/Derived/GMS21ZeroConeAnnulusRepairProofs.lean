@@ -118,7 +118,8 @@ Borel, finite and tend to infinity as `b ↓ 0` ... The scaled field `h^b = h₀
 zero-cone law. Conditional on `h₀`, `R_b⁻¹ e(R_b² ·)` has the original independent curve law. Coordinate covariance
 gives `μ_{h^b}(A) = b⁻¹ μ₀(R_b A)`, hence `η^b(t) = R_b⁻¹ η₀(b t)`. All these path variables admit raw measurable
 versions; countably many `b = 1/n` share one event"; Gwynne–Miller–Sheffield, arXiv:1705.11161, (2.4)-(2.5) and
-lines 1334-1343; Duplantier–Miller–Sheffield, arXiv:1409.7055, Proposition 4.13(i)). PENDING TRUTH CHECK.
+lines 1334-1343; Duplantier–Miller–Sheffield, arXiv:1409.7055, Proposition 4.13(i)).
+Proved as `GMS310Transfer.zeroConeCurveDilationLaw` (ZeroConeLemma35StepsProof.lean).
 
 There are measurable radii `R_n`, tending to `0` almost surely, and measurable curves `E_n` such that, for `n ≥ 1`,
 `R_n > 0` and `η₀(t/n) = R_n E_n(t)` almost surely, and `E_n` has the law of `η₀`. -/
@@ -135,7 +136,10 @@ def ZeroConeCurveDilationLaw (_D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B 
 `R_b⁻¹ η₀(b[j − 1 + θ, j + θ])`. Nontrivial common boundary arcs and multiplicities are preserved by this dilation";
 the conductances of the cells "are determined by the ordered planar
 curve"; Gwynne–Miller–Sheffield, arXiv:1705.11161, (1.2) and the proof of Proposition 2.2; Duplantier–Miller–Sheffield,
-arXiv:1409.7055, §8.2). PENDING TRUTH CHECK.
+arXiv:1409.7055, §8.2).
+Proved by `GMS310Transfer.zeroConeEdgeCountCode` applied to `correlatedBMNoCommonLocalMin_holds` and
+`PeanosphereTriplePoints.correlatedBMPeanosphereTriplePointsNoContinuum_holds` (ZeroConeEdgeCountCodeProof.lean,
+PlanarBMConePoints/Holds.lean, PeanosphereTriplePoints/PeanosphereTriplePointsHolds.lean).
 
 There are a measurable `Ψ` from curves to integer matrices and a set `S` of curves, closed under positive dilations,
 on which `Ψ` is invariant under positive dilations, such that for every measurable version `G` of the boundary-length
@@ -192,7 +196,8 @@ original distance"; line 59: "For `A = B̄_ρ ∖ B_b`, the conditions `z ∈ A`
 and `z`, also when a positive spatial scale multiplies the cells. In the unit case the strict superlevel event of the
 scale supremum is the projection of the Borel event that there exist `0 < s ≤ ε₀`, `z ∈ A`, `j ∈ ℤ` attaining an error
 strictly above the threshold with `z ∈ s K_j`. In the mesh case omit `s` and use the fixed `1/n` cells ... Empty
-suprema are zero ... This argument includes boundary starts shared by several cells"). PENDING TRUTH CHECK.
+suprema are zero ... This argument includes boundary starts shared by several cells").
+Proved as `GMS310Transfer.weightedErrorSuperlevelBorelProjection` (ZeroConeLemma35StepsProof.lean).
 
 On the annuli `closedBall 0 ρ \ B_b(0)`, every strict superlevel set of the scale supremum of the unit-mesh error and of
 the mesh-`1/n` error, `n ≥ 1`, is the projection of a Borel subset of (data) × `ℝ × ℂ × ℤ`. -/

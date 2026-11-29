@@ -49,7 +49,7 @@ def NormalizedExitInteriorStep (𝒮 : SpaceFillingSLEModel) : Prop :=
         (normExitTime (S.mult ε ω) (interiorCellVertices ε (S.η ω) (ball z r))))
       (normalizedExitGreenPotential S r z) (closedBall z r')
 
-/-- **Lemma 3.1 (corrected), interior part, with almost-sure hypotheses** (ESCALATIONS E-c2-6). As
+/-- **Lemma 3.1 (corrected), interior part, with almost-sure hypotheses** (`docs/campaign/CORRECTED-FORMS.md`). As
 `DiscretePotentialTightnessCorrectedStmt`, but the bounds `|Δ^ε u^ε| ≤ C` on `V^ε(D) \ V^ε(∂D)` and
 `|u^ε| ≤ C ε⁻¹` on `V^ε(D)` are required almost surely, for all but finitely many `ε ∈ E`. The printed lemma is
 an almost-sure statement; the `∀ ω` form of the frozen statements cannot be applied to a function of the map

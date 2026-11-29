@@ -3,7 +3,7 @@ import MatedCRT.Proofs.IDLA.Measurable
 import MatedCRT.FirstPass.S4S6c.StrongMarkovState
 
 /-!
-# FirstPass S6j: the conditional step of LEMMA68 for simple random walk
+# FirstPass S6j: the conditional step of Lemma 6.8 for simple random walk
 
 Source: write-up lines 836-860 (C15): at an almost surely finite stopping time `T`
 of the walk, the conditional law of the future given `F_T` is the walk started at `X_T` (discrete strong Markov property,
@@ -249,7 +249,7 @@ lemma measurableSet_testEvent (W : ℤ → Set ℤ) (A : Set ℤ) (y : ℤ) : Me
       (measurable_pi_apply j) MeasurableSet.of_discrete
   · exact (measurable_pi_apply i) MeasurableSet.of_discrete
 
-/-- **The conditional step of LEMMA68 for the concrete test events (C15).** For the random times `τ j`
+/-- **The conditional step of Lemma 6.8 for the concrete test events.** For the random times `τ j`
 (the stopping times `T_j` of C3) and the test events `G_j = walkTestEvent (τ j) (testEvent (W j) A)`, the conditional
 test probability given `F_{τ j}` is at least `qStar / (1 + log(1/R_j))²` on `H_j`, almost surely.
 

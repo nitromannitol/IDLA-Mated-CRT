@@ -11,7 +11,7 @@ This file derives `ZeroConePolygonalPhasePeriods D hγ H₀` from the two-clock 
 * `ae_period_of_two_shifts`: if `V'({θ + d₁}) = V(θ)` and `V'({θ + d₂}) = V(θ)` for almost every phase `θ`, then
   `V({θ + (d₁ - d₂)}) = V(θ)` for almost every `θ` (translate the second equality by `d₁ - d₂`).
 * The bumps `phaseTilt γ j = (γ / (j + 1)) f`, `f` the smooth bump `phaseBump` at `3/8` with support in the closed disk
-  of radius `1/8` about `3/8`. The written proof uses a radial bump; it is used only through the property that it is
+  of radius `1/8` about `3/8`. It is used only through the property that it is
   smooth with support in the punctured unit disk (the hypothesis of `coneAreaBumpTilt`), which `phaseBump` has.
   The periods are `D_j = ∫ (e^{phaseTilt γ j} - 1) dμ`: positive because `μ` charges the open disk where `f = 1`, and
   at most `(e^{γ/(j+1)} - 1) μ(supp f) → 0`.

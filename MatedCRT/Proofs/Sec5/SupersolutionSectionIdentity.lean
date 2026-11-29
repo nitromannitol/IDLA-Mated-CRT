@@ -8,7 +8,7 @@ Target: `CodeSectionStmt 𝒮` (`ConeOriginNullMeasurableProof.lean`), the resid
 measurable set `𝒜 ⊆ PosCircleFns × BallFns R` whose section at almost every outcome is the set of traces of the
 supersolutions of the obstacle problem for `(S.μ ω, R, t)`.
 
-Route (no mathematics beyond the written proof):
+Route:
 * countable family: `φs` is the countable nonnegative `C²`-dense family of `countableC2FamilyStmt_holds`
   (residual A′, proved in `CountableSupersolutionTests`);
 * punctured-disk sequence: `ps` is dense in the punctured closed disk (`exists_puncturedDisk_dense_seq`, this file);

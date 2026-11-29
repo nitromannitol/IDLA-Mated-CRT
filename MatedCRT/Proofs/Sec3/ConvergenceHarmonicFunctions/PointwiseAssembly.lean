@@ -9,7 +9,7 @@ open MeasureTheory Set Filter Topology Metric _root_.HarmonicBalls MarkovProcess
 open scoped ENNReal NNReal
 
 /-- Convergence of the projected discrete harmonic extension at boundary
-points. This is the boundary-strip part of `LEMMA36-REPLACEMENT.md`,
+points. This is the boundary-strip part of `docs/campaign/LEMMA36-REPLACEMENT.md`,
 lines 543–574. -/
 def CorrectedBoundaryPointwiseStep (𝒮 : SpaceFillingSLEModel) : Prop :=
   ∀ γ : ℝ, 0 < γ → γ < 2 → ∀ ρ : ℝ, 0 < ρ → ρ < 1 →

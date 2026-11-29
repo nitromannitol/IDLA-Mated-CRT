@@ -28,8 +28,8 @@ that, for each fixed stopped path, the set of increments `r` with
 `(κ + r(τ + s - 1) + v s)_{s ≥ 1} ∈ A` is null whenever `(r_s + v s)_{s ≥ 1} ∈ A` is null
 (`measure_wiener_shift_eq_zero`). This is the Markov property at the times `τ` and `1`: the values
 at these times are Gaussian with variances `τ` and `1`, hence mutually absolutely continuous, and
-the increments after them are the same Brownian motion. This departs from the written answer 58, section 1, which
-conditions at time `1/2`: here the Markov property is applied at the integer time `q` after the last zero.
+the increments after them are the same Brownian motion. This departs from conditioning at time `1/2`:
+here the Markov property is applied at the integer time `q` after the last zero.
 
 Source: Duplantier–Miller–Sheffield, *Liouville quantum gravity as a mating of trees*
 (arXiv:1409.7055), Remark 4.4 and Definition 4.10; Gwynne–Miller–Sheffield (arXiv:1705.11161),

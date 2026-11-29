@@ -3,7 +3,7 @@ import MatedCRT.Defs.Setting
 /-!
 # Steps: the map of Definition 1.1 and the cells of the SLE/LQG embedding
 
-After the graph switch (operator decision (L1), inbox 2026-11-03 16:20 UTC) the edges of the map are those of
+After the graph switch the edges of the map are those of
 Definition 1.1 (`MatedCRTEnv.mult`, the boundary-length pair `bm`), while the embedding uses the cells
 `η([a - ε, a])` of Definition 1.2. Proofs which used that adjacent cells of `cellMult` meet need the same fact for the
 map of Definition 1.1; it holds almost surely under the mating-of-trees coupling of `MatedCRTEnv.IsValid` (Leo's

@@ -107,7 +107,9 @@ variable {γ : ℝ} {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
 mass of `e([0, t])` (of `e([t, 0])` for negative `t`) to change clocks ... The compact images, mass evaluations and
 inverse clock are Borel"; sources cited there: Sheffield–Wang, arXiv:1605.06171, Theorem 1.1; Miller–Sheffield,
 Imaginary geometry IV, arXiv:1302.4738, (1.2) and §4.3; Gwynne–Miller–Sheffield, arXiv:1705.11161, §§2.2, 2.3.1, 2.5
-and (3.1)). PENDING TRUTH CHECK.
+and (3.1)).
+Proved by `zeroConeQuantumCurveCovariance` applied to `zeroConeAreaCoordinateChange`
+(ZeroConeQuantumCurveCovarianceProof.lean, ZeroConeAreaCoordinateChangeProof.lean).
 
 There is a measurable map `qc` from (field, Lebesgue-parametrized curve) to curves (the curve reparametrized by the
 quantum area of the field, rooted at time `0`) with `qc(h₀, ηL) = η₀` almost surely, such that for almost every `h`

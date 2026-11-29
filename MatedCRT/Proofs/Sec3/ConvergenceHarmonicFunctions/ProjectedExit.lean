@@ -11,7 +11,7 @@ open scoped ENNReal NNReal
 
 /-- Comparison of expected projected exit-cell data with the expected
 unrestricted-walk exit functional. The corrected quantitative argument is in
-`LEMMA36-REPLACEMENT.md`, lines 255–335 and 380–404. -/
+`docs/campaign/LEMMA36-REPLACEMENT.md`, lines 255–335 and 380–404. -/
 def CorrectedProjectedExitCellStep (𝒮 : SpaceFillingSLEModel) : Prop :=
   ∀ γ : ℝ, 0 < γ → γ < 2 → ∀ ρ : ℝ, 0 < ρ → ρ < 1 →
   ∀ (Ω : Type) [MeasurableSpace Ω] (S : MatedCRTEnv Ω), S.IsValid 𝒮 γ →

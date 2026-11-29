@@ -9,7 +9,7 @@ open MeasureTheory Set Filter Topology Metric _root_.HarmonicBalls MarkovProcess
 open scoped ENNReal NNReal
 
 /-- For continuous closed-disc data, the rescaled LBM exit expectation is the
-deterministic Poisson extension. See `LEMMA36-REPLACEMENT.md`, lines 471–490. -/
+deterministic Poisson extension. See `docs/campaign/LEMMA36-REPLACEMENT.md`, lines 471–490. -/
 theorem correctedHarmonic_continuum_of_inputs {𝒮 : SpaceFillingSLEModel}
     {γ : ℝ} (hγ : 0 < γ) (hγ2 : γ < 2) {Ω : Type} [MeasurableSpace Ω]
     (S : MatedCRTEnv Ω) (hS : S.IsValid 𝒮 γ) {r : ℝ} {z : ℂ}

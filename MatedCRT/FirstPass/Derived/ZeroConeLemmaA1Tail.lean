@@ -7,7 +7,7 @@ import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.SpatialIndepCirc
 /-!
 # The exterior tail of the circle-average zero cone
 
-For the proof of Lemma A.1 of Gwynne–Miller–Sheffield (arXiv:1705.11161, Appendix A; written answer 58, section 1:
+For the proof of Lemma A.1 of Gwynne–Miller–Sheffield (arXiv:1705.11161, Appendix A:
 the instance of their Lemma A.3 used there), this file sets up the exterior σ-algebras `extSigma k` of a field (the
 σ-algebra of its restriction to `{|w| > k}`) and the named statement `WholePlaneGFFExteriorTailTrivial` (the tail at
 infinity of the whole-plane GFF modulo additive constants is trivial: Miller–Sheffield, Imaginary geometry IV,

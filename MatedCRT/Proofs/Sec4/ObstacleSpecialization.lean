@@ -8,8 +8,8 @@ import MatedCRT.External.SLE
   `V^ε(B_ρ) \ V^ε(∂B_ρ)` is finite and `𝒢^ε` is locally finite.
 * `matedObstacleSettingStep_of`: `MatedObstacleSettingStep` from `EtaProperStep`, `ConsecutiveCellsAdjacentStep`,
   `GreenKernelLaplacianStep` and the connectivity of `V^ε(B_ρ) \ V^ε(∂B_ρ)` required by the field
-  `IsObstacleSetting.connected` (ESCALATIONS E-c1-2: this connectivity can fail; the hypothesis disappears once the
-  field is weakened).
+  `IsObstacleSetting.connected` (`docs/campaign/CORRECTIONS.md` [C33]: this connectivity can fail; the hypothesis
+  disappears once the field is weakened).
 -/
 
 namespace MatedCRT
@@ -72,7 +72,7 @@ theorem ballInterior_finite (hη : Continuous η) (hp : Tendsto η (cocompact �
 end Deterministic
 
 /-- `MatedObstacleSettingStep` from the inputs, given the connectivity `BallInteriorConnectedStep` required by
-`IsObstacleSetting.connected` (ESCALATIONS E-c1-2). -/
+`IsObstacleSetting.connected` ([C33]). -/
 theorem matedObstacleSettingStep_of {𝒮 : SpaceFillingSLEModel} (hp : EtaProperStep 𝒮)
     (hcons : ConsecutiveCellsAdjacentStep 𝒮) (hG : GreenKernelLaplacianStep) (hconn : BallInteriorConnectedStep 𝒮)
     (hcell : AdjacentCellsMeetAeStep 𝒮) : MatedObstacleSettingStep 𝒮 := by
@@ -96,7 +96,7 @@ theorem consecutiveCellsAdjacentStep_holds (𝒮 : SpaceFillingSLEModel) : Conse
   fun _ _ _ _ _ S _ => Filter.Eventually.of_forall fun ω _ hε k => S.mult_succ_ne_zero hε.le ω k
 
 /-- **Lemma 4.3** (lemma:discrete-basic-properties, line 1679) from the steps `GreenKernelLaplacianStep`,
-`NormExitTimeLaplacianStep` (deterministic), `BallInteriorConnectedStep` (E-c1-2) and `AdjacentCellsMeetAeStep`
+`NormExitTimeLaplacianStep` (deterministic), `BallInteriorConnectedStep` ([C33]) and `AdjacentCellsMeetAeStep`
 (consequence of the mating-of-trees coupling, MatedCRT/Steps/Infra/MatingOfTrees.lean). -/
 theorem discreteBasicProperties_of_inputs {𝒮 : SpaceFillingSLEModel}
     (hG : GreenKernelLaplacianStep) (hq : NormExitTimeLaplacianStep) (hconn : BallInteriorConnectedStep 𝒮)
@@ -105,14 +105,14 @@ theorem discreteBasicProperties_of_inputs {𝒮 : SpaceFillingSLEModel}
     (matedObstacleSettingStep_of (etaProperStep_holds 𝒮) (consecutiveCellsAdjacentStep_holds 𝒮) hG hconn hcell)
     (consecutiveCellsAdjacentStep_holds 𝒮) hq hcell
 
-/-- **Lemma 4.4**, corrected (E-c1-1), from the steps. -/
+/-- **Lemma 4.4**, corrected ([C7]), from the steps. -/
 theorem discreteLaplacianBoundCorrected_of_inputs {𝒮 : SpaceFillingSLEModel}
     (hG : GreenKernelLaplacianStep) (hconn : BallInteriorConnectedStep 𝒮) (hcell : AdjacentCellsMeetAeStep 𝒮) :
     DiscreteLaplacianBoundCorrectedStmt 𝒮 :=
   discreteLaplacianBoundCorrected_of_steps
     (matedObstacleSettingStep_of (etaProperStep_holds 𝒮) (consecutiveCellsAdjacentStep_holds 𝒮) hG hconn hcell) hcell
 
-/-- **Lemma 4.5**, corrected (E-c1-1), from the steps. -/
+/-- **Lemma 4.5**, corrected ([C7]), from the steps. -/
 theorem discreteConservationOfMassCorrected_of_inputs {𝒮 : SpaceFillingSLEModel}
     (hG : GreenKernelLaplacianStep) (hconn : BallInteriorConnectedStep 𝒮) (hcell : AdjacentCellsMeetAeStep 𝒮) :
     DiscreteConservationOfMassCorrectedStmt 𝒮 :=

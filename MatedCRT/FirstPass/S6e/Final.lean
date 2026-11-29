@@ -4,7 +4,7 @@ import MatedCRT.FirstPass.S6e.Cutoff
 import MatedCRT.FirstPass.S6e.Admissible
 
 /-!
-# FIRST PASS: the final event of LEMMA68 (D2, bridge §2)
+# FIRST PASS: the final event of Lemma 6.8
 
 Sources: the D2 step of the Lemma 6.8 open parts (lines 957-989 of that write-up), and the bridge argument
 §2.1 (admissibility guard, lines 95-135) and §2.2 (mesh argument,

@@ -70,7 +70,7 @@ def LQGMeasureWeylScalingPart : Prop :=
     IsLQGLimit γ (addCircleAverage (hcirc ω) f)
       ((μ ω).withDensity fun x => ENNReal.ofReal (Real.exp (γ * f x)))
 
-/-- **Fact 2.2 IV** (Conformal covariance, lines 483-487), for the complex affine maps `φ(z) = a z + w` (E-A6). A.s.,
+/-- **Fact 2.2 IV** (Conformal covariance, lines 483-487), for the complex affine maps `φ(z) = a z + w`. A.s.,
 for every `a ≠ 0` and `w`, the measure `A ↦ μ_h(φ(A))` is the LQG measure of `h ∘ φ + Q log |φ'|`. -/
 def LQGMeasureConformalCovariancePart : Prop :=
   ∀ γ : ℝ, 0 < γ → γ < 2 → ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) (hC : Ω → (ℂ → ℝ) → ℝ)

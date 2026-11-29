@@ -35,7 +35,7 @@ open scoped ENNReal NNReal
 Cited (DS11 Proposition 2.1, SW16); IV is stated for the affine maps used. The printed IV, for all conformal maps
 between open sets, is a true cited theorem; only affine maps are used (line 578, with the random `a = R_b`, which
 needs the "a.s. simultaneously for all maps" form stated here; line 2367), and general ones are not expressible with
-circle averages (ESCALATIONS E-A6, review-C: rejected as a printed error; scope choice). -/
+circle averages (scope choice). -/
 def LQGMeasurePropertiesStmt : Prop :=
   ∀ γ : ℝ, 0 < γ → γ < 2 → ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) (hC : Ω → (ℂ → ℝ) → ℝ)
     (hcirc : Ω → ℝ → ℂ → ℝ) (μ : Ω → Measure ℂ), IsConeField γ P hC hcirc μ →
@@ -80,7 +80,7 @@ satisfying the properties of Theorem 2.3 on `(0, b T^b)`, where `T^b = sup {t > 
 (the field through its circle average process `circleProcess`, the family through its indicator process
 `familyProcess`). The first assertion of the lemma (equality in law of the families) is the second marginal of the
 joint law.
-Review-S (S1): the rescaled field is evaluated at the random scale `R_b` pathwise, as in the paper. The pairings
+The rescaled field is evaluated at the random scale `R_b` pathwise, as in the paper. The pairings
 `hC ω φ` are only constrained for each fixed `φ` (a null-set modification for each `φ` keeps `IsQuantumCone`), so
 their evaluation at the random test function `φ(R_b⁻¹ ·)` is not well defined; the circle average process is a.s.
 continuous, hence pathwise, and determines the field, so the field part of the law is that of the circle averages
@@ -104,7 +104,7 @@ def ConeScaleInvarianceUpToFixedTimeStmt : Prop :=
 
 /-- **Lemma 2.6** (lemma:scale-invariance, line 597). For the family `{Λ_t}_{t > 0}` of Theorem 2.3 and each `b > 0`,
 `(h, {Λ_t}_{t > 0}) =d (h(R_b ·) + Q log R_b - γ⁻¹ log b, {R_b⁻¹ Λ_{bt}}_{t > 0})`, the field through its circle
-average process (review-S (S1), see Lemma 2.5). -/
+average process (see Lemma 2.5). -/
 def ConeScaleInvarianceStmt : Prop :=
   ∀ γ : ℝ, 0 < γ → γ < 2 → ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) (hC : Ω → (ℂ → ℝ) → ℝ)
     (hcirc : Ω → ℝ → ℂ → ℝ) (μ : Ω → Measure ℂ), IsConeField γ P hC hcirc μ →
@@ -176,7 +176,7 @@ def RandomWalkToLBMStmt (𝒮 : SpaceFillingSLEModel) : Prop :=
 /-- **Lemma 2.13** (lemma:maximum-principle, line 824, as corrected). For every nonempty finite `A ⊆ V^ε`, if
 `u : cl(A) → ℝ` is subharmonic on `A` then `max_A u ≤ max_{∂A} u`; stated as: every value `u(a)`, `a ∈ A`, is at most
 some boundary value. Stated a.s., for every `ε > 0`.
-CORRECTION [C2] (ESCALATIONS E-A4, review-C): the printed "for every connected subset `A`" is false for infinite `A`
+CORRECTION [C2] (`docs/campaign/CORRECTIONS.md`): the printed "for every connected subset `A`" is false for infinite `A`
 (`A = V^ε`, `∂A = ∅`, `u = 1`); the lemma holds for every nonempty finite `A` (the boundary of a nonempty finite set is
 nonempty, `V^ε` being infinite and connected), and connectedness is not needed (apply it to each component) and is
 dropped, since several uses (lines 1039-1508, 1806, 2986, 3046) are not evidently connected. -/

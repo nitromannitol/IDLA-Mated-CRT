@@ -3,7 +3,7 @@ import MatedCRT.FirstPass.S6e.Scales
 import MatedCRT.FirstPass.S6e.C17Induction
 
 /-!
-# FIRST PASS: the selected radii `R_j` of LEMMA68 (N2 selection, hR of C17)
+# FIRST PASS: the selected radii `R_j` of Lemma 6.8
 
 Sources:
 * for `0 < δ` with `L = log(1/δ)`,

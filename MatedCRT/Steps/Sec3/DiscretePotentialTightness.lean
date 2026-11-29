@@ -8,7 +8,7 @@ import MatedCRT.Draft.Section3
 
 It is the draft `DiscretePotentialTightnessStmt` (MatedCRT/Draft/Section3.lean) with three changes.
 
-* **(N1, review-L32)** The Hölder boundary data of the "moreover" part are `ε⁻¹`-scaled,
+* **(N1, `docs/campaign/CORRECTIONS.md` [C10])** The Hölder boundary data of the "moreover" part are `ε⁻¹`-scaled,
   `|u^ε(a) - u^ε(b)| ≤ C' ε⁻¹ (ε ∨ |η(a) - η(b)|)^χ`, as `u^ε` has order `ε⁻¹`. This strengthens the lemma (the
   hypothesis is weaker for `ε < 1`). It is what Lemma 3.5 needs, with data `m_ε φ`.
 * **`D` open.** The draft allows every connected `D ⊆ B_ρ`. For a non-open `D` it is false. Take
@@ -18,7 +18,7 @@ It is the draft `DiscretePotentialTightnessStmt` (MatedCRT/Draft/Section3.lean) 
   ε^{1/20}) + o(1)` uniformly on `∂D`, with `(ε m_ε)⁻¹ ≍ 1`. No subsequence converges uniformly on `∂D ⊆ O` to a
   continuous limit. The paper's `O ⋐ D` and its proof (line 1034, `O + B_{δ₁} ⋐ D`) take `O` inside the interior,
   and every use has `D` open (balls, `B_ρ`).
-* **(N3, review-L32)** The proof applies Lemmas 2.18 and 3.2 at the random scales `ε ∈ E(ω)`, but these lemmas bound
+* **(N3, [C11])** The proof applies Lemmas 2.18 and 3.2 at the random scales `ε ∈ E(ω)`, but these lemmas bound
   `P[failure at ε]` for deterministic `ε` only. The repair: the scales `E ω n` take values in a deterministic
   sequence `e` with `∑_j e_j^p < ∞` for every `p > 0` (`IsPolySummableScales`). Every deterministic sequence `→ 0`
   has such a subsequence (e.g. `e_j ≤ 2^{-j}`), and random subsequences of it are allowed (line 1460).
@@ -59,7 +59,7 @@ namespace MatedCRT
 open MeasureTheory ProbabilityTheory Filter Topology Set Metric HarmonicBalls
 open scoped ENNReal NNReal
 
-/-- **Lemma 3.2, corrected** (review-L32.md, "Minimal corrected statement"; GMS19 Theorem 3.9). There are
+/-- **Lemma 3.2, corrected** ([C6]; GMS19 Theorem 3.9). There are
 `ξ = ξ(ρ, γ) ∈ (0, 1)`, `β = β(ρ, γ) ∈ (0, 1)` and `A = A(ρ, γ) > 0` such that with polynomially high probability as
 `ε → 0`: for every connected domain `D ⊆ B_ρ` and every `f` which is `Δ^ε`-harmonic on `V^ε(D) \ V^ε(∂D)`,
 `|f(a) - f(b)| ≤ A (sup_{V^ε(D)} |f|) ((ε^β ∨ |η(a) - η(b)|) / dist(η(a), ∂D))^ξ` for `a ∈ V^ε(D) \ V^ε(∂D)` and

@@ -2,7 +2,7 @@ import Mathlib
 import MatedCRT.Defs.Setting
 
 /-!
-# FIRST PASS: the measurable-environment hypothesis of LEMMA68
+# FIRST PASS: the measurable-environment hypothesis of Lemma 6.8
 
 `MatedCRTEnv`
 (`Defs/Setting.lean:105`) and `MatedCRTEnv.IsValid` (`Defs/Setting.lean:141`) carry no measurability of the
@@ -25,7 +25,7 @@ namespace Lemma68Inputs
 def CurveEscapesBothEnds (η : ℝ → ℂ) : Prop :=
   ∀ R : ℝ, 0 < R → ∃ T : ℝ, 0 < T ∧ ∀ t : ℝ, T ≤ |t| → R < ‖η t‖
 
-/-- The measurable-environment inputs of LEMMA68 (write-up §1.2), with `p ω u v` the quenched transition weights of
+/-- The measurable-environment inputs of Lemma 6.8, with `p ω u v` the quenched transition weights of
 the walk at the mesh `ε`:
 * `eta_rat_measurable`: `ω ↦ η ω q` is measurable at every rational time `q` (evaluations at deterministic times);
 * `transition_measurable`: each transition weight `ω ↦ p ω u v` is measurable;

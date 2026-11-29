@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# FIRST PASS: the dyadic scale and the constant q₀ of LEMMA68 (N1, N2)
+# FIRST PASS: the dyadic scale and the constant q₀ of Lemma 6.8
 
 Parts N1 ( `q₀ ≤ 1` from the definition of `q*`) and N2 ( the
 dyadic scale `Δ(r) = 2^{-n(r)}`, `n(r) = min {n : 2^{-n} ≤ r^p}`, with `r^p/2 < Δ(r) ≤ r^p` and
