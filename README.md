@@ -12,9 +12,10 @@ A Lean 4 formalization of the paper
 The paper studies internal DLA, a random growth process on a random planar map that approximates
 a random fractal surface (Liouville quantum gravity). It proves that the growing cluster converges
 to the LQG harmonic ball of the underlying random field, and that the divisible sandpile does the
-same. Every numbered result is stated in Lean, and the two main theorems are proved from three
-assumed results of the mating-of-trees theory of Duplantier, Miller and Sheffield. The proofs have
-no unfinished step and use no axiom beyond the three standard ones.
+same. Every numbered result is stated in Lean, and the two main theorems are proved with no
+unfinished step and no axiom beyond the three standard ones. The proofs assume three statements
+about the mating-of-trees coupling of Duplantier, Miller and Sheffield and the space-filling SLE it
+carries; one also draws on later work.
 
 ## The paper
 
@@ -81,8 +82,10 @@ How to read the statements:
 - `ConvergenceOfIDLAStmt` and `ConvergenceOfDivSandpileStmt` are in
   [`MatedCRT/Draft/Section1.lean`](MatedCRT/Draft/Section1.lean). They take a model `𝒮` of
   space-filling SLE. They quantify over `0 < γ < 2` and over every environment valid for `𝒮` and
-  `γ`. An environment consists of the quantum cone, the area-parametrized curve and the clock of
-  the walk.
+  `γ`. An environment is a probability space with the quantum cone field, its LQG measure, the
+  space-filling curve parametrized by LQG area, its boundary-length Brownian pair and the LQG clock
+  of planar Brownian motion. It is valid when these have the laws of the paper and form a
+  mating-of-trees coupling.
 - `ProbeMi.canonicalSLEModel ν` is the model in which the curve is read modulo increasing
   reparametrization and has the law `ν(κ)`. The first input pins `ν(16/γ²)` to the law of the
   space-filling SLE of the mating-of-trees theory.
@@ -287,13 +290,13 @@ and [Lattice-Probability](https://github.com/nitromannitol/Lattice-Probability) 
 ```text
 MatedCRT.lean              root module
 MatedCRT/Defs/             the setting, the map, the quantum cone, random walks, sandpiles
-MatedCRT/Draft/            the statements of the numbered results
+MatedCRT/Draft/            the statements of the numbered results (corrected forms of some are in Steps/)
 MatedCRT/Steps/, Proofs/   reductions of each result to its ingredients, and their proofs, by section
 MatedCRT/External/         results quoted from the literature, among them the third input
 MatedCRT/Proposed/         quoted statements, one module per reference
 MatedCRT/FirstPass/        Closure/ and Derived/: proofs of the results and of the main theorems
 MatedCRT/Assembly/         the results at the canonical model, CanonicalHypotheses, MainHypotheses
-MatedCRT/Audit/            the axiom reports
+MatedCRT/Audit/            the axiom reports and the Lean records of the corrected and refuted statements
 MatedCRTAudit/             the comparator pair, outside the default build
 paper/, docs/              the corrected paper and arXiv source; notes on the corrections and proofs
 archive/                   files that are not built
@@ -321,7 +324,6 @@ Leonardo Bonanno's [`lean-formalizations`](https://github.com/leobon12/lean-form
 *Harmonic functions on mated-CRT maps*, and related papers), through the copies in the `lean-v4.35` line of
 [Lattice-Probability](https://github.com/nitromannitol/Lattice-Probability) (`LatticeProb/Bonanno/`), which name their source modules.
 The harmonic-balls definitions come from [Harmonic-Balls-LQG](https://github.com/nitromannitol/Harmonic-Balls-LQG).
-Four files of the proof of the envelope bounds of Sheffield and Wang are adapted, in whole or in part, from
-Leonardo Bonanno's `lean-formalizations` and name their sources in a header:
-`MatedCRT/FirstPass/Derived/SheffieldWangConstants.lean`, `SheffieldWangConstantsPos.lean`,
-`SheffieldWangDoob.lean` and `SheffieldWangPathLaw.lean`.
+Files adapted from Leonardo Bonanno's `lean-formalizations` name their source in a header. Among them are four files
+of the proof of the envelope bounds of Sheffield and Wang: `MatedCRT/FirstPass/Derived/SheffieldWangConstants.lean`,
+`SheffieldWangConstantsPos.lean`, `SheffieldWangDoob.lean` and `SheffieldWangPathLaw.lean`.
