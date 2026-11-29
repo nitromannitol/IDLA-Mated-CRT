@@ -1,4 +1,5 @@
 import MatedCRT.FirstPass.Derived.ZeroConePolygonalRerooting
+import MatedCRT.FirstPass.Derived.ZeroConePolygonalMassTransport
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA4Proof
 import MatedCRT.FirstPass.Derived.ZeroConeAreaCoordinateChangeProof
 import MatedCRT.FirstPass.Derived.ZeroConeTailOfLemmaA1
@@ -110,13 +111,21 @@ theorem lintegral_Ico_comp_affine {a ℓ : ℝ} (hℓ : 0 < ℓ) (f : ℝ → �
           Measure.restrict_congr_set (Ico_ae_eq_Icc (μ := (volume : Measure ℝ))), ENNReal.ofReal_inv_of_pos hℓ,
           smul_eq_mul]
 
-/-- **The uniform average over a square is the mean over its affine parametrization**:
-`⨍_{[a, a + ℓ] × [b, b + ℓ]} g = ∫ g((a + ℓ u₁) + i (b + ℓ u₂)) du`, `u` uniform on `[0, 1)²`. -/
-theorem setLAverage_planeSquare_eq_lintegral {a b ℓ : ℝ} (hℓ : 0 < ℓ) {g : ReflectedGMS.Plane → ℝ≥0∞}
+/-- Measurability of `g` at the point `x + i y` of the plane, in the coordinates `(x, y)`. -/
+theorem measurable_comp_repr_ofReal_add_mul_I {g : ReflectedGMS.Plane → ℝ≥0∞} (hg : Measurable g) :
+    Measurable fun p : ℝ × ℝ => g (Complex.orthonormalBasisOneI.repr ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I)) := by
+  have h1 : Measurable fun p : ℝ × ℝ => (p.1 : ℂ) + (p.2 : ℂ) * Complex.I := by fun_prop
+  have h := hg.comp (Complex.orthonormalBasisOneI.repr.continuous.measurable.comp h1)
+  simp only [Function.comp_def] at h
+  exact h
+
+/-- **The uniform average over a square as an iterated integral**:
+`⨍_{[a, a + ℓ] × [b, b + ℓ]} g = ℓ⁻¹ ℓ⁻¹ ∫_a^{a + ℓ} ∫_b^{b + ℓ} g(x + i y) dy dx`. -/
+theorem setLAverage_planeSquare_eq_iterated {a b ℓ : ℝ} (hℓ : 0 < ℓ) {g : ReflectedGMS.Plane → ℝ≥0∞}
     (hg : Measurable g) :
     ⨍⁻ z in planeSquare a b ℓ, g z ∂volume =
-      ∫⁻ u, g (Complex.orthonormalBasisOneI.repr
-        (((a + ℓ * u.1 : ℝ) : ℂ) + ((b + ℓ * u.2 : ℝ) : ℂ) * Complex.I)) ∂ZeroConeRoot.unifSquareLaw := by
+      (ENNReal.ofReal ℓ)⁻¹ * ((ENNReal.ofReal ℓ)⁻¹ * ∫⁻ x in Icc a (a + ℓ), ∫⁻ y in Icc b (b + ℓ),
+        g (Complex.orthonormalBasisOneI.repr ((x : ℂ) + (y : ℂ) * Complex.I))) := by
   set ψ : ℝ × ℝ ≃ᵐ ReflectedGMS.Plane :=
     Complex.measurableEquivRealProd.symm.trans LatticeProb.CellConfigCappedSquare.planeCoordMeas
   have hψ : MeasurePreserving ψ volume volume :=
@@ -140,36 +149,54 @@ theorem setLAverage_planeSquare_eq_lintegral {a b ℓ : ℝ} (hℓ : 0 < ℓ) {g
         g (Complex.orthonormalBasisOneI.repr ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I)) := by
     rw [← hψ.setLIntegral_comp_preimage_emb ψ.measurableEmbedding g (planeSquare a b ℓ), hpre]
     simp only [hψapp]
-  have hgm : Measurable fun p : ℝ × ℝ => g (Complex.orthonormalBasisOneI.repr ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I)) := by
-    have h1 : Measurable fun p : ℝ × ℝ => (p.1 : ℂ) + (p.2 : ℂ) * Complex.I := by fun_prop
-    exact hg.comp (Complex.orthonormalBasisOneI.repr.continuous.measurable.comp h1)
+  have hiter : ∫⁻ p in Icc a (a + ℓ) ×ˢ Icc b (b + ℓ),
+        g (Complex.orthonormalBasisOneI.repr ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I)) =
+      ∫⁻ x in Icc a (a + ℓ), ∫⁻ y in Icc b (b + ℓ),
+        g (Complex.orthonormalBasisOneI.repr ((x : ℂ) + (y : ℂ) * Complex.I)) := by
+    rw [Measure.volume_eq_prod, ← Measure.prod_restrict]
+    exact lintegral_prod _ (measurable_comp_repr_ofReal_add_mul_I hg).aemeasurable
   have hℓ0 : ENNReal.ofReal ℓ ≠ 0 := (ENNReal.ofReal_pos.2 hℓ).ne'
-  have hunif : (unifIco 1 : Measure ℝ) = volume.restrict (Ico (0 : ℝ) 1) := by
-    simp [unifIco]
-  -- the right side as an iterated integral over `[0, 1)²`
-  have hrhs : ∫⁻ u, g (Complex.orthonormalBasisOneI.repr
+  rw [setLAverage_eq, hint, hvol, hiter, ENNReal.div_eq_inv_mul,
+    ENNReal.mul_inv (Or.inl hℓ0) (Or.inl ENNReal.ofReal_ne_top), mul_assoc]
+
+/-- **The mean over the affine parametrization of a square as an iterated integral**:
+`∫ g((a + ℓ u₁) + i (b + ℓ u₂)) du = ℓ⁻¹ ℓ⁻¹ ∫_a^{a + ℓ} ∫_b^{b + ℓ} g(x + i y) dy dx`, `u` uniform on `[0, 1)²`. -/
+theorem lintegral_unifSquareLaw_affine {a b ℓ : ℝ} (hℓ : 0 < ℓ) {g : ReflectedGMS.Plane → ℝ≥0∞}
+    (hg : Measurable g) :
+    ∫⁻ u, g (Complex.orthonormalBasisOneI.repr
         (((a + ℓ * u.1 : ℝ) : ℂ) + ((b + ℓ * u.2 : ℝ) : ℂ) * Complex.I)) ∂ZeroConeRoot.unifSquareLaw =
       (ENNReal.ofReal ℓ)⁻¹ * ((ENNReal.ofReal ℓ)⁻¹ * ∫⁻ x in Icc a (a + ℓ), ∫⁻ y in Icc b (b + ℓ),
         g (Complex.orthonormalBasisOneI.repr ((x : ℂ) + (y : ℂ) * Complex.I))) := by
-    have hm : Measurable fun u : ℝ × ℝ => g (Complex.orthonormalBasisOneI.repr
-        (((a + ℓ * u.1 : ℝ) : ℂ) + ((b + ℓ * u.2 : ℝ) : ℂ) * Complex.I)) := by
-      have hA : Measurable fun u : ℝ × ℝ => ((a + ℓ * u.1 : ℝ), (b + ℓ * u.2 : ℝ)) := by fun_prop
-      exact hgm.comp hA
-    rw [ZeroConeRoot.unifSquareLaw, hunif, lintegral_prod _ hm.aemeasurable]
-    have hin : ∀ u₁ : ℝ, ∫⁻ u₂ in Ico (0 : ℝ) 1, g (Complex.orthonormalBasisOneI.repr
-          (((a + ℓ * u₁ : ℝ) : ℂ) + ((b + ℓ * u₂ : ℝ) : ℂ) * Complex.I)) =
-        (ENNReal.ofReal ℓ)⁻¹ * ∫⁻ y in Icc b (b + ℓ),
-          g (Complex.orthonormalBasisOneI.repr (((a + ℓ * u₁ : ℝ) : ℂ) + (y : ℂ) * Complex.I)) :=
-      fun u₁ => lintegral_Ico_comp_affine (a := b) (ℓ := ℓ) hℓ
-        (fun y => g (Complex.orthonormalBasisOneI.repr (((a + ℓ * u₁ : ℝ) : ℂ) + (y : ℂ) * Complex.I)))
-    simp_rw [hin]
-    rw [lintegral_const_mul' _ _ (ENNReal.inv_ne_top.2 hℓ0)]
-    congr 1
-    exact lintegral_Ico_comp_affine (a := a) (ℓ := ℓ) hℓ (fun x => ∫⁻ y in Icc b (b + ℓ),
-      g (Complex.orthonormalBasisOneI.repr ((x : ℂ) + (y : ℂ) * Complex.I)))
-  rw [hrhs, setLAverage_eq, hint, hvol, Measure.volume_eq_prod, ← Measure.prod_restrict,
-    lintegral_prod _ hgm.aemeasurable,
-    ENNReal.div_eq_inv_mul, ENNReal.mul_inv (Or.inl hℓ0) (Or.inl ENNReal.ofReal_ne_top), mul_assoc]
+  have hℓ0 : ENNReal.ofReal ℓ ≠ 0 := (ENNReal.ofReal_pos.2 hℓ).ne'
+  have hunif : (unifIco 1 : Measure ℝ) = volume.restrict (Ico (0 : ℝ) 1) := by
+    simp [unifIco]
+  have hm : Measurable fun u : ℝ × ℝ => g (Complex.orthonormalBasisOneI.repr
+      (((a + ℓ * u.1 : ℝ) : ℂ) + ((b + ℓ * u.2 : ℝ) : ℂ) * Complex.I)) := by
+    have hA : Measurable fun u : ℝ × ℝ => ((a + ℓ * u.1 : ℝ), (b + ℓ * u.2 : ℝ)) := by fun_prop
+    have h := (measurable_comp_repr_ofReal_add_mul_I hg).comp hA
+    simp only [Function.comp_def] at h
+    exact h
+  rw [ZeroConeRoot.unifSquareLaw, hunif, lintegral_prod _ hm.aemeasurable]
+  have hin : ∀ u₁ : ℝ, ∫⁻ u₂ in Ico (0 : ℝ) 1, g (Complex.orthonormalBasisOneI.repr
+        (((a + ℓ * u₁ : ℝ) : ℂ) + ((b + ℓ * u₂ : ℝ) : ℂ) * Complex.I)) =
+      (ENNReal.ofReal ℓ)⁻¹ * ∫⁻ y in Icc b (b + ℓ),
+        g (Complex.orthonormalBasisOneI.repr (((a + ℓ * u₁ : ℝ) : ℂ) + (y : ℂ) * Complex.I)) :=
+    fun u₁ => lintegral_Ico_comp_affine (a := b) (ℓ := ℓ) hℓ
+      (fun y => g (Complex.orthonormalBasisOneI.repr (((a + ℓ * u₁ : ℝ) : ℂ) + (y : ℂ) * Complex.I)))
+  simp_rw [hin]
+  rw [lintegral_const_mul' _ _ (ENNReal.inv_ne_top.2 hℓ0)]
+  congr 1
+  exact lintegral_Ico_comp_affine (a := a) (ℓ := ℓ) hℓ (fun x => ∫⁻ y in Icc b (b + ℓ),
+    g (Complex.orthonormalBasisOneI.repr ((x : ℂ) + (y : ℂ) * Complex.I)))
+
+/-- **The uniform average over a square is the mean over its affine parametrization**:
+`⨍_{[a, a + ℓ] × [b, b + ℓ]} g = ∫ g((a + ℓ u₁) + i (b + ℓ u₂)) du`, `u` uniform on `[0, 1)²`. -/
+theorem setLAverage_planeSquare_eq_lintegral {a b ℓ : ℝ} (hℓ : 0 < ℓ) {g : ReflectedGMS.Plane → ℝ≥0∞}
+    (hg : Measurable g) :
+    ⨍⁻ z in planeSquare a b ℓ, g z ∂volume =
+      ∫⁻ u, g (Complex.orthonormalBasisOneI.repr
+        (((a + ℓ * u.1 : ℝ) : ℂ) + ((b + ℓ * u.2 : ℝ) : ℂ) * Complex.I)) ∂ZeroConeRoot.unifSquareLaw := by
+  rw [setLAverage_planeSquare_eq_iterated hℓ hg, lintegral_unifSquareLaw_affine hℓ hg]
 
 /-! ## The root squares -/
 
@@ -416,8 +443,8 @@ theorem lintegral_squareCurve_phase (γ : ℝ) (m : ℝ≥0∞) (H₀ : GMSSpace
     exact h'.aemeasurable
   rw [lintegral_lintegral_swap hsw]
   refine lintegral_congr fun x => ?_
-  set Z : ℂ := rootPoint γ m (h, x.1, x.2.1) with hZ
-  set τ : ℝ := firstHit (qc (h, e)) Z with hτdef
+  set Z : ℂ := rootPoint γ m (h, x.1, x.2.1)
+  set τ : ℝ := firstHit (qc (h, e)) Z
   have hτ : qc (rerootField γ m Cn (h, x), rerootCurve γ m Cn ((h, x), e)) =
       curveSimilarityPullback (Cn (h, x)) Z (curveTimeTranslate τ (qc (h, e))) :=
     he (Cn (h, x)) (hpos _) Z
@@ -449,7 +476,7 @@ theorem setLAverage_rootSq_eq (γ : ℝ) (m : ℝ≥0∞) (H₀ : GMSSpace) (hK 
         F (curveConfig H₀ (curveSimilarityPullback (Cn (h, (q, (sqCoord (ZeroConeRoot.fieldArea γ h) q m z, v))))
           (Complex.orthonormalBasisOneI.repr.symm z) (curveTimeTranslate θ (qc (h, e))))) ∂volume =
       ∫⁻ u, F (curveConfig H₀ (squareCurve γ m Cn qc ((h, e), θ) (q, (u, v)))) ∂ZeroConeRoot.unifSquareLaw := by
-  set ν := ZeroConeRoot.fieldArea γ h with hν
+  set ν := ZeroConeRoot.fieldArea γ h
   have hℓ : 0 < rootSqSide ν q m := rootSqSide_pos _ _ _
   have hu : Measurable fun z : ReflectedGMS.Plane => sqCoord ν q m z := by
     have h' := (measurable_sqCoord m).comp (measurable_const.prodMk measurable_id :
@@ -516,8 +543,11 @@ theorem measurable_extSq {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) {H' : Ω �
   have hNq : Measurable fun w : (Ω × ℝ) × (ZeroConeRoot.DyCoord × ℝ) =>
       (ZeroConeRoot.fieldArea γ (H' w.1.1), w.2.1) :=
     ((ZeroConeRoot.measurable_fieldArea γ).comp (hH'.comp measurable_fst.fst)).prodMk measurable_snd.fst
-  exact ⟨(measurable_rootSqRe ((n : ℝ≥0∞) + 1)).comp hNq, (measurable_rootSqIm ((n : ℝ≥0∞) + 1)).comp hNq,
-    (measurable_rootSqSide ((n : ℝ≥0∞) + 1)).comp hNq⟩
+  have h1 := (measurable_rootSqRe ((n : ℝ≥0∞) + 1)).comp hNq
+  have h2 := (measurable_rootSqIm ((n : ℝ≥0∞) + 1)).comp hNq
+  have h3 := (measurable_rootSqSide ((n : ℝ≥0∞) + 1)).comp hNq
+  simp only [Function.comp_def] at h1 h2 h3
+  exact ⟨h1, h2, h3⟩
 
 theorem measurable_extScale {Ω : Type} [MeasurableSpace Ω] (γ : ℝ) {H' : Ω → Field} (hH' : Measurable H')
     {Cn : ℕ → Field × ZeroConeRoot.DyCoord × (ℝ × ℝ) × ℝ → ℝ} (hCn : ∀ n, Measurable (Cn n)) (n : ℕ) :
@@ -691,7 +721,7 @@ theorem ae_eventually_ball_subset_extSq (D : IsMatingOfTreesCoupling γ P X X₀
   obtain ⟨hA2, -⟩ := hA4 P X₀ B₀ B₀' hP D.gff₀ D.bm_B₀ D.bm_B₀' D.indep_cone₀.1 D.indep_cone₀.2
     (ZeroConeRoot.fieldArea γ) (ZeroConeRoot.measurable_fieldArea γ) hMv
   have hgood := ZeroConeRoot.ae_goodPair (M := ZeroConeRoot.fieldArea γ) (hMv.mono fun _ hh => hh.1) hA2
-  set μh : Measure Field := P.map (zeroConeFieldOf γ X₀ B₀ B₀') with hμh
+  set μh : Measure Field := P.map (zeroConeFieldOf γ X₀ B₀ B₀')
   have hgood' : ∀ᵐ x ∂μh.prod ZeroConeRoot.uniformDyadicLaw,
       (∀ K : Set ℂ, IsCompact K → ZeroConeRoot.fieldArea γ x.1 K < ⊤) ∧
       IsOffGrid x.2.1 x.2.2.1 x.2.2.2 0 ∧
@@ -787,7 +817,7 @@ theorem exactSquareRerooting_polygonal (D : IsMatingOfTreesCoupling γ P X X₀ 
     filter_upwards [Measure.quasiMeasurePreserving_fst.ae hR1] with w hw z
     obtain ⟨hΦw, hval⟩ := hw
     set x : Field × ZeroConeRoot.DyCoord × (ℝ × ℝ) × ℝ := (H' w.1.1, (w.2.1,
-      (sqCoord (ZeroConeRoot.fieldArea γ (H' w.1.1)) w.2.1 ((n : ℝ≥0∞) + 1) z, w.2.2))) with hx
+      (sqCoord (ZeroConeRoot.fieldArea γ (H' w.1.1)) w.2.1 ((n : ℝ≥0∞) + 1) z, w.2.2)))
     have hsc : (Cn n x)⁻¹ = Real.exp (extScale γ H' Cn n (w, z)) := by
       rw [show extScale γ H' Cn n (w, z) = -Real.log (Cn n x) from rfl, Real.exp_neg,
         Real.exp_log (hCnpos n x)]
