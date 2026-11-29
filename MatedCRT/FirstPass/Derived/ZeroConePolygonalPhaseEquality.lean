@@ -170,4 +170,96 @@ theorem ae_tendsto_rootFraction (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ 
 
 end Fraction
 
+section Curves
+
+/-- **The normalized recentred curve has the observable of the curve.** If the recentred curve is not constant on
+`[0, 1]`, the phase observable of its normalization at the phase `(θ - τ_z) mod 1` is that of the curve at `θ`. -/
+theorem phaseObs_normalize_recenterAt {H₀ : GMSSpace} (hcov : PolygonalCodeCovariant H₀) {Φ : GMSSpace → ℝ}
+    (hΦ : ∀ (s : ℝ) (u) (hs : 0 < s) (H H' : GMSSpace), IsSimilar s u hs H H' → Φ H' = Φ H)
+    (z : ℂ) (q : C(ℝ, ℂ)) (θ : ℝ) (hs : 0 < curveScale (recenterAt z q)) :
+    phaseObs Φ H₀ (curveNormalize (recenterAt z q)) (toIcoMod (zero_lt_one' ℝ) 0 (θ - firstHit q z)) =
+      phaseObs Φ H₀ q θ := by
+  unfold curveNormalize
+  rw [phaseObs_smul hcov hΦ (inv_pos.2 hs)]
+  exact phaseObs_recenterAt hcov hΦ z q θ
+
+/-- **The recentred curve has positive scale** if the curve moves during the unit time after the first visit. -/
+theorem curveScale_recenterAt_pos {q : C(ℝ, ℂ)} (z : ℂ)
+    (h : ∃ s ∈ Icc (0 : ℝ) 1, q (s + firstHit q z) ≠ q (firstHit q z)) : 0 < curveScale (recenterAt z q) := by
+  obtain ⟨s, hs, hne⟩ := h
+  have hle := le_ciSup (bddAbove_norm_sub_unit (recenterAt z q))
+    ((⟨s, hs⟩, ⟨0, ⟨le_rfl, zero_le_one⟩⟩) : UnitSquarePair)
+  refine lt_of_lt_of_le ?_ hle
+  simp only [recenterAt, curveSimilarityPullback_apply, curveTimeTranslate_apply, inv_one, Complex.ofReal_one,
+    one_mul, zero_add]
+  rw [sub_sub_sub_cancel_right]
+  exact norm_pos_iff.2 (sub_ne_zero.2 hne)
+
+/-- **A Lebesgue-parametrized curve reparametrized by a homeomorphism is not constant on unit time intervals.** -/
+theorem exists_ne_of_volume_image {e : C(ℝ, ℂ)}
+    (hvol : ∀ s t : ℝ, s ≤ t → volume (e '' Icc s t) = ENNReal.ofReal (t - s)) (φ : ℝ ≃o ℝ) (t : ℝ) :
+    ∃ s ∈ Icc (0 : ℝ) 1, e (φ (s + t)) ≠ e (φ t) := by
+  by_contra hcon
+  push Not at hcon
+  have hsub : e '' Icc (φ t) (φ (1 + t)) ⊆ {e (φ t)} := by
+    rintro _ ⟨u, hu, rfl⟩
+    obtain ⟨s, hs⟩ : ∃ s, φ (s + t) = u := ⟨φ.symm u - t, by simp⟩
+    have hs0 : 0 ≤ s := by
+      have : φ t ≤ φ (s + t) := hs ▸ hu.1
+      have := φ.le_iff_le.1 this
+      linarith
+    have hs1 : s ≤ 1 := by
+      have : φ (s + t) ≤ φ (1 + t) := hs ▸ hu.2
+      have := φ.le_iff_le.1 this
+      linarith
+    rw [← hs]
+    exact hcon s ⟨hs0, hs1⟩
+  have h0 : volume (e '' Icc (φ t) (φ (1 + t))) = 0 :=
+    measure_mono_null hsub (measure_singleton _)
+  rw [hvol _ _ (φ.monotone (by linarith))] at h0
+  have hpos : 0 < φ (1 + t) - φ t := sub_pos.2 (φ.strictMono (by linarith))
+  exact absurd h0 (ENNReal.ofReal_pos.2 hpos).ne'
+
+end Curves
+
+section Tilt
+
+/-- The constant `D = ∫ (e^g - 1) dμ` by which the tilt shifts the masses of the squares containing the bump,
+as a function of the measure. -/
+def tiltConst (g : ℂ → ℝ) (μ : Measure ℂ) : ℝ := ∫ z, (Real.exp (g z) - 1) ∂μ
+
+theorem tiltConst_nonneg {g : ℂ → ℝ} (hg0 : ∀ z, 0 ≤ g z) (μ : Measure ℂ) : 0 ≤ tiltConst g μ :=
+  integral_nonneg fun z => sub_nonneg.2 (Real.one_le_exp (hg0 z))
+
+/-- **The constant `D` is measurable in the measure**, for a measurable `g ≥ 0`. -/
+theorem measurable_tiltConst {g : ℂ → ℝ} (hg : Measurable g) (hg0 : ∀ z, 0 ≤ g z) :
+    Measurable (tiltConst g) := by
+  have hf : Measurable fun z => Real.exp (g z) - 1 := (Real.measurable_exp.comp hg).sub_const 1
+  have h : tiltConst g = fun μ : Measure ℂ =>
+      (∫⁻ z, ENNReal.ofReal (Real.exp (g z) - 1) ∂μ).toReal := by
+    funext μ
+    unfold tiltConst
+    exact integral_eq_lintegral_of_nonneg_ae (Eventually.of_forall fun z => sub_nonneg.2 (Real.one_le_exp (hg0 z)))
+      hf.aestronglyMeasurable
+  rw [h]
+  exact (Measure.measurable_lintegral (ENNReal.measurable_ofReal.comp hf)).ennreal_toReal
+
+/-- **The root point is unchanged by the tilt at the shifted level.** For `m` large, the root sample of the tilted
+measure at the level `m + D` is the root sample of the measure at the level `m`. -/
+theorem rootSample_tiltArea_eq {g : ℂ → ℝ} {μ : Measure ℂ} [IsFiniteMeasureOnCompacts μ]
+    (hg : Continuous g) (hgc : HasCompactSupport g) (hg0 : ∀ z, 0 ≤ g z)
+    {q : ZeroConeRoot.DyCoord} (h₁ : IsCompatible q.2.1) (h₂ : IsCompatible q.2.2)
+    (hw : IsOffGrid q.1 q.2.1 q.2.2 0)
+    (hexh : ∀ R : ℝ, ∃ j : ℤ, Metric.closedBall (0 : ℂ) R ⊆ squareAt q.1 q.2.1 q.2.2 j 0) :
+    ∃ m₀ : ℝ≥0∞, m₀ ≠ ⊤ ∧ ∀ m : ℝ≥0∞, m₀ ≤ m → m ≠ ⊤ → ∀ u : ℝ × ℝ,
+      ZeroConeRoot.rootSample (tiltArea g μ) q (m + ENNReal.ofReal (tiltConst g μ)) u =
+        ZeroConeRoot.rootSample μ q m u := by
+  obtain ⟨m₀, hm₀, h⟩ := rootGen_tiltArea_eq (μ := μ) hg hgc hg0 h₁ h₂ hw hexh
+  refine ⟨m₀, hm₀, fun m hm hmt u => ?_⟩
+  unfold ZeroConeRoot.rootSample
+  rw [show ZeroConeRoot.rootGen (tiltArea g μ) q (m + ENNReal.ofReal (tiltConst g μ)) =
+    ZeroConeRoot.rootGen μ q m from h m hm hmt]
+
+end Tilt
+
 end MatedCRT.ZeroConePolygonal
