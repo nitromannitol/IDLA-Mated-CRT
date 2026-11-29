@@ -9,12 +9,12 @@ A Lean 4 formalization of the paper
 > [*Internal DLA on mated-CRT maps*](https://arxiv.org/abs/2211.04891),
 > arXiv:2211.04891.
 
-The paper studies a random growth process, internal DLA, on a random planar map that approximates
+The paper studies internal DLA, a random growth process on a random planar map that approximates
 a random fractal surface (Liouville quantum gravity). It proves that the growing cluster converges
-to a deterministic limit shape, the LQG harmonic ball, and that the same holds for the
-divisible sandpile. Every numbered result of the paper is stated in Lean. The two main theorems are
-proved in Lean from three results of the mating-of-trees theory of Duplantier, Miller and Sheffield,
-which are assumed. No `sorry` and no axiom beyond the three standard ones are used.
+to the LQG harmonic ball of the underlying random field, and that the divisible sandpile does the
+same. Every numbered result is stated in Lean, and the two main theorems are proved from three
+assumed results of the mating-of-trees theory of Duplantier, Miller and Sheffield. The proofs have
+no unfinished step and use no axiom beyond the three standard ones.
 
 ## The paper
 
@@ -80,8 +80,9 @@ How to read the statements:
 
 - `ConvergenceOfIDLAStmt` and `ConvergenceOfDivSandpileStmt` are in
   [`MatedCRT/Draft/Section1.lean`](MatedCRT/Draft/Section1.lean). They take a model `𝒮` of
-  space-filling SLE and quantify over `0 < γ < 2` and over every environment valid for `𝒮` and `γ`:
-  the quantum cone, the area-parametrized curve and the clock of the walk.
+  space-filling SLE. They quantify over `0 < γ < 2` and over every environment valid for `𝒮` and
+  `γ`. An environment consists of the quantum cone, the area-parametrized curve and the clock of
+  the walk.
 - `ProbeMi.canonicalSLEModel ν` is the model in which the curve is read modulo increasing
   reparametrization and has the law `ν(κ)`. The first input pins `ν(16/γ²)` to the law of the
   space-filling SLE of the mating-of-trees theory.
@@ -101,10 +102,10 @@ declarations ending in `_canonical` are in
 The Hypotheses column says what a declaration takes besides the model and the law family `ν`:
 
 - `–`: nothing.
-- `H`: `H : CanonicalHypotheses ν`. This is the first input of Theorems 1.4 and 1.6 together with
-  two further results, described at the end of [What is assumed](#what-is-assumed).
-- `R`: `ReferenceInputs 𝒮 ν`, which `referenceInputs_canonical` supplies from `H` at the canonical
-  model.
+- `H`: a hypothesis `H : CanonicalHypotheses ν`, described at the end of
+  [What is assumed](#what-is-assumed).
+- `R`: the structure `ReferenceInputs 𝒮 ν`. At the canonical model, `referenceInputs_canonical`
+  supplies it from `H`.
 - `2.7`, `2.8`, `2.14`: that lemma. Lemmas 2.7 and 2.8 are proved in this repository.
 - `†`: the scale invariance of the quantum cone, proved by
   `FirstPass.Derived.quantumConeScalingInput_derived`.
@@ -178,7 +179,7 @@ Where the paper was corrected, the declaration proves the corrected form.
 Theorems 1.4 and 1.6 take three hypotheses. Each is a result of the mating-of-trees theory. None
 is proved here. They enter as hypotheses of the theorems, not as axioms.
 
-- **A mating-of-trees coupling.** For every `γ ∈ (0, 2)` there is a probability space carrying a
+- **A mating-of-trees coupling.** For every `γ ∈ (0, 2)` there is a probability space. It carries a
   `γ`-quantum cone and an independent whole-plane space-filling SLE with `κ = 16/γ²`, parametrized
   by quantum area. The boundary-length pair of the cone and the curve is a correlated two-sided
   Brownian motion. The law of the curve, parametrized by Lebesgue area, is `ν(16/γ²)`.
@@ -186,13 +187,13 @@ is proved here. They enter as hypotheses of the theorems, not as axioms.
   arXiv:1409.7055, Theorem 1.9; the curve is that of Miller–Sheffield, *Imaginary geometry IV*,
   Theorem 1.16. Lean: the record `IsMatingOfTreesCoupling` of Lattice-Probability, hypothesis `hcpl`.
 - **Jordan frontiers of the windows.** Take the correlated Brownian pair above and times
-  `a < u < b`. Almost surely there is a continuous proper surjection `g : ℝ → ℂ` that merges
+  `a < u < b`. Almost surely there is a continuous proper surjection `g : ℝ → ℂ`. It merges
   exactly the times identified by the pair, and `g(u)` is an interior point of `g([a, b])`. The
   boundary of the component of that interior containing `g(u)` is a Jordan curve.
-  Sources: Duplantier–Miller–Sheffield, Theorem 1.9 and (1.8), and Lemmas 8.9 and 8.15;
-  Gwynne–Holden–Miller–Sun, arXiv:1510.04687, Theorem 1.1;
-  Berestycki–Gwynne, arXiv:2003.10320, p. 62 and the proof of Lemma 7.21 (p. 64) and Section 2.2.2;
-  Gwynne–Sung, Ann. Probab., p. 672; Kerékjártó, in the form of Bonino, Proc. Amer. Math. Soc.,
+  Sources: Duplantier–Miller–Sheffield, Theorem 1.9, (1.8) and Lemmas 8.9 and 8.15.
+  Gwynne–Holden–Miller–Sun, arXiv:1510.04687, Theorem 1.1.
+  Berestycki–Gwynne, arXiv:2003.10320, p. 62, the proof of Lemma 7.21 (p. 64) and Section 2.2.2.
+  Gwynne–Sung, Ann. Probab., p. 672. Kerékjártó, in the form of Bonino, Proc. Amer. Math. Soc.,
   Section 3. Lean: `WindowFrontierJordanGenuineCurve`
   ([`MatedCRT/FirstPass/Derived/WindowFrontierJordanGenuineCurve.lean`](MatedCRT/FirstPass/Derived/WindowFrontierJordanGenuineCurve.lean)),
   hypothesis `hJ`.
@@ -205,14 +206,15 @@ is proved here. They enter as hypotheses of the theorems, not as axioms.
   ([`MatedCRT/External/DMSIntrinsicPastFutureIndependenceLaw.lean`](MatedCRT/External/DMSIntrinsicPastFutureIndependenceLaw.lean)),
   hypothesis `hDMS`.
 
-The canonical results in the table marked `H` take `CanonicalHypotheses ν`
-(`MatedCRT/Assembly/Canonical.lean`). Its three fields are the coupling, the comparison of the
-stopped walk and the stopped space-filling SLE in Lévy–Prokhorov distance (the proof of
-Theorem 3.4, case 1, in Gwynne–Miller–Sheffield, arXiv:1705.11161), and the chart forms of
-Berestycki–Gwynne, arXiv:2003.10320, Lemmas 7.20 and 7.21. The proofs of Theorems 1.4 and 1.6
-derive the last two fields from the three inputs above, so these two theorems do not assume them.
-The older declarations `convergenceOfIDLA_canonical` and `convergenceOfDivSandpile_canonical`
-prove the two theorems from `CanonicalHypotheses ν`.
+The results in the table marked `H` take `CanonicalHypotheses ν`
+(`MatedCRT/Assembly/Canonical.lean`). It has three fields. The first is the coupling. The second is
+the comparison, in Lévy–Prokhorov distance, of the stopped walk and the stopped space-filling SLE,
+from the proof of Theorem 3.4, case 1, of Gwynne–Miller–Sheffield, arXiv:1705.11161. The third is
+the chart forms of Berestycki–Gwynne, arXiv:2003.10320, Lemmas 7.20 and 7.21.
+
+Theorems 1.4 and 1.6 in the table do not take the last two fields. The declarations
+`convergenceOfIDLA_canonical` and `convergenceOfDivSandpile_canonical` state the two theorems at the
+canonical model. Their hypothesis is `CanonicalHypotheses ν`.
 
 ## Corrections
 
@@ -230,10 +232,10 @@ the corrected text and the reason. Examples:
 
 ## Scope
 
-- **Other forms of Theorems 1.4 and 1.6.** For an arbitrary model, `convergenceOfIDLA_conditional`
-  and `convergenceOfDivSandpile_conditional`
-  ([`MatedCRT/Assembly/Main.lean`](MatedCRT/Assembly/Main.lean)) prove them from the 42 fields of
-  `MainHypotheses 𝒮`. These take more hypotheses than the main theorems above.
+- **Other forms of Theorems 1.4 and 1.6.** For an arbitrary model, the two theorems are also
+  proved in [`MatedCRT/Assembly/Main.lean`](MatedCRT/Assembly/Main.lean), as
+  `convergenceOfIDLA_conditional` and `convergenceOfDivSandpile_conditional`. They take the 42 fields
+  of `MainHypotheses 𝒮` as hypotheses, which is more than the main theorems above.
 - **Probabilities.** "With probability tending to one" for an event of the environment alone uses
   the outer measure of its complement; lower bounds use the inner measure. See
   [`MatedCRT/Draft/Section1.lean`](MatedCRT/Draft/Section1.lean).
@@ -250,16 +252,17 @@ the corrected text and the reason. Examples:
   `Classical.choice` and `Quot.sound`, and on a wrong number of reports.
 - **Independent check.** The comparator pair
   [`MatedCRTAudit/MainTheorems/`](MatedCRTAudit/MainTheorems/) restates Theorems 1.4 and 1.6 at the
-  canonical model, with the three fields of `CanonicalHypotheses` as explicit hypotheses, not the
-  three inputs above. The challenge imports the statement and definition modules, so it is not a
+  canonical model. Its hypotheses are the three fields of `CanonicalHypotheses`, not the three
+  inputs above. The challenge imports the statement and definition modules, so it is not a
   mathlib-only restatement. [leanprover/comparator](https://github.com/leanprover/comparator)
-  checks that the statements of challenge and solution agree, that only the three standard axioms
-  are used, and replays the proofs with the Lean kernel and the independent kernel nanoda.
+  checks that the statements of challenge and solution agree and that only the three standard
+  axioms are used. It also replays the proofs with the Lean kernel and the independent kernel
+  nanoda.
 - **Continuous integration.** The **CI** workflow ([`build.yml`](.github/workflows/build.yml))
   builds the library in up to five consecutive jobs
-  ([`build-stage.yml`](.github/workflows/build-stage.yml)), fails on any error or incomplete
-  proof, and runs the axiom audit, on pushes to `main` that change more than documentation,
-  `paper/`, `docs/` or `archive/`, and on manual dispatch. The **Comparator audit**
+  ([`build-stage.yml`](.github/workflows/build-stage.yml)). It fails on any error or incomplete
+  proof, and it runs the axiom audit. It runs on pushes to `main` that change more than
+  documentation, `paper/`, `docs/` or `archive/`, and on manual dispatch. The **Comparator audit**
   workflow ([`comparator.yml`](.github/workflows/comparator.yml)) runs the comparator after each
   successful CI run on `main`.
 
@@ -293,7 +296,7 @@ MatedCRT/Assembly/         the results at the canonical model, CanonicalHypothes
 MatedCRT/Audit/            the axiom reports
 MatedCRTAudit/             the comparator pair, outside the default build
 paper/, docs/              the corrected paper and arXiv source; notes on the corrections and proofs
-archive/                   earlier material, not built
+archive/                   files that are not built
 ```
 
 ## How this was built
