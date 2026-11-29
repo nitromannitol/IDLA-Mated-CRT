@@ -290,13 +290,15 @@ and [Lattice-Probability](https://github.com/nitromannitol/Lattice-Probability) 
 ```text
 MatedCRT.lean              root module
 MatedCRT/Defs/             the setting, the map, the quantum cone, random walks, sandpiles
-MatedCRT/Draft/            the statements of the numbered results (corrected forms of some are in Steps/)
+MatedCRT/Draft/            the statements of the numbered results and corrected forms of several of them
+                           (more corrected forms are in Steps/)
 MatedCRT/Steps/, Proofs/   reductions of each result to its ingredients, and their proofs, by section
 MatedCRT/External/         results quoted from the literature, among them the third input
 MatedCRT/Proposed/         quoted statements, one module per reference
 MatedCRT/FirstPass/        Closure/ and Derived/: proofs of the results and of the main theorems
 MatedCRT/Assembly/         the results at the canonical model, CanonicalHypotheses, MainHypotheses
-MatedCRT/Audit/            the axiom reports and the Lean records of the corrected and refuted statements
+MatedCRT/Audit/            the axiom reports, and Lean records relating Draft statements to their corrected
+                           forms, including refutations of Draft forms
 MatedCRTAudit/             the comparator pair, outside the default build
 paper/, docs/              the corrected paper and arXiv source; notes on the corrections and proofs
 archive/                   files that are not built
