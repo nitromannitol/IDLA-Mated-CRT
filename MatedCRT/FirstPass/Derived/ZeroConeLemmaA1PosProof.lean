@@ -7,29 +7,29 @@ import LatticeProb.Prob.ZeroOne
 This file proves `ZeroConeLemmaA1Pos D hγ` (`ZeroConeLemmaA1Restricted.lean`) for every mating-of-trees coupling `D`
 and `γ ∈ (0, 2)` (`zeroConeLemmaA1Pos`), from two statements about general objects:
 
-* `ZeroConeCircleAverageLemmaA1`: Lemma A.1 of Gwynne–Miller–Sheffield (arXiv:1705.11161,
-  `notes/refs/1705.11161.txt` lines 1952-1956) for the circle-average embedding of the `0`-quantum cone built from
-  any whole-plane GFF and any two independent standard Brownian motions independent of it;
+* `ZeroConeCircleAverageLemmaA1`: Lemma A.1 of Gwynne–Miller–Sheffield (arXiv:1705.11161v5, p. 37) for the
+  circle-average embedding of the `0`-quantum cone built from any whole-plane GFF and any two independent standard
+  Brownian motions independent of it;
 * `IGFieldDilationMixing`: the circle-average array (at positive radii) of a whole-plane GFF normalized by
   `h_1(0) = 0` plus an independent uniform constant on `[0, 2πχ)` is mixing under the normalized dilation by `2`
   (`igDilationStep γ 2`), the dilation of the field followed by the shift by the multiple of `2πχ` which brings the
   unit-circle average back into `[0, 2πχ)` (Miller–Sheffield, IG IV §2.2.1; the GFF modulo constants).
 
-The second clause of `ZeroConeLemmaA1Pos` (the curve form of Remark A.2) is derived as follows (written answer
-`notes/fp-gaps/CODEX-MQ-sbl-17.md`, lines 23-47).
+The second clause of `ZeroConeLemmaA1Pos` (the curve form of Remark A.2 of arXiv:1705.11161v5, p. 37, as used
+in the proof of Proposition 3.1, p. 23) is derived as follows.
 
 1. `measurePreserving_igDilationStep`: the normalized dilation by any `s > 0` preserves the law of the circle-average
    array, by the scale invariance of the normalized whole-plane GFF and the uniformity of `(U + h_s(0)) mod 2πχ`
    given the field (proved here, following `Sec1.map_affineReroot_igCurve`).
-2. The coordinate change of imaginary geometry of the coupling (`IsMatingOfTreesCoupling.igMap`, in the form
-   `Sec1.igMap_scale_normalized_identity`) gives, almost surely, `Φ(T K) = affineReroot 0 2 0 ηL`, where `K` is the
-   array of the coupling, `T = igDilationStep γ 2` and `Φ` is the curve map (answer, lines 40-45).
+2. The coordinate change of imaginary geometry of the coupling (Miller–Sheffield, IG IV, arXiv:1302.4738v2, (1.2),
+   p. 6; `IsMatingOfTreesCoupling.igMap`, in the form `Sec1.igMap_scale_normalized_identity`) gives, almost surely,
+   `Φ(T K) = affineReroot 0 2 0 ηL`, where `K` is the array of the coupling, `T = igDilationStep γ 2` and `Φ` is the
+   curve map.
 3. For a functional `g` as in the clause, `g ∘ Φ` is therefore almost surely invariant under the measure-preserving
-   mixing map `T`, hence almost surely constant (`exists_ae_eq_const_of_mixing`; answer, line 47). Only the
-   invariance of `g` at the single pair `(C, z) = (2, 0)` is used.
+   mixing map `T`, hence almost surely constant (`exists_ae_eq_const_of_mixing`). Only the invariance of `g` at
+   the single pair `(C, z) = (2, 0)` is used.
 
-The first clause is `ZeroConeCircleAverageLemmaA1` at the zero-cone data `(X₀, B₀, B₀')` of the coupling (answer,
-lines 7-22).
+The first clause is `ZeroConeCircleAverageLemmaA1` at the zero-cone data `(X₀, B₀, B₀')` of the coupling.
 -/
 
 set_option autoImplicit false
@@ -83,8 +83,8 @@ def igPosCircleProcess (h : Field) (u : ℝ) : ℝ × ℂ → ℝ :=
 /-- **The normalized dilation by `s` of a circle-average array modulo `2πχ`**: the array of `h(s ·)` at positive
 radii, `(ρ, w) ↦ f(sρ, sw)`, shifted by the multiple of `2πχ` which brings its unit-circle average at `0`,
 `f(s, 0)`, into `[0, 2πχ)`. On the array of `(h, U)` it is the array of the normalized pair
-`(h(s ·) − h_s(0), (U + h_s(0)) mod 2πχ)` (Miller–Sheffield, IG IV §2.2.1; `notes/fp-gaps/CODEX-MQ-sbl-17.md`,
-lines 25-27). -/
+`(h(s ·) − h_s(0), (U + h_s(0)) mod 2πχ)` (Miller–Sheffield, IG IV, arXiv:1302.4738v2, §2.2.1, pp. 46-48: the
+whole-plane GFF modulo `2πχ`). -/
 def igDilationStep (γ s : ℝ) (f : ℝ × ℂ → ℝ) : ℝ × ℂ → ℝ :=
   fun x => if 0 < x.1 then
     f (s * x.1, (s : ℂ) * x.2) - ((⌊f (s, 0) / (2 * Real.pi * igChi γ)⌋ : ℤ) : ℝ) * (2 * Real.pi * igChi γ)
@@ -303,9 +303,9 @@ theorem measurePreserving_igDilationStep {γ : ℝ} (hγ : γ ∈ Ioo (0 : ℝ) 
 /-! ### The two statements on general objects -/
 
 /-- **Mixing of the whole-plane GFF modulo `2πχ` under dilation** (the whole-plane GFF analogue of Lemma A.1 in
-Remark A.2 of Gwynne–Miller–Sheffield, arXiv:1705.11161, `notes/refs/1705.11161.txt` lines 1958-1964, in the mixing
-form of the written answer `notes/fp-gaps/CODEX-MQ-sbl-17.md`, lines 25-38: Miller–Sheffield, IG IV, §2.2.1, and the
-log-covariance of the whole-plane GFF, Duplantier–Miller–Sheffield, Lemma 4.9 and §4.3). PENDING TRUTH CHECK.
+Remark A.2 of Gwynne–Miller–Sheffield, arXiv:1705.11161v5, p. 37, in mixing form: Miller–Sheffield,
+IG IV, arXiv:1302.4738v2, §2.2.1, pp. 46-48, and the log-covariance of the whole-plane GFF, Duplantier–Miller–Sheffield,
+arXiv:1409.7055v4, Lemma 4.9 and §4.3, p. 79). PENDING TRUTH CHECK.
 
 Let `h` be a whole-plane GFF normalized by `h_1(0) = 0` and `u` an independent uniform variable on `[0, 2πχ)`,
 `χ = 2/γ − γ/2`, and let `μ` be the law of the circle-average array of `h + u` at positive radii
@@ -378,8 +378,8 @@ theorem exists_igMap_igDilationStep_two
     intro ρ hρ
     exact curry_igDilationStep_two_of_pos γ (hIG₀ ω) (U ω) hρ
 
-/-- **Dilation ergodicity of whole-plane space-filling SLE** (the curve form of Remark A.2 of arXiv:1705.11161 used
-at lines 1188-1193; `notes/fp-gaps/CODEX-MQ-sbl-17.md`, lines 40-47). For a mating-of-trees coupling with
+/-- **Dilation ergodicity of whole-plane space-filling SLE** (the curve form of Remark A.2 of arXiv:1705.11161v5
+used in the proof of Proposition 3.1, ergodicity modulo scaling, p. 23). For a mating-of-trees coupling with
 `γ ∈ (0, 2)`, a measurable functional `g` of the curve with `g(affineReroot 0 2 0 ηL) = g(ηL)` almost surely is almost
 surely constant. -/
 theorem ae_eq_const_of_affineReroot_two_invariant
