@@ -1505,3 +1505,26 @@ Paths relative to `MatedCRT/FirstPass/Derived/`.
   cell-side identity as a premise; `bg20ChartFieldInput_canonical_of_chartSteps` is derived from it (statement unchanged).
 - `#print axioms` of the two forms (`MatedCRT/Audit/CanonicalAxioms.lean`): their axioms: propext, Classical.choice,
   Quot.sound.
+
+### Theorems 1.4 and 1.6 at the canonical model from three premises (2026-11-29)
+
+Paths relative to `MatedCRT/FirstPass/Derived/`.
+- `CanonicalCountedFormsCouplingJordan.lean`: `closed_1_4_quantumConeScaling_coneDimension_canonical_of_coupling_jordan_pastFuture`
+  (:43) and `closed_1_6_..._jordan_pastFuture` (:58) conclude `ConvergenceOfIDLAStmt` and `ConvergenceOfDivSandpileStmt` at
+  `ProbeMi.canonicalSLEModel ν` from `hcpl` (the mating-of-trees couplings), `hJ : WindowFrontierJordanGenuineCurve` and
+  `hDMS : DMSIntrinsicPastFutureIndependenceLaw ν`, all of package P1. They are the `_envelope_polygonal` forms with
+  `hpoly` and `hE` proved.
+- `hpoly`: `ZeroConePolygonalConfigurationHolds.lean`: `ZeroConePolygonal.zeroConePolygonalConfiguration_of_lemmaA4Law
+  (D) (hγ) (hLaw : ZeroConeUniformRootLemmaA4Law γ hγ) : ZeroConePolygonalConfiguration D hγ`, from
+  `zeroConePolygonalConfiguration_of_inputs` with the phase periods `zeroConePolygonalPhasePeriods_of_lemmaA4Law`
+  (`ZeroConePolygonalPhasePeriodsHolds.lean`; the `ZeroConePolygonalPhase*.lean` files), and the law clause of
+  Gwynne–Miller–Sheffield (arXiv:1705.11161), Lemma A.4, `zeroConeUniformRootLemmaA4Law_holds`
+  (`ZeroConeLemmaA4LawFinal.lean`; the `ZeroConeLemmaA4Law*.lean` files), with no hypothesis.
+- `hE`: `SheffieldWangEnvelopeHolds.lean`: `sheffieldWangEnvelope_holds : SheffieldWangEnvelope`, with no hypothesis
+  (Sheffield–Wang (2016), proof of Theorem 1.2, pp. 10-11), from the whole-plane statement
+  `SheffieldWang.wholePlaneWindowLimits_holds` and the transfer to the disc
+  `SheffieldWang.sheffieldWangEnvelope_of_windowLimits` (the `SheffieldWang*.lean` files). Two pieces adapted from
+  Leonardo Bonanno's lean-formalizations carry credit headers (`SheffieldWangDoob.lean`, `SheffieldWangPathLaw.lean`).
+- `#print axioms` of the two forms (`MatedCRT/Audit/CanonicalAxioms.lean`) and of `sheffieldWangEnvelope_holds`,
+  `zeroConeUniformRootLemmaA4Law_holds` and `ZeroConePolygonal.zeroConePolygonalConfiguration_of_lemmaA4Law`
+  (`MatedCRT/Audit/DerivedCountedAxioms.lean`): the audit requires propext, Classical.choice, Quot.sound.
