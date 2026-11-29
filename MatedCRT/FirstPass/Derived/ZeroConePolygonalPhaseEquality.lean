@@ -31,7 +31,7 @@ noncomputable section
 namespace MatedCRT.ZeroConePolygonal
 
 open ReflectedGMS.GMS MatedCRTHarmonic MatedCRTHarmonic.MatedCRT MatedCRTHarmonic.GMS4b
-open LatticeProb.DyadicOffset (squareAt IsOffGrid IsCompatible squareAt_mono cornerSquare mem_cornerSquare
+open LatticeProb.DyadicOffset (squareAt IsOffGrid IsCompatible squareAt_mono cornerSquare mem_cornerSquare volume_cornerSquare
   gridFloor ae_isCompatible_isOffGrid_system ae_iUnion_squareAt_eq_univ)
 open scoped NNReal ENNReal
 
@@ -145,15 +145,15 @@ variable {γ : ℝ} {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
   {ηL η η₀ : Ω → C(ℝ, ℂ)} {bm : Ω → Path2}
 
 /-- **The root squares exhaust the plane.** Almost surely in the sample and the uniform dyadic system, the fraction
-of a bounded set `K` in the root square of the zero-cone area measure at the level `n + 1` tends to `0`. -/
+of a bounded set `K` in the root square of the zero-cone area measure at the level `m` tends to `0` as `m → ∞`. -/
 theorem ae_tendsto_rootFraction (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm)
     (hγ : γ ∈ Ioo (0 : ℝ) 2) :
     ∀ᵐ x ∂P.prod ZeroConeRoot.uniformDyadicLaw, ∀ K : Set ℂ, Bornology.IsBounded K →
-      Tendsto (fun n : ℕ =>
+      Tendsto (fun m : ℝ≥0 =>
         volume (K ∩ squareAt x.2.1 x.2.2.1 x.2.2.2
-          (ZeroConeRoot.rootGen (zeroConeArea γ X₀ B₀ B₀' x.1) x.2 ((n : ℝ≥0∞) + 1)) 0) /
+          (ZeroConeRoot.rootGen (zeroConeArea γ X₀ B₀ B₀' x.1) x.2 (m : ℝ≥0∞)) 0) /
           volume (squareAt x.2.1 x.2.2.1 x.2.2.2
-            (ZeroConeRoot.rootGen (zeroConeArea γ X₀ B₀ B₀' x.1) x.2 ((n : ℝ≥0∞) + 1)) 0)) atTop (𝓝 0) := by
+            (ZeroConeRoot.rootGen (zeroConeArea γ X₀ B₀ B₀' x.1) x.2 (m : ℝ≥0∞)) 0)) atTop (𝓝 0) := by
   have hP : IsProbabilityMeasure P := D.isProbabilityMeasure
   filter_upwards [ZeroConeRoot.ae_prod_fst_of_ae (ν := ZeroConeRoot.uniformDyadicLaw) (ae_zeroConeAreaFacts D hγ),
     ZeroConeRoot.ae_prod_snd_of_ae (μ := P) ae_system_facts] with x hf hs K hK
@@ -167,7 +167,7 @@ theorem ae_tendsto_rootFraction (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ 
           rw [sub_zero] at h
           exact h.symm
       _ ≤ _ := measure_mono (subset_univ _)
-  exact tendsto_volume_inter_rootSquare_div_nat htop hs.1 hs.2.1 hs.2.2.1 hs.2.2.2 hK
+  exact tendsto_volume_inter_rootSquare_div htop hs.1 hs.2.1 hs.2.2.1 hs.2.2.2 hK
 
 end Fraction
 
@@ -463,5 +463,187 @@ theorem lintegral_eq_zero_of_average {S U : Type*} [MeasurableSpace S] [Measurab
     _ = 0 + ε := (zero_add _).symm
 
 end AbstractZero
+
+section HalfSets
+
+/-- The part of the time half `b` of the curve `e` which is outside the other time half and the compact set
+`e [-n, n]`. -/
+def halfSet (e : C(ℝ, ℂ)) (b : Bool) (n : ℕ) : Set ℂ :=
+  timeHalf e b \ (timeHalf e (!b) ∪ e '' Icc (-(n : ℝ)) n)
+
+/-- The compact image `e [-n, n]` as a set depending measurably on the curve and the integer `n`. -/
+theorem measurableSet_mem_killSet :
+    MeasurableSet {x : (C(ℝ, ℂ) × ℕ) × ℂ | x.2 ∈ x.1.1 '' Icc (-(x.1.2 : ℝ)) x.1.2} := by
+  have hc : ∀ e : C(ℝ, ℂ), Continuous fun t => e t := fun e => e.continuous
+  have hm : ∀ t : ℝ, Measurable fun e : C(ℝ, ℂ) => e t := fun t => (continuous_eval_const t).measurable
+  have h : {x : (C(ℝ, ℂ) × ℕ) × ℂ | x.2 ∈ x.1.1 '' Icc (-(x.1.2 : ℝ)) x.1.2} =
+      ⋃ k : ℕ, {x : (C(ℝ, ℂ) × ℕ) × ℂ | x.1.2 = k} ∩
+        {x : (C(ℝ, ℂ) × ℕ) × ℂ | (x.1.1, x.2) ∈ {p : C(ℝ, ℂ) × ℂ | p.2 ∈ (fun t => p.1 t) '' Icc (-(k : ℝ)) k}} := by
+    ext x
+    simp only [mem_iUnion, mem_inter_iff, mem_ofPred_eq]
+    constructor
+    · intro hx
+      exact ⟨x.1.2, rfl, hx⟩
+    · rintro ⟨k, hk, hx⟩
+      rw [hk]
+      exact hx
+  rw [h]
+  refine MeasurableSet.iUnion fun k => ?_
+  refine MeasurableSet.inter ?_ ?_
+  · exact (measurableSet_singleton k).preimage (measurable_snd.comp measurable_fst)
+  · have := LatticeProb.measurableSet_mem_image_Icc (L := fun (e : C(ℝ, ℂ)) (t : ℝ) => e t) hc hm
+      (by simp : -(k : ℝ) ≤ k)
+    exact this.preimage (measurable_fst.fst.prodMk measurable_snd)
+
+/-- The relation `z ∈ halfSet e b n` is measurable in `(e, n, z)`. -/
+theorem measurableSet_mem_halfSet (b : Bool) :
+    MeasurableSet {x : (C(ℝ, ℂ) × ℕ) × ℂ | x.2 ∈ halfSet x.1.1 b x.1.2} := by
+  have h1 : MeasurableSet {x : (C(ℝ, ℂ) × ℕ) × ℂ | x.2 ∈ timeHalf x.1.1 b} :=
+    (measurableSet_mem_timeHalf b).preimage (measurable_fst.fst.prodMk measurable_snd)
+  have h2 : MeasurableSet {x : (C(ℝ, ℂ) × ℕ) × ℂ | x.2 ∈ timeHalf x.1.1 (!b)} :=
+    (measurableSet_mem_timeHalf (!b)).preimage (measurable_fst.fst.prodMk measurable_snd)
+  have h3 := measurableSet_mem_killSet
+  have : {x : (C(ℝ, ℂ) × ℕ) × ℂ | x.2 ∈ halfSet x.1.1 b x.1.2} =
+      {x : (C(ℝ, ℂ) × ℕ) × ℂ | x.2 ∈ timeHalf x.1.1 b} \
+        ({x : (C(ℝ, ℂ) × ℕ) × ℂ | x.2 ∈ timeHalf x.1.1 (!b)} ∪
+          {x : (C(ℝ, ℂ) × ℕ) × ℂ | x.2 ∈ x.1.1 '' Icc (-(x.1.2 : ℝ)) x.1.2}) := by
+    ext x
+    simp [halfSet]
+  rw [this]
+  exact h1.diff (h2.union h3)
+
+/-- **The two time halves of a Lebesgue-parametrized curve overlap in a null set.** -/
+theorem volume_timeHalf_inter_eq_zero {e : C(ℝ, ℂ)}
+    (hvol : ∀ s t : ℝ, s ≤ t → volume (e '' Icc s t) = ENNReal.ofReal (t - s)) :
+    volume (timeHalf e true ∩ timeHalf e false) = 0 := by
+  have h : timeHalf e true ∩ timeHalf e false ⊆ ⋃ p : ℕ × ℕ, e '' Icc (-(p.1 : ℝ)) 0 ∩ e '' Icc 0 (p.2 : ℝ) := by
+    rintro z ⟨⟨t, ht, rfl⟩, ⟨s, hs, hsz⟩⟩
+    refine mem_iUnion.2 ⟨(⌈-s⌉₊, ⌈t⌉₊), ⟨⟨s, ⟨?_, hs⟩, hsz⟩, ⟨t, ⟨ht, ?_⟩, rfl⟩⟩⟩
+    · have := Nat.le_ceil (-s); simp only; linarith
+    · exact Nat.le_ceil t
+  refine measure_mono_null h (measure_iUnion_null fun p => ?_)
+  exact GMS310Transfer.measure_image_Icc_inter_image_Icc_eq_zero e.continuous hvol (by simp) le_rfl (by simp)
+
+end HalfSets
+
+section Tail
+
+/-- The fraction of the root square of the root data `z` at the level `M` which lies in the set `E`. -/
+def rootFrac (E : Set ℂ) (z : RootData) (M : ℝ≥0∞) : ℝ≥0∞ :=
+  volume (E ∩ squareAt z.2.1 z.2.2.1 z.2.2.2 (ZeroConeRoot.rootGen z.1 z.2 M) 0) /
+    volume (squareAt z.2.1 z.2.2.1 z.2.2.2 (ZeroConeRoot.rootGen z.1 z.2 M) 0)
+
+theorem rootFrac_le_one (E : Set ℂ) (z : RootData) (M : ℝ≥0∞) : rootFrac E z M ≤ 1 :=
+  ENNReal.div_le_of_le_mul (by rw [one_mul]; exact measure_mono inter_subset_right)
+
+/-- The fraction of the root square in a measurable family of sets is measurable. -/
+theorem measurable_rootFrac {α : Type*} [MeasurableSpace α] {E : α → Set ℂ}
+    (hE : MeasurableSet {x : α × ℂ | x.2 ∈ E x.1}) {z : α → RootData} (hz : Measurable z) (M : ℝ≥0∞) :
+    Measurable fun x => rootFrac (E x) (z x) M := by
+  have h1 : Measurable fun x : α × ℂ => rootCorner₁ (z x.1) M := (measurable_rootCorner₁ M).comp (hz.comp measurable_fst)
+  have h2 : Measurable fun x : α × ℂ => rootCorner₂ (z x.1) M := (measurable_rootCorner₂ M).comp (hz.comp measurable_fst)
+  have h3 : Measurable fun x : α × ℂ => rootSide (z x.1) M := (measurable_rootSide M).comp (hz.comp measurable_fst)
+  have hsq : MeasurableSet {x : α × ℂ | x.2 ∈ cornerSquare (rootCorner₁ (z x.1) M) (rootCorner₂ (z x.1) M)
+      (rootSide (z x.1) M)} := by
+    have : {x : α × ℂ | x.2 ∈ cornerSquare (rootCorner₁ (z x.1) M) (rootCorner₂ (z x.1) M) (rootSide (z x.1) M)} =
+        {x | rootCorner₁ (z x.1) M ≤ x.2.re} ∩ {x | x.2.re ≤ rootCorner₁ (z x.1) M + rootSide (z x.1) M} ∩
+          {x | rootCorner₂ (z x.1) M ≤ x.2.im} ∩ {x | x.2.im ≤ rootCorner₂ (z x.1) M + rootSide (z x.1) M} := by
+      ext x
+      simp only [mem_cornerSquare, mem_ofPred_eq, mem_inter_iff, and_assoc]
+    rw [this]
+    exact (((measurableSet_le h1 (Complex.measurable_re.comp measurable_snd)).inter
+      (measurableSet_le (Complex.measurable_re.comp measurable_snd) (h1.add h3))).inter
+      (measurableSet_le h2 (Complex.measurable_im.comp measurable_snd))).inter
+      (measurableSet_le (Complex.measurable_im.comp measurable_snd) (h2.add h3))
+  have hnum : Measurable fun x : α => volume (E x ∩ squareAt (z x).2.1 (z x).2.2.1 (z x).2.2.2
+      (ZeroConeRoot.rootGen (z x).1 (z x).2 M) 0) := by
+    have hm := measurable_measure_prodMk_left (ν := (volume : Measure ℂ)) (hE.inter hsq)
+    have heq : (fun x : α => volume (E x ∩ squareAt (z x).2.1 (z x).2.2.1 (z x).2.2.2
+        (ZeroConeRoot.rootGen (z x).1 (z x).2 M) 0)) = fun x : α => volume (Prod.mk x ⁻¹'
+        ({x : α × ℂ | x.2 ∈ E x.1} ∩ {x : α × ℂ | x.2 ∈ cornerSquare (rootCorner₁ (z x.1) M)
+          (rootCorner₂ (z x.1) M) (rootSide (z x.1) M)})) := by
+      funext x
+      rw [rootSquare_eq (z x) M]
+      rfl
+    rw [heq]
+    exact hm
+  have hside : Measurable fun x : α => rootSide (z x) M := (measurable_rootSide M).comp hz
+  have hden : Measurable fun x : α => volume (squareAt (z x).2.1 (z x).2.2.1 (z x).2.2.2
+      (ZeroConeRoot.rootGen (z x).1 (z x).2 M) 0) := by
+    have heq : (fun x : α => volume (squareAt (z x).2.1 (z x).2.2.1 (z x).2.2.2
+        (ZeroConeRoot.rootGen (z x).1 (z x).2 M) 0)) =
+        fun x : α => ENNReal.ofReal (rootSide (z x) M) * ENNReal.ofReal (rootSide (z x) M) := by
+      funext x
+      rw [rootSquare_eq (z x) M, volume_cornerSquare]
+    rw [heq]
+    exact (ENNReal.measurable_ofReal.comp hside).mul (ENNReal.measurable_ofReal.comp hside)
+  unfold rootFrac
+  simp_rw [ENNReal.div_eq_inv_mul]
+  exact hden.inv.mul hnum
+
+/-- **The time half is covered by the good part, the other half and the compact image.** For a curve whose two time
+halves overlap in a null set, the area of the time half `b` in a set `S` is at most the area of the part outside the
+other half and `e [-n, n]`, plus the area of `e [-n, n]`. -/
+theorem volume_timeHalf_inter_le (e : C(ℝ, ℂ)) (b : Bool) (n : ℕ) (S : Set ℂ)
+    (hov : volume (timeHalf e true ∩ timeHalf e false) = 0) :
+    volume (timeHalf e b ∩ S) ≤ volume (halfSet e b n ∩ S) + volume (e '' Icc (-(n : ℝ)) n ∩ S) := by
+  have hov' : volume (timeHalf e b ∩ timeHalf e (!b)) = 0 := by
+    cases b
+    · rw [Set.inter_comm]; exact hov
+    · exact hov
+  have hsub : timeHalf e b ∩ S ⊆ (halfSet e b n ∩ S) ∪ (e '' Icc (-(n : ℝ)) n ∩ S) ∪
+      (timeHalf e b ∩ timeHalf e (!b)) := by
+    intro z ⟨hz1, hz2⟩
+    by_cases h2 : z ∈ timeHalf e (!b)
+    · exact Or.inr ⟨hz1, h2⟩
+    · by_cases h3 : z ∈ e '' Icc (-(n : ℝ)) n
+      · exact Or.inl (Or.inr ⟨h3, hz2⟩)
+      · exact Or.inl (Or.inl ⟨⟨hz1, fun h => h.elim h2 h3⟩, hz2⟩)
+  calc volume (timeHalf e b ∩ S) ≤ volume ((halfSet e b n ∩ S) ∪ (e '' Icc (-(n : ℝ)) n ∩ S) ∪
+        (timeHalf e b ∩ timeHalf e (!b))) := measure_mono hsub
+    _ ≤ volume ((halfSet e b n ∩ S) ∪ (e '' Icc (-(n : ℝ)) n ∩ S)) + volume (timeHalf e b ∩ timeHalf e (!b)) :=
+        measure_union_le _ _
+    _ ≤ volume (halfSet e b n ∩ S) + volume (e '' Icc (-(n : ℝ)) n ∩ S) := by
+        rw [hov', add_zero]
+        exact measure_union_le _ _
+
+/-- The fraction of the root square in the time half is at most the fraction in the good part plus the fraction in
+the compact image. -/
+theorem rootFrac_timeHalf_le (e : C(ℝ, ℂ)) (b : Bool) (n : ℕ) (z : RootData) (M : ℝ≥0∞)
+    (hov : volume (timeHalf e true ∩ timeHalf e false) = 0) :
+    rootFrac (timeHalf e b) z M ≤ rootFrac (halfSet e b n) z M + rootFrac (e '' Icc (-(n : ℝ)) n) z M := by
+  unfold rootFrac
+  rw [← ENNReal.add_div]
+  exact ENNReal.div_le_div_right (volume_timeHalf_inter_le e b n _ hov) _
+
+end Tail
+
+section Level
+
+variable {Ω : Type} [MeasurableSpace Ω]
+
+/-- The tilted measure and the measure have the same root square when the level of the tilted one is shifted by the
+tilt constant. -/
+def LevelOK (g : ℂ → ℝ) (ν : Measure ℂ) (q : ZeroConeRoot.DyCoord) (m : ℝ) : Prop :=
+  ZeroConeRoot.rootGen (tiltArea g ν) q (ENNReal.ofReal m + ENNReal.ofReal (tiltConst g ν)) =
+    ZeroConeRoot.rootGen ν q (ENNReal.ofReal m)
+
+theorem measurableSet_levelOK {g : ℂ → ℝ} (hg : Measurable g) (hg0 : ∀ z, 0 ≤ g z) {μh : Ω → Measure ℂ}
+    (hμh : Measurable μh) (m : ℝ) : MeasurableSet {x : Ω × ZeroConeRoot.DyCoord | LevelOK g (μh x.1) x.2 m} := by
+  have hA : Measurable fun x : Ω × ZeroConeRoot.DyCoord => ZeroConeRoot.rootGen (tiltArea g (μh x.1)) x.2
+      (ENNReal.ofReal m + ENNReal.ofReal (tiltConst g (μh x.1))) :=
+    measurable_rootGen_joint.comp (f := fun x : Ω × ZeroConeRoot.DyCoord =>
+      (((tiltArea g (μh x.1), x.2) : Measure ℂ × ZeroConeRoot.DyCoord),
+        ENNReal.ofReal m + ENNReal.ofReal (tiltConst g (μh x.1))))
+      ((((measurable_tiltArea hg).comp (hμh.comp measurable_fst)).prodMk measurable_snd).prodMk
+        (measurable_const.add (ENNReal.measurable_ofReal.comp
+          ((measurable_tiltConst hg hg0).comp (hμh.comp measurable_fst)))))
+  have hB : Measurable fun x : Ω × ZeroConeRoot.DyCoord => ZeroConeRoot.rootGen (μh x.1) x.2 (ENNReal.ofReal m) :=
+    (ZeroConeRoot.measurable_rootGen (ENNReal.ofReal m)).comp
+      (f := fun x : Ω × ZeroConeRoot.DyCoord => ((μh x.1, x.2) : Measure ℂ × ZeroConeRoot.DyCoord))
+      ((hμh.comp measurable_fst).prodMk measurable_snd)
+  exact measurableSet_eq_fun hA hB
+
+end Level
 
 end MatedCRT.ZeroConePolygonal
