@@ -48,6 +48,8 @@ The counted forms of `CanonicalCountedFormsOfCouplingClock` take the chart input
 
 ## Main statements
 
+* `bg20ChartFieldInput_canonical_of_chartSteps_cellSide`: the same with `PlanarBMNoTwoSidedConePoints` and
+  `CorrelatedBMTraversalTriplePointsNoContinuum` replaced by `MatingOfTreesCellSideIdentity`.
 * `bg20ChartFieldInput_canonical_of_chartSteps`: `BG20ChartFieldInput (ProbeMi.canonicalSLEModel ν)` from `hcpl`,
   `hTutteLP`, `LQGMeasureChartStmt`, `WindowFrontierJordanInput`, `DMSIntrinsicPastFutureIndependenceLaw ν`,
   `PlanarBMNoTwoSidedConePoints`, `CorrelatedBMTraversalTriplePointsNoContinuum` and `BrownianBeurlingEstimate`.
@@ -67,15 +69,11 @@ open MatedCRT.FirstPass.Derived (LQGData LQGData.toMeasure)
 
 namespace MatedCRT.FirstPass.Derived
 
-/-- **The chart input of the joint limit at the canonical model from the steps of its proof.** For a family `ν` of
-code laws such that every `γ ∈ (0, 2)` has a mating-of-trees coupling on `ℝ` with code law `ν (16/γ²)` (`hcpl`) and
-reference environments with the selected Lévy–Prokhorov bound (`hTutteLP`), the chart input
-`BG20ChartFieldInput (ProbeMi.canonicalSLEModel ν)` follows from the coordinate change of the LQG measure
-(`LQGMeasureChartStmt γ` for `0 < γ < 2`), the window geometry (`WindowFrontierJordanInput`),
-Duplantier–Miller–Sheffield, Theorem 1.9 (`DMSIntrinsicPastFutureIndependenceLaw ν`), Le Gall's theorem on two-sided
-cone points (`PlanarBMNoTwoSidedConePoints`), the triple points of the space-filling SLE traversal
-(`CorrelatedBMTraversalTriplePointsNoContinuum`) and the Beurling estimate (`BrownianBeurlingEstimate`). -/
-theorem bg20ChartFieldInput_canonical_of_chartSteps
+/-- **The chart input of the joint limit at the canonical model from the steps of its proof, with the cell-side
+identity as a premise.** The statement of `bg20ChartFieldInput_canonical_of_chartSteps` with the premises `hLG` and `hA`
+replaced by the cell-side identity of the mated-CRT map `MatingOfTreesCellSideIdentity (ProbeMi.canonicalSLEModel ν)`,
+which they give by `matingOfTreesCellSideIdentity_of_literature`. -/
+theorem bg20ChartFieldInput_canonical_of_chartSteps_cellSide
     (ν : ℝ → Measure SLEPathCode)
     (hcpl : ∀ γ : ℝ, 0 < γ → γ < 2 →
       ∃ (P : Measure ℝ) (X X₀ hIG₀ : ℝ → Field) (B B' B₀ B₀' : ℝ≥0 → ℝ → ℝ) (U : ℝ → ℝ)
@@ -92,7 +90,7 @@ theorem bg20ChartFieldInput_canonical_of_chartSteps
     (hLQG : ∀ γ : ℝ, 0 < γ → γ < 2 → LQGMeasureChartStmt γ)
     (hG : WindowFrontierJordanInput (ProbeMi.canonicalSLEModel ν))
     (hDMS : DMSIntrinsicPastFutureIndependenceLaw ν)
-    (hLG : PlanarBMNoTwoSidedConePoints) (hA : CorrelatedBMTraversalTriplePointsNoContinuum)
+    (hcell : MatingOfTreesCellSideIdentity (ProbeMi.canonicalSLEModel ν))
     (hB : BrownianBeurlingEstimate) :
     BG20ChartFieldInput (ProbeMi.canonicalSLEModel ν) := by
   have h1 : HasNormalizedSLELaw (ProbeMi.canonicalSLEModel ν) ν :=
@@ -130,8 +128,6 @@ theorem bg20ChartFieldInput_canonical_of_chartSteps
   have hJ : JordanDomainExteriorRegularity := jordanDomainExteriorRegularity hB
   have hcmp : BG20FrozenWindowLawComparison (ProbeMi.canonicalSLEModel ν) :=
     bg20FrozenWindowLawComparison hEnvS hN4 h1 h10 hU (hN5a_of_exitClassLaws hEnvS hN4 h1 h10 hU hN5c) hG hJ
-  have hcell : MatingOfTreesCellSideIdentity (ProbeMi.canonicalSLEModel ν) :=
-    matingOfTreesCellSideIdentity_of_literature hLG hA
   have hI : BG20ChartIndependenceInputBG (ProbeMi.canonicalSLEModel ν) :=
     bg20ChartIndependenceInputBG_of_dmsIntrinsicLaw hDMS h1
       (bg20WindowFieldIntrinsicInput_of_windowFrontierJordan hG)
@@ -140,6 +136,37 @@ theorem bg20ChartFieldInput_canonical_of_chartSteps
     (fun γ hγ hγ2 => chartFieldLBMLimitStmt_of_lqgMeasureChart_of_chartTransportRevuz (hLQG γ hγ hγ2)
       (chartTransportRevuzStmt_of_levyConformalChart hγ hγ2 LevyChart.levyConformalChartStmt))
     hG hI
+
+/-- **The chart input of the joint limit at the canonical model from the steps of its proof.** For a family `ν` of
+code laws such that every `γ ∈ (0, 2)` has a mating-of-trees coupling on `ℝ` with code law `ν (16/γ²)` (`hcpl`) and
+reference environments with the selected Lévy–Prokhorov bound (`hTutteLP`), the chart input
+`BG20ChartFieldInput (ProbeMi.canonicalSLEModel ν)` follows from the coordinate change of the LQG measure
+(`LQGMeasureChartStmt γ` for `0 < γ < 2`), the window geometry (`WindowFrontierJordanInput`),
+Duplantier–Miller–Sheffield, Theorem 1.9 (`DMSIntrinsicPastFutureIndependenceLaw ν`), Le Gall's theorem on two-sided
+cone points (`PlanarBMNoTwoSidedConePoints`), the triple points of the space-filling SLE traversal
+(`CorrelatedBMTraversalTriplePointsNoContinuum`) and the Beurling estimate (`BrownianBeurlingEstimate`). -/
+theorem bg20ChartFieldInput_canonical_of_chartSteps
+    (ν : ℝ → Measure SLEPathCode)
+    (hcpl : ∀ γ : ℝ, 0 < γ → γ < 2 →
+      ∃ (P : Measure ℝ) (X X₀ hIG₀ : ℝ → Field) (B B' B₀ B₀' : ℝ≥0 → ℝ → ℝ) (U : ℝ → ℝ)
+        (ηL η η₀ : ℝ → C(ℝ, ℂ)) (bm : ℝ → Path2),
+        IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm ∧
+        P.map (fun ω => slePathCode (ηL ω)) = ν (16 / γ ^ 2))
+    (hTutteLP : ∀ γ : ℝ, 0 < γ → γ < 2 → ∃ 𝒮₀ : SpaceFillingSLEModel, HasNormalizedSLELaw 𝒮₀ ν ∧
+      ∃ (Ω₀ : Type) (_ : MeasurableSpace Ω₀) (S₀ : MatedCRTEnv Ω₀), S₀.IsValid 𝒮₀ γ ∧
+      ∃ η₀ : Ω₀ → C(ℝ, ℂ), Measurable η₀ ∧ (∀ᵐ ω ∂S₀.P, ⇑(η₀ ω) = S₀.η ω) ∧
+      ∀ R ρ : ℝ, 0 < ρ → ρ < R → ∀ κ : ℝ, 0 < κ → ∀ θ : ℝ, 0 < θ →
+        ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+          S₀.P.map (fun ω => (η₀ ω, S₀.mult (1 / (n : ℝ)) ω))
+            (uniformStartSelectedLPData (1 / (n : ℝ)) ρ R κ)ᶜ ≤ ENNReal.ofReal θ)
+    (hLQG : ∀ γ : ℝ, 0 < γ → γ < 2 → LQGMeasureChartStmt γ)
+    (hG : WindowFrontierJordanInput (ProbeMi.canonicalSLEModel ν))
+    (hDMS : DMSIntrinsicPastFutureIndependenceLaw ν)
+    (hLG : PlanarBMNoTwoSidedConePoints) (hA : CorrelatedBMTraversalTriplePointsNoContinuum)
+    (hB : BrownianBeurlingEstimate) :
+    BG20ChartFieldInput (ProbeMi.canonicalSLEModel ν) :=
+  bg20ChartFieldInput_canonical_of_chartSteps_cellSide ν hcpl hTutteLP hLQG hG hDMS
+    (matingOfTreesCellSideIdentity_of_literature hLG hA) hB
 
 /-- **Theorem 1.4 at the canonical space-filling SLE model, with the chart input derived.** The form
 `closed_1_4_quantumConeScaling_coneDimension_canonical_of_coupling_tutteLP_chartField` with its premise

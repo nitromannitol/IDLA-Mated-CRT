@@ -1486,3 +1486,22 @@ Paths relative to `MatedCRT/FirstPass/Derived/`.
   `hLG` from `planarBMNoTwoSidedConePoints` and the Beurling estimate `hB` from `brownianBeurlingEstimate`.
 - `#print axioms` of the two forms (`MatedCRT/Audit/CanonicalAxioms.lean`): the audit requires propext,
   Classical.choice, Quot.sound.
+
+### Theorems 1.4 and 1.6 at the canonical model from five premises (2026-11-28)
+
+Paths relative to `MatedCRT/FirstPass/Derived/`.
+- `CanonicalCountedFormsEnvelopePolygonal.lean`: `closed_1_4_quantumConeScaling_coneDimension_canonical_of_coupling_envelope_polygonal`
+  (:54) and `closed_1_6_..._envelope_polygonal` (:80) conclude `ConvergenceOfIDLAStmt` and `ConvergenceOfDivSandpileStmt` at
+  `ProbeMi.canonicalSLEModel ν` from `hcpl` (the mating-of-trees couplings), `hpoly` (`ZeroConePolygonalConfiguration`
+  for every coupling), `hE : SheffieldWangEnvelope`, `hJ : WindowFrontierJordanGenuineCurve` and
+  `hDMS : DMSIntrinsicPastFutureIndependenceLaw ν`. The other inputs are proved: Theorem 3.10 (`gmsTheorem310`), the cone
+  points (`planarBMNoTwoSidedConePoints`), the triple points of the Peanosphere curves
+  (`PeanosphereTriplePoints.correlatedBMPeanosphereTriplePointsNoContinuum_holds`), the annulus area laws
+  (`coneAnnulusAreaLawEquivalence`), the configuration reconstruction (`coneConfigReconstruction_of_peanosphereTriplePoints`),
+  the coordinate change of the LQG measure from `hE` (`lqgMeasureChartStmt_of_envelope`), the window geometry from `hJ`
+  (`windowFrontierJordanInput_of_genuineCurve`), the cell-side identity (`matingOfTreesCellSideIdentity_of_peanosphere`) and
+  the Beurling estimate (`MatedCRT.BrownianBeurling.brownianBeurlingEstimate`).
+- `CanonicalCountedFormsChartSteps.lean`: `bg20ChartFieldInput_canonical_of_chartSteps_cellSide`, the chart input with the
+  cell-side identity as a premise; `bg20ChartFieldInput_canonical_of_chartSteps` is derived from it (statement unchanged).
+- `#print axioms` of the two forms (`MatedCRT/Audit/CanonicalAxioms.lean`): their axioms: propext, Classical.choice,
+  Quot.sound.
