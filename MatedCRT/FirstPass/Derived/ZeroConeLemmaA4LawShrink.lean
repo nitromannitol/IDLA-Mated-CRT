@@ -64,11 +64,7 @@ def capGood (γ : ℝ) (m : ℝ≥0∞) (A : ℝ) (y : (Field × (ℝ × ℝ) ×
 
 theorem re_im_boxPoint (u : ℝ × ℝ) :
     (boxPoint u).re = (u.1 - 1 / 2) / 2 ∧ (boxPoint u).im = (u.2 - 1 / 2) / 2 := by
-  refine ⟨?_, ?_⟩
-  · simp only [boxPoint, Complex.add_re, Complex.ofReal_re, Complex.mul_re, Complex.I_re, Complex.I_im,
-      Complex.ofReal_im, mul_zero, zero_mul, sub_zero, add_zero]
-  · simp only [boxPoint, Complex.add_im, Complex.ofReal_im, Complex.mul_im, Complex.ofReal_re, Complex.I_re,
-      Complex.I_im, mul_one, mul_zero, add_zero, zero_add]
+  refine ⟨?_, ?_⟩ <;> simp [boxPoint]
 
 /-- The base points `boxPoint u`, `u ∈ [0, 1)²`, lie in the box `[−1/4, 1/4)²`. -/
 theorem boxPoint_mem_baseBox (u : ℝ × ℝ) (hu : u ∈ Ico (0 : ℝ) 1 ×ˢ Ico (0 : ℝ) 1) :
@@ -171,7 +167,7 @@ theorem ae_wpLaw_charges {γ : ℝ} (hγ : γ ∈ Ioo (0 : ℝ) 2) {Ω' : Type} 
     (measurable_circleAvg_fixed_radius 1).comp (f := fun ω => (X₀' ω, (0 : ℂ)))
       (hX.measurable.prodMk measurable_const)
   have hf : Measurable fun ω => LQGMetric.addConst (X₀' ω) (-LQGMetric.circleAvg (X₀' ω) 1 0) :=
-    MoTPort.measurable_addConst_prod.comp (f := fun ω => (X₀' ω, -LQGMetric.circleAvg (X₀' ω) 1 0))
+    MoTPort.NormMod.measurable_addConst_prod.comp (f := fun ω => (X₀' ω, -LQGMetric.circleAvg (X₀' ω) 1 0))
       (hX.measurable.prodMk hc.neg)
   unfold wpLaw
   refine (ae_map_iff hf.aemeasurable (measurableSet_goodSet_charges γ)).2 ?_
@@ -182,9 +178,7 @@ theorem ae_wpLaw_charges {γ : ℝ} (hγ : γ ∈ Ioo (0 : ℝ) 2) {Ω' : Type} 
     areaMap_addConst_of_mem_goodSet hγ.1.ne' hmem (-LQGMetric.circleAvg (X₀' ω) 1 0)
   refine ⟨hmem', fun V => ?_⟩
   have hne : (V : Set ℂ).Nonempty :=
-    nonempty_iff_ne_empty.2 fun he => TopologicalSpace.empty_notMem_countableBasis ℂ (by
-      rw [← he]
-      exact V.2)
+    nonempty_iff_ne_empty.2 fun he => TopologicalSpace.empty_notMem_countableBasis ℂ (he ▸ V.2)
   rw [hA, Measure.smul_apply, smul_eq_mul, areaMap_of_mem hmem, LQGCone.lqgArea_eq_qAreaC]
   exact ENNReal.mul_pos (ENNReal.ofReal_pos.2 (Real.exp_pos _)).ne'
     (hpos _ (TopologicalSpace.isOpen_of_mem_countableBasis V.2) hne).ne'
