@@ -416,8 +416,11 @@ end Inputs
 
 section Main
 
-/-- `ConeMeanZeroRestrictionStep` from the pending inputs `LateralLawFinite`, `LateralProcessAEMeasurable`,
-`GFFRadialLateralIndep`, `GFFRadialBrownian`, `ConeRadialAbsIntegrable`. -/
+/-- `ConeMeanZeroRestrictionStep` from the inputs `LateralLawFinite`, `LateralProcessAEMeasurable`,
+`GFFRadialLateralIndep`, `GFFRadialBrownian`, `ConeRadialAbsIntegrable`. These are proved as `lateralLawFinite_holds`
+(ConeMeanZeroRestrictionFinal.lean), `lateralProcessAEMeasurable_holds` (LateralProcessAEMeasurable.lean),
+`gffRadialLateralIndep_holds` (GFFRadialLateralIndep.lean), `gffRadialBrownian_holds` (GFFRadialBrownian.lean) and
+`coneRadialAbsIntegrable_holds` (ConeRadialAbsIntegrable.lean). -/
 theorem coneMeanZeroRestrictionStep_of_inputs (hLat : LateralLawFinite)
     (hMeas : LateralProcessAEMeasurable) (hInd : GFFRadialLateralIndep)
     (hBM : GFFRadialBrownian) (hAbs : ConeRadialAbsIntegrable) :

@@ -17,7 +17,11 @@ them from the proved results where a provider exists, and keeps the rest as name
 * `h65 : FirstPass64.AnnulusHitUniformStmt` is `FirstPass64.firstPass_6_5_uniform` (S6q.lean:26) applied to the named
   steps `WholePlaneLQGExistenceStep` (Duplantier-Sheffield 2011, Proposition 1.1),
   `WholePlaneLQGCoordinateChangeStep` (eq:gff-scaling) and `WholePlaneUpperVolumeTailStep` (Rhodes-Vargas 2014,
-  Theorem 2.6). The coordinate-change step is stated for the dyadic predicate `IsLQGMeasure` of Harmonic-Balls;
+  Theorem 2.6). The three steps are proved as `FirstPass.Derived.wholePlaneLQGExistenceStep_holds` and
+  `FirstPass.Derived.wholePlaneLQGCoordinateChangeStep_holds` (LQGMeasureInputs.lean) and
+  `FirstPass.Derived.wholePlaneUpperVolumeTailStep_holds` (UpperVolumeTail.lean), and `h65` as
+  `FirstPass64.firstPass_6_5_uniform_derivedInputs` (Counted.lean). The coordinate-change step is stated for the dyadic
+  predicate `IsLQGMeasure` of Harmonic-Balls;
   its proved counterpart `WholePlaneLQGCoordinateChangeStepCont` (Proofs/Field/WholePlaneLQGCont.lean:86) is for the
   all-scales predicate `IsLQGMeasureCont` (eq:measure-lim), and no dyadic-to-all-scales bridge is in the tree.
 -/

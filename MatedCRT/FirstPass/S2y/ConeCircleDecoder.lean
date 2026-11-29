@@ -5,8 +5,7 @@ import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 /-!
 # `ConeCircleDecoderStep`: Borel decoder from in-probability pairing approximants
 
-Section 4 of the decoder write-up (lines 362–578) proves that
-every pairing of a quantum cone is almost surely a measurable function of its circle average process, in three steps:
+Every pairing of a quantum cone is almost surely a measurable function of its circle average process, in three steps:
 4.1 a measurable approximant of each pairing from countably many circle coordinates (Riemann sums over the plane);
 4.2 convergence in probability of the approximants to the pairing;
 4.3 extraction of a Borel decoder from an almost surely convergent subsequence and `limsup`.
@@ -14,7 +13,9 @@ every pairing of a quantum cone is almost surely a measurable function of its ci
 This file proves 4.3 in general (`exists_borel_decoder_of_tendstoInMeasure`) and the reduction
 `coneCircleDecoderStep_of_pairingApprox`: `ConeCircleDecoderStep` follows from approximants `A φ n` that are
 measurable (4.1, named binder `hA`) and converge in probability to every pairing of every quantum cone (4.2, named
-binder `hconv`). Not yet proved here: `hA` (section 1 `measurable_planeQuad_eval` of `S2y/ConeRadialCodes.lean`) and `hconv` (the whole-plane GFF L² computation and the radial approximate identity).
+binder `hconv`). Not yet proved here: `hA` (section 1 `measurable_planeQuad_eval` of `S2y/ConeRadialCodes.lean`) and
+`hconv` (the whole-plane GFF L² computation and the radial approximate identity). `ConeCircleDecoderStep` itself is
+proved as `LQGMeasure.coneCircleDecoderStep_proved_radial` (LateralAssembly250.lean).
 -/
 
 namespace MatedCRT.LQGMeasure

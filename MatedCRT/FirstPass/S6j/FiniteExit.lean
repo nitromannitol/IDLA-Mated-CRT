@@ -11,7 +11,7 @@ bound `P_v(τ_W > kL) ≤ (1-q)^k`, so the finite-set exit times are almost sure
 exit times are almost surely finite stopping times).
 
 * `nextExitSchedule W j`: the successive exit times, `T_0 = 0` and `T_{j+1} = nextExit (W j) T_j`, i.e.
-  `T_{j+1} = T_j + vExitTime (W j (X_{T_j})) (pathShift T_j X)` (write-up C1, eq (27)).
+  `T_{j+1} = T_j + vExitTime (W j (X_{T_j})) (pathShift T_j X)`.
 * `isWalkRandomTime_nextExitSchedule`: each `T_j` is a walk random time (`{T_j = k}` is `pathHist k`-measurable),
   by `NextExitStop.exists_pathHist_of_determinacy` and `NextExitStop.vExitTime_pathShift_congr`.
 * `srwLaw_nextExit_top_null`: after a walk random time `τ`, the walk leaves the window `W (X_τ)` almost surely

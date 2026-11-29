@@ -4,13 +4,13 @@ import MatedCRT.FirstPass.S6h.Successive
 import MatedCRT.FirstPass.S6e.Relation
 
 /-!
-# The pathwise containment `T_N < τ_U` (Lemma 6.8, write-up C3, C10-C12)
+# The pathwise containment `T_N < τ_U` (Lemma 6.8)
 
 For a fixed legal path `x` of the cell walk, started at `a`, with the successive exit times `T_j = exitSchedule W j`
-of the windows `W y = I(B_{2R(z y)}(z y))` (write-up C1-C3), the induction below proves, for `j ≤ N`:
-* `P(j)`: `T_j = t` for some `t ∈ ℕ` and `|η(x_t) - η(a)| ≤ 3 j s` (write-up (C6); `s = √δ`, `δ = Δ(p,r)`);
-* `Q(j)`: `x n ∈ killed ε η Θ F0 r` for every `n ≤ t` (the killed set of write-up (10)).
-At `j = N` this gives `T_N < vExitTime (killed ...)` (write-up (C12)).
+of the windows `W y = I(B_{2R(z y)}(z y))`, the induction below proves, for `j ≤ N`:
+* `P(j)`: `T_j = t` for some `t ∈ ℕ` and `|η(x_t) - η(a)| ≤ 3 j s` (`s = √δ`, `δ = Δ(p,r)`);
+* `Q(j)`: `x n ∈ killed ε η Θ F0 r` for every `n ≤ t` (the killed set).
+At `j = N` this gives `T_N < vExitTime (killed...)`.
 -/
 
 namespace MatedCRT
@@ -36,7 +36,7 @@ lemma vExitTime_eq_coe_spec {A : Set ℤ} {x : ℕ → ℤ} {k : ℕ} (h : vExit
       exact Nat.find_min hex hlt hc
   · simp at h
 
-/-- A vertex whose point lies at distance in `(0, r)` from `K` and off `Θ` is in the killed set (write-up (10)). -/
+/-- A vertex whose point lies at distance in `(0, r)` from `K` and off `Θ` is in the killed set. -/
 lemma mem_killed_of_infDist {ε r : ℝ} {η : ℝ → ℂ} (hη : Continuous η) (hε : 0 < ε) {Θ F0 : Finset ℤ}
     (hF : cellVertices ε η (thickening r (fillCells ε η (↑Θ : Set ℤ))) ⊆ (↑F0 : Set ℤ)) {v : ℤ}
     (h0 : 0 < Metric.infDist (vertexPoint ε η v) (fillCells ε η (↑Θ : Set ℤ)))
@@ -59,7 +59,7 @@ lemma mem_killed_of_infDist {ε r : ℝ} {η : ℝ → ℂ} (hη : Continuous η
     linarith
   exact (S6k.sdiff_W_subset_killed hη hε hF) ⟨hmem, hv⟩
 
-/-- A cell of a vertex in the window `I(B)` lies in the ball `B` (write-up C3, connectedness). -/
+/-- A cell of a vertex in the window `I(B)` lies in the ball `B` (connectedness). -/
 lemma cell_subset_of_mem_interior {ε : ℝ} {η : ℝ → ℂ} (hη : Continuous η) (z : ℂ) (R : ℝ) {k : ℤ}
     (hk : k ∈ interiorCellVertices ε η (ball z R)) : cell ε η k ⊆ ball z R := by
   obtain ⟨h1, h2⟩ := hk

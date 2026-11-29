@@ -4,7 +4,7 @@ import MatedCRT.FirstPass.S4S6c.PrintedGreen68
 # Annulus geometry of the test disk
 
 The closed annulus `A_{R,2R}(z) = {u : R ≤ |u - z| ≤ 2R}`.
-Write-up B5-B6: with `x` at distance `4R/3 ± d` from `z`, `d ≤ R/100` (cell-size bound), the test disk
+With `x` at distance `4R/3 ± d` from `z`, `d ≤ R/100` (cell-size bound), the test disk
 `D = B_{R/4}(x)` and its `δ`-thickening `E = B_δ(D)` with `δ ≤ R/100` lie in `A_{R,2R}(z)`. Consequently the
 potential supremum of `draft_sup_le_of_annulus` (PrintedGreen68.lean) applies with `A = A_{R,2R}(z)`, and only the
 good-annulus bound `hF`, the integrability `hint` and the finiteness `μ A ≠ ⊤` remain as inputs.

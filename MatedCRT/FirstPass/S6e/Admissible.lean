@@ -10,7 +10,7 @@ For a configuration `(Θ, F0, A, a)` (finite
 vertex sets `Θ` (the filled set), `F0 = F` (the branch), `A` (the target set), a vertex `a`) and constants `s1, βm`
 of (14)-(15), the radius-dependent predicate is
 `Φ x := Admissible x → P(exit event of U_x, A) ≤ 1/2` (B1 probability), with `U_x = killed x = {v ∈ F0 : d_v < x} \ Θ`
-(write-up (10)) and `Admissible x` the conjunction of (12) for `a`, `A ⊆ U_x`, and the sparsity (15).
+and `Admissible x` the conjunction of (12) for `a`, `A ⊆ U_x`, and the sparsity (15).
 The guard `α ≤ x ≤ β` of (17) is included in `PhiG`, so that `hconst` of `Universal.forall_Icc_of_rat_and_crit` holds
 for the exact type. The critical set (16) is finite; `d_v, M_a, c_B` are the real parts of the countable formulas
 of `Geometry.lean`.
@@ -25,19 +25,19 @@ namespace Lemma68Admissible
 
 open Lemma68Geometry Lemma68Walk
 
-/-- `d_v` as a real number (write-up (3)). -/
+/-- `d_v` as a real number. -/
 noncomputable def dd (ε : ℝ) (η : ℝ → ℂ) (Θ : Finset ℤ) (v : ℤ) : ℝ := (cellDist ε η Θ v).toReal
 
-/-- `M_a` as a real number (write-up (4)). -/
+/-- `M_a` as a real number. -/
 noncomputable def ddMax (ε : ℝ) (η : ℝ → ℂ) (Θ : Finset ℤ) (a : ℤ) : ℝ := (cellDistMax ε η Θ a).toReal
 
-/-- `c_B` as a real number (write-up (5)). -/
+/-- `c_B` as a real number. -/
 noncomputable def cRad (ε : ℝ) (η : ℝ → ℂ) (B : Finset ℤ) : ℝ := (capRadius ε η B).toReal
 
-/-- `t_B = (|B| ε / s₁)^{1/(2β⁻)}` (write-up (14)-(15)). -/
+/-- `t_B = (|B| ε / s₁)^{1/(2β⁻)}`. -/
 noncomputable def tRad (ε s1 βm : ℝ) (B : Finset ℤ) : ℝ := ((B.card : ℝ) * ε / s1) ^ (1 / (2 * βm))
 
-/-- The killed set `U_x = {v ∈ F0 : d_v < x} \ Θ` (write-up (10)). -/
+/-- The killed set `U_x = {v ∈ F0: d_v < x} \ Θ`. -/
 def killed (ε : ℝ) (η : ℝ → ℂ) (Θ F0 : Finset ℤ) (x : ℝ) : Set ℤ :=
   {v | v ∈ F0 ∧ dd ε η Θ v < x ∧ v ∉ Θ}
 
@@ -47,17 +47,17 @@ def Admissible (ε : ℝ) (η : ℝ → ℂ) (Θ F0 A : Finset ℤ) (a : ℤ) (s
   (2 * dd ε η Θ a ≤ x ∧ x ≤ 2 * ddMax ε η Θ a) ∧ (↑A ⊆ killed ε η Θ F0 x) ∧
     ∀ B ⊆ A, B.Nonempty → x ≤ cRad ε η B ∨ tRad ε s1 βm B < x
 
-/-- The admissibility implication with the quenched exit probability `P` of B1 (write-up §6, Step 2). -/
+/-- The admissibility implication with the quenched exit probability `P`. -/
 noncomputable def Phi (ε : ℝ) (η : ℝ → ℂ) (Θ F0 A : Finset ℤ) (a : ℤ) (s1 βm : ℝ) (P : Measure (ℕ → ℤ))
     (x : ℝ) : Prop :=
   Admissible ε η Θ F0 A a s1 βm x → P (exitEvent (killed ε η Θ F0 x) ↑A) ≤ 1 / 2
 
-/-- The guarded predicate `x ↦ (α ≤ x ≤ β) → Φ x` of write-up (17). -/
+/-- The guarded predicate `x ↦ (α ≤ x ≤ β) → Φ x`. -/
 noncomputable def PhiG (ε : ℝ) (η : ℝ → ℂ) (Θ F0 A : Finset ℤ) (a : ℤ) (s1 βm : ℝ) (P : Measure (ℕ → ℤ))
     (α β x : ℝ) : Prop :=
   (α ≤ x ∧ x ≤ β) → Phi ε η Θ F0 A a s1 βm P x
 
-/-- The finite critical set (write-up (16)): `α`, `β`, the values `d_v` for `v ∈ F0 ∪ A`, the boundary values
+/-- The finite critical set: `α`, `β`, the values `d_v` for `v ∈ F0 ∪ A`, the boundary values
 `2 d_a`, `2 M_a`, and `c_B`, `t_B` for the subsets `B ⊆ A`. -/
 noncomputable def critSet (ε : ℝ) (η : ℝ → ℂ) (Θ F0 A : Finset ℤ) (a : ℤ) (s1 βm α β : ℝ) : Set ℝ :=
   {α, β} ∪ (fun v => dd ε η Θ v) '' ↑(F0 ∪ A) ∪ {2 * dd ε η Θ a, 2 * ddMax ε η Θ a} ∪
@@ -70,7 +70,7 @@ lemma critSet_finite (ε : ℝ) (η : ℝ → ℂ) (Θ F0 A : Finset ℤ) (a : �
     (Set.Finite.biUnion (Finset.finite_toSet _) fun B _ => Set.toFinite _)
   exact (Finset.finite_toSet _).image _
 
-/-- Comparison of a fixed real `c ∉ [r, s]` with two radii `r ≤ s` (write-up §5.4: the four comparison forms). -/
+/-- Comparison of a fixed real `c ∉ [r, s]` with two radii `r ≤ s` (the four comparison forms). -/
 lemma cmp_const {c r s : ℝ} (hrs : r ≤ s) (hc : c ∉ Icc r s) :
     (c < r ↔ c < s) ∧ (r < c ↔ s < c) ∧ (c ≤ r ↔ c ≤ s) ∧ (r ≤ c ↔ s ≤ c) := by
   rcases lt_or_ge c r with h1 | h1
@@ -115,7 +115,7 @@ lemma mem_critSet_tRad {ε : ℝ} {η : ℝ → ℂ} {Θ F0 A : Finset ℤ} {a :
   exact Or.inr (Set.mem_iUnion₂.2 ⟨B, Finset.mem_powerset.2 hB, Or.inr rfl⟩)
 
 /-- (B2, `hconst` of `forall_Icc_of_rat_and_crit`, exact type) If `r ≤ s` and `[r, s]` avoids the critical set, then
-the guarded predicate takes the same truth value at `r` and `s` (write-up §5.4-5.5). -/
+the guarded predicate takes the same truth value at `r` and `s`. -/
 theorem PhiG_iff_of_avoid {ε : ℝ} {η : ℝ → ℂ} {Θ F0 A : Finset ℤ} {a : ℤ} {s1 βm α β : ℝ}
     {P : Measure (ℕ → ℤ)} {r s : ℝ} (hrs : r ≤ s)
     (hC : ∀ c ∈ critSet ε η Θ F0 A a s1 βm α β, c ∉ Icc r s) :
@@ -201,7 +201,7 @@ lemma measurableSet_admissible {η : Ω → ℝ → ℂ} (hη : ∀ q : ℚ, Mea
       (measurableSet_lt measurable_const hR)
   exact (h1.inter h2).inter (h3.inter h4)
 
-/-- (B2, the stronger interface of write-up §6, Steps 1-3) For a measurable radius `R`, the predicate `ω ↦ Φ ω (R ω)`
+/-- (The stronger interface) For a measurable radius `R`, the predicate `ω ↦ Φ ω (R ω)`
 is measurable: the admissibility is a Boolean combination of threshold events, and the exit probability at `R(ω)` is
 measurable by the cylinder argument of B1 (`Walk.measurableSet_quenchedExit_le`) applied to the variable killed set. -/
 theorem measurableSet_Phi {η : Ω → ℝ → ℂ} (hη : ∀ q : ℚ, Measurable fun ω => η ω (q : ℝ))

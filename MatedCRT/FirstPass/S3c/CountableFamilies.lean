@@ -29,7 +29,8 @@ theorem measurable_eval_comp {Ω γ : Type*} (mΩ : MeasurableSpace Ω) [Measura
     measurable_from_prod_countable_left fun m => hf m
   exact h.comp (measurable_id.prodMk hk)
 
-/-- The rescaled function `ū^ε` at the sample `ω` and the scale index `n` (write-up eq:discrete-scaling). -/
+/-- The rescaled function `ū^ε` at the sample `ω` and the scale index `n` (paper/idla_mated_crt-corrected.tex,
+eq:discrete-scaling). -/
 noncomputable def rsc {Ω : Type} [MeasurableSpace Ω] (S : MatedCRTEnv Ω) (E : Ω → ℕ → ℝ) (u : Ω → ℕ → ℤ → ℝ) (ω : Ω) (n : ℕ) :
     ℂ → ℝ :=
   rescale (S.mε (E ω n)) (E ω n) (S.η ω) (u ω n)

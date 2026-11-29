@@ -125,7 +125,7 @@ lemma probTendsToOne_of_ae {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} {p 
   have h1 : P {ω | p ω}ᶜ = 0 := ae_iff.1 h
   exact tendsto_const_nhds.congr' (Filter.Eventually.of_forall fun _ => h1.symm)
 
-/-- Named input: the guarded exit bound (write-up (17)) holds with probability tending to one, with constants
+/-- Named input: the guarded exit bound holds with probability tending to one, with constants
 `ω₀` (depending on `γ`), `R ≤ min(ρ/4, rAmp q₀ ζ)`, `q₀ = q⋆/9`, `p ≤ 3`, `ζ < 1/2`, and a measurable radius `dd`
 with `0 < dd ≤ R`. This is the output of `Lemma68Config.probTendsToOne_lemma68_guarded` once its schedule input
 `hsch` is discharged; it is NOT proved here. -/

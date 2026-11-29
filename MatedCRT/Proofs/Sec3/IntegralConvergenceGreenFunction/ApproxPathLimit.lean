@@ -17,7 +17,8 @@ continuous circle averages (paper argument):
   almost surely, so the limit functional is an almost sure limit of measurable functions.
 
 The first clause of `LBMPathFunctionalMeasurableStep` follows for every valid environment. The second clause (measurability of the
-expectations in the environment) is not proved here.
+expectations in the environment) is not proved here; `LBMPathFunctionalMeasurableStep` is proved as
+`lbmPathFunctionalMeasurableStep_holds` (PathFunctionalStep.lean).
 -/
 
 namespace MatedCRT

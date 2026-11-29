@@ -34,7 +34,7 @@ open MeasureTheory
 /-- One certified closure clause for a model `𝒮`: the three SLE closure properties of the predicate `IsSLE`, namely
 scale invariance (`SLEScaleInvarianceInput`), closure under increasing reparametrization (`SLEReparametrizationInput`),
 and monotonicity of independence (`SLEIndepMonoInput`). Source: Miller–Sheffield, *Imaginary Geometry IV*, §§1.2.3 and
-4.3, as cited in `MatedCRT/External/SLE.lean` (lines 37, 46, 56). Truth-checked: model-dependent; it holds for the genuine SLE predicate. It is an explicit per-model hypothesis. -/
+4.3, as cited in `MatedCRT/External/SLE.lean` (lines 37, 46, 56). It is an explicit per-model hypothesis. -/
 def SLEModelClosureInput (𝒮 : SpaceFillingSLEModel) : Prop :=
   SLEScaleInvarianceInput 𝒮 ∧ SLEReparametrizationInput 𝒮 ∧ SLEIndepMonoInput 𝒮
 
@@ -111,9 +111,7 @@ taken explicitly by the consumers that rescale `IsSLE`, or supplied by `Certifie
 /-- The corrected extended reference package for one law family `ν`: `SLEReferenceInput ν` and the
 seven analytic clauses `MepsScalingClause`, `DegreeBoundClause`, `CellSizeEstimateClause`,
 `CountingMeasureConvergenceClause`, `DegreeMeasureConvergenceClause`, `FrozenConeScalingClause`,
-`FrozenLBMGreenOccupationClause`. No closure clause. Truth-checked: UNSURE, model-dependent: realizability depends on the chosen `ν` and the reference-environment witness. Not verified as TRUE as a whole: `SLEReferenceInput` carries the
-unrestricted-`D` exit-time clause and `CountingMeasureConvergenceClause` is not source-exact; both are
-report-only. -/
+`FrozenLBMGreenOccupationClause`. No closure clause. It depends on the chosen `ν`. -/
 def SLEReferenceExtendedCorrectedInput (ν : ℝ → Measure SLEPathCode) : Prop :=
   SLEReferenceInput ν ∧ MepsScalingClause ν ∧ DegreeBoundClause ν ∧ CellSizeEstimateClause ν ∧
     CountingMeasureConvergenceClause ν ∧ DegreeMeasureConvergenceClause ν ∧

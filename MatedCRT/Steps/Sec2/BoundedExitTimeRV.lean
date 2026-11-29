@@ -14,7 +14,8 @@ BG20 Lemma A.1) by the partition of the integral into dyadic annuli which the pr
 * On the same event, `sup_{D ⊆ B_ρ} 𝓜(D) ≤ 𝓜(B_ρ) < ∞` (`largestExitTimeRV_ball_zero_lt_top_of_dyadic`); its
   probability tends to `1` as `δ → 0`, which gives the first statement (instead of the Borel-Cantelli argument with
   BG20 Lemma A.3 of line 908).
-The cited input is Lemma 2.7 (`VolumeGrowthStmt`) only; BG20 Lemma A.3 and BG20 (5.3) are not needed.
+The input is Lemma 2.7 (`VolumeGrowthStmt`, proved as `FirstPass.Derived.volumeGrowthStmt_holds`
+(CoreExitTimeFromBG20.lean)) only; BG20 Lemma A.3 and BG20 (5.3) are not needed.
 -/
 
 namespace MatedCRT

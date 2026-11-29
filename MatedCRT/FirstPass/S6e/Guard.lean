@@ -9,8 +9,8 @@ import MatedCRT.FirstPass.S4S6c.Uniform68Env
 
 `Lemma68Concrete.configuration_le_pow_concrete` (`FirstPass/S6h/Schedule.lean`) gives the configuration bound
 `∃ N, r^(-ζ)/200 ≤ N ∧ exitQ ≤ (1 - q₀/(1+log(1/r))²)^N` on the admissible configurations, from the per-state
-inputs `StateTestInputs` (write-up C4) and the containment `ConcreteC12` (write-up C12), both on `E ε ∩ G`.
-This file turns that bound into the probability statement `probTendsToOne_guard_concrete` (write-up (17)), with
+inputs `StateTestInputs` and the containment `ConcreteC12`, both on `E ε ∩ G`.
+This file turns that bound into the probability statement `probTendsToOne_guard_concrete`, with
 `probTendsToOne_uniform_half_guarded` (`S6e/Final.lean`). The hypothesis `hsch` of `probTendsToOne_lemma68_guarded`
 is therefore no longer needed.
 
@@ -31,7 +31,7 @@ namespace Lemma68Guard
 
 open Lemma68Config Lemma68Concrete Lemma68Final
 
-/-- The guarded probability bound (write-up (17)) from the concrete configuration lemma. -/
+/-- The guarded probability bound from the concrete configuration lemma. -/
 theorem probTendsToOne_guard_concrete {Ω : Type} [MeasurableSpace Ω] (S : MatedCRTEnv Ω) (ρ s₀ γ : ℝ)
     {E : ℝ → Set Ω} (hE : ProbTendsToOne S.P E) {G : Set Ω} (hG : S.P Gᶜ = 0)
     {α : ℝ → ℝ} (hα : ∀ ε, 0 < ε → 0 < α ε) {dd : Ω → ℝ} {R : ℝ} (hdd : ∀ ω, dd ω ≤ R)
@@ -67,7 +67,8 @@ theorem ae_envRegular {𝒮 : SpaceFillingSLEModel} {γ : ℝ} {Ω : Type} [Meas
     S.P {ω | ¬ EnvRegular S ω} = 0 :=
   ae_iff.1 (Uniform68Env.ae_envInputs hγ0 hγ2 hS)
 
-/-- Named input (probabilistic content of write-up C4 and of the cell-size mesh, for each valid environment): there
+/-- Named input (probabilistic content of `StateTestInputs` and of the cell-size mesh, for each valid environment):
+there
 are a radius `dd` and events `E`, `G` with `P(E)` tending to one and `P(Gᶜ) = 0`, on which the per-state inputs
 `StateTestInputs` (C4) and the mesh condition `hmesh` (cells meeting `B_ρ` have diameter at most
 `min (Delta p r / 100) (c0 * Delta p r)` for `r ≥ 10 ε^ω₀`, the form of `Lemma68Config.probTendsToOne_lemma68_concrete`)
@@ -90,7 +91,7 @@ def ConcreteGuardInputStmt (𝒮 : SpaceFillingSLEModel) : Prop :=
       FullAdm S ρ s₀ γ ε ω r i →
         ∃ Good : ℤ → Prop, StateTestInputs (S.mult ε ω) i.a ε (S.η ω) p r (good ε ω) (↑i.A : Set ℤ) qStar c0 Good)
 
-/-- The guarded exit bound as a probability statement, for every valid environment (write-up (17)); the form used by
+/-- The guarded exit bound as a probability statement, for every valid environment; the form used by
 `Lemma68Uniform.uniform_of_guard` (S6e/Uniform.lean). -/
 def GuardProbStmt (𝒮 : SpaceFillingSLEModel) : Prop :=
   ∀ γ : ℝ, 0 < γ → γ < 2 → ∃ ω₀ : ℝ, 0 < ω₀ ∧ ∀ ρ : ℝ, 0 < ρ → ρ < 1 →

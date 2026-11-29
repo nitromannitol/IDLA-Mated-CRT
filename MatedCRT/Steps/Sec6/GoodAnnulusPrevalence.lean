@@ -72,7 +72,8 @@ two circles), supported in `U`, hence the `L²` limit of the pairings with the m
 `(ν_{ε,x} - ν_{s,y}) * ψ_δ` supported in `U` (mollifier `ψ_δ`, `δ → 0`): DS11 Section 3.1 for `h^ℂ`, and for the cone
 field through Definition 2.1 (the lateral part has the law of that of `h^ℂ`, jointly in pairings and circle averages; the
 radial part enters both continuously). It is the only ingredient of `GoodAnnulusEventLocalityStep` not proved here
-(`MatedCRT/Proofs/Sec6/GoodAnnulusPrevalence/Locality.lean`). -/
+(`MatedCRT/Proofs/Sec6/GoodAnnulusPrevalence/Locality.lean`); `GoodAnnulusEventLocalityStep` is proved as
+`Lemma68Window.shortWindow_hL_proved` (ShortWindowClosed.lean). -/
 def CircleAverageModConstStep : Prop :=
   ∀ γ : ℝ, 0 < γ → γ < 2 → ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) (hC : Ω → (ℂ → ℝ) → ℝ)
     (hcirc : Ω → ℝ → ℂ → ℝ), IsProbabilityMeasure P → IsQuantumCone γ P hC hcirc →

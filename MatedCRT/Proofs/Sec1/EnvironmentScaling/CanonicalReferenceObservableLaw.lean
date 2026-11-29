@@ -39,7 +39,8 @@ states that its observable-law bridge uses Bonanno's LatticeProb field results v
 `HarmonicBalls.Proofs.Sec8.WholePlaneObservableLaw`. This file does not import those modules directly.
 
 Not claimed. The weak-limit identification of the conditioned law, which is the content of `DMS14Remark44PostLastZeroLaw`, is
-held as an explicit premise and not proved. The represented-circle recovery, a distribution-valued realization of the cone,
+held as an explicit premise and not proved here; it is proved as `Proposed.dms14Remark44PostLastZeroLaw`
+(DMSPostLastConditionedLaw.lean). The represented-circle recovery, a distribution-valued realization of the cone,
 and sublinear radial growth as a radial majorant (`RadialLogMajorant`) are not used here.
 -/
 

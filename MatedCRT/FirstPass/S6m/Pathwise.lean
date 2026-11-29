@@ -2,14 +2,14 @@ import Mathlib
 import MatedCRT.FirstPass.S6m.Path
 
 /-!
-# The pathwise containment `T_N < τ_U` (Lemma 6.8, write-up C6-C12)
+# The pathwise containment `T_N < τ_U` (Lemma 6.8)
 
-Induction on `j ≤ N` for a fixed legal path `x` started at `a` (write-up C3, C6-C11). With `s = √δ`, `g = δ/100`,
+Induction on `j ≤ N` for a fixed legal path `x` started at `a`. With `s = √δ`, `g = δ/100`,
 `K = fillCells Θ`, `U = killed ε η Θ F0 r`, the invariants are
-* `P(j)`: `T_j = t` for some `t ∈ ℕ` and `dist(η(x_t), η(a)) ≤ 3 j s` (write-up (C6)); here `x_t` is the vertex `x t`;
-* `Q(j)`: `x n ∈ U` for every `n ≤ t` (write-up (C11)).
+* `P(j)`: `T_j = t` for some `t ∈ ℕ` and `dist(η(x_t), η(a)) ≤ 3 j s`; here `x_t` is the vertex `x t`;
+* `Q(j)`: `x n ∈ U` for every `n ≤ t`.
 The step uses the window `I(B_{2R}(z))`, `z = Q_δ(η(x_t))`, `δ ≤ R ≤ s`, the connectedness of cells (Armitage-Gardiner),
-the cell-size bound `diam H_v ≤ d` for cells meeting `B_ρ` (write-up C1), and the start estimate (write-up C5).
+the cell-size bound `diam H_v ≤ d` for cells meeting `B_ρ`, and the start estimate.
 -/
 
 namespace MatedCRT
@@ -20,7 +20,7 @@ open MeasureTheory Set Metric Filter
 open scoped ENNReal
 open Lemma68Geometry Lemma68GeometryId Lemma68Admissible Lemma68Relation Lemma68Successive
 
-/-- **Pathwise containment (write-up C6-C12).** For a legal path `x` from `a` with finite successive exits up to `N`,
+/-- **Pathwise containment.** For a legal path `x` from `a` with finite successive exits up to `N`,
 `T_N < τ_U` where `U = killed ε η Θ F0 r`. -/
 theorem pathwise_containment {ε r ρ δ s d : ℝ} {η : ℝ → ℂ} (hη : Continuous η) (hε : 0 < ε)
     {m : ℤ → ℤ → ℕ} {Θ F0 : Finset ℤ} {a : ℤ} {N : ℕ}

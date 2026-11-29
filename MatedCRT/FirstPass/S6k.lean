@@ -23,7 +23,9 @@ cell-size estimate `lemma:cell-size-estimate`).
 
 Named inputs of the statements (hypotheses, not proved here): the adjacency of cells of the map (`hadj`, the pointwise
 form of `FrozenAdjacentCellsMeetAe`, `FirstPass/Frozen/S1S2S8SA.lean`, DMS14 Lemma 8.8); the cell-size bound at the
-radius scale (`hcs`, from `CellSizeEstimateStmt`, Draft Lemma 2.8); the closure of the filled set in a ball (`hK`);
+radius scale (`hcs`, from `CellSizeEstimateStmt`, Draft Lemma 2.8, proved as
+`FirstPass.Derived.cellSizeEstimateStmt_holds` (CellSizeOfConeCouplingProd.lean)); the closure of the filled set in a
+ball (`hK`);
 the almost sure finiteness of the exit time from `W` (`hexit`); the finiteness of `S' \ Θ` (`hfin`).
 -/
 

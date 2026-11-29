@@ -5,7 +5,7 @@ import MatedCRT.FirstPass.S4S6c.StrongMarkovState
 /-!
 # FirstPass S6j: the conditional step of Lemma 6.8 for simple random walk
 
-Source: write-up lines 836-860 (C15): at an almost surely finite stopping time `T`
+At an almost surely finite stopping time `T`
 of the walk, the conditional law of the future given `F_T` is the walk started at `X_T` (discrete strong Markov property,
 Norris, *Markov Chains*, Theorem 1.4.2); the tower property then gives the conditional test probability given `F_T`.
 
@@ -227,8 +227,8 @@ theorem srwLaw_condExp_strong_markov (m : ℤ → ℤ → ℕ) (a : ℤ) (τ : (
     setIntegral_atRandomTime_eq_tsum m a G τ hτ hs, tsum_congr hfib,
     ← ENNReal.tsum_toReal_eq hle, measureReal_def, hSM]
 
-/-- The test event `G_j` of C15 at the state `y`: the walk started at `y` leaves `A` at a time before its exit from the
-window `W y`. In the shifted frame at `T_j` this is `{∃ n, T_j ≤ n < T_{j+1}, X_n ∉ A}` (open-parts C15; bridge argument Step C).
+/-- The test event `G_j` at the state `y`: the walk started at `y` leaves `A` at a time before its exit from the
+window `W y`. In the shifted frame at `T_j` this is `{∃ n, T_j ≤ n < T_{j+1}, X_n ∉ A}`.
 Its complement is `TestBound68.stayIn W A y` (the walk stays in `A` until it exits `W y`). -/
 def testEvent (W : ℤ → Set ℤ) (A : Set ℤ) (y : ℤ) : Set (ℕ → ℤ) :=
   {p | ∃ i : ℕ, (i : ℕ∞) < vExitTime (W y) p ∧ p i ∉ A}
@@ -250,16 +250,15 @@ lemma measurableSet_testEvent (W : ℤ → Set ℤ) (A : Set ℤ) (y : ℤ) : Me
   · exact (measurable_pi_apply i) MeasurableSet.of_discrete
 
 /-- **The conditional step of Lemma 6.8 for the concrete test events.** For the random times `τ j`
-(the stopping times `T_j` of C3) and the test events `G_j = walkTestEvent (τ j) (testEvent (W j) A)`, the conditional
+(the stopping times `T_j`) and the test events `G_j = walkTestEvent (τ j) (testEvent (W j) A)`, the conditional
 test probability given `F_{τ j}` is at least `qStar / (1 + log(1/R_j))²` on `H_j`, almost surely.
 
 Inputs:
 * `hpt` is the per-test bound `srwLaw_y (stayIn) ≤ 1 - q(R_j)` at the state `y = X_{τ j}`: the conclusion of
-  `printed_test_bound` (S4S6c/PerTest68.lean:82, the quenched B18/C15 bound) with the test radius `r := R j x`; its
+  `printed_test_bound` (S4S6c/PerTest68.lean:82, the quenched bound) with the test radius `r := R j x`; its
   geometric hypotheses hold for `x ∈ H j` by the configuration (S6h.lean), and are not repeated here.
-* `hfin` is the almost sure finiteness of `T_j` on `H_j`. The written argument (open-parts C15, "almost surely finite
-  stopping time") states it but does not prove it; it is an input here.
-* `hR` are the radius bounds of C3, `hq0`, `hq1` the constant bounds (`qStar = 1/(288 C_d² K²)` of `printed_test_bound`). -/
+* `hfin` is the almost sure finiteness of `T_j` on `H_j`; it is an input here.
+* `hR` are the radius bounds, `hq0`, `hq1` the constant bounds (`qStar = 1/(288 C_d² K²)` of `printed_test_bound`). -/
 theorem hstep_concrete (m : ℤ → ℤ → ℕ) (a : ℤ) (τ : ℕ → (ℕ → ℤ) → ℕ∞) (hτ : ∀ j, IsWalkRandomTime (τ j))
     (W : ℕ → ℤ → Set ℤ) (A : Set ℤ) (H : ℕ → Set (ℕ → ℤ)) (R : ℕ → (ℕ → ℤ) → ℝ) {qStar : ℝ}
     (hq0 : 0 ≤ qStar) (hq1 : qStar ≤ 1)
