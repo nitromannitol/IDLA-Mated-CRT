@@ -1523,8 +1523,9 @@ Paths relative to `MatedCRT/FirstPass/Derived/`.
 - `hE`: `SheffieldWangEnvelopeHolds.lean`: `sheffieldWangEnvelope_holds : SheffieldWangEnvelope`, with no hypothesis
   (Sheffield–Wang (2016), proof of Theorem 1.2, pp. 10-11), from the whole-plane statement
   `SheffieldWang.wholePlaneWindowLimits_holds` and the transfer to the disc
-  `SheffieldWang.sheffieldWangEnvelope_of_windowLimits` (the `SheffieldWang*.lean` files). Two pieces adapted from
-  Leonardo Bonanno's lean-formalizations carry credit headers (`SheffieldWangDoob.lean`, `SheffieldWangPathLaw.lean`).
+  `SheffieldWang.sheffieldWangEnvelope_of_windowLimits` (the `SheffieldWang*.lean` files). Four files adapted, in whole
+  or in part, from Leonardo Bonanno's lean-formalizations carry credit headers (`SheffieldWangConstants.lean`,
+  `SheffieldWangConstantsPos.lean`, `SheffieldWangDoob.lean`, `SheffieldWangPathLaw.lean`).
 - `#print axioms` of the two forms (`MatedCRT/Audit/CanonicalAxioms.lean`) and of `sheffieldWangEnvelope_holds`,
   `zeroConeUniformRootLemmaA4Law_holds` and `ZeroConePolygonal.zeroConePolygonalConfiguration_of_lemmaA4Law`
   (`MatedCRT/Audit/DerivedCountedAxioms.lean`): the audit requires propext, Classical.choice, Quot.sound.
