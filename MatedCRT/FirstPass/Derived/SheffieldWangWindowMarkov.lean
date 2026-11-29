@@ -26,6 +26,7 @@ centres and scales at once.
 set_option autoImplicit false
 
 open MeasureTheory ProbabilityTheory Set
+open MatedCRT.LQGMeasureChart
 open scoped ENNReal
 
 namespace MatedCRT.SheffieldWang
