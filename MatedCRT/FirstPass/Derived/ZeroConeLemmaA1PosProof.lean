@@ -303,9 +303,11 @@ theorem measurePreserving_igDilationStep {γ : ℝ} (hγ : γ ∈ Ioo (0 : ℝ) 
 /-! ### The two statements on general objects -/
 
 /-- **Mixing of the whole-plane GFF modulo `2πχ` under dilation** (the whole-plane GFF analogue of Lemma A.1 in
-Remark A.2 of Gwynne–Miller–Sheffield, arXiv:1705.11161v5, p. 37, in mixing form: Miller–Sheffield,
-IG IV, arXiv:1302.4738v2, §2.2.1, pp. 46-48, and the log-covariance of the whole-plane GFF, Duplantier–Miller–Sheffield,
-arXiv:1409.7055v4, Lemma 4.9 and §4.3, p. 79). PENDING TRUTH CHECK.
+Remark A.2 of Gwynne–Miller–Sheffield, arXiv:1705.11161v5, p. 37, in mixing form). The whole-plane GFF modulo `2πχ`
+is that of Miller–Sheffield, IG IV, arXiv:1302.4738v2, §2.2.1, pp. 46-48; the orthogonal decomposition of its
+Hilbert space `H(ℂ)` into radially symmetric functions and functions with a common mean on all circles centred at
+the origin is Lemma 4.9 of Duplantier–Miller–Sheffield, arXiv:1409.7055v4, §4.3, p. 79. Proved as
+`igFieldDilationMixing` (ZeroConeCircleAverageInputsProof.lean).
 
 Let `h` be a whole-plane GFF normalized by `h_1(0) = 0` and `u` an independent uniform variable on `[0, 2πχ)`,
 `χ = 2/γ − γ/2`, and let `μ` be the law of the circle-average array of `h + u` at positive radii
@@ -328,7 +330,7 @@ embedding).
 It is proved from Lemma A.4 (`ZeroConeUniformRootLemmaA4`) by `zeroConeCircleAverageLemmaA1_of_lemmaA4`
 (ZeroConeLemmaA1Holds.lean), hence from the law clause of Lemma A.4 alone by
 `zeroConeCircleAverageLemmaA1_of_lemmaA4Law` (ZeroConeLemmaA4Holds.lean); that law clause,
-`ZeroConeUniformRootLemmaA4Law`, is the remaining named input.
+`ZeroConeUniformRootLemmaA4Law`, is proved as `zeroConeUniformRootLemmaA4Law_holds` (ZeroConeLemmaA4LawFinal.lean).
 
 Let `X₀'` be a whole-plane GFF and `b`, `b'` standard Brownian motions, with `X₀'` independent of `(b, b')` and `b`
 independent of `b'`, and let `h = coneField X₀' (coneRadial γ 0 b b')` be the circle-average embedding of the
