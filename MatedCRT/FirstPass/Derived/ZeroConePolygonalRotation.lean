@@ -1,4 +1,4 @@
-import MatedCRT.FirstPass.Derived.ZeroConeStandardBorelSteps
+import MatedCRT.FirstPass.Derived.ZeroConePolygonalQuarterTurnBase
 import MatedCRT.FirstPass.Derived.ZeroConePolygonalPremises
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4O.Prop48OPhase
 
@@ -34,7 +34,7 @@ open MatedCRTHarmonic MatedCRTHarmonic.MatedCRT
 
 /-- The rotation of a curve by `π/2` is its quarter turn. -/
 theorem rotCurve_neg_neg_pi_div_two (c : C(ℝ, ℂ)) :
-    IGLaw.rotCurve (-(-(Real.pi / 2))) c = GMS310Transfer.quarterTurnCurve c := by
+    IGLaw.rotCurve (-(-(Real.pi / 2))) c = quarterTurnCurve c := by
   ext t
   show Complex.exp (((-(-(Real.pi / 2)) : ℝ) : ℂ) * Complex.I) * c t = Complex.I * c t
   rw [neg_neg, Complex.ofReal_div, Complex.ofReal_ofNat, Complex.exp_pi_div_two_mul_I]
@@ -49,7 +49,7 @@ zero-cone curve parametrized by quantum area has the law of `η₀`. It is the f
 rotation identity of the zero-cone curve at the angle `-π/2`. -/
 theorem map_quarterTurnCurve_eta0
     (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm) (hγ : γ ∈ Ioo (0 : ℝ) 2) :
-    P.map (fun ω => GMS310Transfer.quarterTurnCurve (η₀ ω)) = P.map η₀ := by
+    P.map (fun ω => quarterTurnCurve (η₀ ω)) = P.map η₀ := by
   have := D.isProbabilityMeasure
   have hr : 0 < 2 * Real.pi * igChi γ := GMS4O.p48o_period_pos D
   have : Fact (0 < 2 * Real.pi * igChi γ) := ⟨hr⟩
@@ -69,7 +69,7 @@ theorem map_quarterTurnCurve_eta0
     AEMeasurable.map_map_of_aemeasurable measurable_fst.aemeasurable hR] at hfst
   have e : (Prod.fst ∘ fun ω => (IGLaw.rotCurve (-(-(Real.pi / 2))) (η₀ ω),
       IGLaw.modRep (2 * Real.pi * igChi γ) (-(igChi γ * -(Real.pi / 2)) + U ω))) =
-      fun ω => GMS310Transfer.quarterTurnCurve (η₀ ω) := by
+      fun ω => quarterTurnCurve (η₀ ω) := by
     funext ω
     exact rotCurve_neg_neg_pi_div_two (η₀ ω)
   rw [e] at hfst
