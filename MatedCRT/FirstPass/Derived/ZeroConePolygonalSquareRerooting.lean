@@ -828,7 +828,7 @@ theorem exactSquareRerooting_polygonal (D : IsMatingOfTreesCoupling γ P X X₀ 
     exact similarityConfig_eq_of_isSimilar h hsc (LinearIsometryEquiv.apply_symm_apply _ z)
   have hΛ : Measurable fun p : ((Field × C(ℝ, ℂ)) × ℝ) × (ZeroConeRoot.DyCoord × (ℝ × ℝ) × ℝ) =>
       F (curveConfig H₀ (squareCurve γ ((n : ℝ≥0∞) + 1) (Cn n) qc p.1 p.2)) := by
-    have h := (hF.comp (measurable_curveConfig hK)).comp (measurable_squareCurve γ _ (hCnm n) hqcm)
+    have h := (hF.comp (measurable_curveConfig hK)).comp (measurable_squareCurve γ ((n : ℝ≥0∞) + 1) (hCnm n) hqcm)
     simp only [Function.comp_def] at h
     exact h
   have hinner : Measurable fun w : (Ω × ℝ) × (ZeroConeRoot.DyCoord × ℝ) =>

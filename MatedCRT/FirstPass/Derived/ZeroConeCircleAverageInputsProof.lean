@@ -275,7 +275,7 @@ section Dense
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-theorem abs_sub_clamp_le {a b : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1) :
+theorem abs_sub_clamp_unit_le {a b : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1) :
     |a - max 0 (min 1 b)| ≤ |a - b| := by
   rcases le_total b 0 with hb | hb
   · rw [min_eq_right (hb.trans zero_le_one), max_eq_left hb, sub_zero, abs_of_nonneg ha0,
@@ -308,7 +308,7 @@ theorem exists_mem_integral_norm_indicator_sub_le {𝕋 : Type*} [TopologicalSpa
   have hg'le : ∀ y, ‖A.indicator (1 : 𝕋 → ℂ) y - g' y‖ ≤ |A.indicator (1 : 𝕋 → ℝ) y - g y| := by
     intro y
     rw [hcast, hg'apply, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
-    exact abs_sub_clamp_le (hF01 y).1 (hF01 y).2
+    exact abs_sub_clamp_unit_le (hF01 y).1 (hF01 y).2
   have hg'n : ∀ y, ‖g' y‖ ≤ 1 := fun y => by
     rw [hg'apply, Complex.norm_real, Real.norm_eq_abs, abs_le]
     constructor
