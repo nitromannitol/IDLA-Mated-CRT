@@ -9,7 +9,7 @@ exhausts the plane, and let `μ` be a measure finite on compact sets. The root s
 `S_{rootGen μ q m}` of the chain (`ZeroConeRoot.rootGen`).
 
 * `rootGen_tiltArea_eq`: for a continuous nonnegative `g` with compact support, tilting `μ` by `e^g` adds the
-  constant `D = ∫ (e^g - 1) dμ` to the masses of all squares of the chain containing the support of `g`, so tha
+  constant `D = ∫ (e^g - 1) dμ` to the masses of all squares of the chain containing the support of `g`, so that
   `rootGen (e^g μ) q (m + D) = rootGen μ q m` for `m` large.
 * `tendsto_volume_inter_rootSquare_div`: if `μ` has infinite total mass, then the root squares exhaust the plane
   as the mass `m` tends to infinity, so for a bounded set `K` the fraction of the root square covered by `K`
@@ -39,8 +39,8 @@ theorem tiltArea_lt_top {g : ℂ → ℝ} {μ : Measure ℂ} [IsFiniteMeasureOnC
   lt_of_le_of_lt (tiltArea_le hM hK.measurableSet)
     (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hK.measure_lt_top)
 
-/-- **Target 7.** Let `q` be a dyadic system, compatible and off the grid at the origin, whose chain of squares a
-the origin eventually contains every ball, and `g ≥ 0` continuous with compact support. If `μ` is finite on compac
+/-- **Target 7.** Let `q` be a dyadic system, compatible and off the grid at the origin, whose chain of squares at
+the origin eventually contains every ball, and `g ≥ 0` continuous with compact support. If `μ` is finite on compact
 sets, then for every mass `m` at least the mass `m₀` of a square of the chain containing the support of `g`,
 the root generation of `e^g μ` at mass `m + D`, `D = ∫ (e^g - 1) dμ`, is the root generation of `μ` at mass `m`. -/
 theorem rootGen_tiltArea_eq {g : ℂ → ℝ} {μ : Measure ℂ} [IsFiniteMeasureOnCompacts μ]
@@ -73,11 +73,11 @@ theorem rootGen_tiltArea_eq {g : ℂ → ℝ} {μ : Measure ℂ} [IsFiniteMeasur
   obtain ⟨j₀, hj₀⟩ := hexh R
   have hsupp : ∀ j : ℤ, j₀ ≤ j → tsupport g ⊆ squareAt q.1 q.2.1 q.2.2 j 0 := fun j hj =>
     (hR.trans hj₀).trans (hmono hj)
-  -- the tilted mass of the squares containing the suppor
+  -- the tilted mass of the squares containing the support
   have hν : ∀ j : ℤ, j₀ ≤ j → ZeroConeRoot.chainMass (tiltArea g μ) q j = ZeroConeRoot.chainMass μ q j + D' := by
     intro j hj
     rw [chainMass_eq hfinν, chainMass_eq hfinμ]
-    have hS : MeasurableSet (squareAt q.1 q.2.1 q.2.2 j 0) := (isCompact_squareAt j 0).measurableSe
+    have hS : MeasurableSet (squareAt q.1 q.2.1 q.2.2 j 0) := (isCompact_squareAt j 0).measurableSet
     rw [tiltArea_apply g μ hS]
     have h1 : ∀ z, ENNReal.ofReal (Real.exp (g z)) = 1 + ENNReal.ofReal (Real.exp (g z) - 1) := by
       intro z
@@ -107,7 +107,7 @@ theorem rootGen_tiltArea_eq {g : ℂ → ℝ} {μ : Measure ℂ} [IsFiniteMeasur
   · unfold ZeroConeRoot.rootGen
     congr 1
     ext j
-    simp only [mem_setOf_eq]
+    simp only [mem_ofPred_eq]
     rcases le_total j₀ j with hj | hj
     · rw [hν j hj]
       exact ENNReal.add_le_add_iff_right hD'top
@@ -174,7 +174,7 @@ theorem tendsto_volume_inter_rootSquare_div {μ : Measure ℂ} [IsFiniteMeasureO
     refine h.congr fun j => ?_
     rw [volume_squareAt]
   have hinv : Tendsto (fun j : ℤ => (volume (squareAt q.1 q.2.1 q.2.2 j 0))⁻¹) atTop (𝓝 0) := by
-    have h := (ENNReal.continuous_inv.tendsto ⊤).comp hvol
+    have h := tendsto_inv_iff.2 hvol
     rwa [ENNReal.inv_top] at h
   have hKfin : volume K ≠ ⊤ := hK.measure_lt_top.ne
   have hup : Tendsto (fun j : ℤ => volume K * (volume (squareAt q.1 q.2.1 q.2.2 j 0))⁻¹) atTop (𝓝 0) := by
@@ -182,10 +182,10 @@ theorem tendsto_volume_inter_rootSquare_div {μ : Measure ℂ} [IsFiniteMeasureO
     rwa [mul_zero] at h
   have hratio : Tendsto (fun j : ℤ => volume (K ∩ squareAt q.1 q.2.1 q.2.2 j 0) /
       volume (squareAt q.1 q.2.1 q.2.2 j 0)) atTop (𝓝 0) := by
-    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hup (fun _ => zero_le _) fun j => ?_
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hup (fun _ => zero_le) fun j => ?_
     rw [div_eq_mul_inv]
-    exact mul_le_mul_right' (measure_mono inter_subset_left) _
-  exact hratio.comp hroo
+    exact mul_le_mul' (measure_mono inter_subset_left) le_rfl
+  exact hratio.comp hroot
 
 /-- The case `m = n + 1`, `n : ℕ`, of `tendsto_volume_inter_rootSquare_div`. -/
 theorem tendsto_volume_inter_rootSquare_div_nat {μ : Measure ℂ} [IsFiniteMeasureOnCompacts μ]

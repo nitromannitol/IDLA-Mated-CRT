@@ -92,6 +92,7 @@ theorem tsupport_phaseTilt_subset_closedBall (γ : ℝ) (j : ℕ) :
   refine (tsupport_mul_subset_right (f := fun _ : ℂ => γ / (j + 1))).trans ?_
   show tsupport (fun z => phaseBumpData z) ⊆ _
   rw [phaseBumpData.tsupport_eq]
+  exact Set.Subset.rfl
 
 theorem hasCompactSupport_phaseTilt (γ : ℝ) (j : ℕ) : HasCompactSupport (phaseTilt γ j) :=
   (isCompact_closedBall _ _).of_isClosed_subset (isClosed_tsupport _) (tsupport_phaseTilt_subset_closedBall γ j)
@@ -142,7 +143,7 @@ theorem integrable_exp_phaseTilt_sub_one {γ : ℝ} (hγ : 0 ≤ γ) (j : ℕ) {
   have hcont : Continuous (fun z => Real.exp (phaseTilt γ j z) - 1) :=
     ((contDiff_phaseTilt γ j).continuous.rexp).sub continuous_const
   rw [exp_phaseTilt_sub_one_eq_indicator, integrable_indicator_iff hK]
-  refine Measure.integrableOn_of_bounded hμ.ne hcont.aestronglyMeasurable (Real.exp (γ / (j + 1)) - 1) ?_
+  refine Measure.integrableOn_of_bounded (M := Real.exp (γ / (j + 1)) - 1) hμ.ne hcont.aestronglyMeasurable ?_
   refine ae_of_all _ fun z => ?_
   obtain ⟨h0, h1⟩ := exp_phaseTilt_sub_one_mem_Icc hγ j z
   rw [Real.norm_eq_abs, abs_of_nonneg h0]
@@ -158,7 +159,9 @@ theorem tiltMass_pos {γ : ℝ} (hγ : 0 < γ) (j : ℕ) {μ : Measure ℂ}
     (fun z => (exp_phaseTilt_sub_one_mem_Icc hγ.le j z).1) hint]
   refine hpos.trans_le (measure_mono fun z hz => ?_)
   rw [Function.mem_support, phaseTilt_eq_of_mem j hz, sub_ne_zero]
-  exact (Real.one_lt_exp.2 (div_pos hγ (by positivity))).ne'
+  have hpos : (0 : ℝ) < γ / (j + 1) := div_pos hγ (by positivity)
+  have := Real.add_one_lt_exp hpos.ne'
+  exact (show 1 < Real.exp (γ / (j + 1)) by linarith).ne'
 
 /-- **The periods tend to `0`.** If `μ` is finite on the closed disk of radius `1/8` about `3/8`, then
 `tiltMass γ j μ → 0` as `j → ∞`. -/
