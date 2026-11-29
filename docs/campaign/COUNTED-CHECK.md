@@ -40,7 +40,7 @@ None at HEAD db27b2ef.
 
 - The line `#print axioms for every declaration counted in ...` (`CountedAxioms.lean:56`) is inside a comment; it is not a command.
 - Prose-only names are declaration-like names in lines 1–196 that the Table does not name (the 64 names of the earlier check; the list was not re-derived). The check reports whether each exists and is axiom-clean; it does not decide whether a prose name is a counted declaration. Some are superseded forms, for example `closed_1_4_full` and `closed_1_6_full`, which the Table no longer uses; both exist.
-- Two prose names are not rows, because no declaration keyword line exists under `MatedCRT/`: `LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.IsMatingOfTreesCoupling` is a module path of the Lattice-Probability checkout, and `MatedCRTEnv.IsValid` is a structure at `MatedCRT/Defs/Setting.lean:142` (the prose cites `:141`, the docstring line above it). Neither is axiom-checked.
+- Two prose names are not rows, because no declaration keyword line exists under `MatedCRT/`: `LatticeProb.LQG.MatedCRT.Frozen.IsMatingOfTreesCoupling` is a module path of the Lattice-Probability checkout, and `MatedCRTEnv.IsValid` is a structure at `MatedCRT/Defs/Setting.lean:142` (the prose cites `:141`, the docstring line above it). Neither is axiom-checked.
 
 ## Full table
 

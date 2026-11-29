@@ -29,7 +29,7 @@ Vertices `a ∈ εℤ` are written `a = ε k` with `k ∈ ℤ`. For a real path 
 
 The map of the statements is this one (`bmEdgeCount` of the boundary-length pair `(L, R)`; `MatedCRTEnv.mult`,
 MatedCRT/Defs/Setting.lean). It agrees with Leo's edge count of `MatedCRTHarmonic.MatedCRT.graph` (Lattice-Probability
-`LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.MatedCRTGraph`, `...MatedCRTIsEdge`, `...MatedCRTSideCond`; adapted from
+`LatticeProb.LQG.MatedCRT.Frozen.MatedCRTGraph`, `...MatedCRTIsEdge`, `...MatedCRTSideCond`; adapted from
 Leonardo Bonanno's lean-formalizations): his `SideCond` is `bmAdjacent`, and his consecutive vertices carry one edge,
 as here for continuous paths. The graph-dependent objects (`matedDeg`, `matedLaplacian`, the sandpile and obstacle
 problem of MatedCRT/Defs/Sandpile.lean) take the edge multiplicity `m` as an argument.

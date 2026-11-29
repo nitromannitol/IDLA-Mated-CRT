@@ -75,7 +75,7 @@ polygonal cells meeting a fixed disk tends to zero as the spatial scale `s ↓ 0
 this estimate on large origin dyadic squares. Lemma 2.8 gives the same estimate on all four possible parents").
 Proved: `gmsSmallCellEstimate` (`GMSSmallCellEstimateProof.lean`). For the coded environments of the reflected
 invariance principle this is `ReflectedGMS.ae_maxDiamHittingBall_finite_and_sublinear` (Lattice-Probability,
-`LatticeProb/Bonanno/ReflectedGMS/Spatial/LargeCellDiameterDecay.lean`, from mass transport and the finite-energy
+`LatticeProb/Walk/ReflectedGMS/Spatial/LargeCellDiameterDecay.lean`, from mass transport and the finite-energy
 moment), transferred to laws on the GMS space by `LatticeProb.GMSRealMeshDiameter.ae_scaled_cell_diam_lt`.
 
 For every probability law on the GMS space satisfying the hypotheses of Theorem 1.16 of arXiv:1807.07515, almost

@@ -10,7 +10,7 @@ pole `0` is the vertex `0`: `a^ε_0 = 0`. This file proves it from the mating-of
 (`S.IsValid`, Defs/Setting.lean), and assembles Proposition 5.1 with it.
 
 The clauses it uses are fields of the bundle `IsMatingOfTreesCoupling`
-(`.lake/packages/lattice-probability/LatticeProb/Bonanno/MatedCRTHarmonic/Frozen/IsMatingOfTreesCoupling.lean`), reached
+(`.lake/packages/lattice-probability/LatticeProb/LQG/MatedCRT/Frozen/IsMatingOfTreesCoupling.lean`), reached
 through `S.IsValid.matingOfTrees`:
 * `igMap` (line 84): the affine covariance of the IG witness `Φ` at the identity map; with `spaceFilling` it gives
   `firstHit (ηL ω) 0 = 0` a.s. This is the lemma `igMap_witness_period` (Proofs/Sec1/EnvironmentScaling/IGCurveScaling.lean).

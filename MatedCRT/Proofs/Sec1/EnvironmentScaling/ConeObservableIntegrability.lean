@@ -37,7 +37,7 @@ environment-scaling closure.
 
 Credit. `ae_circleArray_integrableOn_of_isQuantumCone` reuses `ae_circleArray_integrableOn`
 (CanonicalLateralLawAssembly.lean), whose `Field` import uses Leonardo Bonanno's `LatticeProb` field modules
-(`LatticeProb.Bonanno.LQGMetric.Field.MeasurableAvg`, `LatticeProb.Bonanno.LQGMetric.Field.Measurable`).
+(`LatticeProb.LQG.Metric.Field.MeasurableAvg`, `LatticeProb.LQG.Metric.Field.Measurable`).
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology Set Complex

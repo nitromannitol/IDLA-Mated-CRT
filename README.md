@@ -144,5 +144,5 @@ Copyright 2026 Ahmed Bou-Rabee. Licensed under the Apache License, Version 2.0; 
 The mated-CRT map, its random walk, Green function and harmonic-extension definitions, and several cited results are taken from
 Leonardo Bonanno's [`lean-formalizations`](https://github.com/leobon12/lean-formalizations) (formalization of Gwynne–Miller–Sheffield,
 *Harmonic functions on mated-CRT maps*, and related papers), through the copies in the `lean-v4.35` line of
-[Lattice-Probability](https://github.com/nitromannitol/Lattice-Probability) (`LatticeProb/Bonanno/`), which name their source modules.
+[Lattice-Probability](https://github.com/nitromannitol/Lattice-Probability) (the folders listed in its [NOTICE](https://github.com/nitromannitol/Lattice-Probability/blob/1a8720e743dc663d4b1f990b23ac15195e26aed8/NOTICE)), which name their source modules.
 The harmonic-balls definitions come from [Harmonic-Balls-LQG](https://github.com/nitromannitol/Harmonic-Balls-LQG).
