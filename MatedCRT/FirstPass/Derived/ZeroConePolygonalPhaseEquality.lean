@@ -1317,11 +1317,11 @@ theorem lintegral_rootErr_tilt_le (D : IsMatingOfTreesCoupling γ P X X₀ hIG�
     (hγ : γ ∈ Ioo (0 : ℝ) 2) {g : ℂ → ℝ} (hg : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) g)
     (hs : tsupport g ⊆ Metric.ball (0 : ℂ) 1 \ {0}) (hgcs : HasCompactSupport g)
     {Φ : GMSSpace → ℝ} (hΦm : Measurable Φ) {H₀ : GMSSpace} (hK : Measurable (polygonalConfig H₀)) {M : ℝ}
-    (hM : 0 < M) (hΦb : ∀ H, |Φ H| ≤ M) (L : ℕ) {F : (Icc (-(L : ℝ)) L → ℂ) × ℝ → ℝ} (hFm : Measurable F)
-    (hFb : ∀ y, |F y| ≤ M) {μh : Ω → Measure ℂ} (hμh : Measurable μh)
+    (hM : 0 < M) (hΦb : ∀ H, |Φ H| ≤ M) {μh : Ω → Measure ℂ} (hμh : Measurable μh)
     (hfin : ∀ ω, IsFiniteMeasureOnCompacts (μh ω)) (hae : ∀ᵐ ω ∂P, μh ω = zeroConeArea γ X₀ B₀ B₀' ω)
     {d : Measure ℂ × C(ℝ, ℂ) → ℝ} (hd : Measurable d) :
-    ∀ ε' : ℝ, 0 < ε' → ∃ δ' : ℝ, 0 < δ' ∧ ∀ m : ℝ, 0 < m →
+    ∀ ε' : ℝ, 0 < ε' → ∃ δ' : ℝ, 0 < δ' ∧ ∀ (L : ℕ) (F : (Icc (-(L : ℝ)) L → ℂ) × ℝ → ℝ),
+      Measurable F → (∀ y, |F y| ≤ M) → ∀ m : ℝ, 0 < m →
       ∫⁻ x, ENNReal.ofReal (rootErr Φ H₀ L F
           (ZeroConeRoot.rootSample (μh x.1.1) x.2.1 (ENNReal.ofReal m) x.2.2)
           (massReparamCurve (μh x.1.1) (ηL x.1.1)) x.1.2)
@@ -1340,7 +1340,7 @@ theorem lintegral_rootErr_tilt_le (D : IsMatingOfTreesCoupling γ P X X₀ hIG�
   obtain ⟨δ, hδ, hT⟩ := exists_tilt_transfer D hγ hg hs hd
     (E := ZeroConeRoot.DyCoord × (ℝ × ℝ)) (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)
     (ε' / (2 * M)) (by positivity)
-  refine ⟨2 * M * δ, by positivity, fun m hm hprem => ?_⟩
+  refine ⟨2 * M * δ, by positivity, fun L F hFm hFb m hm hprem => ?_⟩
   -- finiteness of the tilted measures
   obtain ⟨C, hC⟩ := hgcs.exists_bound_of_continuous hg.continuous
   have hgC : ∀ z, g z ≤ C := fun z => (le_abs_self _).trans (by simpa only [Real.norm_eq_abs] using hC z)
@@ -1428,5 +1428,548 @@ theorem lintegral_rootErr_tilt_le (D : IsMatingOfTreesCoupling γ P X X₀ hIG�
     (fun x => rootErr_le_two_mul hFb hΦb _ _ _) hε'.le).2 h
 
 end TiltTransfer
+
+section DataLemmas
+
+variable {γ : ℝ} {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
+  {X X₀ hIG₀ : Ω → Field} {B B' B₀ B₀' : ℝ≥0 → Ω → ℝ} {U : Ω → ℝ}
+  {ηL η η₀ : Ω → C(ℝ, ℂ)} {bm : Ω → Path2}
+
+theorem volume_rootSquare_ne_zero (z : RootData) (M : ℝ≥0∞) :
+    volume (squareAt z.2.1 z.2.2.1 z.2.2.2 (ZeroConeRoot.rootGen z.1 z.2 M) 0) ≠ 0 := by
+  rw [rootSquare_eq, volume_cornerSquare]
+  exact mul_ne_zero (ENNReal.ofReal_pos.2 (rootSide_pos z M)).ne' (ENNReal.ofReal_pos.2 (rootSide_pos z M)).ne'
+
+theorem volume_rootSquare_ne_top (z : RootData) (M : ℝ≥0∞) :
+    volume (squareAt z.2.1 z.2.2.1 z.2.2.2 (ZeroConeRoot.rootGen z.1 z.2 M) 0) ≠ ⊤ := by
+  rw [rootSquare_eq, volume_cornerSquare]
+  exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top
+
+/-- **The covering fraction bound for the measurable area.** -/
+theorem exists_rootFrac_lt_le (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm)
+    (hγ : γ ∈ Ioo (0 : ℝ) 2) {μh : Ω → Measure ℂ} (hae : ∀ᵐ ω ∂P, μh ω = zeroConeArea γ X₀ B₀ B₀' ω)
+    (b : Bool) {ε : ℝ} (hε : 0 < ε) :
+    ∃ δ₁ : ℝ, 0 < δ₁ ∧ ∀ M : ℝ≥0∞, M ≠ 0 → M ≠ ⊤ → (P.prod ZeroConeRoot.uniformDyadicLaw)
+      {x | rootFrac (timeHalf (ηL x.1) b) (μh x.1, x.2) M < ENNReal.ofReal δ₁} ≤ ENNReal.ofReal ε := by
+  have hP : IsProbabilityMeasure P := D.isProbabilityMeasure
+  obtain ⟨δ, hδ, h⟩ := exists_measure_areaFraction_lt_le D hγ b ε hε
+  refine ⟨δ, hδ, fun M hM0 hMt => (measure_mono_ae ?_).trans (h M hM0 hMt)⟩
+  have hlift : ∀ᵐ x ∂(P.prod ZeroConeRoot.uniformDyadicLaw), μh x.1 = zeroConeArea γ X₀ B₀ B₀' x.1 :=
+    ZeroConeRoot.ae_prod_fst_of_ae (p := fun ω => μh ω = zeroConeArea γ X₀ B₀ B₀' ω) hae
+  filter_upwards [hlift] with x hx hxS
+  have hxS' : rootFrac (timeHalf (ηL x.1) b) (μh x.1, x.2) M < ENNReal.ofReal δ := hxS
+  rw [hx] at hxS'
+  unfold rootFrac at hxS'
+  have h0 := volume_rootSquare_ne_zero (zeroConeArea γ X₀ B₀ B₀' x.1, x.2) M
+  have ht := volume_rootSquare_ne_top (zeroConeArea γ X₀ B₀ B₀' x.1, x.2) M
+  rw [ENNReal.div_lt_iff (Or.inl h0) (Or.inl ht), Set.inter_comm] at hxS'
+  exact hxS'
+
+/-- **The fraction of a bounded set in the root squares of the measurable area tends to zero, almost surely.** -/
+theorem ae_hfrac (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm)
+    (hγ : γ ∈ Ioo (0 : ℝ) 2) {μh : Ω → Measure ℂ} (hae : ∀ᵐ ω ∂P, μh ω = zeroConeArea γ X₀ B₀ B₀' ω) :
+    ∀ᵐ x ∂P.prod ZeroConeRoot.uniformDyadicLaw, ∀ K : Set ℂ, Bornology.IsBounded K →
+      Tendsto (fun m : ℝ≥0 => rootFrac K (μh x.1, x.2) (m : ℝ≥0∞)) atTop (𝓝 0) := by
+  have hP : IsProbabilityMeasure P := D.isProbabilityMeasure
+  have hlift : ∀ᵐ x ∂(P.prod ZeroConeRoot.uniformDyadicLaw), μh x.1 = zeroConeArea γ X₀ B₀ B₀' x.1 :=
+    ZeroConeRoot.ae_prod_fst_of_ae (p := fun ω => μh ω = zeroConeArea γ X₀ B₀ B₀' ω) hae
+  filter_upwards [ae_tendsto_rootFraction D hγ, hlift] with x hx hμ K hK
+  rw [hμ]
+  exact hx K hK
+
+/-- **The levels of the tilted and the original root squares match for large levels, almost surely in the grid.** -/
+theorem ae_hlev (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm) {g : ℂ → ℝ}
+    (hgc : Continuous g) (hgcs : HasCompactSupport g) (hg0 : ∀ z, 0 ≤ g z) {μh : Ω → Measure ℂ}
+    (hfin : ∀ ω, IsFiniteMeasureOnCompacts (μh ω)) :
+    ∀ᵐ x ∂P.prod ZeroConeRoot.uniformDyadicLaw, ∃ m₀ : ℝ≥0∞, m₀ ≠ ⊤ ∧ ∀ m : ℝ≥0∞, m₀ ≤ m → m ≠ ⊤ →
+      ZeroConeRoot.rootGen (tiltArea g (μh x.1)) x.2 (m + ENNReal.ofReal (tiltConst g (μh x.1))) =
+        ZeroConeRoot.rootGen (μh x.1) x.2 m := by
+  have hP : IsProbabilityMeasure P := D.isProbabilityMeasure
+  filter_upwards [ZeroConeRoot.ae_prod_snd_of_ae (μ := P) ae_system_facts] with x hx
+  have := hfin x.1
+  obtain ⟨m₀, hm₀, h⟩ := rootGen_tiltArea_eq (μ := μh x.1) hgc hgcs hg0 hx.1 hx.2.1 hx.2.2.1 hx.2.2.2
+  exact ⟨m₀, hm₀, h⟩
+
+/-- **A window approximation of the observable of the normalized zero-cone curve.** -/
+theorem exists_window_data (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm)
+    {Φ : GMSSpace → ℝ} (hΦm : Measurable Φ) {H₀ : GMSSpace} (hK : Measurable (polygonalConfig H₀)) {M : ℝ}
+    (hΦb : ∀ H, |Φ H| ≤ M) {a : ℝ} (ha : 0 < a) :
+    ∃ (L : ℕ) (F : (Icc (-(L : ℝ)) L → ℂ) × ℝ → ℝ), Measurable F ∧ (∀ y, |F y| ≤ M) ∧
+      ∫⁻ p, windowTest Φ H₀ L F (η₀ p.1, p.2) ∂(P.prod zeroConePhase) ≤ ENNReal.ofReal a := by
+  have hP : IsProbabilityMeasure P := D.isProbabilityMeasure
+  have hη₀ : Measurable η₀ := D.measurable_curves.2.2.1
+  have hφ : Measurable fun p : Ω × ℝ => ((curveNormalize (η₀ p.1), p.2) : C(ℝ, ℂ) × ℝ) :=
+    (measurable_curveNormalize.comp (f := fun p : Ω × ℝ => η₀ p.1) (hη₀.comp measurable_fst)).prodMk measurable_snd
+  have hW : Measurable fun y : C(ℝ, ℂ) × ℝ => phaseObs Φ H₀ y.1 y.2 := measurable_phaseObs hK hΦm
+  obtain ⟨L, F, hFm, hFb, hint⟩ := exists_window_approx ((P.prod zeroConePhase).map fun p : Ω × ℝ =>
+    ((curveNormalize (η₀ p.1), p.2) : C(ℝ, ℂ) × ℝ)) (fun y => phaseObs Φ H₀ y.1 y.2) hW M (fun y => hΦb _) a ha
+  refine ⟨L, F, hFm, hFb, ?_⟩
+  have hfm : Measurable fun y : C(ℝ, ℂ) × ℝ =>
+      |F (curveWindow (L : ℝ) y.1, y.2) - phaseObs Φ H₀ y.1 y.2| := by
+    have h1 : Measurable fun y : C(ℝ, ℂ) × ℝ => F (curveWindow (L : ℝ) y.1, y.2) :=
+      hFm.comp (f := fun y : C(ℝ, ℂ) × ℝ => (curveWindow (L : ℝ) y.1, y.2))
+        (((measurable_curveWindow (L : ℝ)).comp (f := fun y : C(ℝ, ℂ) × ℝ => y.1) measurable_fst).prodMk
+          measurable_snd)
+    exact (h1.sub hW).abs
+  rw [integral_map hφ.aemeasurable hfm.aestronglyMeasurable] at hint
+  have hb : ∀ p : Ω × ℝ, |F (curveWindow (L : ℝ) (curveNormalize (η₀ p.1)), p.2) -
+      phaseObs Φ H₀ (curveNormalize (η₀ p.1)) p.2| ≤ 2 * M := fun p => by
+    refine (abs_sub _ _).trans ?_
+    have := hFb (curveWindow (L : ℝ) (curveNormalize (η₀ p.1)), p.2)
+    have h2 : |phaseObs Φ H₀ (curveNormalize (η₀ p.1)) p.2| ≤ M := hΦb _
+    linarith
+  have hmeas : Measurable fun p : Ω × ℝ =>
+      |F (curveWindow (L : ℝ) (curveNormalize (η₀ p.1)), p.2) - phaseObs Φ H₀ (curveNormalize (η₀ p.1)) p.2| :=
+    hfm.comp hφ
+  have hintg : Integrable (fun p : Ω × ℝ =>
+      |F (curveWindow (L : ℝ) (curveNormalize (η₀ p.1)), p.2) - phaseObs Φ H₀ (curveNormalize (η₀ p.1)) p.2|)
+      (P.prod zeroConePhase) :=
+    Integrable.of_bound hmeas.aestronglyMeasurable (2 * M) (Eventually.of_forall fun p => by
+      rw [Real.norm_eq_abs, abs_of_nonneg (abs_nonneg _)]; exact hb p)
+  unfold windowTest
+  rw [← ofReal_integral_eq_lintegral_ofReal hintg (Eventually.of_forall fun p => abs_nonneg _)]
+  exact ENNReal.ofReal_le_ofReal hint.le
+
+end DataLemmas
+
+section DataDefs
+
+variable {Ω : Type} [MeasurableSpace Ω]
+
+/-- The coordinates of the abstract average: the sample and phase, the level, and the grid with the uniform point. -/
+abbrev AvgIdx (Ω : Type) : Type := ((Ω × ℝ) × ℝ) × (ZeroConeRoot.DyCoord × (ℝ × ℝ))
+
+/-- The comparison of the observables of the two reparametrized curves, the second one read at the shifted phase. -/
+def Yfun (Φ : GMSSpace → ℝ) (H₀ : GMSSpace) (g : ℂ → ℝ) (d : Measure ℂ × C(ℝ, ℂ) → ℝ) (μh : Ω → Measure ℂ)
+    (e : Ω → C(ℝ, ℂ)) (s : Ω × ℝ) : ℝ≥0∞ :=
+  ENNReal.ofReal |phaseObs Φ H₀ (massReparamCurve (tiltArea g (μh s.1)) (e s.1))
+      (toIcoMod (zero_lt_one' ℝ) 0 (s.2 + d (μh s.1, e s.1))) -
+    phaseObs Φ H₀ (massReparamCurve (μh s.1) (e s.1)) s.2|
+
+/-- The approximation error at the uniform root of the area measure. -/
+def Rdata (Φ : GMSSpace → ℝ) (H₀ : GMSSpace) (L : ℕ) (F : (Icc (-(L : ℝ)) L → ℂ) × ℝ → ℝ)
+    (μh : Ω → Measure ℂ) (e : Ω → C(ℝ, ℂ)) (x : AvgIdx Ω) : ℝ≥0∞ :=
+  ENNReal.ofReal (rootErr Φ H₀ L F (ZeroConeRoot.rootSample (μh x.1.1.1) x.2.1 (ENNReal.ofReal x.1.2) x.2.2)
+    (massReparamCurve (μh x.1.1.1) (e x.1.1.1)) x.1.1.2)
+
+/-- The approximation error at the uniform root of the tilted area measure, at the shifted phase. -/
+def R'data (Φ : GMSSpace → ℝ) (H₀ : GMSSpace) (L : ℕ) (F : (Icc (-(L : ℝ)) L → ℂ) × ℝ → ℝ) (g : ℂ → ℝ)
+    (d : Measure ℂ × C(ℝ, ℂ) → ℝ) (μh : Ω → Measure ℂ) (e : Ω → C(ℝ, ℂ)) (x : AvgIdx Ω) : ℝ≥0∞ :=
+  ENNReal.ofReal (rootErr Φ H₀ L F
+    (ZeroConeRoot.rootSample (tiltArea g (μh x.1.1.1)) x.2.1 (ENNReal.ofReal x.1.2) x.2.2)
+    (massReparamCurve (tiltArea g (μh x.1.1.1)) (e x.1.1.1))
+    (toIcoMod (zero_lt_one' ℝ) 0 (x.1.1.2 + d (μh x.1.1.1, e x.1.1.1))))
+
+/-- The good set of the abstract average. -/
+def goodData (g : ℂ → ℝ) (b : Bool) (μh : Ω → Measure ℂ) (e : Ω → C(ℝ, ℂ)) (Rad : Ω → ℕ) (Tc : Set Ω) :
+    Set (AvgIdx Ω) :=
+  {x | x.1.1.1 ∈ Tc ∧ 0 < x.1.2 ∧
+    ZeroConeRoot.rootSample (μh x.1.1.1) x.2.1 (ENNReal.ofReal x.1.2) x.2.2 ∈ halfSet (e x.1.1.1) b (Rad x.1.1.1) ∧
+    LevelOK g (μh x.1.1.1) x.2.1 x.1.2}
+
+/-- The level condition is measurable jointly in the sample, the grid and the level. -/
+theorem measurableSet_levelOK_joint {g : ℂ → ℝ} (hg : Measurable g) (hg0 : ∀ z, 0 ≤ g z) {μh : Ω → Measure ℂ}
+    (hμh : Measurable μh) :
+    MeasurableSet {x : (Ω × ZeroConeRoot.DyCoord) × ℝ | LevelOK g (μh x.1.1) x.1.2 x.2} := by
+  have hA : Measurable fun x : (Ω × ZeroConeRoot.DyCoord) × ℝ => ZeroConeRoot.rootGen (tiltArea g (μh x.1.1)) x.1.2
+      (ENNReal.ofReal x.2 + ENNReal.ofReal (tiltConst g (μh x.1.1))) :=
+    measurable_rootGen_joint.comp (f := fun x : (Ω × ZeroConeRoot.DyCoord) × ℝ =>
+      (((tiltArea g (μh x.1.1), x.1.2) : Measure ℂ × ZeroConeRoot.DyCoord),
+        ENNReal.ofReal x.2 + ENNReal.ofReal (tiltConst g (μh x.1.1))))
+      ((((measurable_tiltArea hg).comp (hμh.comp (measurable_fst.comp measurable_fst))).prodMk
+        (measurable_snd.comp measurable_fst)).prodMk
+        ((ENNReal.measurable_ofReal.comp measurable_snd).add (ENNReal.measurable_ofReal.comp
+          ((measurable_tiltConst hg hg0).comp (hμh.comp (measurable_fst.comp measurable_fst))))))
+  have hB : Measurable fun x : (Ω × ZeroConeRoot.DyCoord) × ℝ =>
+      ZeroConeRoot.rootGen (μh x.1.1) x.1.2 (ENNReal.ofReal x.2) :=
+    measurable_rootGen_joint.comp (f := fun x : (Ω × ZeroConeRoot.DyCoord) × ℝ =>
+      (((μh x.1.1, x.1.2) : Measure ℂ × ZeroConeRoot.DyCoord), ENNReal.ofReal x.2))
+      (((hμh.comp (measurable_fst.comp measurable_fst)).prodMk (measurable_snd.comp measurable_fst)).prodMk
+        (ENNReal.measurable_ofReal.comp measurable_snd))
+  exact measurableSet_eq_fun hA hB
+
+end DataDefs
+
+section DataMeasurable
+
+variable {Ω : Type} [MeasurableSpace Ω]
+
+theorem tilt_isFiniteMeasureOnCompacts {g : ℂ → ℝ} {C : ℝ} (hgC : ∀ z, g z ≤ C) {ν : Measure ℂ}
+    (hν : IsFiniteMeasureOnCompacts ν) : IsFiniteMeasureOnCompacts (tiltArea g ν) :=
+  have := hν
+  ⟨fun _ hK => tiltArea_lt_top hgC hK⟩
+
+theorem measurable_Yfun {Φ : GMSSpace → ℝ} (hΦm : Measurable Φ) {H₀ : GMSSpace}
+    (hK : Measurable (polygonalConfig H₀)) {g : ℂ → ℝ} (hg : Measurable g) {C : ℝ} (hgC : ∀ z, g z ≤ C)
+    {d : Measure ℂ × C(ℝ, ℂ) → ℝ} (hd : Measurable d) {μh : Ω → Measure ℂ} (hμh : Measurable μh)
+    (hfin : ∀ ω, IsFiniteMeasureOnCompacts (μh ω)) {e : Ω → C(ℝ, ℂ)} (he : Measurable e) :
+    Measurable (Yfun Φ H₀ g d μh e) := by
+  have hQ : Measurable fun s : Ω × ℝ => massReparamCurve (μh s.1) (e s.1) :=
+    measurable_massReparamCurve (μ := fun s : Ω × ℝ => μh s.1) (hμh.comp measurable_fst)
+      (fun s => hfin s.1) (L := fun s => e s.1) (he.comp measurable_fst)
+  have hQ' : Measurable fun s : Ω × ℝ => massReparamCurve (tiltArea g (μh s.1)) (e s.1) :=
+    measurable_massReparamCurve (μ := fun s : Ω × ℝ => tiltArea g (μh s.1))
+      ((measurable_tiltArea hg).comp (hμh.comp measurable_fst))
+      (fun s => tilt_isFiniteMeasureOnCompacts hgC (hfin s.1)) (L := fun s => e s.1) (he.comp measurable_fst)
+  have hθ : Measurable fun s : Ω × ℝ => toIcoMod (zero_lt_one' ℝ) 0 (s.2 + d (μh s.1, e s.1)) :=
+    (LatticeProb.DyadicOffset.measurable_toIcoMod (zero_lt_one' ℝ)).comp
+      (f := fun s : Ω × ℝ => s.2 + d (μh s.1, e s.1))
+      (measurable_snd.add (hd.comp ((hμh.comp measurable_fst).prodMk (he.comp measurable_fst))))
+  have hV : Measurable fun y : C(ℝ, ℂ) × ℝ => phaseObs Φ H₀ y.1 y.2 := measurable_phaseObs hK hΦm
+  have h1 : Measurable fun s : Ω × ℝ => phaseObs Φ H₀ (massReparamCurve (tiltArea g (μh s.1)) (e s.1))
+      (toIcoMod (zero_lt_one' ℝ) 0 (s.2 + d (μh s.1, e s.1))) :=
+    hV.comp (f := fun s : Ω × ℝ => ((massReparamCurve (tiltArea g (μh s.1)) (e s.1),
+      toIcoMod (zero_lt_one' ℝ) 0 (s.2 + d (μh s.1, e s.1))) : C(ℝ, ℂ) × ℝ)) (hQ'.prodMk hθ)
+  have h2 : Measurable fun s : Ω × ℝ => phaseObs Φ H₀ (massReparamCurve (μh s.1) (e s.1)) s.2 :=
+    hV.comp (f := fun s : Ω × ℝ => ((massReparamCurve (μh s.1) (e s.1), s.2) : C(ℝ, ℂ) × ℝ))
+      (hQ.prodMk measurable_snd)
+  have h3 : Measurable fun s : Ω × ℝ => |phaseObs Φ H₀ (massReparamCurve (tiltArea g (μh s.1)) (e s.1))
+      (toIcoMod (zero_lt_one' ℝ) 0 (s.2 + d (μh s.1, e s.1))) -
+      phaseObs Φ H₀ (massReparamCurve (μh s.1) (e s.1)) s.2| := (h1.sub h2).abs
+  exact ENNReal.measurable_ofReal.comp h3
+
+theorem measurable_Rdata {Φ : GMSSpace → ℝ} (hΦm : Measurable Φ) {H₀ : GMSSpace}
+    (hK : Measurable (polygonalConfig H₀)) (L : ℕ) {F : (Icc (-(L : ℝ)) L → ℂ) × ℝ → ℝ} (hF : Measurable F)
+    {μh : Ω → Measure ℂ} (hμh : Measurable μh) (hfin : ∀ ω, IsFiniteMeasureOnCompacts (μh ω))
+    {e : Ω → C(ℝ, ℂ)} (he : Measurable e) : Measurable (Rdata Φ H₀ L F μh e) := by
+  have hZ : Measurable fun x : AvgIdx Ω => ZeroConeRoot.rootSample (μh x.1.1.1) x.2.1 (ENNReal.ofReal x.1.2) x.2.2 :=
+    measurable_rootSample_joint (N := fun x : AvgIdx Ω => μh x.1.1.1) (q := fun x => x.2.1) (u := fun x => x.2.2)
+      (M := fun x => ENNReal.ofReal x.1.2) (hμh.comp (measurable_fst.comp (measurable_fst.comp measurable_fst)))
+      measurable_snd.fst measurable_snd.snd (ENNReal.measurable_ofReal.comp (measurable_snd.comp measurable_fst))
+  have hQ : Measurable fun x : AvgIdx Ω => massReparamCurve (μh x.1.1.1) (e x.1.1.1) :=
+    measurable_massReparamCurve (μ := fun x : AvgIdx Ω => μh x.1.1.1)
+      (hμh.comp (measurable_fst.comp (measurable_fst.comp measurable_fst))) (fun x => hfin _)
+      (L := fun x => e x.1.1.1) (he.comp (measurable_fst.comp (measurable_fst.comp measurable_fst)))
+  exact ENNReal.measurable_ofReal.comp (f := fun x : AvgIdx Ω => rootErr Φ H₀ L F
+    (ZeroConeRoot.rootSample (μh x.1.1.1) x.2.1 (ENNReal.ofReal x.1.2) x.2.2)
+    (massReparamCurve (μh x.1.1.1) (e x.1.1.1)) x.1.1.2)
+    ((measurable_rootErr hΦm hK L hF).comp
+      (f := fun x : AvgIdx Ω => (ZeroConeRoot.rootSample (μh x.1.1.1) x.2.1 (ENNReal.ofReal x.1.2) x.2.2,
+        massReparamCurve (μh x.1.1.1) (e x.1.1.1), x.1.1.2))
+      (hZ.prodMk (hQ.prodMk (measurable_snd.comp (measurable_fst.comp measurable_fst)))))
+
+theorem measurable_R'data {Φ : GMSSpace → ℝ} (hΦm : Measurable Φ) {H₀ : GMSSpace}
+    (hK : Measurable (polygonalConfig H₀)) (L : ℕ) {F : (Icc (-(L : ℝ)) L → ℂ) × ℝ → ℝ} (hF : Measurable F)
+    {g : ℂ → ℝ} (hg : Measurable g) {C : ℝ} (hgC : ∀ z, g z ≤ C) {d : Measure ℂ × C(ℝ, ℂ) → ℝ}
+    (hd : Measurable d) {μh : Ω → Measure ℂ} (hμh : Measurable μh)
+    (hfin : ∀ ω, IsFiniteMeasureOnCompacts (μh ω)) {e : Ω → C(ℝ, ℂ)} (he : Measurable e) :
+    Measurable (R'data Φ H₀ L F g d μh e) := by
+  have hT : Measurable fun x : AvgIdx Ω => tiltArea g (μh x.1.1.1) :=
+    (measurable_tiltArea hg).comp (hμh.comp (measurable_fst.comp (measurable_fst.comp measurable_fst)))
+  have hZ : Measurable fun x : AvgIdx Ω =>
+      ZeroConeRoot.rootSample (tiltArea g (μh x.1.1.1)) x.2.1 (ENNReal.ofReal x.1.2) x.2.2 :=
+    measurable_rootSample_joint (N := fun x : AvgIdx Ω => tiltArea g (μh x.1.1.1)) (q := fun x => x.2.1)
+      (u := fun x => x.2.2) (M := fun x => ENNReal.ofReal x.1.2) hT
+      measurable_snd.fst measurable_snd.snd (ENNReal.measurable_ofReal.comp (measurable_snd.comp measurable_fst))
+  have hQ : Measurable fun x : AvgIdx Ω => massReparamCurve (tiltArea g (μh x.1.1.1)) (e x.1.1.1) :=
+    measurable_massReparamCurve (μ := fun x : AvgIdx Ω => tiltArea g (μh x.1.1.1)) hT
+      (fun x => tilt_isFiniteMeasureOnCompacts hgC (hfin _))
+      (L := fun x => e x.1.1.1) (he.comp (measurable_fst.comp (measurable_fst.comp measurable_fst)))
+  have hθ : Measurable fun x : AvgIdx Ω =>
+      toIcoMod (zero_lt_one' ℝ) 0 (x.1.1.2 + d (μh x.1.1.1, e x.1.1.1)) :=
+    (LatticeProb.DyadicOffset.measurable_toIcoMod (zero_lt_one' ℝ)).comp
+      (f := fun x : AvgIdx Ω => x.1.1.2 + d (μh x.1.1.1, e x.1.1.1))
+      ((measurable_snd.comp (measurable_fst.comp measurable_fst)).add (hd.comp
+        ((hμh.comp (measurable_fst.comp (measurable_fst.comp measurable_fst))).prodMk
+          (he.comp (measurable_fst.comp (measurable_fst.comp measurable_fst))))))
+  exact ENNReal.measurable_ofReal.comp (f := fun x : AvgIdx Ω => rootErr Φ H₀ L F
+    (ZeroConeRoot.rootSample (tiltArea g (μh x.1.1.1)) x.2.1 (ENNReal.ofReal x.1.2) x.2.2)
+    (massReparamCurve (tiltArea g (μh x.1.1.1)) (e x.1.1.1))
+    (toIcoMod (zero_lt_one' ℝ) 0 (x.1.1.2 + d (μh x.1.1.1, e x.1.1.1))))
+    ((measurable_rootErr hΦm hK L hF).comp
+      (f := fun x : AvgIdx Ω => (ZeroConeRoot.rootSample (tiltArea g (μh x.1.1.1)) x.2.1 (ENNReal.ofReal x.1.2)
+        x.2.2, massReparamCurve (tiltArea g (μh x.1.1.1)) (e x.1.1.1),
+        toIcoMod (zero_lt_one' ℝ) 0 (x.1.1.2 + d (μh x.1.1.1, e x.1.1.1))))
+      (hZ.prodMk (hQ.prodMk hθ)))
+
+theorem measurableSet_goodData {g : ℂ → ℝ} (hg : Measurable g) (hg0 : ∀ z, 0 ≤ g z) (b : Bool)
+    {μh : Ω → Measure ℂ} (hμh : Measurable μh) {e : Ω → C(ℝ, ℂ)} (he : Measurable e) {Rad : Ω → ℕ}
+    (hRad : Measurable Rad) {Tc : Set Ω} (hTc : MeasurableSet Tc) : MeasurableSet (goodData g b μh e Rad Tc) := by
+  have h1 : MeasurableSet {x : AvgIdx Ω | x.1.1.1 ∈ Tc} := hTc.preimage (measurable_fst.comp (measurable_fst.comp
+    measurable_fst))
+  have h2 : MeasurableSet {x : AvgIdx Ω | 0 < x.1.2} :=
+    measurableSet_lt measurable_const (measurable_snd.comp measurable_fst)
+  have hZ : Measurable fun x : AvgIdx Ω => ZeroConeRoot.rootSample (μh x.1.1.1) x.2.1 (ENNReal.ofReal x.1.2) x.2.2 :=
+    measurable_rootSample_joint (N := fun x : AvgIdx Ω => μh x.1.1.1) (q := fun x => x.2.1) (u := fun x => x.2.2)
+      (M := fun x => ENNReal.ofReal x.1.2) (hμh.comp (measurable_fst.comp (measurable_fst.comp measurable_fst)))
+      measurable_snd.fst measurable_snd.snd (ENNReal.measurable_ofReal.comp (measurable_snd.comp measurable_fst))
+  have h3 : MeasurableSet {x : AvgIdx Ω |
+      ZeroConeRoot.rootSample (μh x.1.1.1) x.2.1 (ENNReal.ofReal x.1.2) x.2.2 ∈ halfSet (e x.1.1.1) b (Rad x.1.1.1)} :=
+    (measurableSet_mem_halfSet b).preimage (f := fun x : AvgIdx Ω =>
+      (((e x.1.1.1, Rad x.1.1.1), ZeroConeRoot.rootSample (μh x.1.1.1) x.2.1 (ENNReal.ofReal x.1.2) x.2.2) :
+        (C(ℝ, ℂ) × ℕ) × ℂ))
+      (((he.comp (measurable_fst.comp (measurable_fst.comp measurable_fst))).prodMk
+        (hRad.comp (measurable_fst.comp (measurable_fst.comp measurable_fst)))).prodMk hZ)
+  have h4 : MeasurableSet {x : AvgIdx Ω | LevelOK g (μh x.1.1.1) x.2.1 x.1.2} :=
+    (measurableSet_levelOK_joint hg hg0 hμh).preimage (f := fun x : AvgIdx Ω =>
+      (((x.1.1.1, x.2.1) : Ω × ZeroConeRoot.DyCoord), x.1.2))
+      (((measurable_fst.comp (measurable_fst.comp measurable_fst)).prodMk measurable_snd.fst).prodMk
+        (measurable_snd.comp measurable_fst))
+  exact h1.inter (h2.inter (h3.inter h4))
+
+end DataMeasurable
+
+section AverageHyp
+
+variable {γ : ℝ} {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
+  {X X₀ hIG₀ : Ω → Field} {B B' B₀ B₀' : ℝ≥0 → Ω → ℝ} {U : Ω → ℝ}
+  {ηL η η₀ : Ω → C(ℝ, ℂ)} {bm : Ω → Path2}
+
+/-- **The data of the averaged comparison.** For a bounded measurable similarity-invariant observable, a smooth
+nonnegative tilt, a time half `b`, a measurable version `μh` of the area and a measurable version `d` of the clock
+offset, the hypothesis of `lintegral_eq_zero_of_average` holds for the comparison `Yfun` of the observables of the two
+reparametrized curves. -/
+theorem average_hyp (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm) (hγ : γ ∈ Ioo (0 : ℝ) 2)
+    (h1 : ZeroConePairSquareIdentity D hγ) {Φ : GMSSpace → ℝ} (hΦm : Measurable Φ)
+    (hΦsim : ∀ (s : ℝ) (u) (hs : 0 < s) (H H' : GMSSpace), IsSimilar s u hs H H' → Φ H' = Φ H) {H₀ : GMSSpace}
+    (hK : Measurable (polygonalConfig H₀)) (hcov : PolygonalCodeCovariant H₀) {M : ℝ} (hM : 0 < M)
+    (hΦb : ∀ H, |Φ H| ≤ M) {g : ℂ → ℝ} (hg : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) g)
+    (hs : tsupport g ⊆ Metric.ball (0 : ℂ) 1 \ {0}) (hg0 : ∀ z, 0 ≤ g z) (b : Bool) {μh : Ω → Measure ℂ}
+    (hμh : Measurable μh) (hfin : ∀ ω, IsFiniteMeasureOnCompacts (μh ω))
+    (hae : ∀ᵐ ω ∂P, μh ω = zeroConeArea γ X₀ B₀ B₀' ω) {d : Measure ℂ × C(ℝ, ℂ) → ℝ} (hd : Measurable d)
+    (hdcl : ∀ (μ : Measure ℂ) (e : C(ℝ, ℂ)) (φ : ℝ ≃o ℝ), ClockDatum g μ e φ → d (μ, e) = clockOffset g μ e b) :
+    ∀ η : ℝ≥0∞, η ≠ 0 → η ≠ ⊤ → ∃ δ : ℝ≥0∞, δ ≠ 0 ∧ δ ≠ ⊤ ∧ ∀ ζ : ℝ≥0∞, ζ ≠ 0 →
+      ∃ (R R' : AvgIdx Ω → ℝ≥0∞) (B'' : ℝ≥0∞) (good : Set (AvgIdx Ω)) (a a' : ℝ≥0∞),
+        Measurable R ∧ Measurable R' ∧ (∀ x, R' x ≤ B'') ∧ B'' ≠ ⊤ ∧ MeasurableSet good ∧
+        (∀ (s : Ω × ℝ) (m : ℝ) (u : ZeroConeRoot.DyCoord × (ℝ × ℝ)), ((s, m), u) ∈ good →
+          Yfun Φ H₀ g d μh ηL s ≤ R ((s, m), u) + R' ((s, m + tiltConst g (μh s.1)), u)) ∧
+        (∀ m : ℝ, 0 < m → ∫⁻ x, R ((x.1, m), x.2)
+          ∂((P.prod zeroConePhase).prod (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)) ≤ a) ∧
+        (∀ m : ℝ, 0 < m → ∫⁻ x, R' ((x.1, m), x.2)
+          ∂((P.prod zeroConePhase).prod (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)) ≤ a') ∧
+        a + a' ≤ ζ ∧
+        ∀ᶠ m in atTop, (P.prod zeroConePhase) {s | (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)
+          (Prod.mk (s, m) ⁻¹' good) < δ} ≤ η := by
+  intro η hη0 hηtop
+  have hP : IsProbabilityMeasure P := D.isProbabilityMeasure
+  have hηLm : Measurable ηL := D.measurable_curves.1
+  have hgm : Measurable g := hg.continuous.measurable
+  have hgcs : HasCompactSupport g :=
+    (isCompact_closedBall (0 : ℂ) 1).of_isClosed_subset (isClosed_tsupport _)
+      (hs.trans fun z hz => Metric.ball_subset_closedBall hz.1)
+  obtain ⟨C, hC⟩ := hgcs.exists_bound_of_continuous hg.continuous
+  have hgC : ∀ z, g z ≤ C := fun z => (le_abs_self _).trans (by simpa only [Real.norm_eq_abs] using hC z)
+  have hg1 : ∀ z : ℂ, 1 ≤ ‖z‖ → g z = 0 := fun z hz =>
+    image_eq_zero_of_notMem_tsupport fun hmem => by
+      have := (hs hmem).1
+      rw [Metric.mem_ball, dist_zero_right] at this
+      linarith
+  -- the almost sure facts
+  have hfacts : ∀ᵐ ω ∂P, ∃ φ φ' : ℝ ≃o ℝ, ClockDatum g (μh ω) (ηL ω) φ ∧ IsTiltParam g (μh ω) (ηL ω) φ' ∧
+      massReparamCurve (μh ω) (ηL ω) = timeChange (ηL ω) φ ∧
+      massReparamCurve (tiltArea g (μh ω)) (ηL ω) = timeChange (ηL ω) φ' ∧
+      ∀ s t : ℝ, s ≤ t → volume (ηL ω '' Icc s t) = ENNReal.ofReal (t - s) := by
+    filter_upwards [ae_clockDatum D hγ hfin hae hg.continuous hgcs] with ω hω
+    obtain ⟨φ, φ', Hd, hφ', hq, hq', -, hvol⟩ := hω
+    exact ⟨φ, φ', Hd, hφ', hq, hq', hvol⟩
+  obtain ⟨T, hTsub, hTm, hT0⟩ := exists_measurable_superset_of_null (ae_iff.1 hfacts)
+  have hTc : MeasurableSet Tᶜ := hTm.compl
+  -- the parameters of the covering fraction
+  have hηr : 0 < η.toReal := ENNReal.toReal_pos hη0 hηtop
+  have hε₀ : 0 < η.toReal / 4 := by positivity
+  obtain ⟨δ₁, hδ₁, hF⟩ := exists_rootFrac_lt_le D hγ hae b hε₀
+  have hfrac := ae_hfrac D hγ hae
+  have hlev := ae_hlev D hg.continuous hgcs hg0 hfin
+  have hvol : ∀ᵐ ω ∂P, ∀ s t : ℝ, s ≤ t → volume (ηL ω '' Icc s t) = ENNReal.ofReal (t - s) := by
+    filter_upwards [hfacts] with ω hω
+    obtain ⟨φ, φ', -, -, -, -, hv⟩ := hω
+    exact hv
+  refine ⟨ENNReal.ofReal (δ₁ / 4), (ENNReal.ofReal_pos.2 (by positivity)).ne', ENNReal.ofReal_ne_top,
+    fun ζ hζ0 => ?_⟩
+  -- the accuracy of the approximation
+  have hmin0 : min ζ 1 ≠ 0 := by
+    intro h
+    rcases min_eq_iff.1 h with ⟨h1', -⟩ | ⟨h1', -⟩
+    · exact hζ0 h1'
+    · exact one_ne_zero h1'
+  have hmintop : min ζ 1 ≠ ⊤ := ne_top_of_le_ne_top ENNReal.one_ne_top (min_le_right _ _)
+  have hζpos : 0 < (min ζ 1).toReal := ENNReal.toReal_pos hmin0 hmintop
+  have hζle : ENNReal.ofReal (min ζ 1).toReal ≤ ζ := by
+    rw [ENNReal.ofReal_toReal hmintop]
+    exact min_le_left _ _
+  obtain ⟨δ', hδ', hTilt⟩ := lintegral_rootErr_tilt_le D hγ hg hs hgcs hΦm hK hM hΦb hμh hfin hae hd
+    ((min ζ 1).toReal / 2) (by positivity)
+  have hapos : 0 < min δ' ((min ζ 1).toReal / 2) := lt_min hδ' (by positivity)
+  obtain ⟨L, F, hFm, hFb, hwin⟩ := exists_window_data D hΦm hK hΦb hapos
+  -- the radius
+  obtain ⟨Rw, hRwm, hRw0, hRw⟩ := exists_measurable_windowRadius hgm hg1 ((L : ℝ) + 1)
+  set Rad : Ω → ℕ := fun ω => ⌈Rw (μh ω, ηL ω)⌉₊ with hRaddef
+  have hRad : Measurable Rad := Nat.measurable_ceil.comp (hRwm.comp (hμh.prodMk hηLm))
+  have hH2 : ∀ m : ℝ, 0 < m → ∫⁻ x, Rdata Φ H₀ L F μh ηL ((x.1, m), x.2)
+      ∂((P.prod zeroConePhase).prod (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)) ≤
+      ENNReal.ofReal (min δ' ((min ζ 1).toReal / 2)) := fun m hm =>
+    lintegral_rootErr_le D hγ h1 hΦm hΦsim hK hcov L hFm hfin hae hwin m hm
+  refine ⟨Rdata Φ H₀ L F μh ηL, R'data Φ H₀ L F g d μh ηL, ENNReal.ofReal (2 * M), goodData g b μh ηL Rad Tᶜ,
+    ENNReal.ofReal (min δ' ((min ζ 1).toReal / 2)), ENNReal.ofReal ((min ζ 1).toReal / 2),
+    measurable_Rdata hΦm hK L hFm hμh hfin hηLm, measurable_R'data hΦm hK L hFm hgm hgC hd hμh hfin hηLm,
+    fun x => ENNReal.ofReal_le_ofReal (rootErr_le_two_mul hFb hΦb _ _ _), ENNReal.ofReal_ne_top,
+    measurableSet_goodData hgm hg0 b hμh hηLm hRad hTc, ?_, hH2, fun m hm => ?_, ?_, ?_⟩
+  · -- the pointwise comparison
+    intro s m u hx
+    obtain ⟨hTcs, hm, hz, hl⟩ := hx
+    have hPf : ∃ φ φ' : ℝ ≃o ℝ, ClockDatum g (μh s.1) (ηL s.1) φ ∧ IsTiltParam g (μh s.1) (ηL s.1) φ' ∧
+        massReparamCurve (μh s.1) (ηL s.1) = timeChange (ηL s.1) φ ∧
+        massReparamCurve (tiltArea g (μh s.1)) (ηL s.1) = timeChange (ηL s.1) φ' ∧
+        ∀ s' t : ℝ, s' ≤ t → volume (ηL s.1 '' Icc s' t) = ENNReal.ofReal (t - s') := by
+      by_contra hcon
+      exact hTcs (hTsub hcon)
+    obtain ⟨φ, φ', Hd, hφ', hq, hq', -⟩ := hPf
+    have hdd : d (μh s.1, ηL s.1) = clockOffset g (μh s.1) (ηL s.1) b := hdcl _ _ _ Hd
+    have hWA : WindowAgree g (μh s.1) (ηL s.1) φ φ' ((L : ℝ) + 1) (Rw (μh s.1, ηL s.1)) :=
+      hRw (μh s.1) (ηL s.1) φ φ' Hd hφ'
+    have hcmp := abs_phaseObs_sub_le_of_good Φ H₀ L F Hd hq hq' hWA b (n := Rad s.1)
+      (Nat.le_ceil _) hz s.2
+    have hDnn : 0 ≤ tiltConst g (μh s.1) := tiltConst_nonneg hg0 _
+    have hlev' : ZeroConeRoot.rootSample (tiltArea g (μh s.1)) u.1
+        (ENNReal.ofReal (m + tiltConst g (μh s.1))) u.2 =
+        ZeroConeRoot.rootSample (μh s.1) u.1 (ENNReal.ofReal m) u.2 := by
+      unfold ZeroConeRoot.rootSample
+      rw [ENNReal.ofReal_add hm.le hDnn]
+      unfold LevelOK at hl
+      rw [hl]
+    unfold Yfun R'data Rdata
+    simp only [hdd]
+    rw [hlev']
+    refine le_trans (ENNReal.ofReal_le_ofReal hcmp) ?_
+    rw [ENNReal.ofReal_add (rootErr_nonneg _ _ _ _ _ _ _) (rootErr_nonneg _ _ _ _ _ _ _)]
+  · -- the tilted error
+    refine hTilt L F hFm hFb m hm ((hH2 m hm).trans (ENNReal.ofReal_le_ofReal (min_le_left _ _)))
+  · -- the sum of the bounds
+    calc ENNReal.ofReal (min δ' ((min ζ 1).toReal / 2)) + ENNReal.ofReal ((min ζ 1).toReal / 2)
+        ≤ ENNReal.ofReal ((min ζ 1).toReal / 2) + ENNReal.ofReal ((min ζ 1).toReal / 2) := by
+          gcongr
+          exact min_le_right _ _
+      _ = ENNReal.ofReal (min ζ 1).toReal := by
+          rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
+          congr 1
+          ring
+      _ ≤ ζ := hζle
+  · -- the tail
+    have htail := tail_bound (P := P) hgm hg0 hμh hηLm hRad b hvol hfrac hlev hδ₁ hF (ε' := η.toReal / 2)
+      (by positivity)
+    filter_upwards [htail, eventually_gt_atTop 0] with m hm hm0
+    have hsub : {s : Ω × ℝ | (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)
+        (Prod.mk (s, m) ⁻¹' goodData g b μh ηL Rad Tᶜ) < ENNReal.ofReal (δ₁ / 4)} ⊆
+        ({ω | (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw) (goodSec g μh ηL b Rad ω m) <
+          ENNReal.ofReal (δ₁ / 4)} ×ˢ (univ : Set ℝ)) ∪ (T ×ˢ (univ : Set ℝ)) := by
+      rintro ⟨ω, θ⟩ hs'
+      by_cases hω : ω ∈ T
+      · exact Or.inr ⟨hω, trivial⟩
+      · refine Or.inl ⟨?_, trivial⟩
+        have hsec : Prod.mk (((ω, θ) : Ω × ℝ), m) ⁻¹' goodData g b μh ηL Rad Tᶜ = goodSec g μh ηL b Rad ω m := by
+          ext x
+          simp only [mem_preimage, goodData, goodSec, mem_ofPred_eq, mem_compl_iff, hω, not_false_eq_true,
+            true_and, hm0]
+        have hs'' : (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)
+            (Prod.mk (((ω, θ) : Ω × ℝ), m) ⁻¹' goodData g b μh ηL Rad Tᶜ) < ENNReal.ofReal (δ₁ / 4) := hs'
+        rw [hsec] at hs''
+        exact hs''
+    have hPT : P T = 0 := hT0
+    calc (P.prod zeroConePhase) {s : Ω × ℝ | (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)
+          (Prod.mk (s, m) ⁻¹' goodData g b μh ηL Rad Tᶜ) < ENNReal.ofReal (δ₁ / 4)}
+        ≤ (P.prod zeroConePhase) (({ω | (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)
+          (goodSec g μh ηL b Rad ω m) < ENNReal.ofReal (δ₁ / 4)} ×ˢ (univ : Set ℝ)) ∪ (T ×ˢ (univ : Set ℝ))) :=
+          measure_mono hsub
+      _ ≤ (P.prod zeroConePhase) ({ω | (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw)
+          (goodSec g μh ηL b Rad ω m) < ENNReal.ofReal (δ₁ / 4)} ×ˢ (univ : Set ℝ)) +
+          (P.prod zeroConePhase) (T ×ˢ (univ : Set ℝ)) := measure_union_le _ _
+      _ ≤ (2 * ENNReal.ofReal (η.toReal / 4) + ENNReal.ofReal (η.toReal / 2)) + 0 := by
+          rw [Measure.prod_prod, Measure.prod_prod, measure_univ, mul_one, mul_one, hPT]
+          gcongr
+      _ = η := by
+          rw [add_zero, two_mul, ← ENNReal.ofReal_add (by positivity) (by positivity),
+            ← ENNReal.ofReal_add (by positivity) (by positivity)]
+          have : η.toReal / 4 + η.toReal / 4 + η.toReal / 2 = η.toReal := by ring
+          rw [this, ENNReal.ofReal_toReal hηtop]
+
+end AverageHyp
+
+section Main
+
+variable {γ : ℝ} {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
+  {X X₀ hIG₀ : Ω → Field} {B B' B₀ B₀' : ℝ≥0 → Ω → ℝ} {U : Ω → ℝ}
+  {ηL η η₀ : Ω → C(ℝ, ℂ)} {bm : Ω → Path2}
+
+/-- **The two-clock equality from the exact rerooting identity** (steps 1-3 of the comparison of the two quantum
+clocks of the Lebesgue-parametrized curve, Gwynne-Miller-Sheffield, arXiv:1705.11161v5, proof of Proposition 3.1,
+p. 23). Assume that the polygonal configuration is measurable and covariant under the coordinate changes of the
+curve, and that the zero-cone curve recentred at its first visit to the uniform root of a capped square, with the phase
+shifted by that visit time, has the law of the curve and the phase for test functions invariant under dilations
+(`ZeroConePairSquareIdentity`). Then for every bounded measurable similarity-invariant observable, every smooth
+nonnegative bump `g` supported in the punctured unit disk and each time tail `b`, the observable of the curve
+reparametrized by the tilted area measure, read at the phase shifted by the clock offset of the tail, is almost
+surely the observable of the zero-cone curve. -/
+theorem zeroConeTiltPhaseEquality_of_pairSquareIdentity
+    (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm) (hγ : γ ∈ Ioo (0 : ℝ) 2)
+    (H₀ : GMSSpace) (hK : Measurable (polygonalConfig H₀)) (hsim : PolygonalCodeCovariant H₀)
+    (h1 : ZeroConePairSquareIdentity D hγ) : ZeroConeTiltPhaseEquality D hγ H₀ := by
+  intro Φ hΦm ⟨M₀, hM₀⟩ hΦsim g hg hs hg0 b
+  have hP : IsProbabilityMeasure P := D.isProbabilityMeasure
+  have hηLm : Measurable ηL := D.measurable_curves.1
+  have hgm : Measurable g := hg.continuous.measurable
+  have hgcs : HasCompactSupport g :=
+    (isCompact_closedBall (0 : ℂ) 1).of_isClosed_subset (isClosed_tsupport _)
+      (hs.trans fun z hz => Metric.ball_subset_closedBall hz.1)
+  obtain ⟨C, hC⟩ := hgcs.exists_bound_of_continuous hg.continuous
+  have hgC : ∀ z, g z ≤ C := fun z => (le_abs_self _).trans (by simpa only [Real.norm_eq_abs] using hC z)
+  set M : ℝ := max M₀ 1 with hMdef
+  have hM : 0 < M := lt_max_of_lt_right one_pos
+  have hΦb : ∀ H, |Φ H| ≤ M := fun H => (hM₀ H).trans (le_max_left _ _)
+  obtain ⟨μh, hμh, hfin, hae⟩ := exists_measurable_area D hγ
+  obtain ⟨dall, hdm, hdcl⟩ := exists_measurable_clockOffset hgm
+  have hdb : Measurable (dall b) := hdm b
+  have hYm := measurable_Yfun hΦm hK hgm hgC hdb hμh hfin hηLm
+  have hV : ∀ (q : C(ℝ, ℂ)) (t : ℝ), |phaseObs Φ H₀ q t| ≤ M := fun q t => hΦb _
+  have hYB : ∀ s, Yfun Φ H₀ g (dall b) μh ηL s ≤ ENNReal.ofReal (2 * M) := fun s => by
+    unfold Yfun
+    refine ENNReal.ofReal_le_ofReal ((abs_sub _ _).trans ?_)
+    have := hV (massReparamCurve (tiltArea g (μh s.1)) (ηL s.1))
+      (toIcoMod (zero_lt_one' ℝ) 0 (s.2 + dall b (μh s.1, ηL s.1)))
+    have := hV (massReparamCurve (μh s.1) (ηL s.1)) s.2
+    linarith
+  have hDm : Measurable fun s : Ω × ℝ => tiltConst g (μh s.1) :=
+    (measurable_tiltConst hgm hg0).comp (hμh.comp measurable_fst)
+  have hint := lintegral_eq_zero_of_average (P.prod zeroConePhase)
+    (ZeroConeRoot.uniformDyadicLaw.prod ZeroConeRoot.unifSquareLaw) (Y := Yfun Φ H₀ g (dall b) μh ηL) hYm
+    (B := ENNReal.ofReal (2 * M)) ENNReal.ofReal_ne_top hYB hDm (fun s => tiltConst_nonneg hg0 _)
+    (average_hyp D hγ h1 hΦm hΦsim hK hsim hM hΦb hg hs hg0 b hμh hfin hae hdb
+      (fun μ e φ H => hdcl b μ e φ H))
+  have hae0 := (lintegral_eq_zero_iff hYm).1 hint
+  have hfacts : ∀ᵐ ω ∂P, massReparamCurve (μh ω) (ηL ω) = η₀ ω ∧
+      dall b (μh ω, ηL ω) = clockOffset g (μh ω) (ηL ω) b := by
+    filter_upwards [ae_clockDatum D hγ hfin hae hg.continuous hgcs] with ω hω
+    obtain ⟨φ, φ', Hd, hφ', hq, hq', hφη, hvol⟩ := hω
+    refine ⟨?_, hdcl b _ _ φ Hd⟩
+    rw [hq]
+    ext t
+    exact (hφη t).symm
+  have hlift : ∀ᵐ p ∂(P.prod zeroConePhase), massReparamCurve (μh p.1) (ηL p.1) = η₀ p.1 ∧
+      dall b (μh p.1, ηL p.1) = clockOffset g (μh p.1) (ηL p.1) b ∧ μh p.1 = zeroConeArea γ X₀ B₀ B₀' p.1 :=
+    ZeroConeRoot.ae_prod_fst_of_ae (p := fun ω => massReparamCurve (μh ω) (ηL ω) = η₀ ω ∧
+      dall b (μh ω, ηL ω) = clockOffset g (μh ω) (ηL ω) b ∧ μh ω = zeroConeArea γ X₀ B₀ B₀' ω)
+      (by filter_upwards [hfacts, hae] with ω h1' h2'; exact ⟨h1'.1, h1'.2, h2'⟩)
+  filter_upwards [hae0, hlift] with p hp ⟨hQ, hdd, hμ⟩
+  have hp' : Yfun Φ H₀ g (dall b) μh ηL p = 0 := hp
+  unfold Yfun at hp'
+  have habs : |phaseObs Φ H₀ (massReparamCurve (tiltArea g (μh p.1)) (ηL p.1))
+        (toIcoMod (zero_lt_one' ℝ) 0 (p.2 + dall b (μh p.1, ηL p.1))) -
+      phaseObs Φ H₀ (massReparamCurve (μh p.1) (ηL p.1)) p.2| ≤ 0 := by
+    have := ENNReal.ofReal_eq_zero.1 hp'
+    exact this
+  have heq := abs_nonpos_iff.1 habs
+  rw [hQ, hdd] at heq
+  have heq' := sub_eq_zero.1 heq
+  rw [hμ] at heq'
+  exact heq'
+
+/-- **The two-clock equality, without the covariance hypothesis.** The covariance of the polygonal configuration of a
+curve under the coordinate changes is a theorem (`polygonalCodeCovariant`). -/
+theorem zeroConeTiltPhaseEquality_of_pairSquareIdentity'
+    (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm) (hγ : γ ∈ Ioo (0 : ℝ) 2)
+    (H₀ : GMSSpace) (hK : Measurable (polygonalConfig H₀)) (h1 : ZeroConePairSquareIdentity D hγ) :
+    ZeroConeTiltPhaseEquality D hγ H₀ :=
+  zeroConeTiltPhaseEquality_of_pairSquareIdentity D hγ H₀ hK (polygonalCodeCovariant H₀) h1
+
+end Main
 
 end MatedCRT.ZeroConePolygonal
