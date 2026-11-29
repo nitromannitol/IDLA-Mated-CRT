@@ -21,7 +21,7 @@ Gwynne–Miller–Sheffield, arXiv:1807.07515v3, and is invariant under the quar
 Every other clause is a theorem: the Borel record classes (`measurableSet_record_eq`), the similarity covariance of
 the configuration of a curve (`isSimilar_polygonalConfig_curveCode`), the similarity law of the space-filling SLE
 (`spaceFillingSLESimilarityLaw`), ergodicity modulo scaling (`ergodicModuloScaling_polygonalConfig_of_measurable`)
-and the exact rerooting at uniform points of capped squares (`exactSquareIdentity_polygonal`), assembled by
+and the exact rerooting at uniform points of capped squares (`exactSquareRerooting_polygonal`), assembled by
 `zeroConePolygonalConfiguration_of_clauses`.
 -/
 
@@ -54,6 +54,6 @@ theorem zeroConePolygonalConfiguration_of_inputs
     (fun H₀ hq k hC z => isSimilar_polygonalConfig_curveCode H₀ hq k hC z)
     (fun H₀ hK _ hA1 hS hA4 hper hG =>
       ergodicModuloScaling_polygonalConfig_of_measurable D hγ H₀ hK hA1 hS hA4 hper hG)
-    (fun H₀ hK hA4 hS hG => exactSquareIdentity_polygonal D hγ H₀ hA4 hS hK hG)
+    (fun H₀ hK hA4 hS hG => exactSquareRerooting_polygonal D hγ H₀ hA4 hS hK hG)
 
 end MatedCRT.ZeroConePolygonal
