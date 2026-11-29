@@ -363,4 +363,105 @@ theorem abs_phaseObs_sub_le_rootErr {q q' : C(ℝ, ℂ)} {θ θ' : ℝ} {z : ℂ
 
 end Experiment
 
+section AbstractZero
+
+/-- **The averaged comparison forces equality.** Let `Y ≤ B` be a measurable function on a probability space
+`(S, ν)`. Suppose that for every `η > 0` there is `δ > 0` such that for every `ζ > 0` the data of
+`abstract_average` exist (`R`, `R'`, a measurable good set, the bound `Y ≤ R + R'` on the good set, bounds `a`, `a'`
+with `a + a' ≤ ζ` for the integrals at every level) and the bad probability `ν {κ (good_{s, m}) < δ}` is at most `η`
+for all large levels `m`. Then `Y = 0` almost everywhere. -/
+theorem lintegral_eq_zero_of_average {S U : Type*} [MeasurableSpace S] [MeasurableSpace U] (ν : Measure S)
+    [IsProbabilityMeasure ν] (κ : Measure U) [IsProbabilityMeasure κ] {Y : S → ℝ≥0∞} (hY : Measurable Y)
+    {B : ℝ≥0∞} (hB : B ≠ ⊤) (hYB : ∀ s, Y s ≤ B) {D : S → ℝ} (hD : Measurable D) (hD0 : ∀ s, 0 ≤ D s)
+    (H : ∀ η : ℝ≥0∞, η ≠ 0 → ∃ δ : ℝ≥0∞, δ ≠ 0 ∧ δ ≠ ⊤ ∧ ∀ ζ : ℝ≥0∞, ζ ≠ 0 →
+      ∃ (R R' : (S × ℝ) × U → ℝ≥0∞) (B' : ℝ≥0∞) (good : Set ((S × ℝ) × U)) (a a' : ℝ≥0∞),
+        Measurable R ∧ Measurable R' ∧ (∀ x, R' x ≤ B') ∧ B' ≠ ⊤ ∧ MeasurableSet good ∧
+        (∀ s m u, ((s, m), u) ∈ good → Y s ≤ R ((s, m), u) + R' ((s, m + D s), u)) ∧
+        (∀ m : ℝ, 0 < m → ∫⁻ x, R ((x.1, m), x.2) ∂ν.prod κ ≤ a) ∧
+        (∀ m : ℝ, 0 < m → ∫⁻ x, R' ((x.1, m), x.2) ∂ν.prod κ ≤ a') ∧ a + a' ≤ ζ ∧
+        ∀ᶠ m in Filter.atTop, ν {s | κ (Prod.mk (s, m) ⁻¹' good) < δ} ≤ η) :
+    ∫⁻ s, Y s ∂ν = 0 := by
+  classical
+  have key : ∀ η : ℝ≥0∞, η ≠ 0 → η ≠ ⊤ → ∫⁻ s, Y s ∂ν ≤ η + B * η := by
+    intro η hη0 hηtop
+    obtain ⟨δ, hδ0, hδtop, hδ⟩ := H η hη0
+    obtain ⟨R, R', B', good, a, a', hRm, hR'm, hR'B, hB'top, hgm, H1, H2, H2', haa, hev⟩ :=
+      hδ (δ * η) (mul_ne_zero hδ0 hη0)
+    obtain ⟨A₀, hA₀⟩ := Filter.eventually_atTop.1 hev
+    set J : ℝ → ℝ≥0∞ := fun A => ∫⁻ s, ENNReal.ofReal (min 1 (D s / A)) ∂ν with hJ
+    have hA : ∀ A : ℝ, max A₀ 1 ≤ A →
+        ∫⁻ s, Y s ∂ν ≤ δ⁻¹ * (a + a') + δ⁻¹ * B' * J A + B * η := by
+      intro A hA
+      have hApos : 0 < A := lt_of_lt_of_le one_pos ((le_max_right _ _).trans hA)
+      have h := abstract_average ν κ hY hYB hRm hR'm hR'B hD hD0 hgm H1 H2 H2' hδ0 hδtop hApos
+      have hM : ∫⁻ m in Icc A (2 * A), ν {s | κ (Prod.mk (s, m) ⁻¹' good) < δ} ≤ ENNReal.ofReal A * η := by
+        calc ∫⁻ m in Icc A (2 * A), ν {s | κ (Prod.mk (s, m) ⁻¹' good) < δ}
+            ≤ ∫⁻ m in Icc A (2 * A), η :=
+              setLIntegral_mono measurable_const fun m hm => hA₀ m ((le_max_left _ _).trans (hA.trans hm.1))
+          _ = ENNReal.ofReal A * η := by
+              have e3 : 2 * A - A = A := by ring
+              rw [setLIntegral_const, Real.volume_Icc, e3, mul_comm]
+      have hJA : ENNReal.ofReal A * J A = ∫⁻ s, ENNReal.ofReal (min A (D s)) ∂ν := by
+        rw [hJ, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+        refine lintegral_congr fun s => ?_
+        rw [← ENNReal.ofReal_mul hApos.le]
+        congr 1
+        rw [mul_min_of_nonneg _ _ hApos.le, mul_one, mul_div_cancel₀ _ hApos.ne']
+      have hAne : ENNReal.ofReal A ≠ 0 := (ENNReal.ofReal_pos.2 hApos).ne'
+      have h' : ENNReal.ofReal A * ∫⁻ s, Y s ∂ν ≤ ENNReal.ofReal A *
+          (δ⁻¹ * (a + a') + δ⁻¹ * B' * J A + B * η) := by
+        refine h.trans ?_
+        calc δ⁻¹ * (ENNReal.ofReal A * (a + a') + B' * ∫⁻ s, ENNReal.ofReal (min A (D s)) ∂ν) +
+              B * ∫⁻ m in Icc A (2 * A), ν {s | κ (Prod.mk (s, m) ⁻¹' good) < δ}
+            ≤ δ⁻¹ * (ENNReal.ofReal A * (a + a') + B' * (ENNReal.ofReal A * J A)) + B * (ENNReal.ofReal A * η) := by
+              rw [hJA]
+              gcongr
+          _ = ENNReal.ofReal A * (δ⁻¹ * (a + a') + δ⁻¹ * B' * J A + B * η) := by ring
+      calc ∫⁻ s, Y s ∂ν = (ENNReal.ofReal A)⁻¹ * (ENNReal.ofReal A * ∫⁻ s, Y s ∂ν) := by
+            rw [← mul_assoc, ENNReal.inv_mul_cancel hAne ENNReal.ofReal_ne_top, one_mul]
+        _ ≤ (ENNReal.ofReal A)⁻¹ * (ENNReal.ofReal A *
+            (δ⁻¹ * (a + a') + δ⁻¹ * B' * J A + B * η)) := by gcongr
+        _ = _ := by rw [← mul_assoc, ENNReal.inv_mul_cancel hAne ENNReal.ofReal_ne_top, one_mul]
+    have hlimJ : Filter.Tendsto J Filter.atTop (nhds 0) := by
+      have := tendsto_lintegral_filter_of_dominated_convergence (μ := ν) (F := fun (A : ℝ) s =>
+        ENNReal.ofReal (min 1 (D s / A))) (f := fun _ => 0) (bound := fun _ => 1)
+        (Filter.Eventually.of_forall fun A => (ENNReal.measurable_ofReal.comp
+          (measurable_const.min (hD.div_const A))))
+        (Filter.Eventually.of_forall fun A => Filter.Eventually.of_forall fun s =>
+          ENNReal.ofReal_le_one.2 (min_le_left _ _))
+        (by simp)
+        (Filter.Eventually.of_forall fun s => by
+          have h0 : Filter.Tendsto (fun A : ℝ => D s / A) Filter.atTop (nhds 0) :=
+            tendsto_const_nhds.div_atTop Filter.tendsto_id
+          have h1 : Filter.Tendsto (fun A : ℝ => min 1 (D s / A)) Filter.atTop (nhds (min 1 0)) :=
+            tendsto_const_nhds.min h0
+          have h2 := ENNReal.tendsto_ofReal h1
+          simpa using h2)
+      simpa only [lintegral_zero] using this
+    have hlim : Filter.Tendsto (fun A : ℝ => δ⁻¹ * (a + a') + δ⁻¹ * B' * J A + B * η) Filter.atTop
+        (nhds (δ⁻¹ * (a + a') + δ⁻¹ * B' * 0 + B * η)) := by
+      refine Filter.Tendsto.add (Filter.Tendsto.add tendsto_const_nhds ?_) tendsto_const_nhds
+      have hc : δ⁻¹ * B' ≠ ⊤ := ENNReal.mul_ne_top (ENNReal.inv_ne_top.2 hδ0) hB'top
+      exact ENNReal.Tendsto.const_mul hlimJ (Or.inr hc)
+    have hle := ge_of_tendsto hlim (Filter.eventually_atTop.2 ⟨max A₀ 1, hA⟩)
+    refine hle.trans ?_
+    rw [mul_zero, add_zero]
+    gcongr
+    calc δ⁻¹ * (a + a') ≤ δ⁻¹ * (δ * η) := by gcongr
+      _ = η := by rw [← mul_assoc, ENNReal.inv_mul_cancel hδ0 hδtop, one_mul]
+  have h1B0 : (1 + B) ≠ 0 := by simp
+  have h1Btop : (1 + B) ≠ ⊤ := ENNReal.add_ne_top.2 ⟨ENNReal.one_ne_top, hB⟩
+  refine le_antisymm (ENNReal.le_of_forall_pos_le_add fun ε hε _ => ?_) bot_le
+  set η : ℝ≥0∞ := (ε : ℝ≥0∞) / (1 + B) with hη
+  have hη0 : η ≠ 0 := by
+    rw [hη]
+    exact (ENNReal.div_pos (by exact_mod_cast hε.ne') h1Btop).ne'
+  have hηtop : η ≠ ⊤ := ENNReal.div_ne_top ENNReal.coe_ne_top h1B0
+  calc ∫⁻ s, Y s ∂ν ≤ η + B * η := key η hη0 hηtop
+    _ = (1 + B) * η := by ring
+    _ = ε := by rw [hη]; exact ENNReal.mul_div_cancel h1B0 h1Btop
+    _ = 0 + ε := (zero_add _).symm
+
+end AbstractZero
+
 end MatedCRT.ZeroConePolygonal
