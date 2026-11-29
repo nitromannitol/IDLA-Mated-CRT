@@ -8,7 +8,9 @@ import MatedCRT.Defs.Map
 
 A unit-mesh weighted datum is a pair `w = (η, m)` of a continuous curve `η : C(ℝ, ℂ)` and edge counts
 `m : ℤ → ℤ → ℕ`. Its old cells are `K_j = η([j - 1, j])` and its vertices are `v_j = η(j)`, both
-transported to the plane by `Complex.orthonormalBasisOneI.repr`.
+transported to the plane by `Complex.orthonormalBasisOneI.repr`. The polygonal input built from it is our
+construction; it is not in the printed proof, and it supplies the polygonal cells used in the proof of Lemma 3.5
+of Gwynne–Miller–Sheffield, arXiv:1705.11161v5.
 
 * `unitCell w j`, `unitVertex w j`, `curvePlane w`: the old cells, the vertices and the curve in the plane.
 * `UnitMeshValid w`: the geometric hypotheses on the old cells and the point connectivity of the labels.
@@ -152,7 +154,7 @@ theorem carriesUnitMeshWalk_polygonalInputOf (h : UnitMeshValid w) :
   obtain ⟨e, hc, hv, hn⟩ := (polygonalInputOf w).exists_equiv_cells (isValid_polygonalInputOf h)
   exact ⟨e, hc, hv, fun j z hz => hn j _ (mem_image_of_mem _ hz)⟩
 
-/-- **The pointwise moment bound** (answer, lines 35-38): if a point `x` of the old cell `K_i` lies in the
+/-- **The pointwise moment bound**: if a point `x` of the old cell `K_i` lies in the
 Voronoi tile of the site `p`, then the polygonal cell `C_j` of the owner `j` of that tile satisfies
 `(diam C_j)² / |C_j| ∑_k (m_jk + m_jk⁻¹) ≤ 8 e_i`. -/
 theorem cell_ratio_unitCell_le (h : UnitMeshValid w) {i : ℤ} {p x : Plane} (hxi : x ∈ unitCell w i)

@@ -3,9 +3,9 @@ import MatedCRT.FirstPass.Derived.ZeroConePolygonalVertices
 /-!
 # Piecewise affine homeomorphisms of the plane
 
-This file contains the plane geometry behind the homeomorphisms `f_n` of the Borel measurability
-argument for the polygonal cell configuration. The topology on cell configurations of
-Gwynne–Miller–Sheffield (arXiv:1807.07515v3, (1.14)–(1.15), p. 15) compares two configurations
+This file contains the plane geometry behind the homeomorphisms `f_n` of our Borel measurability
+argument for the polygonal cell configuration (the argument is not in the printed proof). The topology on
+cell configurations of Gwynne–Miller–Sheffield (arXiv:1807.07515v3, (1.14)–(1.15), p. 15) compares two configurations
 through a homeomorphism of the plane that carries cells to cells and moves points little. The
 measurability argument builds such a homeomorphism from a triangulation whose vertices are moved
 slightly: on each triangle the map is the affine interpolation of the displaced vertices; the

@@ -10,7 +10,7 @@ the datum, as the random cell configurations of Gwynne–Miller–Sheffield (arX
 Section 1.3) and the comparison of the mesh-`1/n` cells of the `0`-quantum cone with unit-mesh cells
 (arXiv:1705.11161v5, Lemma 3.5) require, the validity set must be Borel. This file proves it, for
 the compact-open Borel `σ`-algebra on `C(ℝ, ℂ)` and the product of the discrete `σ`-algebras on
-`ℤ → ℤ → ℕ`.
+`ℤ → ℤ → ℕ`. This measurability argument is ours: it is not part of the printed proofs.
 
 Every clause of `UnitMeshValid` is replaced by an equivalent countable test, with the old cells
 `K_j = η([j - 1, j])` read through the closed sets of curves defined by a closed condition at some

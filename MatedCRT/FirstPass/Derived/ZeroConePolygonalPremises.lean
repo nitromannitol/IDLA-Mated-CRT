@@ -15,13 +15,14 @@ configurations (Gwynne–Miller–Sheffield, arXiv:1807.07515v3, Theorem 1.16) f
 the zero-cone curve. This file states, as definitions only, three properties of the coupling used to transfer that
 verification to the law of `Φ_G`:
 
-* `ZeroConeCurveRotationLaw` (proof of Proposition 3.1, p. 24, lines 1211-1212): the law of the zero-cone curve
+* `ZeroConeCurveRotationLaw` (arXiv:1705.11161v5, proof of Proposition 3.1, p. 24): the law of the zero-cone curve
   parametrized by quantum area is invariant under the quarter turn.
-* `ZeroConePolygonalPhasePeriods` (proof of Proposition 3.1, p. 23, lines 1193-1196): almost surely, a bounded
+* `ZeroConePolygonalPhasePeriods` (arXiv:1705.11161v5, proof of Proposition 3.1, p. 23): almost surely, a bounded
   similarity-invariant observable of `Φ_G` has arbitrarily small periods in the phase.
-* `planeSquare`, `AttainableAsSquareAverage`, `ZeroConePolygonalSquareRerooting` (Lemma A.4, p. 38, and
-  hypothesis 1 of Theorem 1.16 as restated on p. 11): the law of `Φ_G` is attainable as an average over increasing
-  random squares exhausting the plane, in the sense of condition 2 of Definition 1.2 of arXiv:1807.07515v3.
+* `planeSquare`, `AttainableAsSquareAverage`, `ZeroConePolygonalSquareRerooting` (arXiv:1705.11161v5, Lemma A.4,
+  p. 38, and hypothesis 1 of Theorem 1.7 there, p. 11, its restatement of arXiv:1807.07515v3, Theorem 1.16): the
+  law of `Φ_G` is attainable as an average over increasing random squares exhausting the plane, in the sense of
+  condition 2 of Definition 1.2 of arXiv:1807.07515v3.
 
 The boundary-length pair `G` enters only through the edge counts of `Φ_G`; no joint law of the curve and `G` under
 rotations is stated.
@@ -51,9 +52,9 @@ and on the sampled point, such that, with `z_n` sampled uniformly from Lebesgue 
 
 The printed condition asks only that the union of the `U_n` be the whole plane almost surely. Here the squares are
 required to increase and to contain eventually every ball around the origin, almost surely: the exhaustion of
-hypothesis 1 of Theorem 1.16 as restated in Gwynne–Miller–Sheffield, arXiv:1705.11161v5, p. 11, lines 516-524
-("increasing sequence of open sets `U_j ⊂ ℂ`, each of which is either a square or a disk, whose union is all of
-`ℂ`"). -/
+hypothesis 1 of Theorem 1.7 of Gwynne–Miller–Sheffield, arXiv:1705.11161v5, p. 11, its restatement of
+arXiv:1807.07515v3, Theorem 1.16 ("increasing sequence of open sets `U_j ⊂ ℂ`, each of which is either a square or
+a disk, whose union is all of `ℂ`"). -/
 def AttainableAsSquareAverage (μ : Measure GMSSpace) : Prop :=
   ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (H : Ω → GMSSpace),
     IsProbabilityMeasure P ∧ AEMeasurable H P ∧ P.map H = μ ∧
@@ -79,7 +80,7 @@ variable {γ : ℝ} {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
 /-- **Rotation invariance of the zero-cone curve parametrized by quantum area**: the law of the zero-cone curve
 `η₀` and the law of its quarter turn `t ↦ i η₀(t)` agree.
 
-Printed source: Gwynne–Miller–Sheffield, arXiv:1705.11161v5, proof of Proposition 3.1, p. 24, lines 1211-1212:
+Printed source: Gwynne–Miller–Sheffield, arXiv:1705.11161v5, proof of Proposition 3.1, p. 24:
 "The covariance matrix `Σ` is a scalar multiple of the identity since the law of `(h, η)` is invariant under
 rotations about the origin", where `η` is the space-filling curve parametrized by the quantum area of the zero
 cone `h` (p. 22). The boundary-length pair of the curve is not part of the statement. -/
@@ -94,13 +95,13 @@ for every `j` and almost every phase `θ ∈ [0, 1]`, `Φ` takes the same value 
 data at the phases `(θ + D_j) mod 1` and `θ`. The phase enters both the curve `t ↦ η₀(t + θ)` and the edge counts
 of `t ↦ G(t + θ)`.
 
-Printed source: Gwynne–Miller–Sheffield, arXiv:1705.11161v5, proof of Proposition 3.1, p. 23, lines 1193-1196:
+Printed source: Gwynne–Miller–Sheffield, arXiv:1705.11161v5, proof of Proposition 3.1, p. 23:
 "`G` is a.s. equal to a function of only `θ`. By (3.2), we have `G([θ − τ_z]) = G(θ)` ...". The printed
 inference does not follow from the independence of the phase alone: for independent uniform `X` and `θ` on the
 circle, `{X + θ}` is independent of `X` and is not constant given `θ`. The periods come instead from a comparison
 of two quantum clocks on finite time intervals: adding a smooth bump `λ f` to the field gives an equivalent field
 law (Cameron–Martin), the new clock differs from the old one by constants `d_+` and `d_-` on the future and the past
-time tails, local approximations of the observable at uniform roots of capped squares (Lemma A.4, p. 38) give
+time tails, local approximations of the observable at uniform roots of capped squares (Lemma A.4 there, p. 38) give
 equality at the phases `{θ + d_±}`, and `D = d_+ - d_- = ∫ (e^{γ λ f} - 1) dμ_h` is a period; `λ_j = 1/(j + 1)`
 gives `D_j → 0`. -/
 def ZeroConePolygonalPhasePeriods (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm)
@@ -120,10 +121,10 @@ attainable as an average over increasing random squares exhausting the plane (`A
 
 The squares: take a uniform dyadic system independent of everything and let `S_m` be its largest square
 containing the origin of zero-cone quantum mass at most `m`; the levels `m = n + 1` give squares that increase and
-eventually contain every ball around the origin, the exhaustion of hypothesis 1 of Theorem 1.16 as restated in
-Gwynne–Miller–Sheffield, arXiv:1705.11161v5, p. 11, lines 516-524. With `Z_m` uniform in `S_m`, Lemma A.4 there
-(p. 38, lines 2026-2041) gives a scale `C_m` with `h(C_m · + Z_m) + Q log C_m` equal in law to `h`, and the
-rerooted configuration `C_m⁻¹ (Φ_G - Z_m)` has the law of `Φ_G` at every level. -/
+eventually contain every ball around the origin, the exhaustion of hypothesis 1 of Theorem 1.7 of
+Gwynne–Miller–Sheffield, arXiv:1705.11161v5, p. 11 (its restatement of arXiv:1807.07515v3, Theorem 1.16). With
+`Z_m` uniform in `S_m`, Lemma A.4 of arXiv:1705.11161v5 (p. 38) gives a scale `C_m` with `h(C_m · + Z_m) + Q log C_m`
+equal in law to `h`, and the rerooted configuration `C_m⁻¹ (Φ_G - Z_m)` has the law of `Φ_G` at every level. -/
 def ZeroConePolygonalSquareRerooting (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm)
     (hγ : γ ∈ Ioo (0 : ℝ) 2) (H₀ : GMSSpace) : Prop :=
   ∀ G : Ω → Path2, IsZeroConeBoundaryPair D hγ G →

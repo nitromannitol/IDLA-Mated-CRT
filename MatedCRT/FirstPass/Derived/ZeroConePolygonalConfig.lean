@@ -5,9 +5,10 @@ import LatticeProb.Prob.CellConfigIntegerConductanceMoment
 # The polygonal configuration of a unit-mesh datum
 
 The polygonal cells `C_j` of a valid unit-mesh datum `w = (η, m)` form a cell configuration of
-Gwynne–Miller–Sheffield (arXiv:1807.07515, Definition 1.15) carrying the walk of `w` (the construction of the
-polygonal configuration in the proof of Lemma 3.5 of Gwynne–Miller–Sheffield, arXiv:1705.11161). This file
-packages it as a map from data to the GMS space, with a default point `H₀` off the valid data.
+Gwynne–Miller–Sheffield (arXiv:1807.07515v3, Definition 1.15) carrying the walk of `w`. This construction is not
+in the printed proof; it supplies the polygonal cells used in the proof of Lemma 3.5 of Gwynne–Miller–Sheffield,
+arXiv:1705.11161v5. This file packages it as a map from data to the GMS space, with a default point `H₀` off the
+valid data.
 
 * `polygonalConfig H₀ w`: the GMS configuration of the polygonal cells of `w` if `UnitMeshValid w`, and `H₀`
   otherwise.
@@ -15,10 +16,10 @@ packages it as a map from data to the GMS space, with a default point `H₀` off
 * `lineConnected_polygonalConfig`: for valid data the configuration is connected along lines.
 * `carriesUnitMeshWalk_body_polygonalConfig`: for valid data the cells carry the walk of `w` (the body of
   `CarriesUnitMeshWalk w (polygonalConfig H₀ w)`).
-* `rootCell H`: a cell of `H` containing the origin with the least `diam²/Area · π` (the cell `H₀` of the
-  finite-expectation hypothesis (1.5) of arXiv:1807.07515, chosen among the finitely many cells containing `0`).
+* `rootCell H`: a choice of the cell `H₀` containing `0` (arXiv:1807.07515v3, Theorem 1.5, hypothesis 2, p. 8):
+  among the finitely many cells of `H` containing the origin, one with the least `diam²/Area · π`.
 * `rootDensity_polygonalConfig_le`, `piStar_polygonalConfig_le_pi`: for valid data and an old cell `K_i`
-  containing the origin, `diam²/Area · π` of the root cell is at most `8 e_i` (the pointwise moment bound
+  containing the origin, `diam²/Area · π` of the chosen cell is at most `8 e_i` (the pointwise moment bound
   `cell_ratio_unitCell_le` at a Voronoi tile containing the origin), and `π* ≤ π` (integer conductances).
 -/
 
@@ -71,9 +72,10 @@ theorem carriesUnitMeshWalk_body_polygonalConfig (h : UnitMeshValid w) :
   rw [polygonalConfig_of_valid h]
   exact carriesUnitMeshWalk_polygonalInputOf h
 
-/-! ## The root cell -/
+/-! ## A choice of the cell containing the origin -/
 
-/-- The quantity `diam(K)² / Area(K) · π(K)` of the finite-expectation hypothesis for a cell `K` of `H`. -/
+/-- The quantity `diam(K)² / Area(K) · π(K)` of the finite-expectation hypothesis (arXiv:1807.07515v3,
+Theorem 1.5, hypothesis 2, p. 8) for a cell `K` of `H`. -/
 def rootDensity (H : GMSSpace) (K : Cell) : ℝ :=
   Metric.diam (K : Set Plane) ^ 2 / CellConfig.area K * H.1.pi K
 
@@ -87,8 +89,8 @@ theorem exists_rootCell (H : GMSSpace) :
   obtain ⟨K, hK, h0K⟩ := mem_iUnion₂.1 h0
   exact ⟨K, hK, 0, h0K, mem_singleton _⟩
 
-/-- **The root cell** of a configuration: a cell containing the origin with the least
-`diam(K)² / Area(K) · π(K)` (only finitely many cells contain the origin). -/
+/-- **A choice of the cell `H₀` containing `0`** (arXiv:1807.07515v3, Theorem 1.5, hypothesis 2, p. 8): a cell
+containing the origin with the least `diam(K)² / Area(K) · π(K)` (only finitely many cells contain the origin). -/
 def rootCell (H : GMSSpace) : Cell := (exists_rootCell H).choose
 
 theorem rootCell_mem (H : GMSSpace) :
@@ -117,10 +119,10 @@ theorem pi_toGMS_cellNC (h : UnitMeshValid w) (j : ℤ) :
         (e.tsum_eq fun K' => ((polygonalInputOf w).toGMS hI).1.c ((polygonalInputOf w).cellNC j) K').symm
     _ = ∑' k : ℤ, (w.2 j k : ℝ) := tsum_congr fun k => hI.cellConfig_c j k
 
-/-- **The root density of the polygonal configuration** (answer, lines 35-38): for a valid datum and a label `i`
-whose old cell `K_i` contains the origin, `diam²/Area · π` of the root cell is at most `8 e_i`. The origin lies
-in a Voronoi tile, which lies in the polygonal cell `C_j` of its owner `j`, and `cell_ratio_unitCell_le` bounds
-`diam(C_j)²/|C_j| · ∑_k (m_jk + m_jk⁻¹) ≥ diam(C_j)²/|C_j| · π(C_j)`. -/
+/-- **The finite-expectation quantity of the polygonal configuration**: for a valid datum and a label `i` whose
+old cell `K_i` contains the origin, `diam²/Area · π` of the chosen cell containing `0` is at most `8 e_i`. The
+origin lies in a Voronoi tile, which lies in the polygonal cell `C_j` of its owner `j`, and
+`cell_ratio_unitCell_le` bounds `diam(C_j)²/|C_j| · ∑_k (m_jk + m_jk⁻¹) ≥ diam(C_j)²/|C_j| · π(C_j)`. -/
 theorem rootDensity_polygonalConfig_le (h : UnitMeshValid w) {i : ℤ} (hi : (0 : Plane) ∈ unitCell w i) :
     rootDensity (polygonalConfig H₀ w) (rootCell (polygonalConfig H₀ w)) ≤
       8 * weight (unitCell w) w.2 i := by

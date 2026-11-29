@@ -3,9 +3,10 @@ import MatedCRT.FirstPass.Derived.ZeroConePolygonalData
 /-!
 # Valid unit-mesh data from a line-connected cell configuration
 
-A cell configuration `H` of the GMS space which is connected along lines and whose cells are
-labelled by `ℤ` with the cells `K_j = η([j - 1, j])` of a unit-mesh datum `w = (η, m)` and the
-conductances `m` gives a `UnitMeshValid w`:
+A cell configuration `H` of the GMS space (Gwynne–Miller–Sheffield, arXiv:1807.07515v3, Definition 1.15)
+which is connected along lines (Theorem 1.16 there, hypothesis 3) and whose cells are labelled by `ℤ` with the
+cells `K_j = η([j - 1, j])` of a unit-mesh datum `w = (η, m)` and the conductances `m` gives a
+`UnitMeshValid w`:
 
 * `UnitMeshValid.of_cellConfig`: positive area (nonempty interior), local finiteness, coverage,
   null overlaps and meeting of adjacent cells are the corresponding properties of a cell

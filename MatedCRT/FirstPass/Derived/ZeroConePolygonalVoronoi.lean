@@ -4,15 +4,15 @@ import Mathlib
 /-!
 # Voronoi tiles of a locally finite set of sites
 
-The polygonal cell configuration of the written answer `notes/fp-gaps/CODEX-MQ-sbl-32.md` (lines 19-21)
-is built from the closed Euclidean Voronoi tiles `Q_p` of a locally finite set `V` of sites, which is dense
-relative to a positive `1`-Lipschitz scale function `r`: every point `z` has a site within `r(z) / 100`.
-This file proves the facts about the tiles used there.
+The polygonal cell configuration used in the proof of Lemma 3.5 of Gwynne–Miller–Sheffield, arXiv:1705.11161v5,
+is our construction (it is not in the printed proof). It is built from the closed Euclidean Voronoi tiles `Q_p`
+of a locally finite set `V` of sites, which is dense relative to a positive `1`-Lipschitz scale function `r`:
+every point `z` has a site within `r(z) / 100`. This file proves the facts about the tiles used there.
 
 * `tile V p`: the closed Voronoi tile `Q_p = {y | |y - p| ≤ |y - q| for all q ∈ V}`; it is closed and
   convex and contains `p`.
 * `IsSiteSystem V r`: the standing assumptions on the sites and the scale function.
-* `IsSiteSystem.dist_le`: `y ∈ Q_p` gives `99 |y - p| ≤ r(p)` (answer, line 21); hence every tile is
+* `IsSiteSystem.dist_le`: `y ∈ Q_p` gives `99 |y - p| ≤ r(p)`; hence every tile is
   compact, with diameter at most `2 r(p) / 99`.
 * `IsSiteSystem.exists_mem_tile`: the tiles cover the plane.
 * `IsSiteSystem.exists_ball_subset_tile`: each tile contains a ball about its site.
@@ -21,7 +21,7 @@ This file proves the facts about the tiles used there.
   lies in no other tile.
 * `IsSiteSystem.finite_tiles_meeting`: only finitely many tiles meet a closed ball.
 * `IsSiteSystem.dist_le_of_mem_tile_of_le`: a tile meeting a point `y` with `r(y) ≤ δ` lies within
-  `δ / 40` of `y` (answer, line 21: "If `Q_p` meets `K_j` at `z`, ... `diam Q_p < δ_j / 40`").
+  `δ / 40` of `y`.
 -/
 
 set_option autoImplicit false
@@ -83,7 +83,7 @@ theorem volume_inner_eq_zero (v : Plane) (hv : v ≠ 0) (c : ℝ) :
 /-! ## Voronoi tiles -/
 
 /-- **The closed Voronoi tile** `Q_p = {y | |y - p| ≤ |y - q| for all q ∈ V}` of the site `p` among the
-sites `V` (answer, line 21). -/
+sites `V`. -/
 def tile (V : Set Plane) (p : Plane) : Set Plane := {y | ∀ q ∈ V, dist y p ≤ dist y q}
 
 theorem self_mem_tile (V : Set Plane) (p : Plane) : p ∈ tile V p := fun q _ => by
@@ -151,7 +151,7 @@ theorem mem_frontier_of_mem_tile_inter (V : Set Plane) {p q y : Plane} (hp : p �
 
 /-! ## Sites dense relative to a scale function -/
 
-/-- **The standing assumptions on the sites** (answer, line 19): the scale function `r` is positive and
+/-- **The standing assumptions on the sites**: the scale function `r` is positive and
 `1`-Lipschitz, the sites are locally finite, and every point `z` has a site within `r(z) / 100`. -/
 structure IsSiteSystem (V : Set Plane) (r : Plane → ℝ) : Prop where
   lip : ∀ y z, r y ≤ r z + dist y z
@@ -161,7 +161,7 @@ structure IsSiteSystem (V : Set Plane) (r : Plane → ℝ) : Prop where
 
 variable {V : Set Plane} {r : Plane → ℝ}
 
-/-- `y ∈ Q_p` gives `99 |y - p| ≤ r(p)` (answer, line 21). -/
+/-- `y ∈ Q_p` gives `99 |y - p| ≤ r(p)`. -/
 theorem IsSiteSystem.dist_le (hV : IsSiteSystem V r) {p y : Plane} (hy : y ∈ tile V p) :
     99 * dist y p ≤ r p := by
   obtain ⟨q, hqV, hq⟩ := hV.dense y
@@ -249,7 +249,7 @@ theorem IsSiteSystem.finite_tiles_meeting (hV : IsSiteSystem V r) (z : Plane) (R
   rw [dist_comm p y] at h2 h4
   linarith
 
-/-- **A tile meeting a point of small scale is small** (answer, line 21): if `y ∈ Q_p` and `r(y) ≤ δ`,
+/-- **A tile meeting a point of small scale is small**: if `y ∈ Q_p` and `r(y) ≤ δ`,
 every point of `Q_p` lies within `δ / 40` of `y`. -/
 theorem IsSiteSystem.dist_le_of_mem_tile_of_le (hV : IsSiteSystem V r) {p y y' : Plane} {δ : ℝ}
     (hy : y ∈ tile V p) (hry : r y ≤ δ) (hy' : y' ∈ tile V p) : dist y' y ≤ δ / 40 := by

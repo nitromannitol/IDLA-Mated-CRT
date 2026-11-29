@@ -3,9 +3,10 @@ import MatedCRT.FirstPass.Derived.ZeroConePolygonalVoronoi
 /-!
 # The dyadic sites of a curve
 
-In the construction of the polygonal configuration (written argument, line 17): "In each time cell
-take the endpoints of the first dyadic subdivision for which all subinterval images have diameter
-at most `min_{K_j} r / 100`. ... It satisfies `dist(z,V) ≤ r(z)/100` everywhere."
+Our construction of the polygonal configuration (it is not in the printed proof; it supplies the polygonal cells
+used in the proof of Lemma 3.5 of Gwynne–Miller–Sheffield, arXiv:1705.11161v5) takes as sites, in each time cell,
+the endpoints of the first dyadic subdivision for which all subinterval images have diameter at most
+`min_{K_j} r / 100`; every point `z` then has a site within `r(z) / 100`.
 
 For a curve `q : ℝ → Plane`, the time cell `K_j = q([j-1, j])` and a positive `1`-Lipschitz scale
 `s`, the level `dyadicLevel q s j` is the least `n` such that all `2^n` dyadic subintervals of

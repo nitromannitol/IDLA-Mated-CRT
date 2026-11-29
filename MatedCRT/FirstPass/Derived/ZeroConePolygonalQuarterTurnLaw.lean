@@ -9,10 +9,10 @@ import MatedCRT.FirstPass.Derived.PeanosphereTriplePoints.PeanosphereTriplePoint
 # The quarter-turn invariance of the law of the polygonal configuration
 
 The law of the polygonal cell configuration of the shifted zero-cone data is invariant under the quarter turn of the
-plane (the written answer `notes/fp-gaps/CODEX-MQ-sbl-32.md`, lines 31 and 46: "All choices ... commute with
-translations, rotations, positive dilations and integer reindexing"; "The polygonal law is invariant under a quarter
-turn"). The argument uses only the law of the zero-cone curve, not the joint law of the curve and the boundary-length
-pair:
+plane. The polygonal configuration is our construction (it is not in the printed proof); all its choices commute with
+rotations. Gwynne–Miller–Sheffield use the rotation invariance of the law of `(h, η)` for the covariance of the limit
+(arXiv:1705.11161v5, proof of Proposition 3.1, p. 24). The argument uses only the law of the
+zero-cone curve, not the joint law of the curve and the boundary-length pair:
 
 * almost surely the configuration of the data is the configuration `curveConfig H₀` of the shifted curve, whose edge
   counts are read off the curve (`ae_polygonalConfig_eq_curveConfig`);
@@ -78,11 +78,10 @@ variable {γ : ℝ} {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
   {X X₀ hIG₀ : Ω → Field} {B B' B₀ B₀' : ℝ≥0 → Ω → ℝ} {U : Ω → ℝ}
   {ηL η η₀ : Ω → C(ℝ, ℂ)} {bm : Ω → Path2}
 
-/-- **The quarter-turn invariance of the polygonal law** (the written answer `notes/fp-gaps/CODEX-MQ-sbl-32.md`,
-lines 31 and 46). For every measurable version `G` of the boundary-length pair of the zero-cone curve, every default
-configuration `H₀` with `polygonalConfig H₀` measurable, and a zero-cone curve whose law is invariant under the quarter
-turn, the law of the polygonal configuration of the shifted data under `P ⊗ Unif[0, 1]` is invariant under the quarter
-turn of the plane. -/
+/-- **The quarter-turn invariance of the polygonal law**. For every measurable version `G` of the boundary-length
+pair of the zero-cone curve, every default configuration `H₀` with `polygonalConfig H₀` measurable, and a zero-cone
+curve whose law is invariant under the quarter turn, the law of the polygonal configuration of the shifted data
+under `P ⊗ Unif[0, 1]` is invariant under the quarter turn of the plane. -/
 theorem map_quarterTurn_zeroConePolygonalLaw
     (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm) (hγ : γ ∈ Ioo (0 : ℝ) 2)
     (H₀ : GMSSpace) (hK : Measurable (polygonalConfig H₀))

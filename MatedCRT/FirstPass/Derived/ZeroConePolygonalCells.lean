@@ -3,14 +3,14 @@ import MatedCRT.FirstPass.Derived.ZeroConePolygonalVertices
 /-!
 # The polygonal cells
 
-The construction of the written answer `notes/fp-gaps/CODEX-MQ-sbl-32.md` (lines 23-27). The input
-(`PolygonalInput`) is a family of old cells `K_j` (`j ∈ ℤ`) with integer edge counts `m`, embedded vertices
-`v_j ∈ K_j`, a locally finite set `V` of sites containing every `v_j` which is dense relative to a scale
-function `r` (`IsSiteSystem`), and weights `e_j`.
+This construction is not in the printed proof; it supplies the polygonal cells used in the proof of Lemma 3.5 of
+Gwynne–Miller–Sheffield, arXiv:1705.11161v5. The input (`PolygonalInput`) is a family of old cells `K_j`
+(`j ∈ ℤ`) with integer edge counts `m`, embedded vertices `v_j ∈ K_j`, a locally finite set `V` of sites
+containing every `v_j` which is dense relative to a scale function `r` (`IsSiteSystem`), and weights `e_j`.
 
 * `labels p`: the labels `j` whose old cell `K_j` meets the Voronoi tile `Q_p`.
-* `owner p`: the label of least weight among them, ties broken by the label (answer, line 23: "Give the
-  whole tile to the label of smallest `e_j` among them, breaking ties by chronological order").
+* `owner p`: the label of least weight among them, ties broken by the order of the labels; it receives the
+  whole tile.
 * `piece p j`: the whole tile `Q_p` for its owner, and the shared piece `S_p` (the frontier and the
   segments from the site `p` to the vertices of the tile) for every other label meeting the tile.
 * `cell j`: the polygonal cell `C_j = ⋃_{p : K_j ∩ Q_p ≠ ∅} piece p j`.
@@ -20,7 +20,7 @@ labels through every point are connected by edges of positive count, the counts 
 adjacent old cells meeting, and every label owns a tile) the polygonal cells are compact, connected, have
 interior, cover the plane, are locally finite, pairwise distinct, overlap in null sets, adjacent cells meet,
 `v_j ∈ C_j`, every point of `K_j` is within the diameter of a cell through it of `C_j`, and the labels
-through every point are connected by edges of positive count (answer, line 27).
+through every point are connected by edges of positive count.
 -/
 
 set_option autoImplicit false
@@ -36,8 +36,8 @@ open ReflectedGMS
 
 /-! ## Closed covers of connected sets -/
 
-/-- **Closed covers of a connected set** (answer, line 9: "Otherwise two disjoint groups would give closed
-covers of `Q` that must overlap"). Let finitely many closed sets `A i` (`i ∈ S`) cover a preconnected
+/-- **Closed covers of a connected set** (two disjoint groups of indices would split `L` into two disjoint
+nonempty closed pieces). Let finitely many closed sets `A i` (`i ∈ S`) cover a preconnected
 set `L`, each meeting `L`, and let any two indices whose sets share a point of `L` be joined by a chain of
 `R`. Then any two indices of `S` are joined by a chain of `R`. -/
 theorem reflTransGen_of_closed_cover {X ι : Type*} [TopologicalSpace X] {L : Set X}
@@ -99,7 +99,7 @@ def labels (p : Plane) : Set ℤ := {j | (I.K j ∩ tile I.V p).Nonempty}
 def IsOwner (p : Plane) (j : ℤ) : Prop :=
   j ∈ I.labels p ∧ ∀ i ∈ I.labels p, toLex (I.e j, j) ≤ toLex (I.e i, i)
 
-/-- **The owner of the tile of `p`** (answer, line 23). -/
+/-- **The owner of the tile of `p`**: the label meeting the tile of least weight, ties broken by the label. -/
 def owner (p : Plane) : ℤ := Classical.epsilon (I.IsOwner p)
 
 /-- **The piece of the tile of `p` given to the label `j`**: the whole tile for its owner, the shared
@@ -109,8 +109,7 @@ def piece (p : Plane) (j : ℤ) : Set Plane := if I.owner p = j then tile I.V p 
 /-- The sites whose tile meets the old cell `K_j`. -/
 def sitesOf (j : ℤ) : Set Plane := {p | p ∈ I.V ∧ j ∈ I.labels p}
 
-/-- **The polygonal cell** `C_j` (answer, line 23: "Let `C_j` be the union of the pieces given to label
-`j`"). -/
+/-- **The polygonal cell** `C_j`: the union of the pieces given to the label `j`. -/
 def cell (j : ℤ) : Set Plane := ⋃ p ∈ I.sitesOf j, I.piece p j
 
 /-- **Validity of the input.** -/
@@ -219,8 +218,8 @@ theorem IsValid.finite_sitesOf (hI : I.IsValid) (j : ℤ) : (I.sitesOf j).Finite
 theorem IsValid.isCompact_cell (hI : I.IsValid) (j : ℤ) : IsCompact (I.cell j) :=
   (hI.finite_sitesOf j).isCompact_biUnion fun p _ => hI.isCompact_piece p j
 
-/-- **`v_j ∈ C_j`** (answer, line 25: "`v_j ∈ C_j` because it is itself a site and belongs to a spoke of
-its tile"). -/
+/-- **`v_j ∈ C_j`** (`v_j` is a site, its tile meets `K_j` at `v_j`, and the site lies in the shared piece of
+its tile). -/
 theorem IsValid.v_mem_cell (hI : I.IsValid) (j : ℤ) : I.v j ∈ I.cell j :=
   shared_subset_cell (hI.vsite j) ⟨I.v j, hI.vmem j, self_mem_tile I.V (I.v j)⟩
     (self_mem_shared hI.site (I.v j))
@@ -244,8 +243,8 @@ theorem IsValid.finite_cells_meeting (hI : I.IsValid) (z : Plane) (R : ℝ) :
   obtain ⟨p, ⟨hpV, hj⟩, hyp⟩ := mem_iUnion₂.1 hyc
   exact mem_iUnion₂.2 ⟨p, ⟨hpV, y, piece_subset_tile p j hyp, hyB⟩, hj⟩
 
-/-- **The polygonal cells are connected** (answer, line 25: "The tiles meeting `K_j` form a connected
-intersection graph by connectedness of `K_j`, and touching tiles have a common boundary point"). -/
+/-- **The polygonal cells are connected** (the tiles meeting `K_j` form a connected intersection graph by the
+connectedness of `K_j`, and touching tiles have a common boundary point). -/
 theorem IsValid.isConnected_cell (hI : I.IsValid) (j : ℤ) : IsConnected (I.cell j) := by
   have hcov : I.K j ⊆ ⋃ p ∈ I.sitesOf j, tile I.V p := fun z hz => by
     obtain ⟨p, hp, hzp⟩ := hI.site.exists_mem_tile z
@@ -268,8 +267,7 @@ theorem IsValid.isConnected_cell (hI : I.IsValid) (j : ℤ) : IsConnected (I.cel
     ⟨I.v j, hI.vsite j, I.v j, hI.vmem j, self_mem_tile I.V (I.v j)⟩
   exact IsConnected.biUnion_of_reflTransGen hne (fun p _ => hI.isConnected_piece p j) hchain
 
-/-- **Distinct polygonal cells overlap in a null set** (answer, line 25: they "overlap only on polygonal
-edges and segments"). -/
+/-- **Distinct polygonal cells overlap in a null set** (they overlap only on tile boundaries and spokes). -/
 theorem IsValid.volume_cell_inter (hI : I.IsValid) {i j : ℤ} (hij : i ≠ j) :
     volume (I.cell i ∩ I.cell j) = 0 := by
   have hsub : I.cell i ∩ I.cell j ⊆
@@ -309,8 +307,8 @@ theorem IsValid.cell_injective (hI : I.IsValid) : Function.Injective I.cell := b
   · exact hys (tile_inter_subset_shared hpV hq.1 (Ne.symm hqp)
       ⟨interior_subset hyint, piece_subset_tile q j hyq⟩)
 
-/-- **Adjacent polygonal cells meet** (answer, line 25: "If `K_i, K_j` are neighbors, a tile meeting their
-common point gives both labels its boundary"). -/
+/-- **Adjacent polygonal cells meet** (if `K_i` and `K_j` meet, a tile containing a common point gives both labels
+its boundary). -/
 theorem IsValid.cell_inter_nonempty (hI : I.IsValid) {i j : ℤ} (h : 0 < I.m i j) :
     (I.cell i ∩ I.cell j).Nonempty := by
   obtain ⟨z, hzi, hzj⟩ := hI.m_inter i j h
@@ -318,7 +316,7 @@ theorem IsValid.cell_inter_nonempty (hI : I.IsValid) {i j : ℤ} (h : 0 < I.m i 
   exact ⟨p, shared_subset_cell hp ⟨z, hzi, hzp⟩ (self_mem_shared hI.site p),
     shared_subset_cell hp ⟨z, hzj, hzp⟩ (self_mem_shared hI.site p)⟩
 
-/-- **Every point of an old cell is close to its polygonal cell** (answer, line 48: the tile containing a
+/-- **Every point of an old cell is close to its polygonal cell** (the tile containing a
 point `z ∈ K_j` lies in the cell of its owner, and its boundary lies in `C_j`): some polygonal cell `C_k`
 contains `z` and `C_j` has a point within `diam C_k` of `z`. -/
 theorem IsValid.exists_near (hI : I.IsValid) {j : ℤ} {z : Plane} (hz : z ∈ I.K j) :
@@ -343,10 +341,10 @@ theorem IsValid.reflTransGen_labels (hI : I.IsValid) (p : Plane) :
     exact ReflTransGen.mono (fun c d h => ⟨h.1, ⟨z, h.2.1, hz⟩, ⟨z, h.2.2, hz⟩⟩)
       _ _ (hI.pt z a b hza hzb)
 
-/-- **The polygonal cells through a point are connected by edges of positive count** (answer, line 27: "In
-a tile interior away from the spokes only its owner occurs. On a spoke in its interior all labels meeting
-that tile occur and are connected. At a tile boundary take the union of the connected label sets of the
-incident tiles. They all include any original label containing the point"). -/
+/-- **The polygonal cells through a point are connected by edges of positive count** (in the interior of a tile
+away from the spokes only its owner occurs; on a spoke all labels meeting that tile occur and are connected; at a
+tile boundary the connected label sets of the incident tiles all contain every old label whose cell contains the
+point). -/
 theorem IsValid.reflTransGen_point (hI : I.IsValid) (z : Plane) {i j : ℤ} (hi : z ∈ I.cell i)
     (hj : z ∈ I.cell j) :
     ReflTransGen (fun a b => 0 < I.m a b ∧ z ∈ I.cell a ∧ z ∈ I.cell b) i j := by

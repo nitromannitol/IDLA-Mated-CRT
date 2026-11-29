@@ -214,8 +214,8 @@ theorem exists_averageKernel_eq (hm0 : m ≠ 0) (hmtop : m ≠ ∞) (H : GMSSpac
     (monotone_cellMass_squareAt hq.1 hq.2.1 hz) ⟨hj1, hj2⟩ _
 
 /-- **Symmetry of the kernel**: at an exhausting system, for off-grid `z` and `w`,
-`|Ŝ^z|⁻¹ 1(w ∈ Ŝ^z) = |Ŝ^w|⁻¹ 1(z ∈ Ŝ^w)` (arXiv:1807.07515, Lemma 2.2: the capped squares partition the plane up
-to grid lines). -/
+`|Ŝ^z|⁻¹ 1(w ∈ Ŝ^z) = |Ŝ^w|⁻¹ 1(z ∈ Ŝ^w)` (arXiv:1807.07515v3, Lemma 2.2: the capped squares partition the plane
+up to grid lines). -/
 theorem averageKernel_symm (hm0 : m ≠ 0) (hmtop : m ≠ ∞) (H : GMSSpace) {q : DyadicCoord}
     (hq : IsExhaustingSystem q) {z w : ℂ} (hz : IsOffGrid q.1 q.2.1 q.2.2 z)
     (hw : IsOffGrid q.1 q.2.1 q.2.2 w) :
@@ -444,8 +444,8 @@ theorem isSimilar_similarityConfig (c : ℝ) (z : Plane) (H : GMSSpace) :
     IsSimilar (Real.exp c) z (Real.exp_pos c) H (similarityConfig c z H) := rfl
 
 /-- **Rerooting the dyadic system** (the law of the uniform dyadic system is invariant under similarities,
-arXiv:1807.07515, Lemma 2.1): if `F₂` at `C (H - z)`, the transformed system and the origin is `F₁` at `H`, the
-system and the root `z`, then the expectations over the dyadic system agree. -/
+arXiv:1807.07515v3, Lemma 2.1): if `F₂` at `C (H - z)`, the transformed system and the origin is `F₁` at `H`,
+the system and the root `z`, then the expectations over the dyadic system agree. -/
 theorem lintegral_dyadic_similarityConfig {F₁ F₂ : GMSSpace × DyadicCoord × ℂ → ℝ≥0∞} (hF₂ : Measurable F₂)
     (c : ℝ) (z : Plane) (H : GMSSpace)
     (hcov : ∀ q : DyadicCoord, IsCompatible q.2.1 → IsCompatible q.2.2 →
@@ -829,7 +829,7 @@ theorem measurable_window_lintegral {a b ℓ : Ω → ℝ} (ha : Measurable a) (
       (hF.comp ((hH.comp measurable_fst.fst).prodMk (measurable_fst.snd.prodMk measurable_snd)))
   exact (hf.lintegral_prod_right' (ν := volume)).lintegral_prod_right' (ν := dyadicLaw)
 
-/-- **The window identity** (exact rerooting and the invariance of the uniform dyadic system, arXiv:1807.07515,
+/-- **The window identity** (exact rerooting and the invariance of the uniform dyadic system, arXiv:1807.07515v3,
 Lemma 2.1): for a measurable jointly invariant `F ≥ 0`, at every level `n`, `E_μ ∫ F(H, D, 0) dD` is the average
 over the root `v ∈ U_n` of `E ∫ F(H, D, v) dD`. -/
 theorem lintegral_eq_lintegral_window (hexact : ExactIdentity P H a b ℓ c μ) {F : GMSSpace × DyadicCoord × ℂ → ℝ≥0∞}
@@ -1358,8 +1358,8 @@ theorem lintegral_kernelAverage_eq_of_le (hexact : ExactIdentity P H a b ℓ c �
     (hle _ _ fun n => (lintegral_kernelAverage_le_add_and hexact hH habℓ hm0 hmtop hG hinv hM hGM n).1)
     (hle _ _ fun n => (lintegral_kernelAverage_le_add_and hexact hH habℓ hm0 hmtop hG hinv hM hGM n).2)
 
-/-- **Condition 5 under the exact rerooting**: the dyadic-system re-sampling property, for all measurable jointly
-invariant test functions, by truncation. -/
+/-- **Condition 5 of arXiv:1807.07515v3, Lemma 2.3, under the exact rerooting**: the dyadic-system re-sampling
+property, for all measurable jointly invariant test functions, by truncation. -/
 theorem cappedSquareResampling_of_exactIdentity (hexact : ExactIdentity P H a b ℓ c μ) [IsProbabilityMeasure P]
     (hH : Measurable H) (habℓ : ∀ n, Measurable (a n) ∧ Measurable (b n) ∧ Measurable (ℓ n))
     (hℓ : ∀ n ω, 0 < ℓ n ω)
