@@ -19,6 +19,8 @@ import MatedCRT.FirstPass.Derived.SheffieldWangEnvelopeHolds
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA4LawFinal
 import MatedCRT.FirstPass.Derived.ZeroConePolygonalConfigurationHolds
 import MatedCRT.FirstPass.Derived.ZeroConePolygonalConfigurationOfCoupling
+import MatedCRT.FirstPass.S2y.ConeFieldScalingHolds
+import MatedCRT.FirstPass.S6r.ShortWindowHolds
 
 /-!
 # Axiom audit of the derived counted forms
@@ -131,3 +133,10 @@ Each line must print only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms MatedCRT.ZeroConePolygonal.zeroConePolygonalConfiguration_of_lemmaA4Law
 -- The polygonal configuration of the zero cone for every mating-of-trees coupling.
 #print axioms MatedCRT.ZeroConePolygonal.zeroConePolygonalConfiguration_holds
+
+-- The scaling step of the cone field, with no hypothesis.
+#print axioms MatedCRT.LQGMeasure.coneFieldScalingStep_holds
+-- The cone transfer of the annulus iterate, with no hypothesis.
+#print axioms MatedCRT.Lemma68Window.annulusIterateConeTransfer_holds
+-- The prevalence of good radii in short windows, with no hypothesis.
+#print axioms MatedCRT.Lemma68Window.shortWindowGoodRadiusPrevalence_holds
