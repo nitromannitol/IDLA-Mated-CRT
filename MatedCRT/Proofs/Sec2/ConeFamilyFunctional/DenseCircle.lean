@@ -1,3 +1,4 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (LQGDimension/Blueprint/Existence.lean: `box` (here `piece`))
 import MatedCRT.Defs.QuantumCone
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import Mathlib.MeasureTheory.Constructions.Polish.Basic

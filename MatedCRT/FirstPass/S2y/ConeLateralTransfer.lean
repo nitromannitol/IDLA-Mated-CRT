@@ -334,8 +334,7 @@ theorem coneFieldScalingStep_proved_no_hpair
 `radialPairingCode` and the radial sphere code `radialSphereCode` are defined in (`S2y/ConeRadialCodes.lean`, sections 3a–3c:
 `radialPairingCode_ae_eq` a.s. correct; `radialSphereCode_ae_eq` is conditional on its
 named input `hcircInt`). The one named input left is `hcircInt`: for every field with the radial law, the circle
-integrand `θ ↦ |c(|z + r e^{iθ}|, 0)|` is a.s. interval integrable on `[0, 2π]`. It is not derived in the paper
-(§3.2 of the decoder write-up uses it without argument). -/
+integrand `θ ↦ |c(|z + r e^{iθ}|, 0)|` is a.s. interval integrable on `[0, 2π]`. It is not derived in the paper. -/
 theorem coneLateralTransferStep_proved (hscale : QuantumConeScalingInput)
     (hcircInt : ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) (γ : ℝ) (c : Ω → ℝ → ℂ → ℝ),
       (∀ r z, 0 < r → Measurable fun ω => c ω r z) →

@@ -22,7 +22,7 @@ arXiv:1302.4738, §2.2.1, (2.7)) by the standard reduction of the tail at infini
   (`isTrivialSigma_iInf_comap_of_map_eq`), and the pairing processes of two whole-plane GFFs have
   the same law (`MatedCRT.Field.map_pairings_eq`).
 
-This departs from the written answer 58, section 1, which expands the field in an orthonormal basis of pinned
+This departs from expanding the field in an orthonormal basis of pinned
 compactly supported tests of the Dirichlet space: here the tail at infinity is reduced to the germ at `0` by
 inversion, and the Harmonic-Balls germ 0-1 law is used.
 -/

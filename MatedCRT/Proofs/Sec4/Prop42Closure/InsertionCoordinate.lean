@@ -17,8 +17,8 @@ Internal module. It is not a literature input and cites no source for the whole-
 * `InsertionCoordinateExtensionStep` is the exact Step. It was
   previously declared in `MatedCRT/Proposed/DuplantierSheffieldCoordinate2011.lean`, which now keeps a
   backwards-compatible abbreviation of it.
-* `insertion_no_atom_zero_ae` is the first component of the written proof ("Circle law, measurable limits, and
-  absence of an atom"). It assumes the measurable-decoder premise
+* `insertion_no_atom_zero_ae` is the first component (circle law, measurable limits, and
+  absence of an atom). It assumes the measurable-decoder premise
   `MeasurableDyadicDecoder` (its written constructor is not yet formalized). The Gaussian marginal is derived from
   `Field.map_radial_eq_brownian`; the affine change of variables is `Field.isLQGLimit_affine_iff`.
 
@@ -170,8 +170,8 @@ theorem isLQGLimit_circleProc_iff {γ α : ℝ} {x : ℝ → ℂ → ℝ} {m : M
 
 /-- **Premise: measurable dyadic decoder (written constructor pending).** There is a product-measurable map `dec` from
 positive-radius processes to measures on `ℂ` which is the dyadic insertion limit on every continuous process that has
-one. This is the measurable version `𝓜` of the dyadic limit in the written proof (paragraph "We need a measurable
-way of taking the given dyadic limit"). Only this existence statement is used. Its construction (restriction to a
+one. This is the measurable version `𝓜` of the dyadic limit. Only this existence statement is used. Its construction
+(restriction to a
 countable dense set of points, and the Borel convergence set on continuous representatives) is not formalized, so
 this is a hypothesis, not a proved object. The premise does not require the decoded set to lie in the continuous
 functions. -/

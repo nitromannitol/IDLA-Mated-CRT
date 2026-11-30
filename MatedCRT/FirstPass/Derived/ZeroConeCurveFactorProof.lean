@@ -38,7 +38,11 @@ constant"; the argument there uses Lemma A.4 of arXiv:1705.11161 (law of the fie
 the growth `r(z)/|z| → 0` of the unit-mass radius (line 25; Rhodes–Vargas, arXiv:1305.6221, Theorem 2.12, and
 §2.3.1 and Lemma A.3 of arXiv:1705.11161), the triviality of the joint exterior tail of the zero-cone field and the
 imaginary-geometry field (line 27) and the exterior-measurable local approximations at uniform roots (lines 29-33)).
-PENDING TRUTH CHECK.
+Proved by `zeroConeJointLemmaA1` (ZeroConeJointStepsProof.lean) with `spaceFillingSLESimilarityLaw`
+(SpaceFillingSLESimilarityLawProof.lean), `igFieldDistantCentreMixing` (IGFieldDistantCentreMixingProof.lean),
+`zeroConeCircleAverageLemmaA1_of_lemmaA4Law` (ZeroConeLemmaA4Holds.lean) and `zeroConeLemmaA4`
+(ZeroConeLemmaA4Proof.lean) of `zeroConeUniformRootLemmaA4_of_law` (ZeroConeLemmaA4Holds.lean), all from
+`zeroConeUniformRootLemmaA4Law_holds` (ZeroConeLemmaA4LawFinal.lean).
 
 Every bounded measurable functional `G'` of (field, curve) which, for almost every `h` (law of the zero-cone field)
 and almost every `e` (law of `ηL`), satisfies `G'(h(C · + z) + Q log C, ψ⁻¹ ∘ e re-rooted at z) = G'(h, e)` for all

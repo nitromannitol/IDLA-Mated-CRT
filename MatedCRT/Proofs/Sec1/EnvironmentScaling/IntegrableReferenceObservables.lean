@@ -27,8 +27,8 @@ Results.
 
 Premises kept explicit, not discharged. `hF : IsBMConditionedPositive (lqgQ γ - γ) (P0.map F)` is the reference conditioned
 positive law; it is the bridge recorded in `docs/campaign/EnvironmentScaling.md`, and it is not proved here.
-`hR : DMS14Remark44PostLastZeroLaw` is the held DMS Remark 4.4 input, used only in the Brownian version; it is not promoted
-to a source.
+`hR : DMS14Remark44PostLastZeroLaw` is the held DMS Remark 4.4 input, used only in the Brownian version; it is not
+promoted to a source. It is proved as `Proposed.dms14Remark44PostLastZeroLaw` (DMSPostLastConditionedLaw.lean).
 
 Not claimed. No distribution-valued realization of the cone, no continuity of the lateral circle process in `(r, z)` beyond
 the cone's own `ae_continuousOn_circle` clause, no environment-scaling or transport closure, and no numbered result. The

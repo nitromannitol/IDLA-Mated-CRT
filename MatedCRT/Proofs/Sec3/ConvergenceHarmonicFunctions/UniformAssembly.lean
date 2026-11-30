@@ -9,7 +9,7 @@ open scoped ENNReal NNReal
 
 /-- Uniform convergence of the projected discrete harmonic extensions to the
 Poisson extension. This is the compactness and boundary-control part of
-`LEMMA36-REPLACEMENT.md`, lines 491–589. -/
+`docs/campaign/LEMMA36-REPLACEMENT.md`, lines 491–589. -/
 def CorrectedPoissonUniformStep (𝒮 : SpaceFillingSLEModel) : Prop :=
   ∀ γ : ℝ, 0 < γ → γ < 2 → ∀ ρ : ℝ, 0 < ρ → ρ < 1 →
   ∀ (Ω : Type) [MeasurableSpace Ω] (S : MatedCRTEnv Ω), S.IsValid 𝒮 γ →

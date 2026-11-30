@@ -154,9 +154,9 @@ jobs:
             IDLA-Mated-CRT/.lake/packages/*/.lake/build
             !IDLA-Mated-CRT/.lake/packages/mathlib/.lake/build
             Harmonic-Balls-LQG/.lake/build
-          key: lake-all-${{ hashFiles('IDLA-Mated-CRT/lean-toolchain', 'IDLA-Mated-CRT/lake-manifest.json') }}-${{ github.sha }}-
+          key: lake-all-${{ hashFiles('IDLA-Mated-CRT/lean-toolchain', 'IDLA-Mated-CRT/lake-manifest.json') }}-${{ github.event.workflow_run.head_sha || github.sha }}-
           restore-keys: |
-            lake-all-${{ hashFiles('IDLA-Mated-CRT/lean-toolchain', 'IDLA-Mated-CRT/lake-manifest.json') }}-${{ github.sha }}-
+            lake-all-${{ hashFiles('IDLA-Mated-CRT/lean-toolchain', 'IDLA-Mated-CRT/lake-manifest.json') }}-${{ github.event.workflow_run.head_sha || github.sha }}-
             lake-all-${{ hashFiles('IDLA-Mated-CRT/lean-toolchain', 'IDLA-Mated-CRT/lake-manifest.json') }}-
 
       - name: Require the complete library build and build the audit surface

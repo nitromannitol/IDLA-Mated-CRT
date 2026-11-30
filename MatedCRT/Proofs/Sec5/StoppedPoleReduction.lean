@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (InteractingSLE/Spec/Coupling/WholeField8Hist.lean:
+-- `measurable_comp_nat`)
 import MatedCRT.Proofs.Sec5.StoppedInterior
 import MatedCRT.Proofs.Sec5.StoppedPoleBound
 import MatedCRT.Proofs.Sec5.MeanValueInequality.SurplusSteps

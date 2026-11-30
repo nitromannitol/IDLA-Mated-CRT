@@ -9,7 +9,7 @@ open MeasureTheory Set Filter Topology Metric _root_.HarmonicBalls
 open scoped ENNReal NNReal
 
 /-- Pointwise Poisson convergence through the boundary. The boundary part is
-supplied by the boundary-modulus argument of `LEMMA36-REPLACEMENT.md`,
+supplied by the boundary-modulus argument of `docs/campaign/LEMMA36-REPLACEMENT.md`,
 lines 543–574. -/
 def CorrectedPoissonPointwiseStep (𝒮 : SpaceFillingSLEModel) : Prop :=
   ∀ γ : ℝ, 0 < γ → γ < 2 → ∀ ρ : ℝ, 0 < ρ → ρ < 1 →
@@ -21,7 +21,7 @@ def CorrectedPoissonPointwiseStep (𝒮 : SpaceFillingSLEModel) : Prop :=
 
 /-- Asymptotic equicontinuity in probability for projected discrete harmonic
 extensions on the closed disc, including the boundary cells. See
-`LEMMA36-REPLACEMENT.md`, lines 491–574. -/
+`docs/campaign/LEMMA36-REPLACEMENT.md`, lines 491–574. -/
 def CorrectedHarmonicModulusStep (𝒮 : SpaceFillingSLEModel) : Prop :=
   ∀ γ : ℝ, 0 < γ → γ < 2 → ∀ ρ : ℝ, 0 < ρ → ρ < 1 →
   ∀ (Ω : Type) [MeasurableSpace Ω] (S : MatedCRTEnv Ω), S.IsValid 𝒮 γ →

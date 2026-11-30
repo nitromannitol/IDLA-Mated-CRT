@@ -11,7 +11,7 @@ import MatedCRT.FirstPass.S4S6c.Uniform68Round
 /-!
 # The concrete test schedule of Lemma 6.8
 
-Write-up C1-C3 and bridge argument §3, Steps B-F: the grid centre `z_j = Q_δ(η(X_{T_j}))`, the first-good radius
+The grid centre `z_j = Q_δ(η(X_{T_j}))`, the first-good radius
 `R_j = R_{z_j}` (A5, `Lemma68Radius.firstGoodRadius`, default `δ`), the window `W(y) = I(B_{2R}(z))` at the state `y`, the
 successive exit times `T_{j+1} = nextExit W T_j` (`cfgExit`, equal to `Lemma68Successive.exitSchedule` by
 `cfgExit_eq_exitSchedule`), the count `N = ⌊r/(100 s)⌋`, `s = √δ`.
@@ -19,9 +19,9 @@ successive exit times `T_{j+1} = nextExit W T_j` (`cfgExit`, equal to `Lemma68Su
 Proved here: the structural fields of `TestSchedule.Valid` (monotone σ-algebras `F_{T_j}`, measurability of the test events
 `G_j = testHit`, `G_j ∈ F_{T_{j+1}}`, radius bounds, the count bound), the finiteness of the windows from properness of `η`,
 and `hstep` from `S6j.hstep_of_schedule`, which discharges the a.s. finiteness of the exits.
-Named inputs (NEW steps, not proved here): `OuterTestBound` (write-up C4, per-state outer bound; `S6j/PerState.lean`)
-and `ConcreteC12` (write-up C12; `S6m.lean`). Environment inputs: `η` continuous and proper, local finiteness of the
-walk law. Cutoff: `r ^ ζ ≤ 1/1000`, from `R ≤ 1000^(-1/ζ)` (write-up D1).
+Named inputs (NEW steps, not proved here): `OuterTestBound` (per-state outer bound; `S6j/PerState.lean`)
+and `ConcreteC12` (`S6m.lean`). Environment inputs: `η` continuous and proper, local finiteness of the
+walk law. Cutoff: `r ^ ζ ≤ 1/1000`, from `R ≤ 1000^(-1/ζ)`.
 -/
 
 open MeasureTheory Set Filter
@@ -149,7 +149,7 @@ lemma natCast_sub_lt_of_lt_add {k n : ℕ} {v : ℕ∞} (hkn : k ≤ n) (h : (n 
     exact ENat.natCast_lt_natCast.2 (by omega)
 
 /-- With the successive exit times of a constant window, the test event `G_j` is the walk test event after `T_j`
-(bridge argument (4); `nextExit` unfolds to `T_j + vExitTime (W (X_{T_j})) (shift)`). -/
+(`nextExit` unfolds to `T_j + vExitTime (W (X_{T_j})) (shift)`). -/
 lemma testHit_eq_walkTestEvent (W : ℤ → Set ℤ) (A : Set ℤ) (j : ℕ) :
     walkTestEvent (exitSchedule W j) (fun y => testEvent W A y) =
       Lemma68Config.testHit A (exitSchedule W) j := by
@@ -182,13 +182,13 @@ lemma testHit_eq_walkTestEvent (W : ℤ → Set ℤ) (A : Set ℤ) (j : ℕ) :
       rw [hkn']
       exact hA
 
-/-! ### The concrete data C1-C3 -/
+/-! ### The concrete data -/
 
-/-- The grid centre `z_j = Q_δ(η(X_{T_j}))` of write-up C1, with mesh `g_δ = δ/100` and `δ = Δ(p, r)`. -/
+/-- The grid centre `z_j = Q_δ(η(X_{T_j}))`, with mesh `g_δ = δ/100` and `δ = Δ(p, r)`. -/
 noncomputable def cfgCentre (ε : ℝ) (η : ℝ → ℂ) (p r : ℝ) (y : ℤ) : ℂ :=
   MatedCRT.Uniform68Round.gridRound (Delta p r / 100) (vertexPoint ε η y)
 
-/-- The first-good radius `R_z` of write-up C1 (A5, default `δ`). -/
+/-- The first-good radius `R_z` (A5, default `δ`). -/
 noncomputable def cfgRadius (p r : ℝ) (good : ℂ → ℕ → Prop) (z : ℂ) : ℝ :=
   firstGoodRadius (Delta p r) (cand (Delta p r)) (numCand (Delta p r)) (good z)
 
@@ -196,16 +196,16 @@ noncomputable def cfgRadius (p r : ℝ) (good : ℂ → ℕ → Prop) (z : ℂ) 
 noncomputable def cfgStateRadius (ε : ℝ) (η : ℝ → ℂ) (p r : ℝ) (good : ℂ → ℕ → Prop) (y : ℤ) : ℝ :=
   cfgRadius p r good (cfgCentre ε η p r y)
 
-/-- The window `W(y) = I(B_{2R}(z))` of write-up C3, a finite set of cell vertices at the state `y`. -/
+/-- The window `W(y) = I(B_{2R}(z))`, a finite set of cell vertices at the state `y`. -/
 noncomputable def cfgWindow (ε : ℝ) (η : ℝ → ℂ) (p r : ℝ) (good : ℂ → ℕ → Prop) (y : ℤ) : Set ℤ :=
   interiorCellVertices ε η
     (Metric.ball (cfgCentre ε η p r y) (2 * cfgStateRadius ε η p r good y))
 
-/-- The count `N = ⌊r/(100 s)⌋` with `s = √δ` (write-up C1, Step B of the bridge argument). -/
+/-- The count `N = ⌊r/(100 s)⌋` with `s = √δ`. -/
 noncomputable def cfgCount (p r : ℝ) : ℕ :=
   ⌊r / (100 * Real.sqrt (Delta p r))⌋₊
 
-/-- The successive exit times `T_j` of write-up C3, `T_{j+1} = nextExit (W) T_j` with the constant window `W = cfgWindow`
+/-- The successive exit times `T_j`, `T_{j+1} = nextExit (W) T_j` with the constant window `W = cfgWindow`
 (the successive exit schedule `S6j.nextExitSchedule`; `cfgExit_eq_exitSchedule` identifies it with `exitSchedule`). -/
 noncomputable def cfgExit (ε : ℝ) (η : ℝ → ℂ) (p r : ℝ) (good : ℂ → ℕ → Prop) : ℕ → (ℕ → ℤ) → ℕ∞ :=
   S6j.nextExitSchedule (fun _ => cfgWindow ε η p r good)
@@ -240,7 +240,7 @@ lemma cfgWindow_finite {ε : ℝ} {η : ℝ → ℂ} (hη : Continuous η)
   obtain ⟨z, hz⟩ := hk.1
   exact ⟨z, hz.1, Metric.ball_subset_closedBall hz.2⟩
 
-/-- The concrete test schedule (C1-C3): `T = cfgExit`, `R_j = cfgStateRadius (X_{T_j})`, `m_j = F_{T_j}`. -/
+/-- The concrete test schedule: `T = cfgExit`, `R_j = cfgStateRadius (X_{T_j})`, `m_j = F_{T_j}`. -/
 noncomputable def cfgSchedule (ε : ℝ) (η : ℝ → ℂ) (p r : ℝ) (good : ℂ → ℕ → Prop) : TestSchedule where
   N := cfgCount p r
   T := cfgExit ε η p r good
@@ -276,9 +276,9 @@ lemma cfgCount_lower {p r ζ : ℝ} (hp : 0 < p) (hr0 : 0 < r) (hr1 : r < 1) (hp
 
 /-! ### The concrete `TestSchedule.Valid` -/
 
-/-- The per-state outer test bound of write-up C4 for the concrete schedule, in the form taken by
+/-- The per-state outer test bound for the concrete schedule, in the form taken by
 `S6j.hstep_of_schedule` (input `hpt`): from `X_{T_j}`, the walk stays in `A` until it leaves the window `I(B_{2R}(z))`
-with probability at most `1 - q/(1+log(1/R))²`. A NEW step (C4), named input; its proof is in `S6j/PerState.lean`. -/
+with probability at most `1 - q/(1+log(1/R))²`. A NEW step, named input; its proof is in `S6j/PerState.lean`. -/
 def OuterTestBound (m : ℤ → ℤ → ℕ) (a : ℤ) (ε : ℝ) (η : ℝ → ℂ) (p r : ℝ) (good : ℂ → ℕ → Prop) (A : Set ℤ)
     (qStar : ℝ) : Prop :=
   ∀ j, ∀ᵐ x ∂srwLaw m a, x ∈ Lemma68Config.testFail A (cfgExit ε η p r good) j →
@@ -288,15 +288,15 @@ def OuterTestBound (m : ℤ → ℤ → ℕ) (a : ℤ) (ε : ℝ) (η : ℝ → 
       ENNReal.ofReal (1 - qStar / (1 + Real.log (1 / cfgStateRadius ε η p r good
         (x (cfgExit ε η p r good j x).toNat))) ^ 2)
 
-/-- The containment of write-up C12 for the concrete schedule, in the form of `TestSchedule.Valid.hC12`: `T_N < τ_U`
-almost surely. A NEW step (C12), named input; its proof is in `S6m.lean`. -/
+/-- The containment for the concrete schedule, in the form of `TestSchedule.Valid.hC12`: `T_N < τ_U`
+almost surely. A NEW step, named input; its proof is in `S6m.lean`. -/
 def ConcreteC12 (m : ℤ → ℤ → ℕ) (a : ℤ) (ε : ℝ) (η : ℝ → ℂ) (p r : ℝ) (good : ℂ → ℕ → Prop) (U : Set ℤ) : Prop :=
   ∀ᵐ x ∂srwLaw m a, cfgExit ε η p r good (cfgCount p r) x < vExitTime U x
 
-/-- The per-state inputs of write-up C4 for the concrete schedule, in the form of `S6j.hpt_of_state` with the centres
+/-- The per-state inputs for the concrete schedule, in the form of `S6j.hpt_of_state` with the centres
 `Z = cfgCentre`, the radii `Rs = cfgStateRadius` and a good-state predicate `Good` (NEW inputs, named). `hloc`: the
 local printed test bound at the middle sphere of `B_R(z)`; `hdy`, `hdiam`: the cell geometry; `hS2`: the walk from
-`X_{T_j}` hits the middle sphere before leaving `I(B_{2R}(z))` (write-up S2); `hgood`: the state `X_{T_j}` is good
+`X_{T_j}` hits the middle sphere before leaving `I(B_{2R}(z))`; `hgood`: the state `X_{T_j}` is good
 almost surely (the first-good radius selection). `Good` is existentially quantified in `configuration_le_pow_concrete`. -/
 structure StateTestInputs (m : ℤ → ℤ → ℕ) (a : ℤ) (ε : ℝ) (η : ℝ → ℂ) (p r : ℝ) (good : ℂ → ℕ → Prop) (A : Set ℤ)
     (qStar c0 : ℝ) (Good : ℤ → Prop) : Prop where
@@ -314,7 +314,7 @@ structure StateTestInputs (m : ℤ → ℤ → ℕ) (a : ℤ) (ε : ℝ) (η : �
       vExitTime (interiorCellVertices ε η (Metric.ball (cfgCentre ε η p r y) (2 * cfgStateRadius ε η p r good y))) x
   hgood : ∀ j, ∀ᵐ x ∂srwLaw m a, cfgExit ε η p r good j x < ⊤ → Good (x (cfgExit ε η p r good j x).toNat)
 
-/-- The per-state outer bound of write-up C4 for the concrete schedule, from its per-state inputs `StateTestInputs`
+/-- The per-state outer bound for the concrete schedule, from its per-state inputs `StateTestInputs`
 (`S6j.hpt_of_state` at `q0 = qStar`; `min qStar 1 = qStar` by `qStar ≤ 1`). The case `qStar = 0` is trivial. -/
 theorem outerTestBound_of_state (m : ℤ → ℤ → ℕ) (a : ℤ) (ε : ℝ) (η : ℝ → ℂ) (hη : Continuous η) {p r : ℝ}
     (hp : 0 < p) (hr0 : 0 < r) (hr1 : r < 1) (good : ℂ → ℕ → Prop) (A : Set ℤ) {qStar c0 : ℝ} (hε : 0 < ε)
@@ -339,10 +339,10 @@ theorem outerTestBound_of_state (m : ℤ → ℤ → ℕ) (a : ℤ) (ε : ℝ) (
     rw [hmin] at h2
     exact h2
 
-/-- **Concrete configuration schedule (Lemma 6.8, bridge argument §3 Steps B-F).** `TestSchedule.Valid` holds for the concrete
+/-- **Concrete configuration schedule (Lemma 6.8).** `TestSchedule.Valid` holds for the concrete
 schedule `cfgSchedule` on `ν = srwLaw m a`, from the environment inputs `hproper` (η continuous and proper), `hlf`, `hcons`
-(local finiteness of the walk law), the per-state bound `hpt` (`OuterTestBound`, write-up C4) and the containment `hC12`
-(`ConcreteC12`, write-up C12). The almost-sure finiteness of the exits and `hstep` (C15) are proved. -/
+(local finiteness of the walk law), the per-state bound `hpt` (`OuterTestBound`) and the containment `hC12`
+(`ConcreteC12`). The almost-sure finiteness of the exits and `hstep` are proved. -/
 theorem cfgSchedule_valid (ε : ℝ) (η : ℝ → ℂ) {p r ζ qStar : ℝ} (good : ℂ → ℕ → Prop) (m : ℤ → ℤ → ℕ) (a : ℤ)
     (A U : Set ℤ) (hε : 0 < ε) (hη : Continuous η)
     (hproper : Filter.Tendsto η (Filter.cocompact ℝ) (Filter.cocompact ℂ))
@@ -388,13 +388,13 @@ theorem cfgSchedule_valid (ε : ℝ) (η : ℝ → ℂ) {p r ζ qStar : ℝ} (go
 
 /-! ### The configuration bound for the concrete schedule -/
 
-/-- **Lemma 6.8 for the concrete schedule (bridge argument §3, assembled).** The configuration bound
+/-- **Lemma 6.8 for the concrete schedule (assembled).** The configuration bound
 `configuration_le_pow` holds with the schedule `cfgSchedule ε (S.η ω) p r (good ε ω)`, on the good event `E ε ∩ G`, for
 every configuration with the guard `FullAdm`. Named inputs: `hEnv` (η continuous and proper), `hlf` (local finiteness and
-the consecutive-edge condition of the walk law `S.mult ε ω`), `hstate` (the per-state inputs `StateTestInputs` of C4,
-with a good-state predicate `Good`, for every admissible configuration), `hC12` (`ConcreteC12`, write-up C12), `hR1000`
-(the cutoff `R ≤ 1000^(-1/ζ)`, write-up D1; implied by `R ≤ r0Min` via `Cutoff.r0Min_le_zeta`), `hq1` (the C15 constant
-`qStar ≤ 1`), `c0 < 1/8` (the cell-geometry constant of C4). -/
+the consecutive-edge condition of the walk law `S.mult ε ω`), `hstate` (the per-state inputs `StateTestInputs`,
+with a good-state predicate `Good`, for every admissible configuration), `hC12` (`ConcreteC12`), `hR1000`
+(the cutoff `R ≤ 1000^(-1/ζ)`; implied by `R ≤ r0Min` via `Cutoff.r0Min_le_zeta`), `hq1` (the constant
+`qStar ≤ 1`), `c0 < 1/8` (the cell-geometry constant). -/
 theorem configuration_le_pow_concrete {Ω : Type} [MeasurableSpace Ω] (S : MatedCRTEnv Ω) (ρ s₀ γ : ℝ)
     (E : ℝ → Set Ω) (G : Set Ω) (α : ℝ → ℝ) (dd : Ω → ℝ) (R : ℝ) (ζ p qStar q0 c0 : ℝ)
     (good : ℝ → Ω → ℂ → ℕ → Prop)

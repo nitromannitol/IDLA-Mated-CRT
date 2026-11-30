@@ -7,9 +7,9 @@ import LatticeProb.Prob.CellConfigurations.DyadicExhaustion
 /-!
 # Cesàro averages of the exterior observation (Lemma A.1 of Gwynne–Miller–Sheffield)
 
-Step 4 of the proof of Lemma A.1 of Gwynne–Miller–Sheffield (arXiv:1705.11161, Appendix A; written answer 58,
-section 3, fourth and fifth paragraphs). The local observation `J(h, z)` averaged over the capped square `S_m` of an
-independent uniform dyadic system approximates `F(h)` in `L¹` (hypothesis `hR3`, display (1) of the written proof).
+Step 4 of the proof of Lemma A.1 of Gwynne–Miller–Sheffield (arXiv:1705.11161, Appendix A).
+The local observation `J(h, z)` averaged over the capped square `S_m` of an
+independent uniform dyadic system approximates `F(h)` in `L¹` (hypothesis `hR3`).
 The exterior versions of the area measure and of the local observation, which depend on the restriction of the field
 to `{|w| > k}` only, are taken as hypotheses (`hD`, `hG`). Removing the disc `{|w| ≤ k + 1}` from the area measure
 shifts the level of the capped square by the mass `d` of the disc, once the square contains the disc; the shift is
@@ -688,8 +688,8 @@ theorem ae_isExhaustive_uniformDyadicLaw :
     (p := fun z => IsExhaustive z.1 ∧ IsExhaustive z.2) (by filter_upwards [h1, h2] with z a b; exact ⟨a, b⟩)
 
 /-- **The `L¹` approximation of `F` by the Cesàro average of the exterior observation** (Lemma A.1 of
-Gwynne–Miller–Sheffield, arXiv:1705.11161, Appendix A, Step 4; written answer 58, section 3, fourth and fifth
-paragraphs). Let `F` be bounded, `f` the local observation, and suppose that the average `A_m` of the local
+Gwynne–Miller–Sheffield, arXiv:1705.11161, Appendix A, Step 4).
+Let `F` be bounded, `f` the local observation, and suppose that the average `A_m` of the local
 observation over the capped square of level `m` of an independent uniform dyadic system approximates `F` up to `δ`
 (`hR3`), that the area measure has almost surely infinite mass in each of the eight sectors, and that the
 area measure of the exterior `{|w| > k + 1}` and the local observation at the points `z` with mass radius below

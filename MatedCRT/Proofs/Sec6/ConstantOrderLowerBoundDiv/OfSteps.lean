@@ -1,3 +1,4 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (LQGMetric/Papers/DZZ/S6L61B.lean: `eventually_rpow_le`)
 import MatedCRT.Proofs.Sec6.ConstantOrderLowerBoundDiv.Vertex
 import MatedCRT.Proofs.Sec6.ConstantOrderLowerBoundDiv.Reduction
 import MatedCRT.Proofs.Sec6.ConstantOrderLowerBoundDiv.Threshold
@@ -8,12 +9,12 @@ import MatedCRT.Proofs.Infra.Setting
 import MatedCRT.Proofs.Measurability.GoodScale
 
 /-!
-# Lemma 6.8, route (b) of E-A10: `constantOrderLowerBoundDiv_of_aeSteps` (proof of lines 2493-2621)
+# Lemma 6.8: `constantOrderLowerBoundDiv_of_aeSteps` (proof of lines 2493-2621)
 
 * `div_core`: deterministic given the map `(m, η, μ)` and the conclusions at `ε` of the inputs. For
-  `r ∈ [10 ε^{ω₀}, ρ/16 ∧ s₀/8 ∧ 2^{-N}]`: Step 1 with the scale fix of E-A10 — the dyadic `δ ∈ (r²/128, r²/64]`, the
+  `r ∈ [10 ε^{ω₀}, ρ/16 ∧ s₀/8 ∧ 2^{-N}]`: Step 1 with the dyadic `δ ∈ (r²/128, r²/64]`, the
   point `p` of the cell of `a` on `∂(Θ̄ + B_{r/2})`, the grid point `z ∈ (δ/100) ℤ²` within `δ/100` of `p`, the good
-  radius `R = 𝐫_z ∈ [δ, √δ]` of Lemma 6.4 — and the strong Markov property at the first visit to
+  radius `R = 𝐫_z ∈ [δ, √δ]` of Lemma 6.4, and the strong Markov property at the first visit to
   `V^ε(∂B_{(4/3)R}(z))` (`prob_stay_le_of_crossing`), then Steps 2-4 at that vertex (`stay_le_at_frontier_vertex`).
 * `constantOrderLowerBoundDiv_of_aeSteps`: the Borel-Cantelli step of line 2505 (`exists_measurable_threshold`, with
   the almost-sure `GoodScaleEventMeasurableAEStep` for the `σ(h)`-measurability of `𝛅`: the `σ(h)`-measurable
@@ -202,7 +203,7 @@ theorem MatedCRTEnv.isFieldInnerMeasurableAE_of_isFieldInnerMeasurable {Ω : Typ
 
 open ConstantOrderDiv in
 set_option maxHeartbeats 400000 in
-/-- **Lemma 6.8, route (b) of E-A10** (lemma:constant-order-lower-bound-div, line 2455), from Lemmas 2.7, 2.8, 2.9,
+/-- **Lemma 6.8** (lemma:constant-order-lower-bound-div, line 2455), from Lemmas 2.7, 2.8, 2.9,
 2.16, 2.18, 2.19, 6.4, the almost-sure `σ(h)`-measurability of the good-scale events (line 2505) and the intersection
 of adjacent cells. -/
 theorem constantOrderLowerBoundDiv_of_aeSteps (𝒮 : SpaceFillingSLEModel)

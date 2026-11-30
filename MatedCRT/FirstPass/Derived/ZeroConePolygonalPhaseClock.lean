@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (MatedCRTHarmonic/CellScaling/CellArea.lean:
+-- `measurableSet_image_Icc`)
 import MatedCRT.FirstPass.Derived.ZeroConePolygonalPhaseBase
 import MatedCRT.FirstPass.Derived.ZeroConeEdgeCountCodeProof
 import MatedCRT.FirstPass.Derived.ZeroConeQuantumCurveCovarianceProof

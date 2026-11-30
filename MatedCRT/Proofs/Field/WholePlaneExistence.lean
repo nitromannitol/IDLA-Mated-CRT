@@ -20,7 +20,8 @@ The Gaussianity, the centering and the covariances (including pairings with nonz
 and `HarmonicBalls.wholePlaneGFFCov_pairing_circle_symm`.
 
 This proves only the existence of a whole-plane GFF. The existence of its γ-LQG measure (Duplantier-Sheffield 2011,
-Proposition 1.1) is a separate input, so `WholePlaneLQGExistenceStep` is not proved here.
+Proposition 1.1) is a separate input, so `WholePlaneLQGExistenceStep` is not proved here; it is proved as
+`FirstPass.Derived.wholePlaneLQGExistenceStep_holds` (LQGMeasureInputs.lean).
 -/
 
 namespace MatedCRT.Field

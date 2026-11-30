@@ -8,17 +8,13 @@ import MatedCRT.Proofs.IDLA.Measurable
 /-!
 # FIRST PASS: the configuration bound of Lemma 6.8
 
-Sources: the bridge argument §1 (`exitQ`), §2.1 (`FullAdm`; the zero extension is `Lemma68Final.guardedExit`), §3 Steps A–F
-(`configuration_le_pow`), §4 (`hpt`); the test schedule of Steps B–C is the write-up's C1–C3
-(the Lemma 6.8 open-parts write-up, lines 657–741).
-
 The quenched exit probability `exitQ` is `P^a(exitEvent U A)` for the walk killed off `U` (Walk.lean's `exitEvent`).
-The configuration bound is the composition (C12) ∘ (C17): `exitEvent U A ⊆ᵐ H_N` (C12, Step D) and
-`P(H_N) ≤ (1 - q0/(1+log(1/r))²)^N` (`Lemma68Induction.C17_le_pow`, Step F).
+The configuration bound is the composition of `exitEvent U A ⊆ᵐ H_N` and
+`P(H_N) ≤ (1 - q0/(1+log(1/r))²)^N` (`Lemma68Induction.C17_le_pow`).
 
 Explicit inputs (named fields of `TestSchedule.Valid`, one per written step, none proved here):
-`hC12` (C12: `T_N < τ_U` almost surely), `hstep` (the conditional test bound C15, proved by S6j.lean),
-the C3 structure (`hmono`, `hTmono`, `hG`, `hGad`, `hR`), and the count `hcount` (Step B). -/
+`hC12` (`T_N < τ_U` almost surely), `hstep` (the conditional test bound, proved by S6j.lean),
+the structure (`hmono`, `hTmono`, `hG`, `hGad`, `hR`), and the count `hcount`. -/
 
 open MeasureTheory Set Filter
 open scoped ENNReal
@@ -27,7 +23,7 @@ namespace MatedCRT
 
 namespace Lemma68Config
 
-/-- A configuration of Lemma 6.8 (bridge argument §1): the frozen cell set `F0`, the blocked set `Θ`, the target set `A` and
+/-- A configuration of Lemma 6.8: the frozen cell set `F0`, the blocked set `Θ`, the target set `A` and
 the start vertex `a` (the vertex `i.a` of `srwLaw`). -/
 structure Config68 where
   F0 : Finset ℤ
@@ -35,7 +31,7 @@ structure Config68 where
   A : Finset ℤ
   a : ℤ
 
-/-- The radius-independent part of the configuration guard (bridge argument §2.1). -/
+/-- The radius-independent part of the configuration guard. -/
 def ConfigOK {Ω : Type} [MeasurableSpace Ω] (S : MatedCRTEnv Ω) (ρ s₀ ε : ℝ) (ω : Ω) (i : Config68) : Prop :=
   (↑i.F0 : Set ℤ) = cellVertices ε (S.η ω) (Metric.ball 0 ρ) ∧
     closure (fillCells ε (S.η ω) (↑i.Θ : Set ℤ)) ⊆ Metric.ball 0 (ρ / 2) ∧
@@ -68,31 +64,31 @@ def FullAdmAt (s₁ : ℝ) {Ω : Type} [MeasurableSpace Ω] (S : MatedCRTEnv Ω)
   ConfigOK S ρ s₀ ε ω i ∧
     Lemma68Admissible.Admissible ε (S.η ω) i.Θ i.F0 i.A i.a s₁ ((2 + γ) ^ 2 / 2 + 1) r
 
-/-- LEGACY guard (write-up coefficient `1/4` hardcoded). NOT used by the shell chain (`hU_top`): the chain uses
+/-- LEGACY guard (coefficient `1/4` hardcoded). NOT used by the shell chain (`hU_top`): the chain uses
 `FullAdmAt (sparsityS1 γ)`. Kept only so that legacy modules (S6e/Guard, S6h, S6h/Schedule, S6m, ShellOrderFullAdm,
 ShellHde68, B1Assembly68) still compile; they should be rewired to `FullAdmAt` and this declaration retired. -/
 def FullAdm {Ω : Type} [MeasurableSpace Ω] (S : MatedCRTEnv Ω) (ρ s₀ γ ε : ℝ) (ω : Ω) (r : ℝ) (i : Config68) : Prop :=
   ConfigOK S ρ s₀ ε ω i ∧
     Lemma68Admissible.Admissible ε (S.η ω) i.Θ i.F0 i.A i.a (1 / 4) ((2 + γ) ^ 2 / 2 + 1) r
 
-/-- The raw quenched exit probability `exitQ` (bridge argument §1): `P^a(exitEvent U A)` for the simple random walk law
+/-- The raw quenched exit probability `exitQ`: `P^a(exitEvent U A)` for the simple random walk law
 `srwLaw (S.mult ε ω) i.a` and the killed set `U = killed ε η Θ F0 r`. -/
 noncomputable def exitQ {Ω : Type} [MeasurableSpace Ω] (S : MatedCRTEnv Ω) (ε : ℝ) (ω : Ω) (r : ℝ)
     (i : Config68) : ℝ :=
   (srwLaw (S.mult ε ω) i.a).real
     (Lemma68Walk.exitEvent (Lemma68Admissible.killed ε (S.η ω) i.Θ i.F0 r) (↑i.A : Set ℤ))
 
-/-- The test-hit event `G_j` of test `j` (bridge argument §3 Step C, (3)): the walk leaves `A` between the test times
+/-- The test-hit event `G_j` of test `j`: the walk leaves `A` between the test times
 `T j` and `T (j+1)`. -/
 def testHit (A : Set ℤ) (T : ℕ → (ℕ → ℤ) → ℕ∞) (j : ℕ) : Set (ℕ → ℤ) :=
   {x | ∃ n : ℕ, T j x ≤ n ∧ (n : ℕ∞) < T (j + 1) x ∧ x n ∉ A}
 
-/-- The failure events `H_N` of the test chain (bridge argument (3)): `H 0 = univ`, `H (j+1) = H j ∩ (G_j)ᶜ`. -/
+/-- The failure events `H_N` of the test chain: `H 0 = univ`, `H (j+1) = H j ∩ (G_j)ᶜ`. -/
 def testFail (A : Set ℤ) (T : ℕ → (ℕ → ℤ) → ℕ∞) : ℕ → Set (ℕ → ℤ)
   | 0 => univ
   | j + 1 => testFail A T j ∩ (testHit A T j)ᶜ
 
-/-- Unfolded form of `H_N` (bridge argument (4)): the path avoids `A` at every time of every test interval `j < N`. -/
+/-- Unfolded form of `H_N`: the path avoids `A` at every time of every test interval `j < N`. -/
 theorem mem_testFail_iff (A : Set ℤ) (T : ℕ → (ℕ → ℤ) → ℕ∞) (x : ℕ → ℤ) (N : ℕ) :
     x ∈ testFail A T N ↔ ∀ j < N, x ∉ testHit A T j := by
   induction N with
@@ -107,12 +103,12 @@ theorem mem_testFail_iff (A : Set ℤ) (T : ℕ → (ℕ → ℤ) → ℕ∞) (x
     · intro h
       exact ⟨fun j hj => h j (by omega), h N (by omega)⟩
 
-/-- The cutoff `rAmp` is at most one (it is a minimum with `1`, write-up D3). -/
+/-- The cutoff `rAmp` is at most one (it is a minimum with `1`). -/
 theorem rAmp_le_one (q0 ζ : ℝ) : Lemma68Cutoff.rAmp q0 ζ ≤ 1 := by
   unfold Lemma68Cutoff.rAmp
   exact min_le_left _ _
 
-/-- The concrete test schedule of one configuration (bridge argument §3 Steps B–C; write-up C1–C3): the test count `N`,
+/-- The concrete test schedule of one configuration: the test count `N`,
 the test times `T j`, the radii `R j` and the stopping σ-algebras `m j = F_{T_j}`. Its properties are in `Valid`. -/
 structure TestSchedule where
   N : ℕ
@@ -121,12 +117,12 @@ structure TestSchedule where
   m : ℕ → MeasurableSpace (ℕ → ℤ)
 
 /-- The inputs of the configuration bound for a schedule `sc`, on the quenched law `ν` of the walk killed off `U`, with
-target `A`, exponent `p`, constant `qStar` (C15) and cutoff exponent `ζ`:
-* the C3 structure: `m` monotone and below the product σ-algebra, `T j ≤ T (j+1)`, the test events measurable and
+target `A`, exponent `p`, constant `qStar` and cutoff exponent `ζ`:
+* the structure: `m` monotone and below the product σ-algebra, `T j ≤ T (j+1)`, the test events measurable and
   `G_j` `F_{T_{j+1}}`-measurable, and the radii in `(r^p/2, 1]` almost surely;
-* `hcount`: the count of Step B, `r^(-ζ)/200 ≤ N`;
-* `hC12`: the almost-sure containment `T_N < τ_U` (write-up C12);
-* `hstep`: the conditional test bound of C15 on `H_j`, in the form of `C17_le_pow` (proved in S6j.lean). -/
+* `hcount`: the count `r^(-ζ)/200 ≤ N`;
+* `hC12`: the almost-sure containment `T_N < τ_U`;
+* `hstep`: the conditional test bound on `H_j`, in the form of `C17_le_pow` (proved in S6j.lean). -/
 structure TestSchedule.Valid (sc : TestSchedule) (ν : Measure (ℕ → ℤ)) (U A : Set ℤ) (r p qStar ζ : ℝ) :
     Prop where
   hmono : Monotone sc.m
@@ -140,7 +136,7 @@ structure TestSchedule.Valid (sc : TestSchedule) (ν : Measure (ℕ → ℤ)) (U
   hstep : ∀ j, ∀ᵐ x ∂ν, x ∈ testFail A sc.T j →
     qStar / (1 + Real.log (1 / sc.R j x)) ^ 2 ≤ (ν[(testHit A sc.T j).indicator (fun _ => (1 : ℝ)) | sc.m j]) x
 
-/-- (Step D) Almost surely `T_N < τ_U` implies that the exit event lies in `H_N`: a path in `exitEvent U A` avoids `A`
+/-- Almost surely `T_N < τ_U` implies that the exit event lies in `H_N`: a path in `exitEvent U A` avoids `A`
 during each test interval `[T_j, T_{j+1})`, `j < N`, because every time before `T_N` is before the exit time. -/
 theorem exitEvent_ae_le_testFail {ν : Measure (ℕ → ℤ)} {U A : Set ℤ} {T : ℕ → (ℕ → ℤ) → ℕ∞} {N : ℕ}
     (hTmono : ∀ (x : ℕ → ℤ) (j : ℕ), T j x ≤ T (j + 1) x)
@@ -160,7 +156,7 @@ theorem measureReal_le_of_ae_le {ν : Measure (ℕ → ℤ)} [IsFiniteMeasure ν
     (h : s ≤ᵐ[ν] t) : ν.real s ≤ ν.real t :=
   ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono_ae h)
 
-/-- (Steps D–F) The exit probability of a configuration with a valid schedule is at most `(1 - q0/(1+log(1/r))²)^N`,
+/-- The exit probability of a configuration with a valid schedule is at most `(1 - q0/(1+log(1/r))²)^N`,
 `q0 = qStar/9`, with the count `N` of the schedule. Composition of `exitEvent_ae_le_testFail` with `C17_le_pow`. -/
 theorem configuration_le_pow_of_schedule {ν : Measure (ℕ → ℤ)} [IsProbabilityMeasure ν] {U A : Set ℤ}
     {r p qStar ζ : ℝ} (hq : 0 ≤ qStar) (hq9 : qStar ≤ 9) (hp : p ≤ 3) (hr0 : 0 < r) (hr1 : r ≤ 1)
@@ -172,9 +168,9 @@ theorem configuration_le_pow_of_schedule {ν : Measure (ℕ → ℤ)} [IsProbabi
     (testFail A sc.T) rfl (fun j => rfl) hV.hstep sc.N
   exact (measureReal_le_of_ae_le hD).trans hC17
 
-/-- (Lemma 6.8, per configuration; bridge argument §3, `configuration_le_pow`) On the good event `E ε ∩ G`, for every admissible
+/-- (Lemma 6.8, per configuration; `configuration_le_pow`) On the good event `E ε ∩ G`, for every admissible
 radius `r ∈ [α ε, dd ω]` and every configuration satisfying the guard `FullAdm`, the exit probability `exitQ` is at most
-`(1 - q0/(1+log(1/r))²)^N` for a count `N ≥ r^(-ζ)/200`. The schedule `sc` (C1–C3) and its inputs C12, C15 are the
+`(1 - q0/(1+log(1/r))²)^N` for a count `N ≥ r^(-ζ)/200`. The schedule `sc` and its inputs are the
 hypotheses `hsch`. -/
 theorem configuration_le_pow {Ω : Type} [MeasurableSpace Ω] (S : MatedCRTEnv Ω) (ρ s₀ γ : ℝ)
     (E : ℝ → Set Ω) (G : Set Ω) (α : ℝ → ℝ) (dd : Ω → ℝ) (R : ℝ) (ζ p qStar q0 : ℝ)

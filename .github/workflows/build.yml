@@ -35,7 +35,7 @@ permissions:
 env:
   # The number of `#print axioms <declaration>` commands of the audit modules below; bump with each added
   # or removed command.
-  EXPECTED_AXIOM_REPORTS: "283"
+  EXPECTED_AXIOM_REPORTS: "286"
   AXIOM_AUDIT_MODULES: >-
     MatedCRT/Audit/CanonicalAxioms.lean MatedCRT/Audit/MainAxioms.lean MatedCRT/Audit/CountedAxioms.lean
     MatedCRT/Audit/DerivedCountedAxioms.lean MatedCRT/Audit/MinimalCountedAxioms.lean
@@ -145,9 +145,9 @@ jobs:
             IDLA-Mated-CRT/.lake/packages/*/.lake/build
             !IDLA-Mated-CRT/.lake/packages/mathlib/.lake/build
             Harmonic-Balls-LQG/.lake/build
-          key: lake-all-${{ hashFiles('IDLA-Mated-CRT/lean-toolchain', 'IDLA-Mated-CRT/lake-manifest.json') }}-${{ github.sha }}-
+          key: lake-all-${{ hashFiles('IDLA-Mated-CRT/lean-toolchain', 'IDLA-Mated-CRT/lake-manifest.json') }}-${{ github.event.workflow_run.head_sha || github.sha }}-
           restore-keys: |
-            lake-all-${{ hashFiles('IDLA-Mated-CRT/lean-toolchain', 'IDLA-Mated-CRT/lake-manifest.json') }}-${{ github.sha }}-
+            lake-all-${{ hashFiles('IDLA-Mated-CRT/lean-toolchain', 'IDLA-Mated-CRT/lake-manifest.json') }}-${{ github.event.workflow_run.head_sha || github.sha }}-
             lake-all-${{ hashFiles('IDLA-Mated-CRT/lean-toolchain', 'IDLA-Mated-CRT/lake-manifest.json') }}-
 
       - name: Require the complete build, with no error and no incomplete proof

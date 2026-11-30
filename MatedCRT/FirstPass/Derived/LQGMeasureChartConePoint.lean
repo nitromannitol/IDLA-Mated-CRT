@@ -1,3 +1,7 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (LQGMetric/Papers/GM/S2/SpatialIndepShift.lean:
+-- `addConst_addConst`; MatedCRTHarmonic/MoTPort/Foundations/GFFMod.lean: `addConst_zero`;
+-- LQGMetric/Papers/DFGPS/L2_17Core2D.lean: `affineComp_one_zero_l217` (here `affineComp_one_zero`);
+-- SmallGammaGeodesics/Upper/Defs.lean: `nrmF` (here `unitNormalize`))
 import MatedCRT.FirstPass.Derived.LQGMeasureChartInvariance
 import MatedCRT.FirstPass.Derived.LQGMeasureChartSheffieldWang
 import MatedCRT.FirstPass.Derived.LQGMeasureChartOpenPatch

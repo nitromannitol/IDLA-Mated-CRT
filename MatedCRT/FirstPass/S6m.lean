@@ -6,7 +6,7 @@ import MatedCRT.FirstPass.S4S6c.FrontierSeparation
 import MatedCRT.Proofs.Infra.RandomWalk
 
 /-!
-# Lemma 6.8, write-up C12 for the concrete test schedule
+# Lemma 6.8: the containment `T_N < τ_U` for the concrete test schedule
 
 `concreteC12_killed` proves `Lemma68Concrete.ConcreteC12 m a ε η p r good (killed ε η Θ F0 r)`: almost surely, the
 concrete exit time `T_N` of the test schedule `cfgExit` (with `N = cfgCount p r`) is strictly smaller than the exit time
@@ -29,7 +29,7 @@ open scoped ENNReal
 open Lemma68Geometry Lemma68GeometryId Lemma68Admissible Lemma68Relation Lemma68Successive
 open Lemma68Concrete Lemma68Radius Lemma68Scales
 
-/-- The square root of the dyadic scale is at most `r/1000` (the cutoff of write-up D1, as in `cfgCount_lower`). -/
+/-- The square root of the dyadic scale is at most `r/1000` (the cutoff, as in `cfgCount_lower`). -/
 lemma sqrt_delta_le {p r ζ : ℝ} (hp : 0 < p) (hr0 : 0 < r) (hr1 : r < 1) (hpζ : p = 2 * ζ + 2)
     (hrζ : r ^ ζ ≤ 1 / 1000) : Real.sqrt (Delta p r) ≤ r / 1000 := by
   have hpow : r ^ p = (r ^ (1 + ζ)) ^ 2 := by
@@ -56,7 +56,8 @@ lemma nextExitSchedule_const_eq (W : ℤ → Set ℤ) : ∀ j : ℕ,
   | j + 1 => by
     rw [S6j.nextExitSchedule, exitSchedule, nextExitSchedule_const_eq W j]
 
-/-- **Write-up C12 for the concrete test schedule (Lemma 6.8, bridge argument Step D).** Almost surely, `T_N < τ_U` for the
+/-- **The containment for the concrete test schedule (Lemma 6.8).** Almost surely, `T_N < τ_U`
+for the
 killed set `U = killed ε η Θ F0 r`, the schedule `cfgExit` and the count `N = cfgCount p r`. Its hypotheses are the
 inputs of `cfgSchedule_valid` and the cell-size bound at scale `Δ(p,r)/100`. -/
 theorem concreteC12_killed {ε ρ d r p ζ : ℝ} {η : ℝ → ℂ} (good : ℂ → ℕ → Prop) {m : ℤ → ℤ → ℕ} {a : ℤ}

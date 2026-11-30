@@ -30,6 +30,10 @@ namespace MatedCRT.ZeroConeLaw
 
 open MatedCRTHarmonic MatedCRTHarmonic.MatedCRT ConeAreaCovariance
 
+/-- `LQGMetric.affineComp 1 0` is the identity on fields.
+
+Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations,
+`LQGMetric/Papers/GM/S1/WeakStrong.lean`, `affineComp_one_zero`, commit fdb5cad). -/
 theorem affineComp_one_zero (g : Field) : LQGMetric.affineComp 1 0 g = g := by
   refine DFunLike.ext _ _ fun φ => ?_
   have e : LQGMetric.testAffinePull 1 0 φ = φ := TestFunction.ext fun x => by

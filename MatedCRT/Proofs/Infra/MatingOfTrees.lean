@@ -9,7 +9,7 @@ lean-formalizations, MatedCRTHarmonic, commit 31e7483): `MatedCRTHarmonic.MatedC
 
 * `bmEdgeCount_self`, `bmEdgeCount_symm`: no loops, undirected (deterministic).
 * `bmAdjacent_succ`, `bmEdgeCount_succ_ne_zero`: for continuous paths, consecutive vertices are adjacent
-  (Definition 1.1: the point `a` lies in both windows; Leo's `sideCond_succ`).
+  (Definition 1.1: the point `a` lies in both windows; Leonardo Bonanno's `sideCond_succ`).
 * `MatedCRTEnv.mult_self`, `MatedCRTEnv.mult_symm`, `MatedCRTEnv.mult_succ_ne_zero`: the same for the map of the
   environment, for every `ω` (the pair `bm ω` is continuous).
 * `MatedCRTEnv.IsValid.ae_tendsto_cocompact`: almost surely `η(t) → ∞` as `|t| → ∞` (bundle: `ηL` is transient,

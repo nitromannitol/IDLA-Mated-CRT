@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# FIRST PASS: measurability of the quenched exit probability by cylinders (LEMMA68 B1)
+# FIRST PASS: measurability of the quenched exit probability by cylinders (Lemma 6.8)
 
 The cylinder argument (B1.1-B1.6) for the hypothesis `hΦ`
 of `S6e/Universal.lean`. Paths are `ℕ → ℤ`; `p ω u v : ℝ≥0∞` are the transition weights of the quenched walk

@@ -13,14 +13,14 @@ import LatticeProb.LQG.MatedCRT.Frozen.IsMatingOfTreesCoupling
 Uses Leonardo Bonanno's mated-CRT bundle, as ported to Lattice-Probability (`LatticeProb.LQG.*`, adapted from
 Leonardo Bonanno's lean-formalizations, MatedCRTHarmonic, commit 31e7483): `MatedCRTHarmonic.MatedCRT.IsMatingOfTreesCoupling`
 (module `LatticeProb.LQG.MatedCRT.Frozen.IsMatingOfTreesCoupling`), with `coneField`, `coneRadial` (modules
-`...Frozen.MatedCRTConeField`, `...Frozen.MatedCRTConeRadial`), `Field` and `Path2`, and Leo's test functions
-`LQGMetric.TestC` (module `LatticeProb.LQG.Metric.Statement.Field`).
+`...Frozen.MatedCRTConeField`, `...Frozen.MatedCRTConeRadial`), `Field` and `Path2`, and Leonardo Bonanno's test
+functions `LQGMetric.TestC` (module `LatticeProb.LQG.Metric.Statement.Field`).
 
 ## The map: Definition 1.1
 
 The paper defines the mated-CRT map by Definition 1.1, from the boundary-length Brownian pair `(L, R)`. So the
 environment carries this pair, `bm`, and the edge multiplicity of the map with cell size `ε` is
-`MatedCRTEnv.mult S ε ω = bmEdgeCount ε L R` with `(L_t, R_t) = bm ω t`. It agrees with Leo's edge count of
+`MatedCRTEnv.mult S ε ω = bmEdgeCount ε L R` with `(L_t, R_t) = bm ω t`. It agrees with Leonardo Bonanno's edge count of
 `MatedCRTHarmonic.MatedCRT.graph`. The SLE/LQG description (Definition 1.2, `cellMult`) is the same graph a.s. by
 DMS14 Theorem 1.9 / Lemma 8.8 (line 207); this equivalence is not used by any statement, and it is an optional DMS input
 (INPUT-REQUESTS IR-A2). The embedding of Definition 1.2 is used through the cells `η([a - ε, a])` and the positions
@@ -28,7 +28,9 @@ DMS14 Theorem 1.9 / Lemma 8.8 (line 207); this equivalence is not used by any st
 
 ## Whole-plane space-filling SLE: the mating-of-trees coupling
 
-`MatedCRTEnv.IsValid` requires Leo's mating-of-trees coupling (`IsMatingOfTreesCoupling`, 24 fields: REUSE-LEO.md 1.5)
+`MatedCRTEnv.IsValid` requires Leonardo Bonanno's formalization of the mating-of-trees coupling
+(Duplantier–Miller–Sheffield, arXiv:1409.7055, Theorem 1.9; `IsMatingOfTreesCoupling`, 24 fields:
+`docs/campaign/AUDIT-m1.md`)
 for the curve `η`, the pair `bm` and a `γ`-quantum cone whose pairings with test functions are those of our field. It
 gives, among others: `η` is a reparametrization of a whole-plane space-filling SLE_{16/γ²} `ηL` (a measurable
 function of an independent imaginary-geometry field, `igMap`) which is surjective and transient (`spaceFilling`),
@@ -38,19 +40,19 @@ Theorem 1.9 and GHMS Theorem 1.1) and the boundary-length pair of `(h, η)` (`bo
 GMS-T Props 4.4, 4.6 (`cellMoments`). These fields are literature statements taken as hypotheses (their sources are
 quoted in the bundle).
 
-Documented weak spots of the bundle (Leo's disclosures, REUSE-LEO.md 1.3, 1.5): the case `γ = √2` (`κ' = 8`) of
+Documented weak spots of the bundle: the case `γ = √2` (`κ' = 8`) of
 `boundaryLawBM` rests on a step of DMS14 which the cited proof leaves unresolved; `onlyMerge` and `visitBound` rest on
 the sketched DMS14 Lemma 8.13; `igMap` is stated in whole-plane form (coordinate change, locality) for a fixed witness;
 a 24-field bundle could be inconsistent where an abstract predicate cannot; cells adjacent in Definition 1.1 are only
 known (from `merge`) to intersect, not to share a boundary arc; the bundle contains no Liouville Brownian motion.
 
-## The abstract SLE model (E-A1), kept for the remaining inputs
+## The abstract SLE model, kept for the remaining inputs
 
 Every statement also takes a `SpaceFillingSLEModel` `𝒮`, whose predicate `𝒮.IsSLE P 𝓕 κ η` stands for: *under `P`, the
 random curve `η`, viewed modulo increasing reparametrization, is a whole-plane space-filling SLE_κ from `∞` to `∞`,
 independent of the σ-algebra `𝓕`*. It is kept because the SLE inputs which the bundle does not provide in our form
 (MatedCRT/External/SLE.lean: scale invariance with a random factor, invariance under reparametrization, independence of
-a smaller σ-algebra) are stated over it. See ESCALATIONS, entry "space-filling SLE".
+a smaller σ-algebra) are stated over it.
 
 ## Whole-plane space-filling SLE (the model)
 
@@ -59,7 +61,7 @@ lines 606-621) is not defined in Lean. Every statement takes as a parameter a `S
 predicate `𝒮.IsSLE P 𝓕 κ η` stands for: *under `P`, the random curve `η`, viewed modulo increasing reparametrization,
 is a whole-plane space-filling SLE_κ from `∞` to `∞`, independent of the σ-algebra `𝓕`*. Statements are proved for
 every model, from the literature inputs (the cited results, stated for the same model) as hypotheses; they are about
-SLE for the model whose predicate is the true one. See ESCALATIONS, entry "space-filling SLE".
+SLE for the model whose predicate is the true one.
 
 ## The environment
 
@@ -72,8 +74,9 @@ whole-plane space-filling SLE_{16/γ²} independent of `h` (line 192); parametri
 (Section 2.7, line 712; `HarmonicBalls.IsLQGClock`), which is a time change clock.
 
 The mated-CRT map with cell size `ε` is the multigraph `bmEdgeCount ε L R` on `ℤ` of the pair `(L, R) = bm ω`
-(Definition 1.1); simple random walk on it is `srwLaw`. Leo's walk `LFMultigraph.walkLaw` (an edge-end walk) and
-`exitGreen` are related to `srwLaw` and `greenFn` by bridges (REUSE-LEO.md 1.2), written in Lattice-Probability.
+(Definition 1.1); simple random walk on it is `srwLaw`. Leonardo Bonanno's walk `LFMultigraph.walkLaw` (an edge-end
+walk) and
+`exitGreen` are related to `srwLaw` and `greenFn` by bridges, written in Lattice-Probability.
 
 ## Liouville Brownian motion and the scaling constants
 
@@ -116,7 +119,7 @@ structure MatedCRTEnv (Ω : Type) [MeasurableSpace Ω] where
   η : Ω → ℝ → ℂ
   /-- The LQG clock `φ` of planar Brownian motion (Liouville Brownian motion is `B_{φ⁻¹(t)}`). -/
   clock : Ω → ContinuousPath ℂ → ℝ≥0 → ℝ
-  /-- The boundary-length pair `t ↦ (L_t, R_t)` of `(h, η)`, a continuous path `ℝ → ℝ × ℝ` (Leo's
+  /-- The boundary-length pair `t ↦ (L_t, R_t)` of `(h, η)`, a continuous path `ℝ → ℝ × ℝ` (Leonardo Bonanno's
   `MatedCRTHarmonic.MatedCRT.Path2`): the two-dimensional Brownian motion of Definition 1.1 (line 170) which
   defines the mated-CRT map. -/
   bm : Ω → C(ℝ, ℝ × ℝ)
@@ -182,7 +185,8 @@ noncomputable def MatedCRTEnv.m₀ {Ω : Type} [MeasurableSpace Ω] (S : MatedCR
     {b | lbmExitTime (S.clock ω) (ball 0 (1 / 2)) b ≤ ENNReal.ofReal s} ∂S.P
 
 /-- `c₀ = 2/m₀`: the constant in the limits of Lemmas 3.3-3.5, 3.7, Theorem 4.1 and Lemma 4.8 for the Green's function
-`G` normalized by `ΔG = -δ` (HB's `greenFunction`). CORRECTION [C1] (ESCALATIONS E-A3, review-C): the printed constant
+`G` normalized by `ΔG = -δ` (HB's `greenFunction`). CORRECTION [C1] (`docs/campaign/CORRECTIONS.md`): the printed
+constant
 `m₀` is false (e.g. for `γ² ≤ 0.8`); the Brownian occupation density is `2G` and the walk at step `m_ε t` approximates
 `X_t = LBM_{m₀ t}`, which gives `2/m₀` (line 1172). Not to be confused with the annulus constant `𝐜₀` of Section 6. -/
 noncomputable def MatedCRTEnv.c₀ {Ω : Type} [MeasurableSpace Ω] (S : MatedCRTEnv Ω) : ℝ :=
@@ -326,7 +330,7 @@ noncomputable def degreeWeightedMeasure (m : ℤ → ℤ → ℕ) (ε : ℝ) (η
 `sup_{v ∈ 𝔸_{r,2r}(z)} ∫_{𝔸_{r,2r}(z)} (log (r/|u - v|) + 1) dμ(u) ≤ C min_{w ∈ 𝔸_{r,2r}(z)} μ(B_{c₀ r}(w))`
 (the minimum is an infimum; the integrand is taken through its positive part in `[0, ∞]`, which only enlarges the
 left side: the event is contained in the event with the signed integrand).
-CORRECTION [C5] (provisional; ESCALATIONS E-A10, review-C "NEW"): the printed integrand `log (1/|u - v|) + 1` is not
+CORRECTION [C5]: the printed integrand `log (1/|u - v|) + 1` is not
 scale invariant and makes the event a.s. empty for `r < e^{1-C}/4` (`|u - v| < 4r` on the annulus while
 `B_{c₀ r}(w₀) ⊆ 𝔸_{r,2r}(z)`), so Lemmas 6.4-6.5 are false as printed; the scale-invariant `log (r/|u - v|) + 1` makes
 the step "the probability of `E_r(z)` does not depend on `r` or `z`" (line 2367) true. -/

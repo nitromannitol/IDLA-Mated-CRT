@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (MatedCRTHarmonic/CellScaling/ConeDefs.lean: `ofFunC` (here
+-- `distOfFun`))
 import HarmonicBalls.Proofs.GFF.CoordinateModification
 import HarmonicBalls.FirstPass.LPBridge.M1
 import LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingFunction

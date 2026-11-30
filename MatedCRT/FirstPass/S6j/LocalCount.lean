@@ -3,7 +3,8 @@ import MatedCRT.Defs.Map
 /-!
 # Local count of the `A`-vertices in a `c₀R`-ball (`hA_local` of `printed_test_bound`)
 
-Write-up [C22] (Lemma 6.8, Step 3, corrected). The printed count of `A ∩ V^ε(B_{c₀R}(x))` by the sparsity of one
+Correction [C22] of `docs/campaign/CORRECTIONS.md` (Lemma 6.8, Step 3, corrected). The printed count of
+`A ∩ V^ε(B_{c₀R}(x))` by the sparsity of one
 radius-`r` ball needs `c₀R ≤ r`, which the radius selection does not give. The corrected
 count covers `B_{c₀R}(x)` by at most `(3 + 2c₀R/r)²` balls of radius `r` (`exists_grid_cover`), sums the global
 sparsity `|A ∩ V^ε(B_r(z))| < s₁ r^{2β} ε⁻¹` over the cover (`ncard_cellVertices_ball_le`), and uses `r² ≤ R ≤ 1`
@@ -117,7 +118,8 @@ lemma ncard_biUnion_le_sum {α β : Type*} [DecidableEq α] (Y : Finset α) (T :
     rw [Finset.set_biUnion_insert, Finset.sum_insert ha]
     exact (Set.ncard_union_le _ _).trans (Nat.add_le_add_left ih _)
 
-/-- Covering count (write-up [C22] Step 3): if every radius-`r` ball has at most `b` vertices of `A`, then
+/-- Covering count (correction [C22] of `docs/campaign/CORRECTIONS.md`, Step 3): if every radius-`r` ball has at most
+`b` vertices of `A`, then
 `B_ρ(x)` has at most `(3 + 2ρ/r)² b` of them. -/
 lemma ncard_cellVertices_ball_le {ε : ℝ} {η : ℝ → ℂ} {A : Set ℤ} {x : ℂ} {ρ r b : ℝ}
     (hr : 0 < r) (hρ : 0 ≤ ρ) (hb : 0 ≤ b)

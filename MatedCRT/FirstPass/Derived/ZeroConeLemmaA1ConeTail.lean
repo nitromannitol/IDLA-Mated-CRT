@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (InteractingSLE/WangWu/NonBoundaryReconstruct.lean: `aeSigma`;
+-- MatedCRTHarmonic/ConeScaling/FieldDecomp.lean: `ofFunC_apply_of_li` (here `ofFunC_apply_of_locallyIntegrable`))
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA1Tail
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA1Radial
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA1Rotation
@@ -7,8 +9,8 @@ import LatticeProb.LQG.Metric.Papers.CONF.S3D114S4
 /-!
 # The exterior tail of the circle-average zero cone is trivial
 
-For the proof of Lemma A.1 of Gwynne–Miller–Sheffield (arXiv:1705.11161, Appendix A; written answer 58, section 1,
-last paragraph), this file proves `isTrivialSigma_zeroCone_extTail`: the tail at infinity of the circle-average
+For the proof of Lemma A.1 of Gwynne–Miller–Sheffield (arXiv:1705.11161, Appendix A),
+this file proves `isTrivialSigma_zeroCone_extTail`: the tail at infinity of the circle-average
 embedding `h = zeroConeFieldOf γ X₀ b b'` of the `0`-quantum cone is trivial, given the tail triviality of the
 whole-plane GFF (`WholePlaneGFFExteriorTailTrivial`).
 
@@ -406,8 +408,8 @@ theorem procTail_radialProc_le_comap {Ω : Type*} (W : Ω → C(ℝ, ℝ)) (Q : 
   refine (measurable_pi_iff (X := fun _ : Set.Ici T => ℝ)).2 fun u => ?_
   exact ((continuous_eval_const (-(u : ℝ≥0) : ℝ)).measurable.comp (comap_measurable W)).add_const _
 
-/-- **The exterior tail of the circle-average zero cone is trivial** (answer 58, section 1, last paragraph:
-subtract `Q s` and add the lateral field). For the circle-average embedding `h = zeroConeFieldOf γ X₀' b b'` of
+/-- **The exterior tail of the circle-average zero cone is trivial** (subtract `Q s` and add the lateral field). For the
+circle-average embedding `h = zeroConeFieldOf γ X₀' b b'` of
 the `0`-quantum cone, the intersection over `k` of the pullbacks of the exterior σ-algebras of the fields is
 trivial, given the tail triviality of the whole-plane GFF. -/
 theorem isTrivialSigma_zeroCone_extTail (hT1a : WholePlaneGFFExteriorTailTrivial) {γ : ℝ}

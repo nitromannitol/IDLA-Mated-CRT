@@ -39,7 +39,7 @@ def ApproximatesWithin (δ : ℝ) (Λ X : Set ℂ) : Prop :=
 balls of the `γ`-quantum cone with `μ_h(Λ_t) = t`. For each `δ > 0` and `t > 0`, with probability tending to `1` as
 `ε → 0`, the union of the cells of the IDLA cluster after `⌊t ε⁻¹⌋` walkers satisfies
 `B⁻_δ(Λ_t) ⊆ Ā_ε(⌊t ε⁻¹⌋) ⊆ B⁺_δ(Λ_t)`.
-The probability is annealed: the annealed outer probability (`MatedCRTEnv.idlaProb`, review-S (S5)) of the event
+The probability is annealed: the annealed outer probability (`MatedCRTEnv.idlaProb`) of the event
 that the IDLA cluster fails the approximation tends to `0`. -/
 def ConvergenceOfIDLAStmt (𝒮 : SpaceFillingSLEModel) : Prop :=
   ∀ γ : ℝ, 0 < γ → γ < 2 → ∀ (Ω : Type) [MeasurableSpace Ω] (S : MatedCRTEnv Ω), S.IsValid 𝒮 γ →

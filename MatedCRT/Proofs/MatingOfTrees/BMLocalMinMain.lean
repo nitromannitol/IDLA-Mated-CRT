@@ -1,4 +1,7 @@
-/- Adds the local-maximum variants to the Brownian local-extrema results of the shared library. -/
+/- Adds the local-maximum variants to the Brownian local-extrema results of the shared library.
+
+Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations,
+`MatedCRTHarmonic/MoTPort/Probability/BMLocalMin/Main.lean`, commit 31e7483). -/
 import MatedCRT.Proofs.MatingOfTrees.BMLocalMinProb
 import LatticeProb.LQG.MatedCRT.MoTPort.Probability.BMLocalMin.Main
 

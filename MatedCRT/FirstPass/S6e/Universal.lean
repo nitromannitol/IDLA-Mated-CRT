@@ -1,16 +1,16 @@
 import Mathlib
 
 /-!
-# FIRST PASS: the universal event over the radii (LEMMA68 D3)
+# FIRST PASS: the universal event over the radii (Lemma 6.8)
 
 Two parts.
 (i) Deterministic: a property `Φ` of the radius that is constant on every closed interval free of a finite set `C`
 of critical radii holds on `[α, β]` as soon as it holds at the rational radii of `[α, β]` and at the points of `C`
-(the write-up: "a violation occurs either at a critical radius or on an interval containing a rational violation").
+(a violation occurs either at a critical radius or on an interval containing a rational violation).
 (ii) Measurable: for countably many configurations `i` and rational radii, the event that `Φ ω q i` holds at every
 rational radius `q ∈ [α, β ω]` is measurable when `β` is measurable.
 Not proved here, and taken as hypotheses: the constancy `hconst` between the critical radii (D5 and the killed-vertex
-structure, which the write-up asserts from `V(K + B_r) = {v ∈ F : d_v < r}`), the critical radii being finitely many
+structure, which is asserted from `V(K + B_r) = {v ∈ F : d_v < r}`), the critical radii being finitely many
 and measurable, and the measurability `hΦ` of the quenched events at fixed rational radii (asserted in D3 as
 "cylinder-event approximation"; no argument is written there).
 -/

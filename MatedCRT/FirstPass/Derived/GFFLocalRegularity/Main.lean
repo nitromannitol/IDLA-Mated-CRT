@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (InteractingSLE/GFF/LocalSets/GermZeroOne.lean:
+-- `integral_sq_coeFn_eq_norm_sq`)
 import MatedCRT.FirstPass.Derived.LQGMeasureChartInputs
 import MatedCRT.FirstPass.Derived.GFFLocalRegularity.LpExtension
 import MatedCRT.FirstPass.Derived.GFFLocalRegularity.HolderVersion

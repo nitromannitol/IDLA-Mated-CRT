@@ -18,7 +18,7 @@ Objects, for the map `𝒢^ε` with edge multiplicity `m = S.mult ε ω` (Defini
 * `T = clusterExitTime Λ ρ = sup {t > 0 : Λ_t ⊆ B_{ρ/3}}` (eq:cluster-stopping-time).
 A deterministic sequence `ε_n → 0` is `εs : ℕ → ℝ` with `εs n > 0`, `εs n → 0`.
 The constant of Theorem 4.1 and Lemma 4.8 is `c₀/6` with `c₀ = 2/m₀` (`MatedCRTEnv.c₀`), CORRECTION [C1]
-(ESCALATIONS E-A3: the printed `m₀/6` is false).
+(`docs/campaign/CORRECTIONS.md`: the printed `m₀/6` is false).
 -/
 
 namespace MatedCRT
@@ -138,7 +138,7 @@ a deterministic subsequence such that a subsequential limit `w̄*_t` of `w̄^ε_
 3. `Δw̄*_t ≤ (c₀/6) μ_h` on `B_ρ`, and `Δw̄*_t = (c₀/6) μ_h` on `{x ∈ B_ρ : w̄*_t(x) > -t (c₀/6) G_{B_ρ}(0, x)}` (the
    pole `0`, where `G = +∞`, included).
 Read for every `t > 0` and every subsequential limit along the subsequence. CORRECTION [C1]: `c₀ = 2/m₀`
-(`MatedCRTEnv.c₀`) in place of the printed `m₀`. Review-S (S3): the lower bound of item 1 is stated off the pole,
+(`MatedCRTEnv.c₀`) in place of the printed `m₀`. The lower bound of item 1 is stated off the pole,
 for `x ≠ 0`; at the pole the printed bound is `-∞` (no constraint), while HB's `greenFunction` has the junk value
 `G(0, 0) = 0`, with which item 1 would force `w̄*_t(0) = 0` and make the lemma false. -/
 def SubsequentialPropertiesStmt (𝒮 : SpaceFillingSLEModel) : Prop :=
@@ -155,7 +155,7 @@ def SubsequentialPropertiesStmt (𝒮 : SpaceFillingSLEModel) : Prop :=
       HasLaplacian w (ENNReal.ofReal (S.c₀ / 6) • S.μ ω) 0
         {x ∈ ball (0 : ℂ) ρ | x = 0 ∨ -t * (S.c₀ / 6) * greenFunction (ball 0 ρ) 0 x < w x}
 
-/-! ## Corrected statements of Lemmas 4.4 and 4.5 (ESCALATIONS E-c1-1) -/
+/-! ## Corrected statements of Lemmas 4.4 and 4.5 ([C7]) -/
 
 /-- **Lemma 4.4**, corrected: the claim `0 ∈ Λ^ε_t` needs `0 ∈ V^ε(B_ρ) \ V^ε(∂B_ρ)` (the origin of Appendix A). -/
 def DiscreteLaplacianBoundCorrectedStmt (𝒮 : SpaceFillingSLEModel) : Prop :=

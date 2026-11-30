@@ -1,3 +1,4 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (HigherDimLQGMetric/Routing/Mesh.lean: `dist_le_of_mem_segment`)
 import MatedCRT.Proofs.Sec5.StoppedInteriorGeometryProof
 import MatedCRT.FirstPass.Derived.CountingMeasureOfCellSize
 import MatedCRT.Steps.Sec5.IDLALowerBound

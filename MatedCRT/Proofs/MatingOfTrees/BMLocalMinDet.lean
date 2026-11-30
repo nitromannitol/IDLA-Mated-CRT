@@ -1,4 +1,7 @@
-/- Adds `fine_Icc` to the Brownian local-extrema determinism lemmas of the shared library. -/
+/- Adds `fine_Icc` to the Brownian local-extrema determinism lemmas of the shared library.
+
+Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations,
+`MatedCRTHarmonic/MoTPort/Probability/BMLocalMin/Det.lean`, commit 31e7483). -/
 import MatedCRT.Steps.Infra.MatingOfTrees
 import LatticeProb.LQG.MatedCRT.MoTPort.Probability.BMLocalMin.Det
 

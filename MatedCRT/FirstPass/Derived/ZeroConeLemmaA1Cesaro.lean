@@ -3,11 +3,11 @@ import LatticeProb.Lattice.Euclidean.CappedSquare
 /-!
 # Capped squares of the exterior mass
 
-For the proof of Lemma A.1 of Gwynne–Miller–Sheffield (arXiv:1705.11161, Appendix A, Step 4; written answer 58,
-section 3, fourth paragraph): once the capped square `Ŝ_{m+d}` of a mass `ν` contains a fixed set `K`, and the mass
+For the proof of Lemma A.1 of Gwynne–Miller–Sheffield (arXiv:1705.11161, Appendix A, Step 4):
+once the capped square `Ŝ_{m+d}` of a mass `ν` contains a fixed set `K`, and the mass
 `ν'` of every square containing `K` is `ν - d`, the capped square of `ν'` at level `m` is `Ŝ_{m+d}`
 (`isCappedSquare_of_shift`). With `ν'` the mass outside the closed disc `K` and `d = ν(K)`, this is
-`S^k_m = S_{m+d}` of the answer.
+`S^k_m = S_{m+d}`.
 -/
 
 set_option autoImplicit false

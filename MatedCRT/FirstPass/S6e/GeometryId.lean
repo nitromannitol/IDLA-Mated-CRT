@@ -1,13 +1,13 @@
 import MatedCRT.FirstPass.S6e.Geometry
 
 /-!
-# FIRST PASS: geometric identification of the countable cell formulas (LEMMA68 B2.1 (1)-(2), formula (9))
+# FIRST PASS: geometric identification of the countable cell formulas (Lemma 6.8, formula (9))
 
-The countable formulas of `Geometry.lean` are identified with the geometric quantities of the write-up, for a
+The countable formulas of `Geometry.lean` are identified with the geometric quantities, for a
 continuous curve `η : ℝ → ℂ` and `ε > 0`:
-* `pointDist ε η Θ q = dist(η q, K)` with the filled set `K = ⋃_{w ∈ Θ} H_w = fillCells ε η Θ` (write-up (2));
-* `cellDist ε η Θ k = inf_{u ∈ H_k} dist(u, K)` (write-up (3));
-* `V(K + B_r) = {k : d_k < r}` (write-up (9)), where `K + B_r = Metric.thickening r K` (the open Minkowski sum).
+* `pointDist ε η Θ q = dist(η q, K)` with the filled set `K = ⋃_{w ∈ Θ} H_w = fillCells ε η Θ`;
+* `cellDist ε η Θ k = inf_{u ∈ H_k} dist(u, K)`;
+* `V(K + B_r) = {k: d_k < r}`, where `K + B_r = Metric.thickening r K` (the open Minkowski sum).
 
 Continuity of `η` is the hypothesis: `IsValid` gives it almost surely only (the a.s. wrapper is not part of this file).
 The density step (`iInf_ratInt_eq`) uses only that `ratInt ε k` is dense in `I_k = [ε(k-1), εk]`, for `ε > 0`.
@@ -23,7 +23,7 @@ namespace Lemma68GeometryId
 
 open Lemma68Geometry
 
-/-- Rational points of `I_k = [ε(k-1), εk]` are dense in `I_k` (write-up B2.1, `D_k = I_k ∩ ℚ`), for `ε > 0`. -/
+/-- Rational points of `I_k = [ε(k-1), εk]` are dense in `I_k` (`D_k = I_k ∩ ℚ`), for `ε > 0`. -/
 lemma Icc_subset_closure_ratInt {ε : ℝ} (hε : 0 < ε) (k : ℤ) :
     Icc (ε * ((k : ℝ) - 1)) (ε * k) ⊆ closure (((↑) : ℚ → ℝ) '' ratInt ε k) := by
   have hlt : ε * ((k : ℝ) - 1) < ε * k := by rw [mul_sub, mul_one]; linarith
@@ -52,7 +52,7 @@ lemma iInf_ratInt_eq {h : ℝ → ℝ≥0∞} (hh : Continuous h) {ε : ℝ} (h�
   · refine le_iInf fun q => ?_
     exact iInf₂_le ((q : ℚ) : ℝ) q.2
 
-/-- The filled set `K = ⋃_{w ∈ Θ} H_w` (write-up (2)) is the finite union of the cells over the index type `Θ`. -/
+/-- The filled set `K = ⋃_{w ∈ Θ} H_w` is the finite union of the cells over the index type `Θ`. -/
 lemma infEDist_fillCells (ε : ℝ) (η : ℝ → ℂ) (Θ : Finset ℤ) (x : ℂ) :
     Metric.infEDist x (fillCells ε η ↑Θ) =
       ⨅ w : Θ, ⨅ s ∈ Icc (ε * (((w : ℤ) : ℝ) - 1)) (ε * ((w : ℤ) : ℝ)), edist x (η s) := by
@@ -63,7 +63,7 @@ lemma infEDist_fillCells (ε : ℝ) (η : ℝ → ℂ) (Θ : Finset ℤ) (x : �
   refine iInf_congr fun w => ?_
   rw [cell, Metric.infEDist, iInf_image]
 
-/-- (B2.1 (2), write-up (2)) `pointDist ε η Θ q` is the distance from `η q` to the filled set `K = fillCells ε η Θ`. -/
+/-- `pointDist ε η Θ q` is the distance from `η q` to the filled set `K = fillCells ε η Θ`. -/
 lemma pointDist_eq_infEDist {η : ℝ → ℂ} (hη : Continuous η) {ε : ℝ} (hε : 0 < ε) (Θ : Finset ℤ) (q : ℚ) :
     pointDist ε η Θ q = Metric.infEDist (η q) (fillCells ε η ↑Θ) := by
   rw [infEDist_fillCells]
@@ -71,7 +71,7 @@ lemma pointDist_eq_infEDist {η : ℝ → ℂ} (hη : Continuous η) {ε : ℝ} 
   refine iInf_congr fun w => ?_
   exact iInf_ratInt_eq (h := fun s => edist (η q) (η s)) (continuous_const.edist hη) hε (w : ℤ)
 
-/-- (B2.1 (1), write-up (3)) The cell distance `d_k` is the infimum over the cell `H_k = η(I_k)` of the distance to `K`. -/
+/-- The cell distance `d_k` is the infimum over the cell `H_k = η(I_k)` of the distance to `K`. -/
 lemma cellDist_eq_iInf_cell {η : ℝ → ℂ} (hη : Continuous η) {ε : ℝ} (hε : 0 < ε) (Θ : Finset ℤ) (k : ℤ) :
     cellDist ε η Θ k = ⨅ u ∈ cell ε η k, Metric.infEDist u (fillCells ε η ↑Θ) := by
   have hcont : Continuous fun s : ℝ => Metric.infEDist (η s) (fillCells ε η ↑Θ) :=
@@ -81,7 +81,7 @@ lemma cellDist_eq_iInf_cell {η : ℝ → ℂ} (hη : Continuous η) {ε : ℝ} 
     ((iInf_ratInt_eq (h := fun s => Metric.infEDist (η s) (fillCells ε η ↑Θ)) hcont hε k).trans ?_)
   rw [cell, iInf_image]
 
-/-- (B2.1 (1) and (9), write-up (9)) `V(K + B_r) = {k : d_k < r}`: the cells meeting the open Minkowski sum
+/-- `V(K + B_r) = {k : d_k < r}`: the cells meeting the open Minkowski sum
 `K + B_r = Metric.thickening r K` are exactly those with cell distance below `r`. -/
 theorem cellVertices_thickening_eq {η : ℝ → ℂ} (hη : Continuous η) {ε : ℝ} (hε : 0 < ε) (Θ : Finset ℤ)
     (r : ℝ) :
@@ -131,7 +131,7 @@ lemma iSup_ratInt_eq {h : ℝ → ℝ≥0∞} (hh : Continuous h) {ε : ℝ} (h�
       exact le_iSup (fun q : ratInt ε k => h ((q : ℚ) : ℝ)) ⟨q, hq⟩
     exact hle hmem
 
-/-- (B2.1 (1), write-up (4)) The maximal distance `M_k` is the supremum over the cell `H_k` of the distance to `K`. -/
+/-- The maximal distance `M_k` is the supremum over the cell `H_k` of the distance to `K`. -/
 lemma cellDistMax_eq_iSup_cell {η : ℝ → ℂ} (hη : Continuous η) {ε : ℝ} (hε : 0 < ε) (Θ : Finset ℤ) (k : ℤ) :
     cellDistMax ε η Θ k = ⨆ u ∈ cell ε η k, Metric.infEDist u (fillCells ε η ↑Θ) := by
   have hcont : Continuous fun s : ℝ => Metric.infEDist (η s) (fillCells ε η ↑Θ) :=
@@ -141,7 +141,7 @@ lemma cellDistMax_eq_iSup_cell {η : ℝ → ℂ} (hη : Continuous η) {ε : �
     ((iSup_ratInt_eq (h := fun s => Metric.infEDist (η s) (fillCells ε η ↑Θ)) hcont hε k).trans ?_)
   rw [cell, iSup_image]
 
-/-- Almost-sure form of the cell identification: the curve is continuous almost surely (write-up IsValid). -/
+/-- Almost-sure form of the cell identification: the curve is continuous almost surely. -/
 theorem ae_cellDist_eq_iInf_cell {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {η : Ω → ℝ → ℂ}
     (hae : ∀ᵐ ω ∂P, Continuous (η ω)) {ε : ℝ} (hε : 0 < ε) (Θ : Finset ℤ) (k : ℤ) :
     ∀ᵐ ω ∂P, cellDist ε (η ω) Θ k = ⨅ u ∈ cell ε (η ω) k, Metric.infEDist u (fillCells ε (η ω) ↑Θ) :=
@@ -181,7 +181,7 @@ lemma iInf_ratInt_edist_eq {η : ℝ → ℂ} (hη : Continuous η) {ε : ℝ} (
   refine (iInf_ratInt_eq (h := fun s => edist ζ (η s)) (continuous_const.edist hη) hε k).trans ?_
   rw [cell, Metric.infEDist, iInf_image]
 
-/-- (B2.1 (5), write-up (5)) The capacity radius `c_B` is the infimum over all centres `z ∈ ℂ` of the maximal distance
+/-- The capacity radius `c_B` is the infimum over all centres `z ∈ ℂ` of the maximal distance
 from `z` to the cells `H_v`, `v ∈ B`. -/
 theorem capRadius_eq_iInf_complex {η : ℝ → ℂ} (hη : Continuous η) {ε : ℝ} (hε : 0 < ε) (B : Finset ℤ) :
     capRadius ε η B = ⨅ z : ℂ, ⨆ v : B, Metric.infEDist z (cell ε η v.1) := by

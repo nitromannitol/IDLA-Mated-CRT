@@ -1,3 +1,4 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (MatedCRTHarmonic/LQGCoord/ScaleBump.lean: `mollAvgS_addConst`)
 import LatticeProb.LQG.MatedCRT.LQGCoord.Main
 import LatticeProb.Analysis.AnnuliAndCircleIntegrals.CircleLogIntegrals
 import LatticeProb.Prob.RadialCircleIntegrable

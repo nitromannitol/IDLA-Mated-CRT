@@ -4,11 +4,11 @@ import MatedCRT.FirstPass.S4S6c.TraceInputs68
 import MatedCRT.FirstPass.S6e.Inputs
 
 /-!
-# FIRST PASS: the geometric quantities of LEMMA68 (B2)
+# FIRST PASS: the geometric quantities of Lemma 6.8
 
 Formulas (2)-(6) (B2.1-B2.4) and (9).
 Fixed mesh `ε > 0`; a vertex is an integer `k`, its cell is `H_k = cell ε η k = η([ε(k-1), εk])` (`MatedCRT.cell`),
-and `D_k = I_k ∩ ℚ` (`ratInt`). The quantities of the write-up are given by their countable formulas (3)-(6), with
+and `D_k = I_k ∩ ℚ` (`ratInt`). The quantities are given by their countable formulas (3)-(6), with
 values in `ℝ≥0∞` (an empty infimum is `⊤`, an empty supremum `0`):
 * `cellDist ε η Θ k` = `d_k`, the distance of `H_k` to the filled set `K = ⋃_{w ∈ Θ} H_w` (formula (3));
 * `cellDistMax ε η Θ k` = `M_k`, the maximal distance of `H_k` to `K` (formula (4));
@@ -26,27 +26,27 @@ namespace MatedCRT
 
 namespace Lemma68Geometry
 
-/-- The rational parameters `D_k = I_k ∩ ℚ` of the cell `k`, `I_k = [ε(k-1), εk]` (write-up B2). -/
+/-- The rational parameters `D_k = I_k ∩ ℚ` of the cell `k`, `I_k = [ε(k-1), εk]`. -/
 def ratInt (ε : ℝ) (k : ℤ) : Set ℚ := {q | (q : ℝ) ∈ Icc (ε * ((k : ℝ) - 1)) (ε * k)}
 
-/-- Distance of `η q` to the filled set `K = ⋃_{w ∈ Θ} H_w`, through the dense parameters `D_w` (write-up (2)). -/
+/-- Distance of `η q` to the filled set `K = ⋃_{w ∈ Θ} H_w`, through the dense parameters `D_w`. -/
 noncomputable def pointDist (ε : ℝ) (η : ℝ → ℂ) (Θ : Finset ℤ) (q : ℚ) : ℝ≥0∞ :=
   ⨅ w : Θ, ⨅ t : ratInt ε w.1, edist (η q) (η (t : ℚ))
 
-/-- `d_k = inf_{q ∈ D_k} dist(η q, K)`: the distance of the cell `H_k` to `K` (write-up (3)). -/
+/-- `d_k = inf_{q ∈ D_k} dist(η q, K)`: the distance of the cell `H_k` to `K`. -/
 noncomputable def cellDist (ε : ℝ) (η : ℝ → ℂ) (Θ : Finset ℤ) (k : ℤ) : ℝ≥0∞ :=
   ⨅ q : ratInt ε k, pointDist ε η Θ (q : ℚ)
 
-/-- `M_k = sup_{q ∈ D_k} dist(η q, K)`: the maximal distance of the cell `H_k` to `K` (write-up (4)). -/
+/-- `M_k = sup_{q ∈ D_k} dist(η q, K)`: the maximal distance of the cell `H_k` to `K`. -/
 noncomputable def cellDistMax (ε : ℝ) (η : ℝ → ℂ) (Θ : Finset ℤ) (k : ℤ) : ℝ≥0∞ :=
   ⨆ q : ratInt ε k, pointDist ε η Θ (q : ℚ)
 
 /-- `c_B = inf_{z ∈ ℚ²} max_{v ∈ B} inf_{q ∈ D_v} |z − η q|`: the least radius of a ball centred at a rational point
-meeting all cells of the finite set `B` (write-up (5)). -/
+meeting all cells of the finite set `B`. -/
 noncomputable def capRadius (ε : ℝ) (η : ℝ → ℂ) (B : Finset ℤ) : ℝ≥0∞ :=
   ⨅ z : ℚ × ℚ, ⨆ v : B, ⨅ q : ratInt ε v.1, edist (Complex.mk (z.1 : ℝ) (z.2 : ℝ)) (η (q : ℚ))
 
-/-- The countable criterion `k ∈ V(B_ρ)` (write-up (6)): `inf_{q ∈ D_k} |η q| < ρ`. -/
+/-- The countable criterion `k ∈ V(B_ρ)`: `inf_{q ∈ D_k} |η q| < ρ`. -/
 def ballMeetCriterion (ε : ℝ) (η : ℝ → ℂ) (ρ : ℝ) (k : ℤ) : Prop :=
   ⨅ q : ratInt ε k, edist (η (q : ℚ)) 0 < ENNReal.ofReal ρ
 
@@ -81,7 +81,7 @@ lemma measurableSet_ballMeetCriterion (hη : ∀ q : ℚ, Measurable fun ω => �
     Measurable.iInf fun q => (hη (q : ℚ)).edist measurable_const
   exact measurableSet_lt h measurable_const
 
-/-- Threshold events `d_k < R(ω)` are measurable for a measurable radius `R` (write-up Step 1 of §6). -/
+/-- Threshold events `d_k < R(ω)` are measurable for a measurable radius `R`. -/
 lemma measurableSet_cellDist_lt (hη : ∀ q : ℚ, Measurable fun ω => η ω (q : ℝ)) (ε : ℝ) (Θ : Finset ℤ) (k : ℤ)
     {R : Ω → ℝ} (hR : Measurable R) :
     MeasurableSet {ω | cellDist ε (η ω) Θ k < ENNReal.ofReal (R ω)} :=
@@ -90,7 +90,7 @@ lemma measurableSet_cellDist_lt (hη : ∀ q : ℚ, Measurable fun ω => η ω (
 end Measurability
 
 /-- Properness of a curve that escapes both ends: `η` is proper, `Tendsto η (cocompact ℝ) (cocompact ℂ)`
-(write-up §1.2, the short proof of B2.4). -/
+(the short proof). -/
 theorem tendsto_cocompact_of_escapes {η : ℝ → ℂ} (h : Lemma68Inputs.CurveEscapesBothEnds η) :
     Tendsto η (cocompact ℝ) (cocompact ℂ) := by
   rw [hasBasis_cocompact.tendsto_iff hasBasis_cocompact]
@@ -110,13 +110,13 @@ theorem tendsto_cocompact_of_escapes {η : ℝ → ℂ} (h : Lemma68Inputs.Curve
   have := hT x hTx
   linarith [le_max_left R 1]
 
-/-- The vertices whose cells meet `B_ρ` are finite when `η` escapes both ends (write-up B2.4, via
+/-- The vertices whose cells meet `B_ρ` are finite when `η` escapes both ends (via
 `TraceInputs68.cellVertices_finite_of_tendsto`). -/
 theorem cellVertices_ball_finite_of_escapes {ε ρ : ℝ} (hε : 0 < ε) {η : ℝ → ℂ}
     (h : Lemma68Inputs.CurveEscapesBothEnds η) : (cellVertices ε η (ball 0 ρ)).Finite :=
   TraceInputs68.cellVertices_finite_of_tendsto hε (tendsto_cocompact_of_escapes h) isBounded_ball
 
-/-- Almost surely, `V(B_ρ)` is finite under the measurable-environment hypotheses (write-up §1.2). -/
+/-- Almost surely, `V(B_ρ)` is finite under the measurable-environment hypotheses. -/
 theorem ae_cellVertices_ball_finite {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {η : Ω → ℝ → ℂ}
     (hesc : ∀ᵐ ω ∂P, Lemma68Inputs.CurveEscapesBothEnds (η ω)) {ε ρ : ℝ} (hε : 0 < ε) :
     ∀ᵐ ω ∂P, (cellVertices ε (η ω) (ball 0 ρ)).Finite :=

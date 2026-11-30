@@ -8,9 +8,10 @@ import MatedCRT.Steps.Sec3.ConvergenceNormalizedExitTime
 The two steps isolate identification of the interior limit and the maximum-principle
 boundary argument, respectively. The limit uses the corrected constant `c₀ / 6`.
 Both steps take the corrected Lemma 3.1 in its almost-sure form (`DiscretePotentialTightnessAeStep`,
-as Lemma 3.7 does): the Draft Lemma 3.1 is false (E-c1-4), and the `∀ ω` hypotheses of the corrected
-statement cannot be met by a `σ(h, η)`-measurable version of the Green kernel against the actual
-`S.mult` and cell sets, which are `σ(h, η)`-measurable only up to null sets (E-c2-6). The rescaled kernel is named `rescaledBallGreenKernel` (F15: the name
+as Lemma 3.7 does): the Draft Lemma 3.1 is false (`docs/campaign/CORRECTED-FORMS.md`), and the `∀ ω` hypotheses of the
+corrected statement cannot be met by a `σ(h, η)`-measurable version of the Green kernel against the actual
+`S.mult` and cell sets, which are `σ(h, η)`-measurable only up to null sets (`docs/campaign/CORRECTED-FORMS.md`). The
+rescaled kernel is named `rescaledBallGreenKernel` (F15: the name
 `rescaledGreenKernel` is used by Lemma 4.8 for the kernel of `B_ρ` with pole `0`).
 -/
 

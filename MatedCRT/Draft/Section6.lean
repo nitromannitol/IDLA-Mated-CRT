@@ -40,7 +40,7 @@ def IDLAUpperBoundStmt (𝒮 : SpaceFillingSLEModel) : Prop :=
 /-- **Lemma 6.3** (lemma:abelian-IDLA, line 2289; Diaconis-Fulton 1991, Section 4). For `Θ ⊆ Θ' ⊆ V^ε` and
 `a₁, …, a_k ∈ Θ`, the conditional laws given `(h, η)` of `A(Θ; a₁, …, a_k)` and of the restarted aggregate
 `A(A(Θ; a₁, …, a_k → Θ'); P(Θ; a₁, …, a_k → Θ'))` agree: the second runs `k` stopped walkers, then restarts one fresh
-independent walker from each stopped position (`P` is the list of stopped positions, ESCALATIONS E-A5) with the
+independent walker from each stopped position (`P` is the list of stopped positions) with the
 aggregate of the first stage occupied. Stated almost surely, for all `ε > 0` and all (in particular all
 `σ(h, η)`-measurable) choices; the laws are compared on each value `B` of the aggregate. -/
 def AbelianIDLAStmt (𝒮 : SpaceFillingSLEModel) : Prop :=
@@ -67,8 +67,8 @@ def GoodAnnulusPrevalenceStmt : Prop :=
 
 /-- **Lemma 6.5** (lemma:annulus-hit, line 2333). For each `p ∈ (0, 1)` there is `C = C(p) > 0` such that
 `P[E_r(z; C)] ≥ p` for all `r > 0` and all `z` with `𝔸_{r/3,3r}(z) ⊆ B_ρ` and `dist(𝔸_{r/3,3r}(z), {0}) ≥ r/100`.
-The probability is the inner measure `1 - P[E_r(z; C)ᶜ]` (review-S (S5): positive-probability lower bounds). The event
-is the corrected one, CORRECTION [C5] (`IsGoodAnnulusEvent`); E-A10 open, statement unfrozen. -/
+The probability is the inner measure `1 - P[E_r(z; C)ᶜ]` (positive-probability lower bounds). The event
+is the corrected one, CORRECTION [C5] (`IsGoodAnnulusEvent`). -/
 def AnnulusHitStmt : Prop :=
   ∀ γ : ℝ, 0 < γ → γ < 2 → ∀ ρ : ℝ, 0 < ρ → ρ < 1 → ∀ c₀ : ℝ, 0 < c₀ → c₀ < 1 / 5 →
   ∀ p : ℝ, 0 < p → p < 1 → ∃ C : ℝ, 0 < C ∧
@@ -116,8 +116,7 @@ def ConstantOrderLowerBoundStmt (𝒮 : SpaceFillingSLEModel) : Prop :=
 `A ⊆ V^ε(Θ̄ + B_r) \ Θ` with `|A ∩ V^ε(B_r(z))| < s₁ r^{2β⁻} ε⁻¹` for all `z ∈ ℂ`,
 `sup_{a ∈ V^ε(∂(Θ̄ + B_{r/2}))} P[X^{a,ε} exits V^ε(Θ̄ + B_r) \ Θ through A | h, η] ≤ 1 - s₂`.
 "Exits `U = V^ε(Θ̄ + B_r) \ Θ` through `A`" is read as: the walk stays in `A` until it exits `U` (the walk exits via
-a path inside `A`; this is how it is used in the proof of Lemma 6.7, lines 2449-2461, and Figure 7; ESCALATIONS
-E-A9). -/
+a path inside `A`; this is how it is used in the proof of Lemma 6.7, lines 2449-2461, and Figure 7; [C30]). -/
 def ConstantOrderLowerBoundDivStmt (𝒮 : SpaceFillingSLEModel) : Prop :=
   ∀ γ : ℝ, 0 < γ → γ < 2 → ∀ ρ : ℝ, 0 < ρ → ρ < 1 → ∀ βm : ℝ, (2 + γ) ^ 2 / 2 < βm → ∃ ω₀ : ℝ, 0 < ω₀ ∧
   ∀ s₀ : ℝ, 0 < s₀ → s₀ < 1 → ∃ s₁ s₂ : ℝ, 0 < s₁ ∧ s₁ < 1 ∧ 0 < s₂ ∧ s₂ < 1 ∧
@@ -156,7 +155,7 @@ probability tending to `1` as `ε → 0`, for each `Θ` with `Θ̄ ⋐ B_{ρ/2}`
 cluster started with `Θ` occupied and `j ≤ ⌈δ₀ ε⁻¹⌉` walkers at sites `a₁, …, a_j ∈ cl(Θ)` satisfies
 `A(Θ; a₁, …, a_j) ⊆ V^ε(B⁺_{C δ₀^β}(Θ̄)) ⊆ V^ε(B_ρ)`.
 The cluster is random given `(h, η)`; "with probability tending to `1`" is read for the annealed probability, uniformly
-over `Θ`, `δ₀`, `j` and the starting sites: the outer integral (`outerLIntegral`, the convention of review-S (S5))
+over `Θ`, `δ₀`, `j` and the starting sites: the outer integral (`outerLIntegral`)
 of the supremum over these of the conditional probability that the inclusion fails tends to `0`. The printed
 `B_{s₀} ⊂ Θ` is read as `B_{s₀} ⊆ Θ̄`. -/
 def IterativeBoundStmt (𝒮 : SpaceFillingSLEModel) : Prop :=

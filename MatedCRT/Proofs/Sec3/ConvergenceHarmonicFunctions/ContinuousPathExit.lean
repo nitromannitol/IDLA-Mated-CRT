@@ -8,7 +8,7 @@ open MeasureTheory Filter Topology Set Metric HarmonicBalls
 open scoped ENNReal NNReal
 
 /-- The continuous-mapping part of corrected Lemma 3.6, for arbitrary continuous
-boundary data on the closed disc. See `LEMMA36-REPLACEMENT.md`, lines 105–119. -/
+boundary data on the closed disc. See `docs/campaign/LEMMA36-REPLACEMENT.md`, lines 105–119. -/
 theorem continuousBoundary_interpolatedExit_of_inputs (𝒮 : SpaceFillingSLEModel)
     (h211 : RandomWalkToLBMStmt 𝒮) (hexc : BrownianOutwardExcursionAtExitStep)
     (hX : LBMPathFunctionalMeasurableStep 𝒮)

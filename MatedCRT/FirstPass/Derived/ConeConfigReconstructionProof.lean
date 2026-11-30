@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (LQGMetric/Papers/DFGPS/L2_17CoreRc.lean:
+-- `tendsto_measure_of_ae_eventually_notMem`)
 import MatedCRT.FirstPass.Derived.ConeConfigReconstructionCore
 import MatedCRT.FirstPass.Derived.ConeConfigReconstructionIdentity
 import MatedCRT.FirstPass.Derived.ConeConfigReconstructionCutoffs

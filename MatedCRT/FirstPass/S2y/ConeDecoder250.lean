@@ -5,8 +5,8 @@ import MatedCRT.Proofs.Measurability.ConePairing
 /-!
 # The pairing decoder of a quantum cone without H2 and M
 
-Section 5 of the decoder write-up replaces the decoder of
-`S2y/ConeDecoder240.lean` by the approximant
+The decoder of
+`S2y/ConeDecoder240.lean` is replaced by the approximant
 
 * `conePairingApprox φ n = lateralPairingApprox φ n + radialPairingCode φ` on the circle process,
 

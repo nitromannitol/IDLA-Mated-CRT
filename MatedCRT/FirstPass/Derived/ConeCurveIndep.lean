@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (MatedCRTHarmonic/CellScaling/JointScalingOMain.lean:
+-- `indepFun_triple_continuousMap_of_coe`)
 import MatedCRT.FirstPass.Derived.IGCurveScaleLaw
 import MatedCRT.FirstPass.Derived.CircleProcessLawValid
 import LatticeProb.LQG.MatedCRT.ConeScaling.FieldDecomp

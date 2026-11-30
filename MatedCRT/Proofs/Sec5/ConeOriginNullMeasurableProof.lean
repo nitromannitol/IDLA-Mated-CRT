@@ -1,3 +1,4 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (LQGMetric/LFPP/ChainInf.lean: `gaussRat`)
 import MatedCRT.Proofs.Sec5.StoppedExterior
 import MatedCRT.Proofs.Sec1.EnvironmentScaling.CircleProcessSpace
 import MatedCRT.Proposed.PrestonAnalytic2008
@@ -23,9 +24,9 @@ Components, in the order of the written argument (proved here unless marked resi
   `coneOriginNullMeasurableStep_of_inputs` is `ConeOriginNullMeasurableStep 𝒮` under the two named inputs `hP` and
   the residual `CodeSectionStmt 𝒮` (the Borel relation whose a.s. section is the supersolution traces).
 
-Not proved here (named residual `CodeSectionStmt`): the mass code (`IsLQGMeasure` on a countable test family), the
-countable dense family of nonnegative test functions with `C²` approximation, and the Borel measurability of the
-limits `J_φ`. This is implementation remaining.
+Not proved here (named residual `CodeSectionStmt`, proved as `ConeOriginNull.codeSectionStmt_holds`
+(SupersolutionSectionIdentity.lean)): the mass code (`IsLQGMeasure` on a countable test family), the countable dense
+family of nonnegative test functions with `C²` approximation, and the Borel measurability of the limits `J_φ`.
 -/
 
 open HarmonicBalls

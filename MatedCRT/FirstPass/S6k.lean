@@ -19,11 +19,13 @@ cell-size estimate `lemma:cell-size-estimate`).
   boundary `V(∂(Θ̄ + B_{r/2}))` at some time before its exit from `W = V(Θ̄ + B_r)`; the first such vertex `b`
   satisfies the boundary-start clauses (12) of `Lemma68Admissible.Admissible` at `x = r`
   (`clause12_of_frontier`). The discrete part is `FrontierSeparation.exists_frontierVerts_before_exit` (printed proof
-  of Lemma 6.7, LEMMA68 lines 514-548: connected cells, adjacent cells meet, small start cell).
+  of Lemma 6.7: connected cells, adjacent cells meet, small start cell).
 
 Named inputs of the statements (hypotheses, not proved here): the adjacency of cells of the map (`hadj`, the pointwise
 form of `FrozenAdjacentCellsMeetAe`, `FirstPass/Frozen/S1S2S8SA.lean`, DMS14 Lemma 8.8); the cell-size bound at the
-radius scale (`hcs`, from `CellSizeEstimateStmt`, Draft Lemma 2.8); the closure of the filled set in a ball (`hK`);
+radius scale (`hcs`, from `CellSizeEstimateStmt`, Draft Lemma 2.8, proved as
+`FirstPass.Derived.cellSizeEstimateStmt_holds` (CellSizeOfConeCouplingProd.lean)); the closure of the filled set in a
+ball (`hK`);
 the almost sure finiteness of the exit time from `W` (`hexit`); the finiteness of `S' \ Θ` (`hfin`).
 -/
 

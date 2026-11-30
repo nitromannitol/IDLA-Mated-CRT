@@ -32,7 +32,7 @@ of simple random walk) and the maximum principle (MatedCRT/Proofs/WalkPotential)
 * `GreenKernelHarmonicStep` (the Green's kernel part of eq:laplacian-of-uteps) follows from `MatedMapStructureStep` by
   first-step analysis and the reversibility `deg(a) G(a,b) = deg(b) G(b,a)`: `greenKernelHarmonicStep_of_steps`.
 * `StoppedOdometerLaplacianStep` follows from these and the first conjunct of Lemma 4.4 (`Δ^ε w̃^ε_t = (deg^ε)⁻¹` on
-  `Λ^ε_t`; the origin claim of the Draft statement, ESCALATIONS E-c1-1, is not used).
+  `Λ^ε_t`; the origin claim of the Draft statement, `docs/campaign/CORRECTIONS.md` [C7], is not used).
 Hence Lemma 7.3 rests on Lemma 4.4 and `AdjacentCellsMeetAeStep` only (`odometerBoundMass_of_draft`).
 -/
 

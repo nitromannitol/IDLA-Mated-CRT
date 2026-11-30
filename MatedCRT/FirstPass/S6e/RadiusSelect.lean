@@ -3,7 +3,7 @@ import MatedCRT.FirstPass.S6e.Scales
 import MatedCRT.FirstPass.S6e.C17Induction
 
 /-!
-# FIRST PASS: the selected radii `R_j` of LEMMA68 (N2 selection, hR of C17)
+# FIRST PASS: the selected radii `R_j` of Lemma 6.8
 
 Sources:
 * for `0 < δ` with `L = log(1/δ)`,
@@ -120,7 +120,7 @@ lemma selectable_bounds {δ ρ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hρ : ρ
   · obtain ⟨m, rfl, h1, h2⟩ := h
     exact ⟨h1, h2⟩
 
-/-- `Δ(r) = 2^{-n(r)}` is positive (write-up (19)). -/
+/-- `Δ(r) = 2^{-n(r)}` is positive. -/
 lemma delta_pos (p r : ℝ) : 0 < Delta p r := by
   unfold Delta
   positivity

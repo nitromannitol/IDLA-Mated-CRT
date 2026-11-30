@@ -7,10 +7,10 @@ import MatedCRT.Proofs.Sec7.CrudeUpperBound.PolyHighProb
 /-!
 # Lemma 7.4 (lemma:crude-upper-bound, line 3058; proof lines 3068-3086; Levine-Peres 2009, Lemma 4.2): steps
 
-`CrudeUpperBoundStmt` (MatedCRT/Draft/Section7.lean, after review-S (S4)) asks for the increasing paths from the
+`CrudeUpperBoundStmt` (MatedCRT/Draft/Section7.lean) asks for the increasing paths from the
 points `a ∈ Λ^ε_t \ {0}` of the discrete cluster, inside `Λ^ε_t`: the correction of the printed statement (paths in
-`D_ε(t ε⁻¹)` for the stopped odometer, false, ESCALATIONS E-c3-1), and the form used at line 3240 (paths from the
-support of `u^ε_t`, which is `Λ^ε_t`: `Sec7.mem_matedDiscreteCluster_of_stoppedOdometer_pos`).
+`D_ε(t ε⁻¹)` for the stopped odometer, false, `docs/campaign/CORRECTED-FORMS.md`), and the form used at line 3240 (paths
+from the support of `u^ε_t`, which is `Λ^ε_t`: `Sec7.mem_matedDiscreteCluster_of_stoppedOdometer_pos`).
 
 The proof is the printed one (lines 3073-3085): from `a ∈ Λ^ε_t \ {0}` the neighbour `b` maximizing `u^ε_t` has
 `u^ε_t(b) ≥ u^ε_t(a) + deg(a)⁻¹ ≥ u^ε_t(a) + log(ε⁻¹)⁻²`, so `b ∈ Λ^ε_t`; the strictly increasing chain cannot cycle in

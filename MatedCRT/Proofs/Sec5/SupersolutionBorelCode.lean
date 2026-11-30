@@ -39,7 +39,8 @@ Proved here.
 Residuals (exact Props, not proved here):
 * `CountableC2DenseStmt R φs`: the countable family is `C²`-dense among nonnegative tests in `ball 0 R`.
 * `LaplacianLESectionStmt μ hR φs`: for a measure `μ` with `μ (ball 0 R) < ∞` and a `C²`-dense nonnegative family, the countable mass
-  inequalities hold for a trace `w` iff `LaplacianLE w̃ μ (ball 0 R)` (the final LaplacianLE section identification).
+  inequalities hold for a trace `w` iff `LaplacianLE w̃ μ (ball 0 R)` (the final LaplacianLE section identification);
+  proved as `ConeOriginNull.laplacianLESection_of_countable` (CountableSupersolutionTests.lean).
 -/
 
 open HarmonicBalls

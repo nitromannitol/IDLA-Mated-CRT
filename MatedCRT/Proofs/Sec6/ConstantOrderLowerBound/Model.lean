@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (SupercriticalLFPPAS/Proposition51/LowQuantile.lean:
+-- `tendsto_rpow_nhdsGT_zero`)
 import MatedCRT.Proofs.Sec6.ConstantOrderLowerBound.OfSteps
 import MatedCRT.Draft.Section2
 

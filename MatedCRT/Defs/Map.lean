@@ -15,7 +15,7 @@ edge:
 `Δ u(a) = deg(a)⁻¹ ∑_b m(a,b) (u(b) - u(a))` (eq:degree-normalized-laplacian, line 776).
 The printed formula sums over the sites `b ∼ a` joined to `a` by an edge, each once; with the edges counted with
 multiplicity, as here, `Δ` is the generator of the simple random walk, which is how the paper uses it
-(lines 784-785; ESCALATIONS, entry "multigraph Laplacian"). For a simple graph (`m ∈ {0, 1}`) both readings agree,
+(lines 784-785). For a simple graph (`m ∈ {0, 1}`) both readings agree,
 and this is the graph Laplacian of Appendix A (line 3341).
 
 For `A ⊆ V`: `∂A` = vertices outside `A` joined by an edge to `A`, `cl(A) = A ∪ ∂A`, `int(A)` = vertices of `A` with
@@ -28,8 +28,9 @@ Vertices `a ∈ εℤ` are written `a = ε k` with `k ∈ ℤ`. For a real path 
 `(inf_{[εj-ε, εj]} X) ∨ (inf_{[εk-ε, εk]} X) ≤ inf_{[εj, εk-ε]} X`.
 
 The map of the statements is this one (`bmEdgeCount` of the boundary-length pair `(L, R)`; `MatedCRTEnv.mult`,
-MatedCRT/Defs/Setting.lean). It agrees with Leo's edge count of `MatedCRTHarmonic.MatedCRT.graph` (Lattice-Probability
-`LatticeProb.LQG.MatedCRT.Frozen.MatedCRTGraph`, `...MatedCRTIsEdge`, `...MatedCRTSideCond`; adapted from
+MatedCRT/Defs/Setting.lean). It agrees with Leonardo Bonanno's edge count of
+`MatedCRTHarmonic.MatedCRT.graph` (Lattice-Probability `LatticeProb.LQG.MatedCRT.Frozen.MatedCRTGraph`,
+`...MatedCRTIsEdge`, `...MatedCRTSideCond`; adapted from
 Leonardo Bonanno's lean-formalizations): his `SideCond` is `bmAdjacent`, and his consecutive vertices carry one edge,
 as here for continuous paths. The graph-dependent objects (`matedDeg`, `matedLaplacian`, the sandpile and obstacle
 problem of MatedCRT/Defs/Sandpile.lean) take the edge multiplicity `m` as an argument.

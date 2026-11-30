@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (SupercriticalLQGUniqueness/B2/QPos/P2Coupling.lean:
+-- `integrable_of_abs_le`)
 import MatedCRT.FirstPass.Derived.ZeroConeLemmaA4Proof
 import MatedCRT.FirstPass.Derived.ZeroConeAreaCoordinateChangeProof
 
@@ -21,7 +23,7 @@ approximation by the average of `J` over the capped square `S_m` of an independe
 
 * `measurable_rootObs`: the local observation is jointly measurable in the field and the centre.
 * `rootObs_lqgSimilarityField`: the radius identity.
-* `integral_abs_sub_rootAverage_le`: display (1) of the written proof,
+* `integral_abs_sub_rootAverage_le`:
   `E |F(h) - A_m| ≤ δ` whenever `E |F(h) - J(h, 0)| ≤ δ`.
 -/
 
@@ -338,7 +340,7 @@ theorem abs_sub_rootAverage_le (γ : ℝ) {a : ℕ} {f : LQGMetric.DistOn (a1Bal
   rw [rootAverage_eq γ hfm b₀ m h q hq]
   exact abs_sub_integral_le_integral_abs_sub hJint t
 
-/-- **The approximation at a uniform root** (display (1) of the written proof of Lemma A.1 of
+/-- **The approximation at a uniform root** (for the proof of Lemma A.1 of
 Gwynne–Miller–Sheffield, arXiv:1705.11161, Appendix A). Let `F` be bounded, non-negative and measurable, almost
 surely invariant under the coordinate changes `h ↦ h(C · + z) + Q log C`, and approximated in `L¹` by the local
 observation `J(·, 0)` at the origin up to `δ`. Then, for every mass `m ∈ (0, ∞)`, the same approximation holds

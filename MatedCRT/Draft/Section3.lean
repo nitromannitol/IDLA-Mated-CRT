@@ -11,7 +11,7 @@ Convergence of the Dirichlet problem, the Green's kernel and the normalized expe
 * A random sequence `ε_n → 0` is `E : Ω → ℕ → ℝ` with `E ω n > 0` and `E ω n → 0`; a subsequence is
   `n ↦ E ω (Φ ω n)` with `Φ ω` strictly increasing; "`σ(h, η)`-measurable" is measurability for `S.envSigma`.
 * The continuum Green's function `G_{B_r(z)}` is `HarmonicBalls.greenFunction (ball z r)` (normalized by
-  `ΔG = -δ`, as in the harmonic-balls formalization). CORRECTION [C1] (ESCALATIONS E-A3, review-C): the printed
+  `ΔG = -δ`, as in the harmonic-balls formalization). CORRECTION [C1] (`docs/campaign/CORRECTIONS.md`): the printed
   constant `m₀` in Lemmas 3.3-3.5, 3.7 is false; for this normalization it is `c₀ = 2/m₀` (`MatedCRTEnv.c₀`; the
   Brownian occupation density is `2G`, line 1172).
 * "The solution of the continuum Dirichlet problem" is any function continuous on `cl(B_r(z))` with the given
@@ -34,9 +34,9 @@ open scoped ENNReal NNReal
 data (eq:holder-boundary-data: `|u^ε(a) - u^ε(b)| ≤ C' (ε ∨ |η(a) - η(b)|)^χ` for `a, b ∈ V^ε(∂D)`, `χ ∈ (0, 1]`,
 `C' > 0`), then the convergence is uniform on `cl(D)`.
 
-CORRECTION [C3] (ESCALATIONS E-A7, review-C): the printed one-sided bound `u^ε ≤ C ε⁻¹` makes the lemma false
+CORRECTION [C3]: the printed one-sided bound `u^ε ≤ C ε⁻¹` makes the lemma false
 (`u^ε ≡ -ε⁻²`); the proof (lines 1016, 1040) and all four uses (lines 1191, 1346, 1419, 1752) have the two-sided bound
-`|u^ε| ≤ C ε⁻¹`, which is stated. Review-S (S6): the `u^ε` are functions of `(h, η)` in every use (Lemmas 3.3, 3.5,
+`|u^ε| ≤ C ε⁻¹`, which is stated. The `u^ε` are functions of `(h, η)` in every use (Lemmas 3.3, 3.5,
 4.6), which the measurable choice of the subsequence needs; this is the hypothesis that each `u^ε(a)` is
 `σ(h, η)`-measurable. The "moreover" part is for the same subsequence and limit. -/
 def DiscretePotentialTightnessStmt (𝒮 : SpaceFillingSLEModel) : Prop :=
@@ -125,7 +125,7 @@ def IntegralConvergenceGreenFunctionStmt (𝒮 : SpaceFillingSLEModel) : Prop :=
 probability, uniformly on `cl(B_r(z))`, to the solution of `Δf̄ = c₀ ψ μ_h` on `B_r(z)`, `f̄ = φ` on `∂B_r(z)`;
 moreover a.s. `f̄` is Hölder continuous on `cl(B_r(z))`. The discrete solutions are any functions `F ε ω` satisfying
 the discrete problem for a.e. `ω` (it has a unique solution).
-CORRECTION [C1]: `c₀ = 2/m₀` in place of the printed `m₀`. Review-S (S2): the printed `φ : cl(B_r(z)) → ℝ` is
+CORRECTION [C1]: `c₀ = 2/m₀` in place of the printed `m₀`. The printed `φ : cl(B_r(z)) → ℝ` is
 evaluated at `η(b)` for the cells `H_b` meeting `∂B_r(z)`, whose marked points may lie outside `cl(B_r(z))` (within
 the cell diameter, which tends to `0`, Lemma 2.8); with `φ` Hölder on `cl(B_r(z))` only, the lemma fails (`φ = 0` on
 the ball, `1` outside). So `φ` is defined and Hölder on a neighbourhood of `cl(B_r(z))`. -/
@@ -148,8 +148,8 @@ def DiscreteDirichletProblemStmt (𝒮 : SpaceFillingSLEModel) : Prop :=
     TendstoUniformlyOnInProbability S.P (fun ε ω => rescale (S.mε ε) ε (S.η ω) (F ε ω)) fbar (closedBall z r)
 
 /-- **Lemma 3.6** (lemma:convergence-of-harmonic-functions, line 1254). For deterministic `z`, `r > 0` with
-`B_r(z) ⊆ B_ρ` and `ψ` Hölder continuous on a neighbourhood `cl(B_{r+s}(z))`, `s > 0`, of `cl(B_r(z))` (review-S
-(S2): the printed `ψ : cl(B_r(z)) → ℝ` is evaluated at the marked point of the exit cell, which may lie outside
+`B_r(z) ⊆ B_ρ` and `ψ` Hölder continuous on a neighbourhood `cl(B_{r+s}(z))`, `s > 0`, of `cl(B_r(z))` (the printed
+`ψ : cl(B_r(z)) → ℝ` is evaluated at the marked point of the exit cell, which may lie outside
 `cl(B_r(z))`; see Lemma 3.5): for every `y ∈ B_r(z)`,
 `E[ψ(η(X^{a^ε_y, ε}_{τ^ε_{B_r(z)}})) | h, η] → E[ψ(X^y_{τ^y_{B_r(z)}}) | h, η]` in probability, where `τ^ε` is the exit
 time of simple random walk from `V^ε(B_r(z)) \ V^ε(∂B_r(z))` and `τ^y` the exit time of LBM (rescaled,

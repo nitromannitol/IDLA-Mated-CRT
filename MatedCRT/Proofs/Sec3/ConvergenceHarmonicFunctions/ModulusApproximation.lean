@@ -8,7 +8,7 @@ open MeasureTheory Set Filter Topology Metric _root_.HarmonicBalls
 open scoped ENNReal NNReal
 
 /-- The closed-disk modulus for Hölder boundary data. This is the regular-data
-part of `LEMMA36-REPLACEMENT.md`, lines 491–574. -/
+part of `docs/campaign/LEMMA36-REPLACEMENT.md`, lines 491–574. -/
 def CorrectedHarmonicHolderModulusStep (𝒮 : SpaceFillingSLEModel) : Prop :=
   ∀ γ : ℝ, 0 < γ → γ < 2 → ∀ ρ : ℝ, 0 < ρ → ρ < 1 →
   ∀ (Ω : Type) [MeasurableSpace Ω] (S : MatedCRTEnv Ω), S.IsValid 𝒮 γ →

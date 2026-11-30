@@ -5,8 +5,8 @@ import Mathlib.Probability.Martingale.Convergence
 /-!
 # Approximation of an invariant functional by a local observation (Lemma A.1 of Gwynne–Miller–Sheffield)
 
-Section 2 of the written proof of Lemma A.1 of Gwynne–Miller–Sheffield (arXiv:1705.11161, Appendix A), fourth
-paragraph: a bounded measurable functional `F` of the circle-average embedding `h` of the `0`-quantum cone, almost
+For the proof of Lemma A.1 of Gwynne–Miller–Sheffield (arXiv:1705.11161, Appendix A): a bounded measurable functional
+`F` of the circle-average embedding `h` of the `0`-quantum cone, almost
 surely invariant under the coordinate changes `h ↦ h(C · + z) + Q log C`, is approximated in `L¹` by the local
 observation `J(h, 0) = f(H_0|_{B_a(0)}) 1{0 < a r_1(0) < r_b(0)}` of `ZeroConeLemmaA1Root`.
 
@@ -402,8 +402,8 @@ theorem exists_rootObs_approx_aux (γ : ℝ) {μ : Measure Field} [IsProbability
     exact hAn
   linarith
 
-/-- **The approximation of an invariant functional by the local observation at the origin** (answer 58, §2,
-fourth paragraph): a bounded non-negative measurable functional `F` of the circle-average embedding of the
+/-- **The approximation of an invariant functional by the local observation at the origin**: a bounded non-negative
+measurable functional `F` of the circle-average embedding of the
 `0`-quantum cone, almost surely invariant under the coordinate changes `h ↦ h(C · + z) + Q log C`, is approximated in
 `L¹` by `J(·, 0) = f(H_0|_{B_a(0)}) 1{0 < a r_1(0) < r_{b₀}(0)}` for some `a`, `b₀ ≥ 1` and a bounded measurable
 `f`. -/

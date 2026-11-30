@@ -6,7 +6,7 @@ import MatedCRT.Proofs.Sec1.EnvironmentScaling.IntegrableReferenceObservables
 
 `coneFieldScalingStep_proved` (ConeFieldScaling.lean) takes the same-carrier pairing realization `hpair` as a
 binder. Here the pairings of the rescaled cone are built from the circle average process (Duplantier-Sheffield,
-arXiv:1409.7055, Proposition 4.13(i); the hpair write-up, section B):
+arXiv:1409.7055, Proposition 4.13(i)):
 `hC' ω φ := D φ (circleProcess (c ω))` with `D φ` a measurable decoder of the pairing `φ` from the circle average
 process of the cone.
 

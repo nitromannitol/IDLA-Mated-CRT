@@ -1,3 +1,5 @@
+-- Adapted from Leonardo Bonanno's lean-formalizations (LQGMetric/Papers/DZZ/S2L12Lower.lean:
+-- `tendsto_rpow_nhdsGT_zero`)
 import MatedCRT.FirstPass.S3g.Geometry
 import MatedCRT.FirstPass.S3g.DiscreteSolve
 import MatedCRT.Defs.Notation
