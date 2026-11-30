@@ -98,7 +98,7 @@ theorem resLoc_pt {γ ω₀ ζ ρ CG CE C q0 R s₀ ε r : ℝ} {Ω : Type} [Mea
 
 /-- The named input `htest` of `resLoc_pt`, quantified as in `ShellCGResLoc`: on the shell chain of `ShellPtPremCG`,
 the test ends are almost surely finite (the finite-test-domain route of `ShellTestPw68`, with the mesh bound localised to
-`ball 0 ρ`). This Prop is NOT proved here; it is the single missing input of the CG residual. -/
+`ball 0 ρ`). It is proved as `shellCGTestEndLoc_holds` (CGResTestEnd68.lean:239). -/
 def ShellCGTestEndLoc (𝒮 : SpaceFillingSLEModel) : Prop :=
   ∀ (γ ω₀ α ζ ρ CG CE β C q0 R s₀ ε r : ℝ) (Ω : Type) [MeasurableSpace Ω] (S : MatedCRTEnv Ω)
     (Ew : ℝ → Set Ω) (ω : Ω) (i : Lemma68Config.Config68),

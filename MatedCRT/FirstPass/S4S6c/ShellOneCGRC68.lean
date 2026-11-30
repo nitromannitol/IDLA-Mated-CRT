@@ -70,7 +70,7 @@ unconditional wrappers have landed plugged in: `ShellCGResEl`, `ShellCGResStopFi
 `shellCGResStopFin_holds`, CGResElSel68.lean, 1f1a4b4), `ShellCGResRr` (`shellCGResRr_holds`, CGResRr68.lean),
 `ShellCGResCountGood` (`shellCGResCountGood_holds`, CGResCount68.lean) and `ShellCGResX1` (`shellCGResX1_holds`,
 CGResX1MomS68.lean). The binders that stay open are the residual Props not yet discharged: `ShellCGResLoc`,
-`ShellCGResVolC`, `ShellCGResVolY` (radius cap 77a), `ShellCGResGreen`, `ShellCGResWalk`,
+`ShellCGResVolC`, `ShellCGResVolY` (radius cap), `ShellCGResGreen`, `ShellCGResWalk`,
 `ShellCGResSel` (C ≤ CG), `ShellCGResMomS` (named premise `ShellCGExitRhoCell`), and the
 temporary `ShellCGResPos`. The conditional wrappers are not plugged: their extra inputs are open. -/
 theorem shellOneTestOrderAeCGRC_of_open {𝒮 : SpaceFillingSLEModel} (hVG : VolumeGrowthStmt)

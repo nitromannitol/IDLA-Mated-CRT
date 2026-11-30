@@ -10,7 +10,7 @@ Copy of the X chain of `ShellChainCGRCX68.lean` consuming the one-test input
 * The radius clause carries the volume guard `LICGRCY68.VolReady68 S γ ζ r ω` after `ω ∈ Ew (dyadicD r)`. At the guard
   assembly the radius bound is `dd ω = min R (min (dd₀ ω) ((tVol ω / (8 · 2^a))^(1/(1+ζ))))`, with `tVol` the
   field-measurable volume cutoff `FieldVolCutoffStmt` (`VolCutoffField68.lean:171`, derived from `VolumeGrowthStmt` in `Closed6x68Y.lean`).
-* A second Green exponent `ωG` with `2 * ω₀ < ωG` (`LICGRCY68` (75a)). The mesh exponent `ω₀` of
+* A second Green exponent `ωG` with `2 * ω₀ < ωG` (`LICGRCY68`). The mesh exponent `ω₀` of
   `CountingMeshEventsHiStmt` is chosen with `4 * ω₀ ≤ ωG`, so that `greenLowEvent68_polyHighProb` (UniformEvents.lean:74)
   gives `PolyHighProb (greenLowEvent68 S ωG ρ CG)` with the same `CG` as at `ω₀`.
 * The good-annulus constant `C` is free: no comparison with `CG`.

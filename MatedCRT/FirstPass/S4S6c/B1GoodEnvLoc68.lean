@@ -18,9 +18,9 @@ import MatedCRT.FirstPass.S4S6c.ShellHdePw68
 * `hVolC` from `hVolC_pw_g` and `hVolY` from `hVolY_pw_g` (HVolFullPw68), the `hVolY` ball `ball 0 (1 - W/4)` included in `ball 0 (rhoCell68 ρ - W/4)`;
 * no full support: the walk positivity `hpos` is `hpos_ae_narrow` (eligibility of the shell centres, the radius cap `4 R < t`, the cutoff `hcut`), so `hωFull` is dropped.
 
-Kept as named binders (inputs of the producers that have not landed): `hShellLoc`, `hadm`, `hEl` (`hEl_fixedOmega_g`
-needs the univ mesh, HoneElAe68.lean:247), `hstopFin`, `hc` (74a, the exit-vertex centre bound of `hVolC_pw_g`),
-`hGreen`, `hCountGood`, `hcutR`, `hx1`, `hmomS`, `hWalk`, and the volume cutoff `t`, `ht`, `hrt`, `hcut`.
+Kept as named binders: `hShellLoc`, `hadm`, `hEl` (`hEl_fixedOmega_g` needs the univ mesh, HoneElAe68.lean:247),
+`hstopFin`, `hc` (the exit-vertex centre bound of `hVolC_pw_g`), `hGreen`, `hCountGood`, `hcutR`, `hx1`, `hmomS`,
+`hWalk`, and the volume cutoff `t`, `ht`, `hrt`, `hcut`.
 
 This file imports the producers, which import `B1Assembly68` (so they cannot be imported there). `K.c0 = exp(-(2CG))/32`
 (`shellKCG`, ShellConstants68.lean:74) gives `0 < K.c0 ≤ 1/4` by unfolding.
@@ -356,7 +356,7 @@ and `hShellLoc` (`ShellOrderPw68.hShellLoc_pw_g`, with `hkill` from `WalkBridge6
 `HoneRrLocal68.hstart_of_fullAdmAt_s1`, `hde` from `ShellHdePw68.shellHde_pw68_s1` and `hTest`).
 Named binders: `hωR`, `hadm`, `hTest` (a.s. finiteness of the test end, the input of `ShellCGTestEndLoc`), `hmomS` (needs
 `exitTimeEvent68 S α (rhoCell68 ρ) CE ε`, which `meshEventR` does not contain), the cutoff `t`, `ht`, `hrt`, `hcut`,
-`hc` (74a), `hGreen` (κ-form), `hCountGood`, `hcutR`, `hWalk` (κ-form), `hKc0`, `hwin`, `hCCG`. -/
+`hc`, `hGreen` (κ-form), `hCountGood`, `hcutR`, `hWalk` (κ-form), `hKc0`, `hwin`, `hCCG`. -/
 theorem shellOneTest_at_of_goodEnv_loc_g2 {γ ρ : ℝ} (hγ0 : 0 < γ) (hγ2 : γ < 2) (c0W : ℝ)
     {Ω : Type} [MeasurableSpace Ω] (S : MatedCRTEnv Ω)
     {ζ CG CE C α q0 s₀ ε r : ℝ} (hρ0 : 0 < ρ) (hρ1 : ρ < 1) (hζ0 : 0 < ζ) (hζ1 : ζ < 1 / 2)
@@ -386,7 +386,7 @@ theorem shellOneTest_at_of_goodEnv_loc_g2 {γ ρ : ℝ} (hγ0 : 0 < γ) (hγ2 : 
     (t : ℝ) (ht : 0 < t)
     (hrt : r ≤ (t / (8 * 2 ^ shortExp ζ)) ^ (1 / (1 + ζ)))
     (hcut : ∀ δ : ℝ, 0 < δ → δ < t → ∀ z ∈ ball (0 : ℂ) (1 - δ), ENNReal.ofReal (δ ^ K.βm) ≤ S.μ ω (ball z δ))
-    -- (74a) the exit-vertex centre bound of `hVolC_pw_g` (named)
+    -- the exit-vertex centre bound of `hVolC_pw_g` (named)
     (hc : Lemma68Config.FullAdmAt (shellS1CG γ CG) S ρ s₀ γ ε ω r i →
       ∀ k ≤ shellCount r (dyadicD r ^ shortExp ζ) - 1, ∀ᵐ x ∂srwLaw (S.mult ε ω) i.a,
         x ∈ leafPre ε (S.η ω) i.Θ i.F0 i.A r (dyadicD r ^ shortExp ζ) (dyadicD r) (windowRfT S.μ ρ (shortExp ζ) c0W C (dyadicD r) ω) k →

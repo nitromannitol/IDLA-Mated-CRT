@@ -59,7 +59,7 @@ theorem shellOneTest_of_direct {γ ρc : ℝ} (K : Constants68 γ ρc) (ε : ℝ
     (hq0c : q0 ≤ (1 / 4 : ℝ) ^ 2 / (4 * C))
     (hC : 0 < C) (hCw : 32 * C_exit ^ 2 * ((1 + (N_cov : ℝ) * Real.log 4) * C_good) ^ 2 * Dbl ^ 2 ≤ C)
     (hCg : 0 ≤ C_good)
-    -- NAMED (unsourced, routed 51b): integrability of the ball-exit radius moments on the shells
+    -- NAMED (unsourced): integrability of the ball-exit radius moments on the shells
     (hmom1 : ∀ k, Integrable ({w | shellExit ε η Kset r s d Rf k w < ⊤}.indicator
       (fun w => ((ballExitSigma ε η (shellWalkParam ε η Kset r s d Rf k w)
         (postTimePath (fun n w => w n) (shellExit ε η Kset r s d Rf k) w) : ℕ) : ℝ))) (srwLaw m a))

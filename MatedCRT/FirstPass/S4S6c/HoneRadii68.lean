@@ -41,7 +41,7 @@ The conclusion is `hRr` verbatim. The inputs are: the range `hRf` of the radius 
 `Rf = windowRfT μ ρ a c₀ C d ω₀` this is `windowRfT_rangeShortEligible`), the lower bound `r ^ 2 ≤ d` (`dyadicD_mem`),
 `d ≤ 1`, `0 ≤ a`, and the walk-centre check `hcentre` (the shell centres of walks in the prefix set lie in
 `shortEligible ρ d a`; the candidate source is `shell_fin_of_path`, S4S6c/ShellHde68.lean:209, which also needs the
-mesh hypothesis `CellDiamLe` (binder `hmesh`, routed 55b) and the walk hypotheses `hadj`, `hst`, `hτ`). -/
+mesh hypothesis `CellDiamLe` (binder `hmesh`) and the walk hypotheses `hadj`, `hst`, `hτ`). -/
 theorem hRr_of_centre {ε : ℝ} {η : ℝ → ℂ} {A : Set ℤ} {τU : (ℕ → ℤ) → ℕ∞} (Kset : Set ℂ) (Rf : ℂ → ℝ)
     {r s d ρ a : ℝ} (hd0 : 0 < d) (hd1 : d ≤ 1) (ha0 : 0 ≤ a) (hdr : r ^ 2 ≤ d)
     (hRf : ∀ z ∈ shortEligible ρ d a, d ≤ Rf z ∧ Rf z ≤ d ^ a)
@@ -109,7 +109,7 @@ theorem hεcell_of_scale {γ ρc : ℝ} (K : Constants68 γ ρc) {ε r ζc : ℝ
 For one walk `x` whose consecutive cells meet, started on the frontier of the `r/2`-thickening of `fillCells ε η Θ`,
 with finite killed exit `vExitTime (killed ε η Θ F0 r) x`, every shell index `k ≤ n` has its centre in
 `shortEligible ρ d a`. The leaf's `Kset` is `fillCells ε η Θ` and its `s` is `d ^ a`; the radius range `hRf` on
-`shortEligible` is the one of `hRr_of_centre`. Not in the leaf: `hmesh` (routed 55b), `hF0`, `h0`, `hKb`, `hst`, `hτ`. -/
+`shortEligible` is the one of `hRr_of_centre`. Not in the leaf: `hmesh`, `hF0`, `h0`, `hKb`, `hst`, `hτ`. -/
 theorem shellCentre_mem_of_walk {ε : ℝ} {η : ℝ → ℂ} (hη : Continuous η) (hε : 0 < ε)
     {Θ F0 : Finset ℤ} {ρ r d a : ℝ} {Rf : ℂ → ℝ} {n : ℕ} (hr : 0 < r) (hrρ : r ≤ ρ / 4) (hd : 0 < d)
     (hds : d ≤ d ^ a) (hs4 : d ^ a ≤ r / 4000) (hNs : 20 * ((n + 1 : ℕ) : ℝ) * d ^ a ≤ r / 20)

@@ -2,7 +2,6 @@ import MatedCRT.FirstPass.S4S6c.CGResWalkLoc68
 
 /-!
 # Pointwise producers of the split-leaf Green and walk binders at the Green exponent `ωG`
- (residual 75a)
 
 `LICGRCY68.ShellOneTestOrderAeCGRCYStmt` takes a Green exponent `ωG`, independent of the shell exponent `ω₀`,
 with the event `greenLowEvent68 S ωG ρ CG ε`. The split leaf `B1Assembly68.shellOneTest_at_of_goodEnv_loc_g`

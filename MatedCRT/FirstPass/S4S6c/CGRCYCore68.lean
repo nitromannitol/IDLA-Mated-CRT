@@ -8,9 +8,9 @@ import MatedCRT.FirstPass.S4S6c.B1GoodEnvSplit68
 Assembles `LICGRCY68.ShellOneTestOrderAeCGRCYStmt`. The good-annulus constant `C` stays free: there is no `C ≤ CG` anywhere.
 
 Three changes relative to the CGRCX interface, and where each one enters:
-* (77a) the radius clause carries the volume guard `VolReady68 S γ ζ r ω`. The pointwise producer
+* The radius clause carries the volume guard `VolReady68 S γ ζ r ω`. The pointwise producer
   destructs it, `obtain ⟨t, ht, hcut, hrt⟩ := hvol`, and passes the four facts to the split leaf. No `ShellCGResG2Rad`.
-* (75a) a Green exponent `ωG` with `2 * ω₀ < ωG`, the premise `ω ∈ greenLowEvent68 S ωG ρ CG ε`, and the mesh bound
+* A Green exponent `ωG` with `2 * ω₀ < ωG`, the premise `ω ∈ greenLowEvent68 S ωG ρ CG ε`, and the mesh bound
   `ε ≤ εG`, where `εG` is an explicit positive function of the constants (`epsG`).
 * No `hCCG`, no `hCLe`, no `hVG`: the cut comes from `VolReady68`, not from the volume cutoff a.s. (`cutoff_ae`).
 
@@ -25,8 +25,8 @@ keeps `ε ^ ω₀` (= `ε ^ K.ω`). The residual `ShellCGResWalkY` below has exa
 NAMED INPUTS (not yet landed; each replaced by a theorem when it lands):
 * `epsG` with `ShellEpsGPos epsG` (`shellEpsG68`, CGResGreenY68.lean).
 * `ShellCGResWalkY 𝒮 epsG` (CGResGreenY68.lean).
-Residuals taken from other tasks and used unchanged: `ShellCGTestEndLoc` (79a, CGResLoc68.lean:102) and
-`ShellCGResG2Ctr` (74a, CGRCXG2Core68.lean:53).
+Residuals defined in other files and used unchanged: `ShellCGTestEndLoc` (CGResLoc68.lean:102, proved as
+`shellCGTestEndLoc_holds`) and `ShellCGResG2Ctr` (CGRCXG2Core68.lean:53, proved as `shellCGResG2Ctr_holds`).
 -/
 
 namespace MatedCRT
@@ -206,9 +206,9 @@ theorem shellOneTestPointwiseCGRY_of_split {𝒮 : SpaceFillingSLEModel}
 /-- **The CG-R counting swap under the split constants.** `LICGRCY68.ShellOneTestOrderAeCGRCYStmt`
 from the split leaf through the pointwise producer and the a.s. swap.
 
-Final binders: `epsG` and `hεG` (the walk mesh constant and its positivity), `hTest` (test end, 79a), `hCtr`
- (centre bound, 74a), `hWalk` (75a G1 at `ωG`). No `hVG`, no `hCCG`, no `hRad`, no Green residual (the Green bound is
-the event premise), no leaf binder (the split leaf is landed, B1GoodEnvSplit68.lean). -/
+Final binders: `epsG` and `hεG` (the walk mesh constant and its positivity), `hTest` (test end), `hCtr` (centre bound),
+`hWalk` (walk at `ωG`). No `hVG`, no `hCCG`, no `hRad`, no Green residual (the Green bound is the event premise), no
+leaf binder (the split leaf is landed, B1GoodEnvSplit68.lean). -/
 theorem shellOneTestOrderAeCGRCY_of_split {𝒮 : SpaceFillingSLEModel}
     (epsG : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ) (hεG : ShellEpsGPos epsG)
     (hTest : MatedCRT.Lemma68CGResLoc.ShellCGTestEndLoc 𝒮)

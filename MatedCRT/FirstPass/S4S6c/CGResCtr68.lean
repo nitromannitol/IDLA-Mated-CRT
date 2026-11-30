@@ -4,7 +4,7 @@ import MatedCRT.FirstPass.S4S6c.CGResX1MomS68
 /-!
 # The exit-vertex centre bound of the CG-R residual
 
-`CGRCXG2Core68.ShellCGResG2Ctr` (residual `74a`, the `hc` binder of `shellOneTest_at_of_goodEnv_loc_g2`) asks that at a
+`CGRCXG2Core68.ShellCGResG2Ctr` (the `hc` binder of `shellOneTest_at_of_goodEnv_loc_g2`) asks that at a
 `FullAdmAt` point of `ShellPtPremCG`, the exit vertex of every leaf path lies in
 `B(0, 1 - windowRf(centre) / 4)`.
 
@@ -66,7 +66,7 @@ theorem shellCGResCtr_pt {γ ω₀ α ζ ρ CG CE C q0 R s₀ ε r : ℝ} {Ω : 
     hε hεe hr10 hmeshω hgap hcurve hmult hcont hμN hμF hdeg hadj hadjAll hFA k hk] with x hx hleaf
   exact lt_trans (hx hleaf) (sub_lt_sub_right (Lemma68HoneCellGood.rhoCell68_lt_one hρ1) _)
 
-/-- **The exit-vertex centre bound holds (residual `74a`).** Destructures `ShellPtPremCG`
+/-- **The exit-vertex centre bound holds.** Destructures `ShellPtPremCG`
 (ShellCoreCG68.lean:287) as `CGResX1MomS68.shellCGResX1_holds` does, and applies `shellCGResCtr_pt`; the mesh event is
 `countingMeshEventR_meshR`. No hypothesis. -/
 theorem shellCGResG2Ctr_holds (𝒮 : SpaceFillingSLEModel) : Lemma68CGRCXG2Core.ShellCGResG2Ctr 𝒮 := by

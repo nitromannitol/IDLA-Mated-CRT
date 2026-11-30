@@ -10,7 +10,7 @@ import MatedCRT.FirstPass.S4S6c.CGResCount68
 # The one-test order input with the square premise, with no named input
 
 Produces `Lemma68CGRCYSq.ShellOneTestOrderAeCGRCYSqStmt 𝒮` (ShellChainCGRCYSq68.lean:42), the one-test order input whose
-radius clause carries the square premise `4 * ε ^ ω₀ ≤ r ^ 2` in addition to `10 * ε ^ ω₀ ≤ r` (request 83a, option (a)).
+radius clause carries the square premise `4 * ε ^ ω₀ ≤ r ^ 2` in addition to `10 * ε ^ ω₀ ≤ r`.
 
 The walk binder of the split leaf `B1GoodEnvSplit68.shellOneTest_at_of_goodEnv_loc_split` is `CGResWalkG68.walkG_pt_sq`
 (CGResWalkG68.lean:117), which takes the square premise `hsq` and no named input. Everything else is the instantiation of

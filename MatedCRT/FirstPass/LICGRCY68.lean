@@ -7,7 +7,7 @@ import MatedCRT.FirstPass.LICGRCX68
 
 * The radius clause carries the volume guard `VolReady68 S γ ζ r ω` after `ω ∈ Ew (dyadicD r)`;
   the chain supplies it from the final random cutoff (field-measurable volume cutoff `tVol`).
-* (75a) the lower Green bound is also available at a Green exponent `ωG` independent of the shell exponent `ω₀`, with
+* The lower Green bound is also available at a Green exponent `ωG` independent of the shell exponent `ω₀`, with
   `2 * ω₀ < ωG`: a `PolyHighProb` hypothesis for `greenLowEvent68 S ωG ρ CG` and the almost sure premise
   `ω ∈ greenLowEvent68 S ωG ρ CG ε`; the conclusion may shrink the mesh range by a constant `εG > 0` (`ε ≤ εG`).
 * The good-annulus constant `C` stays free (split constants, Q4): no comparison of `C` with the Green constant `CG`.

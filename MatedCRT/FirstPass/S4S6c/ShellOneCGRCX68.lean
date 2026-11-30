@@ -5,8 +5,8 @@ import MatedCRT.FirstPass.LICGRCX68
 # The CG-R counting swap with the exit-time event at the cell radius
 
 `shellOneTestOrderAeCGRCX_of_open` proves `LICGRCX68.ShellOneTestOrderAeCGRCXStmt` (LICGRCX68.lean, the statement after
-Named input 77b: `ShellOneTestOrderAeCGRCStmt` plus the `PolyHighProb` hypothesis at radius `rhoCell68 ρ` and the almost sure
-premise `ω ∈ exitTimeEvent68 S α (rhoCell68 ρ) CE ε` after the `countingMeshEventR` premise).
+Named input: `ShellOneTestOrderAeCGRCStmt` plus the `PolyHighProb` hypothesis at radius `rhoCell68 ρ` and the almost
+sure premise `ω ∈ exitTimeEvent68 S α (rhoCell68 ρ) CE ε` after the `countingMeshEventR` premise).
 
 The moment residual `ShellCGResMomS` is not a binder here. Its pointwise body is `resMomS_pt` (CGResX1MomS68.lean:97), which
 takes the exit membership `ω ∈ exitTimeEvent68 S α (rhoCell68 ρ) CE ε` and the full admissibility `FullAdmAt`. The exit

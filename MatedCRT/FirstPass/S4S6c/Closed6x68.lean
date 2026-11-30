@@ -21,9 +21,10 @@ other than `FrozenTruncatedQuenchedLawsFixedTime`), whose projections give the D
 Binder status (the same in the three theorems; a binder not used by a theorem is omitted there):
 * `hC : CertifiedReferenceModelCore ν 𝒮`: certified (projections for `hG`, `hE`, `h28`).
 * `hB1 : FPConeWholePlaneFieldLaw`: certified (S4S5b.lean:43, defeq `ConeWholePlaneFieldLawStep`).
-* `hLit : LitExistence`, `hBM : LitWholePlaneBallMass`: cited, pending request 60c.
+* `hLit : LitExistence`: follows from `HarmonicBalls.lqgMeasureExistence_derived` at `α₀ = 0`.
+* `hBM : LitWholePlaneBallMass`: proved as `HarmonicBalls.wholePlaneLQGBallMassBounds_holds`.
 * `hCC : LitCoordChange`: proved as `FirstPass.Derived.litCoordChange_holds` (CoordChangeZero.lean).
-* `hμ`: quantum-cone LQG existence for every `γ ∈ (0,2)`: pending request 60b.
+* `hμ`: quantum-cone LQG existence for every `γ ∈ (0,2)`: named hypothesis (LitConeLQG68.lean), not proved here.
 * `h27 : VolumeGrowthStmt` (6.8 only, Draft Section 2): named input, proved as
   `FirstPass.Derived.volumeGrowthStmt_holds` (CoreExitTimeFromBG20.lean).
 * `hOne : ShellOneTestOrderAeStmt 𝒮` (ShellHoneInst68.lean:158): named input, proof in B1Assembly68.
@@ -41,8 +42,9 @@ open scoped ENNReal
 namespace MatedCRT
 
 /-- **Lemma 6.7 (faithful header), closed from the top assembly.** Binders: `hC` certified (core), `hB1` certified,
-`hLit hBM` cited (60c), `hCC` proved as `FirstPass.Derived.litCoordChange_holds` (CoordChangeZero.lean), `hμ` pending
-(60b), `hOne`. Conclusion: `firstPass_6_7_faithful` (S6d.lean:160). -/
+`hLit` follows from `HarmonicBalls.lqgMeasureExistence_derived` at `α₀ = 0`, `hBM` is proved as
+`HarmonicBalls.wholePlaneLQGBallMassBounds_holds`, `hCC` proved as `FirstPass.Derived.litCoordChange_holds`
+(CoordChangeZero.lean), `hμ` is a named hypothesis, `hOne`. Conclusion: `firstPass_6_7_faithful` (S6d.lean:160). -/
 theorem closed_6_7_hU {𝒮 : SpaceFillingSLEModel} (ν : ℝ → Measure SLEPathCode)
     (hC : CertifiedReferenceModelCore ν 𝒮)
     (hLit : MatedCRT.S2VG.LitExistence) (hBM : MatedCRT.S2VG.LitWholePlaneBallMass)
@@ -56,8 +58,10 @@ theorem closed_6_7_hU {𝒮 : SpaceFillingSLEModel} (ν : ℝ → Measure SLEPat
     (Lemma68ShellTop.hU_top hC.greenKernelLowerBound hC.cellSizeEstimate hC.exitTimeUpperBound hLit hBM hCC hB1 hμ hOne)
 
 /-- **Lemma 6.8 (faithful header, localized form), closed from the top assembly.** Binders: `hC` certified (core; its
-`cellSizeEstimate` is the `h28` of 6.8), `hB1` certified, `hLit hBM` cited (60c), `hCC` proved as
-`FirstPass.Derived.litCoordChange_holds` (CoordChangeZero.lean), `hμ` pending (60b), `h27` `VolumeGrowthStmt` proved as
+`cellSizeEstimate` is the `h28` of 6.8), `hB1` certified, `hLit` follows from
+`HarmonicBalls.lqgMeasureExistence_derived` at `α₀ = 0`, `hBM` is proved as
+`HarmonicBalls.wholePlaneLQGBallMassBounds_holds`, `hCC` proved as `FirstPass.Derived.litCoordChange_holds`
+(CoordChangeZero.lean), `hμ` is a named hypothesis, `h27` `VolumeGrowthStmt` proved as
 `FirstPass.Derived.volumeGrowthStmt_holds` (CoreExitTimeFromBG20.lean), `hOne`. Conclusion: `firstPass_6_8_faithful`
 (S6d.lean:195). -/
 theorem closed_6_8_hU {𝒮 : SpaceFillingSLEModel} (ν : ℝ → Measure SLEPathCode)
@@ -75,8 +79,9 @@ theorem closed_6_8_hU {𝒮 : SpaceFillingSLEModel} (ν : ℝ → Measure SLEPat
     h27 hC.cellSizeEstimate
 
 /-- **Lemma 6.9 (faithful header), closed from the top assembly.** Binders: `hC` certified (core), `hB1` certified,
-`hLit hBM` cited (60c), `hCC` proved as `FirstPass.Derived.litCoordChange_holds` (CoordChangeZero.lean), `hμ` pending
-(60b), `hOne`. Conclusion: `firstPass_6_9_faithful` (S6d.lean:114). -/
+`hLit` follows from `HarmonicBalls.lqgMeasureExistence_derived` at `α₀ = 0`, `hBM` is proved as
+`HarmonicBalls.wholePlaneLQGBallMassBounds_holds`, `hCC` proved as `FirstPass.Derived.litCoordChange_holds`
+(CoordChangeZero.lean), `hμ` is a named hypothesis, `hOne`. Conclusion: `firstPass_6_9_faithful` (S6d.lean:114). -/
 theorem closed_6_9_hU {𝒮 : SpaceFillingSLEModel} (ν : ℝ → Measure SLEPathCode)
     (hC : CertifiedReferenceModelCore ν 𝒮)
     (hLit : MatedCRT.S2VG.LitExistence) (hBM : MatedCRT.S2VG.LitWholePlaneBallMass)
@@ -160,10 +165,11 @@ by its three used fields as separate binders `hG hE h28`; (ii) the inline `hμ` 
 from the named binder `hBG : BerestyckiGwynneConeBallMassStmt` (Proposed/BerestyckiGwynne.lean:23), as in
 `FirstPass/Closure/Theorem14d.lean` (its `hBG`). The old theorems `closed_6_7/8/9_hU_eps` are kept unchanged. -/
 
-/-- **Lemma 6.7 (faithful header), Eps route, named-field variant.** Binders: the Draft inputs `hG` (Lemma 2.16),
-`h28` (Lemma 2.8) and `hE` (Lemma 2.18) as separate binders; `hLit hBM` cited (60c); `hCC` proved as
-`FirstPass.Derived.litCoordChange_holds` (CoordChangeZero.lean); `hB1` certified; `hμ` named
-(LitConeLQG68, pending truth check); `hOne` the Eps form (ShellHoneInst68.lean:233). Conclusion: `firstPass_6_7_faithful`. -/
+/-- **Lemma 6.7 (faithful header), Eps route, named-field variant.** Binders: the Draft inputs `hG` (Lemma 2.16), `h28`
+(Lemma 2.8) and `hE` (Lemma 2.18) as separate binders; `hLit` follows from `HarmonicBalls.lqgMeasureExistence_derived`
+at `α₀ = 0`; `hBM` is proved as `HarmonicBalls.wholePlaneLQGBallMassBounds_holds`; `hCC` proved as
+`FirstPass.Derived.litCoordChange_holds` (CoordChangeZero.lean); `hB1` certified; `hμ` named (LitConeLQG68, pending
+truth check); `hOne` the Eps form (ShellHoneInst68.lean:233). Conclusion: `firstPass_6_7_faithful`. -/
 theorem closed_6_7_hU_eps_fields {𝒮 : SpaceFillingSLEModel}
     (hG : GreenKernelLowerBoundStmt 𝒮) (h28 : CellSizeEstimateStmt 𝒮) (hE : ExitTimeUpperBoundStmt 𝒮)
     (hLit : MatedCRT.S2VG.LitExistence) (hBM : MatedCRT.S2VG.LitWholePlaneBallMass)

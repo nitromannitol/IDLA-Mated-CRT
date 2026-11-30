@@ -154,9 +154,9 @@ theorem hdbl_of_exit_geom_path_gexp {γ ρc ζc ωG : ℝ} (K : Constants68 γ �
 
 
 /-- **`shellOneTest_at_of_goodEnv_loc_split`.** The one-test leaf for the CG route with the
-good-annulus constant `C` split from the Green constant `CG`. Named inputs (producers not landed):
-`hTest` (test-end finiteness, `ShellCGTestEndLoc`), `hc` (74a), `hWalk` (free exponent `ωG`), `hCountGood`,
-`hcutR`, and the radius cap `t ht hrt hcut`. The exit membership `hωX` replaces the moment premise `hmomS`. -/
+good-annulus constant `C` split from the Green constant `CG`. Named inputs: `hTest` (test-end finiteness,
+`ShellCGTestEndLoc`), `hc`, `hWalk` (free exponent `ωG`), `hCountGood`, `hcutR`, and the radius cap
+`t ht hrt hcut`. The exit membership `hωX` replaces the moment premise `hmomS`. -/
 theorem shellOneTest_at_of_goodEnv_loc_split {γ ρ : ℝ} (hγ0 : 0 < γ) (hγ2 : γ < 2) (c0W : ℝ)
     {Ω : Type} [MeasurableSpace Ω] (S : MatedCRTEnv Ω)
     {ζ CG CE C α q0 s₀ ε r : ℝ} (hρ0 : 0 < ρ) (hρ1 : ρ < 1) (hζ0 : 0 < ζ) (hζ1 : ζ < 1 / 2)
@@ -188,7 +188,7 @@ theorem shellOneTest_at_of_goodEnv_loc_split {γ ρ : ℝ} (hγ0 : 0 < γ) (hγ2
     (t : ℝ) (ht : 0 < t)
     (hrt : r ≤ (t / (8 * 2 ^ shortExp ζ)) ^ (1 / (1 + ζ)))
     (hcut : ∀ δ : ℝ, 0 < δ → δ < t → ∀ z ∈ ball (0 : ℂ) (1 - δ), ENNReal.ofReal (δ ^ K.βm) ≤ S.μ ω (ball z δ))
-    -- (74a) the exit-vertex centre bound of `hVolC_pw_g` (named)
+    -- the exit-vertex centre bound of `hVolC_pw_g` (named)
     (hc : Lemma68Config.FullAdmAt (shellS1CG γ CG) S ρ s₀ γ ε ω r i →
       ∀ k ≤ shellCount r (dyadicD r ^ shortExp ζ) - 1, ∀ᵐ x ∂srwLaw (S.mult ε ω) i.a,
         x ∈ leafPre ε (S.η ω) i.Θ i.F0 i.A r (dyadicD r ^ shortExp ζ) (dyadicD r) (windowRfT S.μ ρ (shortExp ζ) c0W C (dyadicD r) ω) k →

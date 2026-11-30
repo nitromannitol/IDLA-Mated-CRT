@@ -13,10 +13,10 @@ Here its remaining binders are supplied as follows.
 * `hwin` is the Stmt premise `hav` at `k = Nat.log 2 ⌊1/r²⌋₊`, since `dyadicD r = (1/2)^k` by definition.
 * `hKc0` is `rfl` (`shellKCG` has `c0 = exp(-2CG)/32 = shellC0 CG`, `C = CG`, `ω = ω₀`, `βm = (2+γ)²/2+1`).
 * `hmeshω.1` is `hωR`, `hadm` is `hadm`.
-The binders not supplied this way are named residual Props, one per open request:
-`ShellCGTestEndLoc` (79a, existing), `ShellCGResGreen` (75a Green scale, existing), `ShellCGResWalk` (75a G1, existing),
-`ShellCGResG2Rad` (77a radius cap, new), `ShellCGResG2Ctr` (74a exit-vertex centre bound, new),
-`ShellCGResG2CLe` (73a `C ≤ CG`, new).
+The binders not supplied this way are named residual Props: `ShellCGTestEndLoc` (existing; proved as
+`shellCGTestEndLoc_holds`, CGResTestEnd68.lean:239), `ShellCGResGreen` (Green scale, existing), `ShellCGResWalk` (walk,
+existing), `ShellCGResG2Rad` (radius cap, new), `ShellCGResG2Ctr` (exit-vertex centre bound, new; proved as
+`shellCGResG2Ctr_holds`, CGResCtr68.lean:72), `ShellCGResG2CLe` (`C ≤ CG`, new).
 -/
 
 namespace MatedCRT
@@ -34,7 +34,7 @@ open MatedCRT.Lemma68ShellHoneInst MatedCRT.Lemma68WindowRf MatedCRT.Lemma68Shel
 open MatedCRT.Lemma68B1Assembly MatedCRT.Lemma68ShellCoreCG
 open MatedCRT.Lemma68ShellOneCGRCX
 
-/-- **Residual `77a` (radius cap, new; open math).** At a `FullAdmAt` point of `ShellPtPremCG`, some cutoff radius `t > 0`
+/-- **Residual (radius cap, new; open math).** At a `FullAdmAt` point of `ShellPtPremCG`, some cutoff radius `t > 0`
 carries the volume cut `δ^((2+γ)²/2+1) ≤ μ(B(z,δ))` for `δ < t`, `z ∈ B(0,1-δ)`, and the radius cap
 `r ≤ (t/(8·2^{shortExp ζ}))^{1/(1+ζ)}`. The form is existential in `t`: the universal form `∀ t, cut t → r ≤ cap t` is
 refutable, since the cut is monotone in `t` (a valid `t` gives valid `t' < t`) and `cap t' → 0`. -/
@@ -48,8 +48,8 @@ def ShellCGResG2Rad (𝒮 : SpaceFillingSLEModel) : Prop :=
           ENNReal.ofReal (δ ^ ((2 + γ) ^ 2 / 2 + 1)) ≤ S.μ ω (ball z δ)) ∧
         r ≤ (t / (8 * 2 ^ shortExp ζ)) ^ (1 / (1 + ζ))
 
-/-- **Residual `74a` (exit-vertex centre bound, new).** The `hc` binder of `shellOneTest_at_of_goodEnv_loc_g2`: the
-exit vertex of a leaf path lies within `1 - windowRf(centre)/4` of the origin. -/
+/-- **Residual (exit-vertex centre bound, new).** The `hc` binder of `shellOneTest_at_of_goodEnv_loc_g2`: the exit
+vertex of a leaf path lies within `1 - windowRf(centre)/4` of the origin. Proved as `shellCGResG2Ctr_holds`. -/
 def ShellCGResG2Ctr (𝒮 : SpaceFillingSLEModel) : Prop :=
   ∀ (γ ω₀ α ζ ρ CG CE β C q0 R s₀ ε r : ℝ) (Ω : Type) [MeasurableSpace Ω] (S : MatedCRTEnv Ω)
     (Ew : ℝ → Set Ω) (ω : Ω) (i : Lemma68Config.Config68),
@@ -63,7 +63,7 @@ def ShellCGResG2Ctr (𝒮 : SpaceFillingSLEModel) : Prop :=
             1 - windowRfT S.μ ρ (shortExp ζ) (shellC0 CG) C (dyadicD r) ω (shellCentre ε (S.η ω)
               (fillCells ε (S.η ω) ↑i.Θ) r (dyadicD r ^ shortExp ζ) (dyadicD r) k x) / 4
 
-/-- **Residual `73a` (`C ≤ CG`, new; open).** The binder `hCCG` of `shellOneTest_at_of_goodEnv_loc_g2` (used by
+/-- **Residual (`C ≤ CG`, new; open).** The binder `hCCG` of `shellOneTest_at_of_goodEnv_loc_g2` (used by
 `hsel_fixedOmega_g`). Not a consequence of the premises of `ShellOneTestPointwiseCGRXStmt`: `WindowPrevAt` bounds the
 bad-window probability and does not bound `C`. -/
 def ShellCGResG2CLe (𝒮 : SpaceFillingSLEModel) : Prop :=
@@ -136,8 +136,8 @@ theorem shellOneTestPointwiseCGRX_of_g2 {𝒮 : SpaceFillingSLEModel}
 
 /-- **The CG-R counting swap through `_g2`.** `LICGRCX68.ShellOneTestOrderAeCGRCXStmt` from
 `shellOneTestPointwiseCGRX_of_g2` by the almost sure swap of `shellOneTestOrderAeCGRCX_of_open` (ShellOneCGRCX68.lean:158).
-Binders: `hVG` (Lemma 2.7, frozen) and the residuals `hTest` (79a), `hGreen` (75a), `hWalk` (75a G1), `hRad` (77a),
-`hCtr` (74a), `hCLe` (73a). -/
+Binders: `hVG` (Lemma 2.7, frozen) and the residuals `hTest`, `hGreen`, `hWalk`, `hRad`,
+`hCtr`, `hCLe`. -/
 theorem shellOneTestOrderAeCGRCX_of_open2 {𝒮 : SpaceFillingSLEModel} (hVG : VolumeGrowthStmt)
     (hTest : MatedCRT.Lemma68CGResLoc.ShellCGTestEndLoc 𝒮) (hGreen : ShellCGResGreen 𝒮)
     (hWalk : ShellCGResWalk 𝒮) (hRad : ShellCGResG2Rad 𝒮) (hCtr : ShellCGResG2Ctr 𝒮)

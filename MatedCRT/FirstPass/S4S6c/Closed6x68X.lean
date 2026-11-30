@@ -4,11 +4,11 @@ import MatedCRT.FirstPass.S4S6c.ShellChainCGRCX68
 /-!
 # Closed Lemmas 6.7, 6.8, 6.9 and 6.x from the X counting CG one-test input
 
-Copies of `closed_6_7_hU_cgRC`, `closed_6_8_hU_cgRC`, `closed_6_9_hU_cgRC`, `closed_6_x_hU_cgRC` (Closed6x68.lean:306-360)
-and of `firstPass_6_7/8/9_of_hOne` (Closed6x68.lean:365-400), with the producer `hOne : ShellOneTestOrderAeCGRCStmt 𝒮`
-replaced by `hOneX : LICGRCX68.ShellOneTestOrderAeCGRCXStmt 𝒮`: the same one-test bound, with the extra exit clause at the
-cell radius `rhoCell68 ρ` (`PolyHighProb` and the almost sure premise). Nothing else changes; the chain is in
-`ShellChainCGRCX68.lean` (`Lemma68ShellTopCGRCX.hU_top_cgRCX`).
+Copies of `closed_6_7_hU_cgRC`, `closed_6_8_hU_cgRC`, `closed_6_9_hU_cgRC`, `closed_6_x_hU_cgRC`
+(Closed6x68.lean:312-366) and of `firstPass_6_7/8/9_of_hOne` (Closed6x68.lean:371-406), with the producer
+`hOne : ShellOneTestOrderAeCGRCStmt 𝒮` replaced by `hOneX : LICGRCX68.ShellOneTestOrderAeCGRCXStmt 𝒮`: the same one-test
+bound, with the extra exit clause at the cell radius `rhoCell68 ρ` (`PolyHighProb` and the almost sure premise). Nothing
+else changes; the chain is in `ShellChainCGRCX68.lean` (`Lemma68ShellTopCGRCX.hU_top_cgRCX`).
 
 Terminology: Armstrong-Kuusi-Mourrat (good annuli, shell order), Duplantier-Sheffield (quantum cone, LQG measure),
 Berestycki-Powell (LQG measure), Armitage-Gardiner (balls, Green functions).
