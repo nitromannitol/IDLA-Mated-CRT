@@ -22,7 +22,9 @@ finite first moment; the infimum is bounded below in the same way with the sign 
 * `envNum_bounds`, `envDen_bounds`: the numerator and the denominator lie in `(0, ∞)`.
 * `envConst_pos`: `0 < envConst γ f N b` for every `N` and `b`.
 * `tendsto_envDen`, `tendsto_envConst`: as `N → ∞` the window `[0, log 2 / N]` shrinks to `{0}`, the denominator
-  tends to the numerator, and `envConst γ f N b → 1` (Sheffield–Wang (2016), p. 10-11, the limit `C(N) → 1`).
+  tends to the numerator, and `envConst γ f N b → 1` (Sheffield–Wang (2016), pp. 10-11, the limit `C(N) → 1`; the
+  Lean proof uses dominated convergence, as named on p. 11, with Doob's maximal inequality (`SheffieldWangDoob.lean`)
+  for integrability).
 -/
 
 set_option autoImplicit false

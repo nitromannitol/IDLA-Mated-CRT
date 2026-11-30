@@ -17,6 +17,12 @@ whole-plane field is the sum of a zero-boundary field on `D` and an independent 
 the zero-boundary field is unique; the zero-boundary part is replaced by `h` through a conditional sample driven by
 an independent uniform variable.
 
+The whole-plane field is first recentred at the circle of radius `2r` about `c`, which is disjoint from the disc
+(`LQGMetric.DFGPS.isNormalizedAt_recenter` and the disjointness `hV` in `exists_markovPair`). Gwynne–Miller–Sheffield,
+Lemma 2.2 (pp. 15-16), is stated with the field pinned on the unit circle, which may meet the disc; the Lean uses this
+exterior normalization before the gluing (the circle `∂B(c, 2r)` is also the normalization circle of
+`LQGMeasureChartMarkov.lean`).
+
 * `MatedCRT.SheffieldWang.exists_markovPair`: the Markov decomposition with measurable parts.
 * `MatedCRT.SheffieldWang.exists_wholePlane_extension`: the extension.
 -/

@@ -13,20 +13,23 @@ neighbourhood (`NoOppositeSideMin`, both orders). This is Shimura's theorem on m
 *Meandering points of two-dimensional Brownian motion*, Kodai Math. J. 11 (1988), 169–176, Theorem 1), applied to
 the projections `L`, `R` of a planar Brownian motion onto two unit vectors at angle `π - πγ²/4`.
 
-The printed proof omits the obtuse case of its Lemma 2 and refers to Dvoretzky–Erdős–Kakutani (1961) for the
-second-moment steps; the complete argument is followed here. This file states its steps as named propositions and proves the theorem from them
-(`ae_noOppositeSideMin_of_shimuraSteps`):
+Lemma 2 of Shimura's proof (p. 172, (3.5)) is proved here for every angle, including the obtuse case
+(`ShimuraLemmaTwo`), and the second-moment steps follow Dvoretzky–Erdős–Kakutani (1961). This file states its steps as
+named propositions and proves the theorem from them (`ae_noOppositeSideMin_of_shimuraSteps`):
 
 * `ShimuraLocalization γ`: the theorem follows from the nullity of the unit event `UnitOppositeSideMin` (a time of
   `[0, 1]` which is a minimum of `L` on `[t - 2, t]` and of `R` on `[t, t + 2]`) for every law of the pair, by
   translation, scaling and time reversal.
 * `ShimuraCellBounds γ`: the cells `[(k - 1)/n, k/n]` carry Shimura's event `A^n_k` (`cellEvent n k`) with probability
   at most `C/n` (Shimura, Lemma 1, p. 171; the summation uses only the upper bound).
-* `ShimuraOccupancy γ`: given the first occupied cell `k` (`firstCellEvent n k`), the cell `k + j` is occupied with
-  conditional probability at least `c/(j - 1)` (Shimura (4.2)–(4.7), pp. 174–176).
+* `ShimuraOccupancy γ`: given the first occupied cell `k` (`firstCellEvent n k`) of probability at least `2/n²`, the
+  cell `k + j` is occupied with conditional probability at least `c/(j - 1)` (Shimura (4.2)–(4.7), pp. 174–176). The
+  printed (4.7) reads `P(A_{k+j} | B_k) > K_3/(j - 1) - 1/n`; the bound here has no `-1/n` term, and the hypothesis
+  `P(B_k) ≥ 2/n²` is part of the definition.
 * `ShimuraSummation γ`: with the upper bound for a cell only, these bounds give
   `P(⋃_{k ≤ n} A^n_k) ≤ 2/n + 2C/(c Σ_{1 + 6 log n < j ≤ n} 1/(j - 1)) → 0`, hence the nullity of the unit event
-  (Shimura §2 (2.1), §4); this simplifies the argument that bounds `P(S_{2n} > 0)` through `E[S_{2n} | S_{2n} > 0]`.
+  (Shimura §2 (2.1), §4). The printed (2.1) and the conclusion on p. 176 use `E[S_{2n} | S_n ≥ 1]`; here the sum runs
+  over the disjoint first occupied cells `B_k`, `k ≤ n` (`firstCellEvent`), with `E S_{2n} ≤ 2C`.
 
 The steps `ShimuraCellBounds` and `ShimuraOccupancy` rest on the following statements, also named here:
 `ReflectionBarrier` (the survival bound `P(min_{[0,T]} B > -a) ≤ a √(2/(πT))`, DEK (4.2)),
@@ -86,8 +89,9 @@ def ShimuraCellBounds (γ : ℝ) : Prop :=
     ∀ k : ℕ, 1 ≤ k → k ≤ 2 * n → μ (cellEvent n k) ≤ ENNReal.ofReal (C / n)
 
 /-- **The occupation of a later cell** (Shimura (4.2)–(4.7), pp. 174–176): if the first
-occupied cell is `k ≤ n`, of probability at least `2/n²`, then the cell `k + j`, for `1 + 6 log n < j` and
-`k + j ≤ 2n`, is occupied with conditional probability at least `c/(j - 1)`. -/
+occupied cell is `k ≤ n`, of probability at least `2/n²` (the hypothesis `2/n² ≤ μ (firstCellEvent n k)` below), then
+the cell `k + j`, for `1 + 6 log n < j` and `k + j ≤ 2n`, is occupied with conditional probability at least
+`c/(j - 1)`. The printed (4.7) has an additive `- 1/n` after `K_3/(j - 1)`; the bound here has no such term. -/
 def ShimuraOccupancy (γ : ℝ) : Prop :=
   ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ μ : Measure Path2, IsCorrelatedBM2 γ μ → ∀ n : ℕ, N ≤ n →
     ∀ k j : ℕ, 1 ≤ k → k ≤ n → ENNReal.ofReal (2 / (n : ℝ) ^ 2) ≤ μ (firstCellEvent n k) →

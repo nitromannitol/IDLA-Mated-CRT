@@ -6,8 +6,9 @@ import MatedCRT.FirstPass.Derived.LQGMeasureChartInputs
 /-!
 # From the whole-plane window limits to the envelope bounds on a disc
 
-The envelope statement of Sheffield–Wang (2016, Theorem 1.1 and the end of the proof of Theorem 1.2, pp. 10-11) for
-the zero-boundary Gaussian free field on a disc follows from the window limits of the whole-plane field
+The envelope statement at the end of the proof of Theorem 1.2 of Sheffield–Wang (2016, pp. 10-11), with the
+circle-average clause of Duplantier–Sheffield (2011), Proposition 1.1 (along `2^{-k}`), for the zero-boundary Gaussian
+free field on a disc follows from the window limits of the whole-plane field
 (`WholePlaneWindowLimits`): the zero-boundary field is coupled with a whole-plane field which is the sum of the
 zero-boundary field and a harmonic function on the disc (`exists_wholePlane_extension`), the pairings and circle
 averages of the two differ by the harmonic function (mean value property with a radial weight), and the vague
@@ -28,9 +29,9 @@ namespace MatedCRT.SheffieldWang
 
 open LQGMeasureChart
 
-/-- **The envelope statement on a disc from the whole-plane window limits** (Sheffield–Wang (2016), Theorem 1.1 and
-the end of the proof of Theorem 1.2, pp. 10-11; Proposition 2.1 and the mean value property of harmonic
-functions). -/
+/-- **The envelope statement on a disc from the whole-plane window limits** (Duplantier–Sheffield (2011),
+Proposition 1.1, along `2^{-k}`, and the end of the proof of Theorem 1.2 of Sheffield–Wang (2016), pp. 10-11;
+Proposition 2.1 and the mean value property of harmonic functions). -/
 theorem sheffieldWangEnvelope_of_windowLimits (hW : WholePlaneWindowLimits) : SheffieldWangEnvelope := by
   intro γ hγ hγ2 f hf c r hr Ω _ P hP h hh hcirc hcv
   refine ⟨fun N => (envConst γ f N true)⁻¹, fun N => (envConst γ f N false)⁻¹,

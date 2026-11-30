@@ -11,8 +11,9 @@ import MatedCRT.FirstPass.Derived.GFFLocalRegularity.Main
 
 `lqgMeasureChartStmt_of_inputs`: `LQGMeasureChartStmt γ` for every `0 < γ < 2` (the coordinate change of the LQG measure
 for all inverse charts at once, step R3 of the Revuz route in `ChartFieldLBM.lean`), from the two inputs
-`SheffieldWangEnvelope` (Sheffield–Wang (2016), arXiv:1605.06171v2, Theorem 1.1 and the envelope statement at the end
-of the proof of Theorem 1.2) and `ZeroBoundaryGFFLocalRegularity` (the local negative regularity of the zero-boundary
+`SheffieldWangEnvelope` (Duplantier–Sheffield (2011), arXiv:0808.1560v2, Proposition 1.1, along `2^{-k}`, and the
+envelope statement at the end of the proof of Theorem 1.2 of Sheffield–Wang (2016), arXiv:1605.06171v2) and
+`ZeroBoundaryGFFLocalRegularity` (the local negative regularity of the zero-boundary
 GFF on a disc, De Nitti–Schweiger, arXiv:2301.13781v4, Proposition 2.1; proved as
 `GFFLocalRegularity.zeroBoundaryGFFLocalRegularity`).
 
@@ -36,8 +37,9 @@ theorem lqgMeasureChartStmt_of_inputs (hE : SheffieldWangEnvelope) (hR : ZeroBou
   lqgMeasureChartStmt_of_openChartProp fun _ _ _ _ hS _ _ hH => hS.ae_openChartProp hE hR h0 h2 hH
 
 /-- **The coordinate change of the LQG measure for all inverse charts** (`LQGMeasureChartStmt γ`, `0 < γ < 2`), from the
-input `SheffieldWangEnvelope` (Sheffield–Wang (2016), Theorem 1.1 and the envelope statement at the end of the
-proof of Theorem 1.2), proved as `sheffieldWangEnvelope_holds`; the local regularity of the zero-boundary GFF is
+input `SheffieldWangEnvelope` (Duplantier–Sheffield (2011), Proposition 1.1, along `2^{-k}`, and the envelope statement
+at the end of the proof of Theorem 1.2 of Sheffield–Wang (2016)), proved as `sheffieldWangEnvelope_holds`; the local
+regularity of the zero-boundary GFF is
 `GFFLocalRegularity.zeroBoundaryGFFLocalRegularity`. -/
 theorem lqgMeasureChartStmt_of_envelope (hE : SheffieldWangEnvelope) (γ : ℝ) (h0 : 0 < γ) (h2 : γ < 2) :
     LQGMeasureChartStmt γ :=

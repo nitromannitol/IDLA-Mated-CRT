@@ -6,14 +6,14 @@ import MatedCRT.FirstPass.Derived.CellSideMult
 # The two-clock equality behind the phase periods of the polygonal observables
 
 For the mating-of-trees coupling `D` and a default point `H₀`, `ZeroConePolygonalPhasePeriods D hγ H₀`
-(`ZeroConePolygonalPremises.lean`) asks that a bounded similarity-invariant observable of the polygonal configuration
-of the zero-cone curve have arbitrarily small periods in the phase. The printed step (Gwynne–Miller–Sheffield,
-arXiv:1705.11161v5, proof of Proposition 3.1, p. 23, lines 1193-1196) infers that the observable is a function of the
-phase alone from its independence of the field and the curve, which does not follow from independence. The periods come
-instead from a comparison of two quantum clocks of the same Lebesgue-parametrized curve `ηL`: adding a smooth bump `g`
-to the zero-cone field multiplies its area measure `μ` by `e^g` (`tiltArea g μ`), the tilted clock differs from the old
-one by the constants `d_+` and `d_-` on the future and past time tails (`clockOffset`), and the observable of the tilted
-curve at the phase `{θ + d_±}` equals the observable of the zero-cone curve at the phase `θ`.
+(`ZeroConePolygonalPremises.lean`) asks that a bounded similarity-invariant observable of the polygonal configuration of
+the zero-cone curve have arbitrarily small periods in the phase. The printed step (Gwynne–Miller–Sheffield,
+arXiv:1705.11161v5, proof of Proposition 3.1, p. 23, lines 1193-1196) concludes that the observable is a function of the
+phase alone from its independence of the field and the curve; the argument here does not use that inference. The periods
+come instead from a comparison of two quantum clocks of the same Lebesgue-parametrized curve `ηL`: adding a smooth bump
+`g` to the zero-cone field multiplies its area measure `μ` by `e^g` (`tiltArea g μ`), the tilted clock differs from the
+old one by the constants `d_+` and `d_-` on the future and past time tails (`clockOffset`), and the observable of the
+tilted curve at the phase `{θ + d_±}` equals the observable of the zero-cone curve at the phase `θ`.
 
 This file states that equality, `ZeroConeTiltPhaseEquality D hγ H₀`, for the observables
 `phaseObs Φ H₀ q θ = Φ(polygonalConfig H₀ (q(· + θ), multiplicities of q(· + θ)))`.

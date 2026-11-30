@@ -14,9 +14,13 @@ point `cellPoint (cellAt (areaMap γ H) D m w) U` of the capped square of `w` ch
 observable of `(H, root)` by at most twice the probability that the capped square at `w` is missing or not
 contained in the box.
 
-This is the step of the proof of Lemma A.4 of Gwynne–Miller–Sheffield (arXiv:1705.11161, p. 38) that uses that
-the base point is uniform and independent of the dyadic system, so that given the field and the capped square it is
-close to a uniform point of the square; here the comparison is exact off the event that `capGood` fails.
+This corresponds to the step of the proof of Lemma A.4 of Gwynne–Miller–Sheffield (arXiv:1705.11161, pp. 38–39)
+in which the base point, uniform and independent of the dyadic system, is replaced by a uniform point of its capped
+square. The printed proof states it for the conditional law of the base point given the rerooted field and the
+capped square. Here the conditioning is on the field `H` and the dyadic system `D` (the proof fixes `(X, v, D)`
+and integrates over the base point): the laws of an observable of `(H, root)` at `w` and at the uniform point of
+the capped square of `w` differ by at most `2 P (¬ capGood)` (`tvDist_map_cellPoint_le`). This departs from the
+printed conditioning.
 
 ## Main statements
 
@@ -585,9 +589,10 @@ law of any observable `Θ (H, root)` at the root `w` differs in total variation 
 `cellPoint (cellAt (areaMap γ H) D m w) U`, the uniform point of the capped square of `w`, by at most twice the
 probability that the capped square at `w` is missing or not contained in the box (`capGood` fails).
 
-This is the step of the proof of Lemma A.4 of Gwynne–Miller–Sheffield (arXiv:1705.11161, p. 38) that uses that
-the base point is uniform and independent of the dyadic system, so that given the field and the capped square it is
-close to a uniform point of the square; here the comparison is exact off the event that `capGood` fails. -/
+This corresponds to the step of the proof of Lemma A.4 of Gwynne–Miller–Sheffield (arXiv:1705.11161, pp. 38–39)
+in which the base point is replaced by a uniform point of its capped square. The printed proof states it for the
+conditional law of the base point given the rerooted field and the capped square; here the conditioning is on
+`H` and `D`, which departs from the printed conditioning. -/
 theorem tvDist_map_cellPoint_le (γ : ℝ) (m : ℝ≥0∞) (A : ℝ) (μX : Measure Field) [IsProbabilityMeasure μX]
     {β : Type*} [MeasurableSpace β] {Θ : Field × ℂ → β} (hΘ : Measurable Θ) :
     QuantumZipper.TV.tvDist

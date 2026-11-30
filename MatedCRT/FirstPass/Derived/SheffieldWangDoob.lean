@@ -13,8 +13,9 @@ For a pre-Brownian motion `B`, `γ : ℝ`, `s ≥ 0` and a countable set `D ⊆ 
 
 `E sup_{t ∈ D} |exp (γ B_t - γ² t / 2) - 1| ≤ 2 √(exp (γ² s) - 1)`
 
-(`lintegral_iSup_expMart_sub_one_le`). This is the estimate behind `C(N) → 1` in
-Sheffield–Wang, arXiv:1605.06171, p. 9.
+(`lintegral_iSup_expMart_sub_one_le`). It is a Brownian maximal estimate used for `C(N) → 1`. Sheffield–Wang,
+arXiv:1605.06171, names monotone convergence for the circle constants (p. 9) and dominated convergence for the
+smooth constants (p. 11); Doob's inequality is used in the Lean argument and is not part of the printed passage.
 
 **Source.** Doob's weak-type maximal inequality (J. L. Doob, *Stochastic Processes*, Wiley 1953,
 Ch. VII, Thm. 3.2; mathlib `MeasureTheory.maximal_ineq`) applied to the nonnegative submartingale

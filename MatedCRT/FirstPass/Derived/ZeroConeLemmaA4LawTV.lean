@@ -21,11 +21,12 @@ field `h(e · + w) + Q log e` rerooted at `w` in the circle-average embedding (`
 to `B_r(0)`, converges in total variation to the restriction of the circle-average embedding of the
 `0`-quantum cone as `A → ∞`.
 
-This is the local total-variation convergence in the proof of Gwynne–Miller–Sheffield
-(arXiv:1705.11161, Lemma A.4 and its proof, pp. 38–39), which they take from the proof of
-Duplantier–Miller–Sheffield (arXiv:1409.7055, Proposition 4.13 (ii)). The argument here uses the
-whole-plane field with a random level and local total variation; it departs from the printed
-proof, which uses a zero-boundary GFF on a domain.
+This is the local total-variation convergence of the proof of Gwynne–Miller–Sheffield
+(arXiv:1705.11161, Lemma A.4 and its proof, pp. 38–39), which refers to the proof of
+Duplantier–Miller–Sheffield (arXiv:1409.7055, Proposition 4.13 (ii), p. 80) for it; that proposition states
+a weak limit. The statement proved here, `ZeroConeLaw.tendsto_tvDist_restrict_reroot`, is a separate result:
+it uses the whole-plane field with a random level and local total variation, and it departs from the
+printed proof, which uses a zero-boundary GFF on a domain.
 
 * Translation and level. Seen from `w`, `h = X^w + ℓ` with `X^w = X(· + w) − X_1(w)`
   (`transField`) and `ℓ = A (1 + v) + X_1(w)`. For each fixed `w`, `X^w` has the law of `X`
@@ -34,8 +35,9 @@ proof, which uses a zero-boundary GFF on a domain.
 * Radial-lateral split. For a level `a` independent of `X`, the rerooted field of `X + a` has the
   dilated lateral part of `X` and the radial path `radShift Q 0 (ρ + a)`, `ρ` the radial path of
   `X` (`reroot_addConst_zero_eq_fieldOf`, from `ConeScaling.coneRescaleField_fieldOf`). The lateral
-  part is independent of `(ρ, a)` and its law is invariant under dilations (the lateral part of
-  DMS, Proposition 4.13 (i)), so the pair has a product law with the lateral factor of the cone
+  part is independent of `(ρ, a)` and its law is invariant under dilations (for the radial-lateral
+  decomposition see DMS, Lemma 4.9 and Definition 4.10, p. 79), so the pair has a product law with the
+  lateral factor of the cone
   (`map_restrict_reroot_eq`, `map_restrict_zeroCone_eq`).
 * Locality. On `B_r(0)` the field only reads the radial path on `[−T, ∞)` for `T ≥ max 0 (log r)`
   (`restrictTo_fieldOf_freezePath`), and the frozen radial paths converge in total variation
@@ -648,8 +650,8 @@ uniform and independent of the normalized field `X`, and restricting to `B_r(0)`
 the field with the frozen radial path `radShift Q 0 (ρ + A (1 + v))` and an independent lateral
 part with the law of the lateral part of `X`. Sources: the lateral part is independent of the radial
 path jointly with `v` (`LatticeProb.LQG.IsWholePlaneGFF.indepFun_lateralPart_radialPath_prodMk`)
-and its law is invariant under dilations (`ConeScaling.map_affineComp_lateralPart`; the lateral
-part of DMS, arXiv:1409.7055, Proposition 4.13 (i)). -/
+and its law is invariant under dilations (`ConeScaling.map_affineComp_lateralPart`); the radial-lateral
+decomposition is DMS, arXiv:1409.7055, Lemma 4.9 and Definition 4.10 (p. 79). -/
 theorem map_restrict_reroot_eq (γ : ℝ) {μ : Measure Field} [IsProbabilityMeasure μ]
     (hid : LQGMetric.IsWholePlaneGFF id μ)
     (hgood : ∀ᵐ Y ∂μ, ConeAreaCovariance.ScaleRegular Y ∧ LQGMetric.circleAvg Y 1 0 = 0 ∧
@@ -799,8 +801,8 @@ theorem map_restrict_zeroCone_eq (γ : ℝ) {Ω' : Type} [MeasurableSpace Ω'] {
 /-! ### The local total-variation convergence -/
 
 /-- **Local total variation of the field rerooted at a uniform point**
-(Duplantier–Miller–Sheffield, arXiv:1409.7055, Proposition 4.13 (ii), in the total-variation
-form used by Gwynne–Miller–Sheffield, arXiv:1705.11161, proof of Lemma A.4, pp. 38–39). Let `X`
+(the form used by Gwynne–Miller–Sheffield, arXiv:1705.11161, proof of Lemma A.4, pp. 38–39, which refers to the
+proof of Duplantier–Miller–Sheffield, arXiv:1409.7055, Proposition 4.13 (ii), p. 80, a weak limit). Let `X`
 be the whole-plane GFF `X₀'` normalized by `X_1(0) = 0`, `w` a uniform point of `[−1/4, 1/4)²`
 and `v` uniform on `[0, 1)`, independent (`approxLaw`). For every `r > 0`, the law of
 `X + A (1 + v)` rerooted at `w` in the circle-average embedding, restricted to `B_r(0)`, converges
@@ -811,7 +813,7 @@ domain.
 
 Sources: translation invariance of the normalized field
 (`LQGMetric.CircleAvg.map_affine_sub_circleAvg`); the radial-lateral decomposition and the
-dilation invariance of the lateral part (DMS Proposition 4.13 (i), `map_restrict_reroot_eq`); the
+dilation invariance of the lateral part (`map_restrict_reroot_eq`; DMS Lemma 4.9 and Definition 4.10); the
 radial path of the normalized field is a two-sided Brownian motion
 (`GMCFacts.exists_radialProcess`); the convergence of the frozen radial paths, which uses
 Williams' path decomposition (`tendsto_tvDist_freezePath_radShift`). -/

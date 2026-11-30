@@ -3,9 +3,14 @@ import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCRatioLimit
 /-!
 # Circle approximations along the scales `2^{-k/N}`
 
-Sheffield–Wang (2016), Lemma 3.1, and Duplantier–Sheffield (2011), Proposition 1.1: for a whole-plane Gaussian free
-field, `0 < γ < 2` and a continuous compactly supported `g`, almost surely the integrals `∫ g d(ε^{γ²/2} e^{γ h_ε(z)} dz)`
-converge along the dyadic scales `ε = 2^{-j}` and, simultaneously for every ratio `r ∈ [1/2, 1]`, along `r 2^{-j}`.
+For a whole-plane Gaussian free field, `0 < γ < 2` and a continuous compactly supported `g`, almost surely the integrals
+`∫ g d(ε^{γ²/2} e^{γ h_ε(z)} dz)` converge along the dyadic scales `ε = 2^{-j}` and, simultaneously for every ratio
+`r ∈ [1/2, 1]`, along `r 2^{-j}`. This is the proved Lattice-Probability theorem
+`LatticeProb.Gauss.IsWholePlaneGFF.ae_tendsto_integral_lqgApprox_ratio` (module
+`LatticeProb.LQG.GaussianMultiplicativeChaos.GMCRatioLimit`), which rests on the uniform dyadic-band estimate
+`LatticeProb.Gauss.IsWholePlaneGFF.ae_exists_tendsto_zero_integral_lqgApprox_sub` of the same module. The nearby printed
+results are Duplantier–Sheffield (2011), Proposition 1.1 (dyadic scales), Sheffield–Wang (2016), Theorem 1.1 (all radii
+on a disc) and Lemma 3.1 (the scales `2^{-k/N}`).
 Writing `k = N j + i` gives `2^{-k/N} = 2^{-i/N} 2^{-j}`, whence the convergence along the scales `2^{-k/N}` to the same limit.
 
 * `scaleK_eq`: `2^{-k/N} = 2^{-(k mod N)/N} 2^{-(k / N)}`.
@@ -64,8 +69,10 @@ theorem tendsto_scale_of_ratio {F : ℝ → ℝ} {ℓ : ℝ} {N : ℕ} (hN : 1 �
   rw [scaleK_eq N k]
   exact hk (k % N) (Finset.mem_range.2 (Nat.mod_lt _ (by omega)))
 
-/-- **Almost sure convergence along the scales `2^{-k/N}`** (Sheffield–Wang (2016), Lemma 3.1): the integrals of `g`
-against the circle approximations converge along the dyadic scales and along `2^{-k/N}`, `N ≥ 1`, to the same limit. -/
+/-- **Almost sure convergence along the scales `2^{-k/N}`**, from the Lattice-Probability theorem
+`LatticeProb.Gauss.IsWholePlaneGFF.ae_tendsto_integral_lqgApprox_ratio` (compare Sheffield–Wang (2016), Lemma 3.1): the
+integrals of `g` against the circle approximations converge along the dyadic scales and along `2^{-k/N}`, `N ≥ 1`, to
+the same limit. -/
 theorem ae_tendsto_integral_lqgApprox_scaleK {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {hC : Ω → (ℂ → ℝ) → ℝ} {Hc : Ω → ℝ → ℂ → ℝ} (hh : LatticeProb.Gauss.IsWholePlaneGFF P hC Hc) {γ : ℝ}
     (hγ0 : 0 < γ) (hγ2 : γ < 2) {g : ℂ → ℝ} (hgc : Continuous g) (hgs : HasCompactSupport g) :

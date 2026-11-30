@@ -3,10 +3,11 @@ import MatedCRT.FirstPass.Derived.PeanosphereTriplePoints.ShimuraOccupancyPaths
 /-!
 # The occupation of a later cell in Shimura's argument: the three steps
 
-`ShimuraOccupancy γ` (`ShimuraSteps.lean`; Shimura (4.2)–(4.7), pp. 174–176) follows from three statements on the cell `I_k = [(k - 1)/n, k/n]`, the drop
-`U_k = R(k/n) - min_{I_k} R` of the second coordinate across it (`cellDropR`), the past event
-`C_k` (`pastEvent`: the left test at `k` holds and every earlier cell fails its tests truncated at `k/n`) and the event `F` that both drops across `I_k` are at most `√d`, `d = (j - 1)/n`
-(`tameEvent`):
+`ShimuraOccupancy γ` (`ShimuraSteps.lean`; Shimura (4.2)–(4.7), pp. 174–176, without the additive `-1/n` of the printed
+(4.7), under `P(B_k) ≥ 2/n²`) follows from three statements on the cell `I_k = [(k - 1)/n, k/n]`, the drop
+`U_k = R(k/n) - min_{I_k} R` of the second coordinate across it (`cellDropR`), the past event `C_k` (`pastEvent`: the
+left test at `k` holds and every earlier cell fails its tests truncated at `k/n`) and the event `F` that both drops
+across `I_k` are at most `√d`, `d = (j - 1)/n` (`tameEvent`):
 
 * `OccupancyUpper γ`: `P(B_k) ≤ K E[1_{C_k ∩ F} U_k] + P(Fᶜ)`; on `C_k` the right test at `k` asks the
   future of `R` after `k/n` to stay above `-U_k`, which has probability at most a constant times `U_k` by the

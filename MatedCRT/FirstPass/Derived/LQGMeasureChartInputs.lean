@@ -6,10 +6,12 @@ import MatedCRT.FirstPass.Derived.LQGMeasureChartSmooth
 Two printed results, stated for the zero-boundary GFF on a disc, from which the simultaneous coordinate change at fixed
 scale (`SheffieldWangDiscConformal`) and then `LQGMeasureChartStmt` are proved.
 
-* `SheffieldWangEnvelope`: Sheffield–Wang, *Field-measure correspondence in Liouville quantum gravity almost surely
-  commutes with all conformal maps simultaneously* (arXiv:1605.06171v2), Theorem 1.1 (p. 3; along `2^{-k}` this is
-  Duplantier–Sheffield (2011), arXiv:0808.1560v2, Proposition 1.1, p. 5) and the envelope statement at the end of the
-  proof of Theorem 1.2 (pp. 10-11): for each `N ≥ 1`, almost surely the measures
+* `SheffieldWangEnvelope`: the circle-average clause (convergence along `2^{-k}`) is Duplantier–Sheffield (2011),
+  arXiv:0808.1560v2, Proposition 1.1, p. 5; it is weaker than Sheffield–Wang, *Field-measure correspondence in
+  Liouville quantum gravity almost surely commutes with all conformal maps simultaneously* (arXiv:1605.06171v2),
+  Theorem 1.1 (p. 3, convergence as `ε → 0`); this clause defines the limit `μ` of the envelope clauses. The envelope
+  statement is the one at the end of the proof of Theorem 1.2 of Sheffield–Wang (pp. 10-11): for each `N ≥ 1`, almost
+  surely the measures
   `C̃(N) sup_{ε ∈ [2^{-(k+1)/N}, 2^{-k/N}]} exp(h̃_ε(z)) dz` and `C(N) inf_{ε ∈ [2^{-(k+1)/N}, 2^{-k/N}]} exp(h̃_ε(z)) dz`
   both converge weakly to `μ` as `k → ∞`, and `C̃(N)`, `C(N)` converge to `1` as `N → ∞`. The constants `C̃(N)`,
   `C(N)` are the ratios of Brownian expectations displayed on p. 10.
@@ -46,8 +48,12 @@ namespace MatedCRT
 
 open LQGMeasureChart
 
-/-- **Sheffield–Wang (2016), Theorem 1.1 and the envelope statement at the end of the proof of Theorem 1.2**
-(arXiv:1605.06171v2, pp. 3, 10-11), on a disc; see the module docstring. It is proved as `sheffieldWangEnvelope_holds`
+/-- **Duplantier–Sheffield (2011), Proposition 1.1 (along `2^{-k}`), and the envelope statement at the end of the proof
+of Theorem 1.2 of Sheffield–Wang (2016)** (arXiv:0808.1560v2, p. 5; arXiv:1605.06171v2, pp. 10-11), on a disc; see the
+module docstring. In this definition the constants `u`, `l` are chosen after the field, so they may depend on the
+domain, the field and the circle process; this is weaker than the printed statement, whose constants do not. The proof
+supplies `(envConst γ f N b)⁻¹` for the two values of `b` (`sheffieldWangEnvelope_of_windowLimits`,
+SheffieldWangDiscTransfer.lean), which depend only on `γ`, `f` and `N`. It is proved as `sheffieldWangEnvelope_holds`
 (SheffieldWangEnvelopeHolds.lean). -/
 def SheffieldWangEnvelope : Prop :=
   ∀ γ : ℝ, 0 < γ → γ < 2 → ∀ f : ℂ → ℝ, IsMollifier f → ∀ (c : ℂ) (r : ℝ), 0 < r →

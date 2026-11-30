@@ -5,8 +5,8 @@ import MatedCRT.FirstPass.Derived.ZeroConePolygonalDCC
 /-!
 # Matched patches of polygonal configurations are close in `d^CC`
 
-The topology on cell configurations of Gwynne–Miller–Sheffield (arXiv:1807.07515v3, Definition 1.15
-and (1.14)–(1.15), p. 15) is that of the pseudometric
+The topology on cell configurations of Gwynne–Miller–Sheffield (arXiv:1807.07515v3, Definition 1.15,
+p. 14, and (1.14)–(1.15), p. 15) is that of the pseudometric
 `d^CC(H,H') = ∫₀^∞ e^{-r} ∧ inf_{f_r} {sup_z |z - f_r(z)| + max |c(H₁,H₂) - c'(f_r H₁, f_r H₂)|} dr`,
 the infimum over homeomorphisms `f_r` of the plane taking the cells meeting the disk `B_r(0)` to cells
 meeting it, preserving adjacency, and whose inverse does the same.

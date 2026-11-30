@@ -10,9 +10,15 @@ For the approximating field `H_A = X + A (1 + v)` of the law clause of Gwynne–
 circle and `v` uniform on `[0, 1)`, a base point `w` uniform on the box `[−1/4, 1/4)²` and an independent
 uniform dyadic system, the capped square `Ŝ_m(w)` of mass `m` of the area measure of `H_A` at `w` (the
 largest square of the system containing `w` of mass at most `m`, arXiv:1705.11161, (A.2)) exists and lies
-in the box with probability tending to one as `A → ∞`. This is the step "`Ŝ^A_m(w)` is contained in `D`
-with probability tending to 1" of the proof of Lemma A.4 (arXiv:1705.11161, p. 39), here for the box and
-the whole-plane field.
+in the box with probability tending to one as `A → ∞`. This corresponds to the step "`Ŝ^A_m(w)` is contained
+in `D` with probability tending to 1" of the proof of Lemma A.4 (arXiv:1705.11161, p. 39), here for the box and
+the whole-plane field. The printed proof obtains that step from (A.3), the total variation convergence of the
+rerooted field together with the square `Ŝ^A_m(w)`. Here it is proved directly from the areas of the chain of
+squares at `w` (below), for the square `Ŝ_m(w)` of the field `H_A`. The Lean form of the comparison of the
+rerooted field with the square uses `c_A⁻¹(Ŝ^A_m(w) − w)`, `c_A = massScale γ H_A w`: the capped square at `0` of
+the rerooted field for the transported dyadic system `c_A⁻¹(𝒟 − w)` (`isCappedSquare_simCoord_zero`,
+`tvDist_cellPoint_simCoord_le`, `tendsto_tvDist_transport`). This departs from the printed (A.3), which uses
+`Ŝ^A_m(w)`.
 
 The area measure of `H_A` is `e^{γ A (1 + v)} μ` for the area measure `μ` of `X`. The measure `μ` is finite
 on compacts, has no atom at `w` almost surely (it has at most countably many atoms and `w` has a density)

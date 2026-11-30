@@ -12,6 +12,12 @@ root of `f₁` for the transported system `c⁻¹ 𝒟`, `c = massScale γ f 0`,
 (`massRoot_cellPoint_eq`), and the transported system is again uniform and independent of the field
 (Gwynne–Miller–Sheffield, arXiv:1807.07515, Lemma 2.1, `measurePreserving_simCoord`).
 
+The covariance of the area measure used for `massRoot_cellPoint_eq` is pathwise: `ConeAreaCovariance.areaMap_spec`
+(`areaMap_lqgSimilarityField`) holds for every field of the good set and every similarity `h ↦ h(C · + z) + Q log C`
+at once. In print, the almost sure covariance for all conformal maps simultaneously is discussed in
+Duplantier–Miller–Sheffield (arXiv:1409.7055, p. 7, the remark on Sheffield–Wang after the coordinate change) and
+is Sheffield–Wang (arXiv:1605.06171), Theorem 1.4.
+
 ## Main statements
 
 * `ZeroConeLaw.rootSample_eq_cellPoint_cellAt`: the uniform root sampler is the point of the cell at `0`.

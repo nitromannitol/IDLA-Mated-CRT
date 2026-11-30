@@ -15,8 +15,8 @@ gives `ZeroConePolygonalPhasePeriods D hγ H₀`: the exact rerooting identity a
 (`zeroConePairSquareIdentity`) gives the two-clock equality
 (`zeroConeTiltPhaseEquality_of_pairSquareIdentity'`), whose consequence for the phase is
 `zeroConePolygonalPhasePeriods_of_tiltPhaseEquality`; the polygonal configuration of the contour data is the
-configuration of the shifted curve by the absence of triple points of the Peanosphere
-(`ae_polygonalConfig_eq_curveConfig`).
+configuration of the shifted curve because the triple points of the Peanosphere curves contain no continuum
+(`ae_polygonalConfig_eq_curveConfig`, with `correlatedBMPeanosphereTriplePointsNoContinuum_holds`).
 -/
 
 set_option autoImplicit false

@@ -13,9 +13,10 @@ simultaneously* (arXiv:1605.06171v2), Theorem 1.4 (p. 3), on a disc and at the s
 measure `μ` and, for every conformal map `ψ` of the disc onto a bounded open set at once, the smooth approximations of
 `h ∘ φ + Q log |φ'|`, `φ = ψ⁻¹`, at the scales `2^{-k}` converge in `ψ(B(c, r))` to the measure `A ↦ μ(φ(A))`.
 
-The inputs are `SheffieldWangEnvelope` (Sheffield–Wang (2016), Theorem 1.1 and the envelope statement at the end of
-the proof of Theorem 1.2, pp. 10-11) and `ZeroBoundaryGFFLocalRegularity` (De Nitti–Schweiger, arXiv:2301.13781v4,
-Proposition 2.1, p. 9). The proof has two steps, and the almost sure event is fixed before the map `ψ` is chosen:
+The inputs are `SheffieldWangEnvelope` (Duplantier–Sheffield (2011), arXiv:0808.1560v2, Proposition 1.1, p. 5, along
+`2^{-k}`, and the envelope statement at the end of the proof of Theorem 1.2 of Sheffield–Wang (2016), pp. 10-11) and
+`ZeroBoundaryGFFLocalRegularity` (De Nitti–Schweiger, arXiv:2301.13781v4, Proposition 2.1, p. 9). The proof has two
+steps, and the almost sure event is fixed before the map `ψ` is chosen:
 
 1. *Variable source radii.* The envelope statement for the bumps `f` and `f_{1/3}` (`log₂(1/3)` is irrational; the
    two circle limits agree since vague limits are unique) gives, for every continuous `b > 0` on the disc, the
@@ -41,8 +42,9 @@ open LQGMeasureChart LQGMeasureChart.Straighten
 
 /-- **The simultaneous fixed-scale coordinate change of the LQG measure on a disc** (the stated conclusion of
 Sheffield–Wang (2016), Theorem 1.4, on a disc, at the scales `2^{-k}`), from the envelope statement of Sheffield–Wang
-(2016) (Theorem 1.1 and the end of the proof of Theorem 1.2) and the local negative regularity of the zero-boundary
-GFF (De Nitti–Schweiger, Proposition 2.1). -/
+(2016) (the end of the proof of Theorem 1.2, with the circle-average clause of Duplantier–Sheffield (2011),
+Proposition 1.1, along `2^{-k}`) and the local negative regularity of the zero-boundary GFF (De Nitti–Schweiger,
+Proposition 2.1). -/
 theorem sheffieldWangDiscConformal_of_inputs (hE : SheffieldWangEnvelope) (hR : ZeroBoundaryGFFLocalRegularity) :
     SheffieldWangDiscConformal := by
   intro γ hγ0 hγ2 f hf c r hr Ω _ P hP h hh hcirc hcircv

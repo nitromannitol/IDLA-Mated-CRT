@@ -13,8 +13,9 @@ Let `ρ` be a two-sided Brownian motion (a continuous centred Gaussian process w
 `0`-quantum cone. For `ℓ' > 0`, `radShift Q 0 (ρ + ℓ')` re-centres `ρ + ℓ'` at the last time `L`
 with `ρ(−L) + ℓ' + Q L = 0`. This file proves that, after freezing the paths below `−T`, the law of
 `radShift Q 0 (ρ + ℓ')` converges in total variation to the law of `W` as `ℓ' → ∞`, uniformly in
-the levels above `ℓ`. This is the radial part of the total-variation form of
-Duplantier–Miller–Sheffield (arXiv:1409.7055), Proposition 4.13 (ii), for `α = 0`.
+the levels above `ℓ`. Duplantier–Miller–Sheffield (arXiv:1409.7055, Proposition 4.13 (ii), p. 80) state a weak
+limit, here with `α = 0`; the total-variation statement proved here is a separate result, used for the radial
+paths in `ZeroConeLaw.tendsto_tvDist_restrict_reroot` (`ZeroConeLemmaA4LawTV`).
 
 The proof is a coupling. `radShift Q 0 (w + ℓ') = radShift Q (−ℓ') w` (`radShift_add_const`). On
 a space carrying the two Brownian motions `b, b'` of the cone, `ρ` has the law of the two-sided path
@@ -198,8 +199,9 @@ theorem tendsto_measure_preimage_compl_radialGoodSet {Ω : Type*} [MeasurableSpa
 
 /-! ### The convergence in total variation -/
 
-/-- **The radial part of the field seen from a far level** (Duplantier–Miller–Sheffield,
-arXiv:1409.7055, Proposition 4.13 (ii), radial part, total-variation form, `α = 0`). Let `ρ` be a
+/-- **The radial part of the field seen from a far level** (radial part of the weak limit of
+Duplantier–Miller–Sheffield, arXiv:1409.7055, Proposition 4.13 (ii), p. 80, with `α = 0`; the statement here
+is in total-variation form). Let `ρ` be a
 two-sided Brownian motion and `W` the radial path of the `0`-quantum cone built from independent
 Brownian motions `b, b'`. Then the law of `radShift Q 0 (ρ + ℓ')`, frozen below `−T`, converges in
 total variation to the law of `W`, frozen below `−T`, as `ℓ' → ∞`, uniformly in the levels `ℓ' ≥ ℓ`.
