@@ -54,7 +54,7 @@ kind `cited` are not counted here. Two extra rows (B6) give the counted forms th
 **FOR OPERATOR.**
 
 - Literature binders hLit, hBM, hCC, hμ are class `HB Proposed` with locators S2VG/Literature.lean:48, :26, :34 and
-  S4S6c/LitConeLQG68.lean:26. They are not staged in MatedCRT/External; staging is for the operator.
+  S4S6c/LitConeLQG68.lean:26. They are not staged in MatedCRT/External. hLit and hBM are proved in HB and hCC in IDLA (theorem names in the binder table below); hμ remains a named hypothesis, for the operator.
 - `hcone : FrozenConeEnvironmentScaling 𝒮` (Frozen/S3S4.lean:27) holds for every model with the three SLE closure inputs. The counted
   4.1 form `firstPass_4_1_ownBinders_counted` (H35CorrectedRewire.lean:62) and the 4.2 copy `firstPass_4_2_final_h35c`
   (H35CorrectedRewire.lean:64) bind it. The 4.1 cone-law form `firstPass_4_1_coneLaw_h35c` binds
@@ -183,9 +183,9 @@ theorem that concludes it, and the reason it is not wrapped.
 | Binder | Prop (location) | Class | Source | Status |
 |---|---|---|---|---|
 | hND | `LQGMeasureNonDyadicDilationPart` | Step | cited input, not staged | kept by operator ruling (tasks/li.md:196; req 104a); option (A), lead decision: stays a cited input. Cited: paper Fact 2.2 IV (corrected tex:483-488) for phi(z) = s z; DS11 Prop 2.1, SW16 Thm 1.1; the extension to the cone at the origin is the paper's claim (tex:471-472), unwritten; TRUE as typed (MQ-li-3, MEDIUM). MQ-li-13 (13:20 UTC): citation-scope note, SW16 does not cover the cone at the origin (attribution at tex:490-491); no erratum | DERIVED 2026-11-12: lqgMeasureNonDyadicDilationPart_holds (MatedCRT/FirstPass/Derived/ConeDilationRatioHolds.lean), supplied in the counted forms of Derived/Counted.lean. |
-| hLit | `MatedCRT.S2VG.LitExistence` (FirstPass/S2VG/Literature.lean:48) | HB Proposed (lead li 2026-11-11 08:20) | HarmonicBalls Harmonic-Balls-LQG/HarmonicBalls/Proposed/LQG.lean (abbrev) | not staged in External: FOR OPERATOR |
-| hBM | `LitWholePlaneBallMass` (FirstPass/S2VG/Literature.lean:26) | HB Proposed (lead li 2026-11-11 08:20) | Harmonic-Balls-LQG/HarmonicBalls/Proposed/LQG.lean:154; Ding-Gwynne arXiv:1807.01072 Lemma 3.8 | not staged in External: FOR OPERATOR |
-| hCC | `LitCoordChange` (FirstPass/S2VG/Literature.lean:34) | HB Proposed (lead li 2026-11-11 08:20) | HarmonicBalls Harmonic-Balls-LQG/HarmonicBalls/Proposed/LQG.lean (abbrev) | not staged in External: FOR OPERATOR |
+| hLit | `MatedCRT.S2VG.LitExistence` (FirstPass/S2VG/Literature.lean:48) | HB Proposed (lead li 2026-11-11 08:20) | HarmonicBalls Harmonic-Balls-LQG/HarmonicBalls/Proposed/LQG.lean (abbrev) | not staged in External; proved in HB: follows from `HarmonicBalls.lqgMeasureExistence_derived` at α₀ = 0 (Harmonic-Balls-LQG/HarmonicBalls/FirstPass/Phase2/LQGMeasureExistenceDerived.lean:25); still a binder of the counted forms of 6.7, 6.8, 6.9 (Derived/Counted.lean) |
+| hBM | `LitWholePlaneBallMass` (FirstPass/S2VG/Literature.lean:26) | HB Proposed (lead li 2026-11-11 08:20) | Harmonic-Balls-LQG/HarmonicBalls/Proposed/LQG.lean:154; Ding-Gwynne arXiv:1807.01072 Lemma 3.8 | not staged in External; proved in HB as `HarmonicBalls.wholePlaneLQGBallMassBounds_holds` (Harmonic-Balls-LQG/HarmonicBalls/FirstPass/Phase2/BallMassBoundsHolds.lean:24); still a binder of the counted forms of 6.7, 6.8, 6.9 (Derived/Counted.lean) |
+| hCC | `LitCoordChange` (FirstPass/S2VG/Literature.lean:34) | HB Proposed (lead li 2026-11-11 08:20) | HarmonicBalls Harmonic-Balls-LQG/HarmonicBalls/Proposed/LQG.lean (abbrev) | not staged in External; DERIVED: `MatedCRT.FirstPass.Derived.litCoordChange_holds` (MatedCRT/FirstPass/Derived/CoordChangeZero.lean:37), supplied in the counted forms of 6.7, 6.8, 6.9 (Derived/Counted.lean) |
 | hμ | `LitQuantumConeLQGMeasureExistence` (FirstPass/S4S6c/LitConeLQG68.lean:26) | HB Proposed (lead li 2026-11-11 08:20) | not checked this round | not staged in External: FOR OPERATOR |
 | hnj | `StrictGapFixedTimeUnionStep 𝒮` (FirstPass/S4d/StrictGapReduction.lean:35) | Step | paper-own step | needs proof (4.2) |
 | hcan | `ConeCanonicalHalfBallStep` (FirstPass/S2g.lean:81) | Step | paper-own step | needs proof (4.2); owner z9 (lead li 2026-11-11 08:20); kept as binder in 5.3 (HLsRewire53.lean) |
