@@ -13,7 +13,7 @@ Route. For `γ ∈ (0,2)`:
 * the whole-plane GFF `(Ω, P, hC, hcirc)` is the proved `MatedCRT.Field.wholePlaneGFF_exists`
   (`Proofs/Field/WholePlaneExistence.lean:46`, no hypothesis);
 * the LQG measure of that field at insertion `α₀ = 0` is the cited input `MatedCRT.S2VG.LitExistence`
-  (Duplantier-Sheffield 2011, Theorem 1.1; `FirstPass/S2VG/Literature.lean:44`), applied on that space;
+  (Duplantier-Sheffield 2011, Theorem 1.1; `FirstPass/S2VG/Literature.lean:48`), applied on that space;
 * `IsLQGMeasureOfField P γ 0 hcirc μ` is `IsLQGMeasure P γ hcirc μ`, because the circle averages at `α₀ = 0`
   are the field itself (`fieldCircleAverage 0 h = h`).
 

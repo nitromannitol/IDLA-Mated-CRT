@@ -24,7 +24,7 @@ Task p2-inventory-final, 2026-11-10. Final version of phase 2, step A. Supersede
 - (b) general background reusable by other papers (GFF, LQG measure and metric, Cameron-Martin, Brownian motion, Green and potential theory, measurability, point-set topology). Evidence = LP, Mathlib or .lake location, or "none found" with a proposed LP module. The former (b?) rows are here (decision 1).
 - (c) paper-specific literature (a specific theorem of a specific LQG, SLE or mated-CRT paper about its own objects), or a paper-specific model or object; kept as a cited hypothesis (decision 2).
 - (c?) UNSURE: bound via CertifiedReferenceModel; the lead decides (section below).
-- (p) paper-owned step bound by the counted theorem listed; reported to the operator (request 87a); not judged.
+- (p) paper-owned step bound by the counted theorem listed; reported to the operator; not judged.
 - alias: same content as the named row; folded into that row.
 
 ## Counts per class (71 props)
@@ -64,7 +64,7 @@ Open-binder table for the (a-cond) rows (binder | HB Prop | IDLA counterpart | s
 |---|---|---|---|
 | hDG | WholePlaneLQGBallMassBounds (Harmonic-Balls-LQG/HarmonicBalls/Proposed/LQG.lean:172) | none identified by name | open |
 | hAff | WholePlaneGFFAffineInvariance (HB) | none identified by name | open |
-| hCC | LQGMeasureCoordChange (Harmonic-Balls-LQG/HarmonicBalls/Proposed/LQG.lean:131); IDLA binder `LitCoordChange` (MatedCRT/FirstPass/S2VG/Literature.lean:32, alpha0 = 0) | #33 FrozenInsertionCoordinateRule, TRUE (idla-frozen-batch.md:16) | DERIVED (2026-11-12): MatedCRT.FirstPass.Derived.litCoordChange_holds (MatedCRT/FirstPass/Derived/CoordChangeZero.lean), from Lattice-Probability LatticeProb.LQG.lqgMeasureCoordChangeLP_zero; supplied in the counted forms of 6.7, 6.8, 6.9 (Derived/Counted.lean); all-alpha0 HB form still open (HB row 2) |
+| hCC | LQGMeasureCoordChange (Harmonic-Balls-LQG/HarmonicBalls/Proposed/LQG.lean:131); IDLA binder `LitCoordChange` (MatedCRT/FirstPass/S2VG/Literature.lean:34, alpha0 = 0) | #33 FrozenInsertionCoordinateRule, TRUE (idla-frozen-batch.md:16) | DERIVED (2026-11-12): MatedCRT.FirstPass.Derived.litCoordChange_holds (MatedCRT/FirstPass/Derived/CoordChangeZero.lean), from Lattice-Probability LatticeProb.LQG.lqgMeasureCoordChangeLP_zero; supplied in the counted forms of 6.7, 6.8, 6.9 (Derived/Counted.lean); all-alpha0 HB form still open (HB row 2) |
 | hW | LQGMeasureWeylScaling (HB) | none identified by name | open |
 | hE | LQGMeasureExistence (Harmonic-Balls-LQG/HarmonicBalls/Proposed/LQG.lean:74) | #34 FrozenLQGMeasureExistenceInsertion, "none found" | DERIVED (HB ab7192d5 lqgMeasureExistence_derived; IDLA 9edd6aa8) |
 | hN | LQGMeasureNonatomic (Harmonic-Balls-LQG/HarmonicBalls/Proposed/LQG.lean:86) | none identified by name | open |
@@ -133,7 +133,7 @@ Which binders each row has: rows #20-#24 take hDG, hAff, hCC, hW, hE, hN; rows #
 | 41 | SLEModelClosureInput | MatedCRT/FirstPass/SLERef/Extended.lean:39 | Other | 1.4,1.6,2.19,3.1,3.3,3.4,3.5,3.6,3.7 (9) | closure clause for the model (scale invariance, reparametrization, independence) | TRUE (idla-frozen-SLERef-BG20-PRO.md) | c? | CRM conjunct 2; packages #5-#7 for the model; see the UNSURE section |
 | 44 | FPSimilarityTransferCorrected | MatedCRT/FirstPass/SLERef/Similarity.lean:39 | Frozen | 1.4,1.6,2.19,3.1,3.3,3.4,3.5,3.6,3.7 (9) | corrected similarity transfer for a space-filling SLE model (a proposition) | none found (named in fpsimilarity-truth.md) | c? | CRM conjunct 18; a proposition about the paper's model; DERIVED 2026-11-12: fpSimilarityTransferCorrected_of_law (FirstPass/Derived/SimilarityTransferDerived.lean) from HasNormalizedSLELaw 𝒮 ν and SLEScaleInvarianceInput 𝒮 (the normalized law of the Lebesgue-area representative and its scale invariance are the only SLE inputs); supplying it in the counted forms is the wiring step. |
 
-### (p) reported to the operator (request 87a)
+### (p) reported to the operator
 Paper-owned steps, bound by the counted theorem listed. Not literature citations; not judged here.
 | # | prop | def | kind | used by | source | truth | class | evidence |
 |---|---|---|---|---|---|---|---|---|

@@ -283,8 +283,9 @@ theorem wholePlaneUpperVolumeTailStep_of_ballMass (hBM : MatedCRT.S2VG.LitWholeP
 The frozen input `hV : FPWholePlaneUpperVolumeTail` of `hprev_of_shortWindow_noH0` (`ShortWindowH0.lean:62`) is replaced
 by `wholePlaneUpperVolumeTailStep_of_ballMass hBM hCC`. The frozen Prop `FPWholePlaneUpperVolumeTail` is by definition
 `WholePlaneUpperVolumeTailStep` (`FirstPass/Frozen/S5S6S7.lean:38`), so the term is accepted without a conversion.
-The remaining binders are `hE` (`LitExistence`, for `h0`), `hBM` and `hCC` (the two cited inputs of `hV`), `hB1` and `hμ`,
-as in `hprev_of_shortWindow_noH0`. -/
+The remaining binders are `hE` (`LitExistence`, for `h0`; it follows from `HarmonicBalls.lqgMeasureExistence_derived`
+at `α₀ = 0`), `hBM` and `hCC` (the two inputs of `hV`, proved as `HarmonicBalls.wholePlaneLQGBallMassBounds_holds` and
+`FirstPass.Derived.litCoordChange_holds`), `hB1` and `hμ`, as in `hprev_of_shortWindow_noH0`. -/
 theorem hprev_of_shortWindow_noH0V (hE : MatedCRT.S2VG.LitExistence)
     (hBM : MatedCRT.S2VG.LitWholePlaneBallMass) (hCC : MatedCRT.S2VG.LitCoordChange)
     (hB1 : ConeWholePlaneFieldLawStep)

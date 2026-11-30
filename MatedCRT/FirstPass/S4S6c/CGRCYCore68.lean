@@ -22,9 +22,9 @@ The leaf (committed f411c6e) takes the Green bound from the event premise `ω �
 residual), and the walk binder at the free exponent `ωG` only in the second conjunct (`ε ^ ωG ≤ window / 8`); the cell ball
 keeps `ε ^ ω₀` (= `ε ^ K.ω`). The residual `ShellCGResWalkY` below has exactly this form.
 
-NAMED INPUTS (not yet landed; each replaced by a theorem when it lands):
-* `epsG` with `ShellEpsGPos epsG` (`shellEpsG68`, CGResGreenY68.lean).
-* `ShellCGResWalkY 𝒮 epsG` (CGResGreenY68.lean).
+NAMED INPUTS of the `_of_split` theorems below; `CGRCYSqInst68.lean` proves the square-premise variant without them:
+* `epsG` with `ShellEpsGPos epsG` (for `shellEpsG68`, CGResGreenY68.lean, the positivity is `shellEpsG68_pos`).
+* `ShellCGResWalkY 𝒮 epsG` (defined below), a named hypothesis.
 Residuals defined in other files and used unchanged: `ShellCGTestEndLoc` (CGResLoc68.lean:102, proved as
 `shellCGTestEndLoc_holds`) and `ShellCGResG2Ctr` (CGRCXG2Core68.lean:53, proved as `shellCGResG2Ctr_holds`).
 -/
