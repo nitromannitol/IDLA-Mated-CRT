@@ -37,8 +37,9 @@ open scoped NNReal ENNReal BoundedContinuousFunction
 
 namespace MatedCRT
 
-/-- The premises of Theorems 1.4 and 1.6 at the canonical space-filling SLE model `ProbeMi.canonicalSLEModel ν` that
-are not proved in this repository or in the libraries it uses. -/
+/-- The premises of the comparator form of Theorems 1.4 and 1.6 at the canonical space-filling SLE model
+`ProbeMi.canonicalSLEModel ν`. `FirstPass.Derived.canonicalHypotheses_of_coupling_jordan_pastFuture` builds them from
+`hcpl`, `hJ : WindowFrontierJordanGenuineCurve` and `hDMS : DMSIntrinsicPastFutureIndependenceLaw ν`. -/
 structure CanonicalHypotheses (ν : ℝ → Measure SLEPathCode) : Prop where
   /-- For every `0 < γ < 2`, a mating-of-trees coupling on `ℝ` whose Lebesgue-parametrized curve has code law
   `ν (16 / γ²)` (Duplantier-Miller-Sheffield, Theorem 1.9). -/

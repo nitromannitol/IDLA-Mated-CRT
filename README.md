@@ -220,7 +220,9 @@ Theorems 1.4 and 1.6 in the table do not take the last two fields. The declarati
 canonical model. Their hypothesis is `CanonicalHypotheses ν`.
 
 The three inputs above also build `CanonicalHypotheses ν`. This is the theorem
-`FirstPass.Derived.canonicalHypotheses_of_coupling_jordan_pastFuture`. So every numbered result in
+`FirstPass.Derived.canonicalHypotheses_of_coupling_jordan_pastFuture`. Its second field comes from
+`tutteLP_canonical_of_theorem310_quenchedZeroCone` and its third from
+`FirstPass.Derived.bg20ChartFieldInput_canonical_of_chartSteps_cellSide`. So every numbered result in
 the table holds from the same three inputs as Theorems 1.4 and 1.6.
 
 ## Corrections
@@ -260,7 +262,8 @@ the corrected text and the reason. Examples:
 - **Independent check.** The comparator pair
   [`MatedCRTAudit/MainTheorems/`](MatedCRTAudit/MainTheorems/) restates Theorems 1.4 and 1.6 at the
   canonical model. Its hypotheses are the three fields of `CanonicalHypotheses`, not the three
-  inputs above. The challenge imports the statement and definition modules, so it is not a
+  inputs above; the three inputs give these fields, as described in [What is assumed](#what-is-assumed).
+  The challenge imports the statement and definition modules, so it is not a
   mathlib-only restatement. [leanprover/comparator](https://github.com/leanprover/comparator)
   checks that the statements of challenge and solution agree and that only the three standard
   axioms are used. It also replays the proofs with the Lean kernel and the independent kernel

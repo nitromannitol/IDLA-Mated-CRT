@@ -1,12 +1,24 @@
 # REDUCTIONS: the current reduction of each numbered result
 
+Status 2026-11-30. This ledger records the state of 2026-11-05 to 2026-11-13. For Theorems 1.4 and 1.6 it is
+superseded: both are proved at the canonical model from three inputs, `hcpl` (the mating-of-trees coupling),
+`hJ : WindowFrontierJordanGenuineCurve` and `hDMS : DMSIntrinsicPastFutureIndependenceLaw ν`, by
+`closed_1_4/1_6_quantumConeScaling_coneDimension_canonical_of_coupling_jordan_pastFuture`
+(FirstPass/Derived/CanonicalCountedFormsCouplingJordan.lean:43, :59). The comparator form takes
+`CanonicalHypotheses ν` (Assembly/Canonical.lean) instead: the coupling, the Lévy-Prokhorov comparison `tutteLP`
+and the chart forms `chartField`. `canonicalHypotheses_of_coupling_jordan_pastFuture`
+(FirstPass/Derived/CanonicalHypothesesOfCouplingJordan.lean:40) builds it from the same three inputs, with `tutteLP`
+from `tutteLP_canonical_of_theorem310_quenchedZeroCone` (FirstPass/Derived/GMS21CanonicalTutteLPQuenched.lean:99)
+and `chartField` from `bg20ChartFieldInput_canonical_of_chartSteps_cellSide`
+(FirstPass/Derived/CanonicalCountedFormsChartSteps.lean:76).
+
 GMS annulus input audit (2026-11-07): `GMSAnnulusDisconnectionStmt` admits
 the estimate for every `S.IsValid 𝒮 γ` environment. It is the published
 Lemma 3.11 for the canonical joint quantum-cone / space-filling-SLE /
 boundary-length coupling of GMS §§1.2 and 1.4. Establishing that `IsValid`
 identifies that joint law is a phase-2 obligation.
 
-Checked by `MatedCRT/Audit/Reductions.lean`. Its section `FinalForms` holds one `example` per result. Each example
+Checked, at the time, by `MatedCRT/Audit/Reductions.lean`, which is no longer part of the build. Its section `FinalForms` holds one `example` per result. Each example
 restates the best committed reduction with exactly the hypotheses listed below. A drift of a Draft statement, of a
 reducing theorem or of a step breaks the build. The examples above that section check earlier reductions which still
 compile. Paths are relative to `MatedCRT/`. Line numbers point at the `theorem` line. They were read from the
@@ -57,6 +69,7 @@ from Section 2 inputs), CircleAverageModConstStep (Proofs/Field/ConeCircleModCon
   Steps: ConeHarmonicBallStrictGrowthStep (E-c5-3),
   ConeHalfBallFamilyFunctionalStep (c5)
 1.6 ConvergenceOfDivSandpileStmt: convergenceOfDivSandpile_of_bounds_coneSteps (:77) | as 1.4
+  (1.4 and 1.6: superseded, see the status note at the top.)
 8.1 IDLAConstrainedConvergenceStmt: iDLAConstrainedConvergence_of_steps (Steps/Sec8/IDLAConstrainedConvergence.lean:27)
   | Draft: 4.2, 5.1, 6.1, 7.1 | Steps: -
 2.2 LQGMeasurePropertiesStmt (cited): LQGMeasure.lqgMeasureProperties_of_volumeGrowth (Proofs/Sec2/LQGMeasureProperties/
