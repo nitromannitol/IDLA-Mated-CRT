@@ -1,6 +1,6 @@
 import MatedCRT.FirstPass.Derived.DMSPastFutureIndependenceOfExternal
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSCase.Defs
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.ConeMeasJoint
+import LatticeProb.LQG.MatedCRT.GMSCase.Defs
+import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeMeasJoint
 
 /-!
 # Stationarity of the area-time recentring from the equality of the cone records

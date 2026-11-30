@@ -1,6 +1,6 @@
 import MatedCRT.External.DMSIntrinsicPastFutureIndependenceLaw
 import MatedCRT.FirstPass.Derived.FieldCurveJointLawOfCoupling
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSCase.Defs
+import LatticeProb.LQG.MatedCRT.GMSCase.Defs
 
 /-!
 # The law clause of the past and future independence from one coupling

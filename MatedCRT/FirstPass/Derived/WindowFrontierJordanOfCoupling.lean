@@ -2,9 +2,9 @@ import MatedCRT.FirstPass.Derived.WindowFrontierJordanGenuineCurve
 import MatedCRT.FirstPass.Derived.ValidPeanosphere
 import MatedCRT.FirstPass.S2g.FullImage
 import MatedCRT.FirstPass.LPBridge.UniversalMeasurability
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.IsMatingOfTreesCoupling
-import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.IsCorrelatedBM2Unique
-import LatticeProb.Prob.CorrelatedBMContourFiber
+import LatticeProb.LQG.MatedCRT.Frozen.IsMatingOfTreesCoupling
+import LatticeProb.LQG.MatedCRT.MatedCRT.IsCorrelatedBM2Unique
+import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMContourFiber
 import LatticeProb.Topology.PolishContinuousMap
 
 /-!

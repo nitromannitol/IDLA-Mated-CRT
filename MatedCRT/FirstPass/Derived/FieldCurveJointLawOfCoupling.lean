@@ -2,9 +2,9 @@ import MatedCRT.FirstPass.Derived.FieldCurveJointLaw
 import MatedCRT.FirstPass.Derived.CouplingReferenceConeAllTests
 import MatedCRT.FirstPass.Derived.ConeSpatialCircleFubini
 import HarmonicBalls.FirstPass.LPBridge.M4
-import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCoord.Transform
-import LatticeProb.Bonanno.MatedCRTHarmonic.MesoModel.FrozenIdentities
-import LatticeProb.LQG.ConeAreaRandomMeasure
+import LatticeProb.LQG.MatedCRT.LQGCoord.Transform
+import LatticeProb.LQG.MatedCRT.MesoModel.FrozenIdentities
+import LatticeProb.LQG.QuantumCones.ConeAreaRandomMeasure
 
 /-!
 # The joint law of the cone field and the curve of a mating-of-trees coupling

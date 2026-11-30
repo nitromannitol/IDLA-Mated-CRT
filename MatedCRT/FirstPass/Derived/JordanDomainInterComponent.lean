@@ -1,7 +1,7 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.Planar.Topology.Jordan.Complex
-import LatticeProb.Bonanno.MatedCRTHarmonic.Planar.Topology.Schoenflies.Disc
-import LatticeProb.Topology.CompactIntervalPath
-import LatticeProb.Topology.SimpleLoopJordanCurve
+import LatticeProb.LQG.MatedCRT.Planar.Topology.Jordan.Complex
+import LatticeProb.LQG.MatedCRT.Planar.Topology.Schoenflies.Disc
+import LatticeProb.Topology.ArcsInPathImages.CompactIntervalPath
+import LatticeProb.Topology.PolygonalChainsAndDisks.SimpleLoopJordanCurve
 
 /-!
 # A component of the intersection of two Jordan domains is a Jordan domain
