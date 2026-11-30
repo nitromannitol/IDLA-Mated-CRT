@@ -288,7 +288,7 @@ the corrected text and the reason. Examples:
 Lake fetches the other dependencies, which are pinned in [`lakefile.lean`](lakefile.lean) and
 [`lake-manifest.json`](lake-manifest.json): Mathlib at `065356127b1dc0016f66b7283ce0ce2c4055aa55`
 and [Lattice-Probability](https://github.com/nitromannitol/Lattice-Probability) at
-`d6a62a31b05650082b76dfa6d43f9602023dd948`. To print the axioms of the main theorems, run
+`4813e841be22ce80bb1ad2d24ba606a63eb98b8a`. To print the axioms of the main theorems, run
 `lake env lean MatedCRT/Audit/CanonicalAxioms.lean`. To build the comparator pair, run
 `lake build MatedCRTAudit`.
 
