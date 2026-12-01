@@ -9,13 +9,10 @@ A Lean 4 formalization of the paper
 > [*Internal DLA on mated-CRT maps*](https://arxiv.org/abs/2211.04891),
 > arXiv:2211.04891.
 
-The paper studies internal DLA, a random growth process on a random planar map that approximates
-a random fractal surface (Liouville quantum gravity). It proves that the growing cluster converges
-to the LQG harmonic ball of the underlying random field, and that the divisible sandpile does the
-same. Every numbered result is stated in Lean, and the two main theorems are proved with no
-unfinished step and no axiom beyond the three standard ones. The proofs assume three statements
-about the mating-of-trees coupling of Duplantier, Miller and Sheffield and the space-filling SLE it
-carries; one also draws on later work.
+In internal DLA, each particle walks until it first leaves the occupied set and settles there.
+On mated-CRT maps, the paper proves that the cluster converges to a Liouville quantum gravity harmonic ball. It proves the same limit for the divisible sandpile.
+Lean proves both convergence theorems assuming [three results about the mating-of-trees coupling and space-filling SLE](#what-is-assumed).
+Every numbered result of the paper is stated in Lean.
 
 ## The paper
 
