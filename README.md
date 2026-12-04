@@ -64,6 +64,9 @@ Both theorems are proved in
 
 The names keep `jordan` from an earlier form of the second hypothesis; the hypothesis is now the interior interval
 input `hI` (see [What is assumed](#what-is-assumed)).
+`closed_1_4_and_1_6_canonical_of_couplingBundle` (`MatedCRT/FirstPass/Derived/CanonicalOfCouplingBundle.lean`) is a
+legacy conditional form outside these two theorems: it still assumes the Jordan frontier of the windows of one coupling
+per `γ`, and neither main theorem uses it.
 
 Each has the shape
 
