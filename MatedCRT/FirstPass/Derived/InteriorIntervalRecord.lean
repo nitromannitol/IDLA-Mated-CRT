@@ -123,6 +123,20 @@ theorem measurable_interiorMeshCode_eval :
         (measurable_snd.comp measurable_fst))
   exact h.stronglyMeasurable
 
+/-- The open inverse is continuous on its window component. -/
+theorem continuousOn_openWindowDiscInv {a u b : ℝ} {η : C(ℝ, ℂ)}
+    (h : HasOpenWindowDiscMap a u b η) :
+    ContinuousOn (openWindowDiscInv a u b η) (windowDomain η a u b) := by
+  have hφ := (isNormalizedOpenDiscMap_openWindowDiscMap h).isOpenDiscMap
+  have hc := LQGMeasureChart.Invariance.continuousOn_invFunOn Metric.isOpen_ball
+    hφ.differentiableOn hφ.injOn
+  rw [hφ.image_ball] at hc
+  refine hc.congr fun x hx => ?_
+  rw [← hφ.image_ball] at hx
+  obtain ⟨w, hw, rfl⟩ := hx
+  exact (openWindowDiscInv_openWindowDiscMap h hw).trans
+    ((hφ.injOn.leftInvOn_invFunOn hw).symm)
+
 open Classical in
 /-- At each visit the recovered coordinate is the normalized inverse chart of the actual curve. -/
 theorem interiorIntervalObs_eval_of_mem_times {a u b ε t : ℝ} {η : C(ℝ, ℂ)}
@@ -133,19 +147,9 @@ theorem interiorIntervalObs_eval_of_mem_times {a u b ε t : ℝ} {η : C(ℝ, �
         openWindowDiscInv a u b η (η t) := by
   classical
   let O := interiorWindowTimes a u b η
-  let U := windowDomain η a u b
   let ψ := openWindowDiscInv a u b η
-  let φ := openWindowDiscMap a u b η
   let rot := unitRotation (ψ (η (ratEnum (Nat.find hgood.2) : ℝ)))
-  have hφ : IsOpenDiscMap U φ := (isNormalizedOpenDiscMap_openWindowDiscMap hgood.1).isOpenDiscMap
-  have hψ : ContinuousOn ψ U := by
-    have hc := LQGMeasureChart.Invariance.continuousOn_invFunOn Metric.isOpen_ball hφ.differentiableOn hφ.injOn
-    rw [hφ.image_ball] at hc
-    refine hc.congr fun x hx => ?_
-    rw [← hφ.image_ball] at hx
-    obtain ⟨w, hw, rfl⟩ := hx
-    exact (openWindowDiscInv_openWindowDiscMap hgood.1 hw).trans
-      ((hφ.injOn.leftInvOn_invFunOn hw).symm)
+  have hψ := continuousOn_openWindowDiscInv hgood.1
   have hopen : IsOpen O := isOpen_Ioo.inter ((isOpen_windowDomain η a u b).preimage η.continuous)
   have hpath : ContinuousWithinAt (fun s => rot * ψ (η s)) O t :=
     (continuousOn_const.mul (hψ.comp η.continuous.continuousOn (fun _ hs => hs.2))) t ht
@@ -160,6 +164,18 @@ theorem interiorIntervalObs_eval_of_mem_times {a u b ε t : ℝ} {η : C(ℝ, �
   filter_upwards [hmem] with n hn
   simp [interiorIntervalObs, hgood, rot, ψ, O, hn]
 
+
+/-- The recovered path is continuous on all the recorded visit times. -/
+theorem continuousOn_interiorIntervalObs_eval {a u b ε : ℝ} {η : C(ℝ, ℂ)}
+    {m : ℤ → ℤ → ℕ} (hgood : interiorWindowGood a u b η) :
+    ContinuousOn (interiorIntervalObs a u b ε η m).eval (interiorWindowTimes a u b η) := by
+  classical
+  let ψ := openWindowDiscInv a u b η
+  let rot := unitRotation (ψ (η (ratEnum (Nat.find hgood.2) : ℝ)))
+  have hpath : ContinuousOn (fun t => rot * ψ (η t)) (interiorWindowTimes a u b η) :=
+    continuousOn_const.mul ((continuousOn_openWindowDiscInv hgood.1).comp
+      η.continuous.continuousOn (fun _ h => h.2))
+  exact hpath.congr fun _ ht => interiorIntervalObs_eval_of_mem_times hgood ht
 
 /-- Membership in the recorded open time set is jointly measurable. -/
 theorem measurableSet_interiorMeshCode_visit :

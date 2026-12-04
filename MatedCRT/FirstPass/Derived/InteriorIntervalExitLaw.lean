@@ -1,5 +1,7 @@
 import MatedCRT.FirstPass.Derived.InteriorIntervalRecord
 import MatedCRT.FirstPass.Derived.WindowChartBGDiscreteLawIntrinsic
+import MatedCRT.FirstPass.Derived.IdentificationTransfer
+import MatedCRT.FirstPass.Derived.GMS21AnnulusLocality
 
 /-!
 # Discrete lifetime laws from interior mesh records
@@ -32,7 +34,7 @@ noncomputable def InteriorMeshCode.exitTime (C : InteriorMeshCode) (ε r speed :
     (walk : ℕ → ℤ) : ℝ≥0∞ := by
   classical
   exact if 0 < speed then
-    ⨅ n : ℕ, if C.inside ε r (walk n) then ⊤ else (n : ℝ≥0∞) / ENNReal.ofReal speed
+    (vExitTime {j | C.inside ε r j} walk : ℝ≥0∞) / ENNReal.ofReal speed
   else ⊤
 
 /-- The lifetime is jointly measurable in the record and the label path. -/
@@ -41,11 +43,10 @@ theorem measurable_interiorMeshCode_exitTime (ε r speed : ℝ) :
   classical
   by_cases hs : 0 < speed
   · simp only [InteriorMeshCode.exitTime, hs, ite_true]
-    refine Measurable.iInf fun n => ?_
-    have hn : Measurable fun q : InteriorMeshCode × (ℕ → ℤ) => q.1.inside ε r (q.2 n) :=
-      measurable_mem_of (A := fun (C : InteriorMeshCode) => {j | C.inside ε r j})
-        (measurableSet_interiorMeshCode_inside ε r) n
-    exact Measurable.ite (measurableSet_setOfPred.2 hn) measurable_const measurable_const
+    have h := FirstPass.Derived.measurable_vExitTime_param
+      (A := fun (C : InteriorMeshCode) => {j | C.inside ε r j})
+      (measurableSet_interiorMeshCode_inside ε r)
+    exact ((measurable_of_countable ENat.toENNReal).comp h).div_const _
   · simp only [InteriorMeshCode.exitTime, hs, ite_false]
     exact measurable_const
 
@@ -71,5 +72,31 @@ theorem measurable_interiorMeshCode_exitLaw (ε r speed : ℝ) :
   funext C
   exact Measure.map_apply
     ((measurable_interiorMeshCode_exitTime ε r speed).comp measurable_prodMk_left) hs
+
+
+open Classical in
+private theorem map_srwLaw_lifetime_eq_of_rows {A : Set ℤ} {m m' : ℤ → ℤ → ℕ}
+    (hrows : ∀ j ∈ A, m j = m' j) (j : ℤ) (speed : ℝ) :
+    let F (x : ℕ → ℤ) : ℝ≥0∞ := if 0 < speed then
+      (vExitTime A x : ℝ≥0∞) / ENNReal.ofReal speed else ⊤
+    (srwLaw m j).map F = (srwLaw m' j).map F := by
+  let g (n : ℕ∞) : ℝ≥0∞ := if 0 < speed then
+    (n : ℝ≥0∞) / ENNReal.ofReal speed else ⊤
+  let F := g ∘ vExitTime A
+  have hF : Measurable F := (measurable_of_countable g).comp (measurable_vExitTime A)
+  have hstop : F ∘ ExitDecomposition.stoppedPath A = F :=
+    funext fun x => congrArg g (ExitDecomposition.vExitTime_stoppedPath A x)
+  have hm := srwLaw_map_stoppedPath_eq_of_rows hrows j
+  have hmap (W : ℤ → ℤ → ℕ) : (srwLaw W j).map F =
+      ((srwLaw W j).map (ExitDecomposition.stoppedPath A)).map F := by
+    rw [Measure.map_map hF (ExitDecomposition.measurable_stoppedPath A), hstop]
+  exact (hmap m).trans ((congrArg (Measure.map F) hm).trans (hmap m').symm)
+
+/-- Matching the transition rows for all inside labels identifies the recorded exit law
+with the law computed using the full weights. -/
+theorem InteriorMeshCode.exitLaw_eq_of_rows (C : InteriorMeshCode) (ε r speed : ℝ)
+    (m : ℤ → ℤ → ℕ) (hrows : ∀ j, C.inside ε r j → C.2.2 j = m j) (j : ℤ) :
+    (C.exitLaw ε r speed j : Measure ℝ≥0∞) = (srwLaw m j).map (C.exitTime ε r speed) :=
+  map_srwLaw_lifetime_eq_of_rows (A := {j | C.inside ε r j}) hrows j speed
 
 end MatedCRT
