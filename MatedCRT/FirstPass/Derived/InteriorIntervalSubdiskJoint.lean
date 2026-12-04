@@ -124,7 +124,7 @@ theorem tendsto_interiorPathGridExit_of_gap_of_eventually {D : C(ℂ, ℝ)} {D�
   let d' : ℕ → ℝ≥0 := fun n => if 0 < d n then d n else 1
   have hd' : ∀ n, 0 < d' n := fun n => by
     by_cases h : 0 < d n <;> simp [d', h]
-  have heq : ∀ᶠ n in atTop, d' n = d n := hd.mono fun n h => if_pos h
+  have heq : ∀ᶠ n in atTop, d' n = d n := hd.mono fun n h => ite_eq_left h
   have hmesh' : Tendsto d' atTop (𝓝 0) := hmesh.congr' (heq.mono fun n h => h.symm)
   exact (tendsto_interiorPathGridExit_of_gap hD hd' hmesh' hp hcross).congr'
     (heq.mono fun n h => by rw [h])
@@ -297,5 +297,223 @@ theorem tendsto_gridCoordsAdj {A : Finset 𝓓(unitDiscOpens, ℝ)} (B : Finset 
     ((continuous_eval.comp ((continuous_snd.comp continuous_fst).prodMk
       ((continuous_eval_const u).comp (continuous_snd.comp (continuous_fst.comp continuous_fst))))).tendsto w₀).comp hw
   exact tendsto_integral_gridExit_of_gap hD hd hmesh hP hcross g.1
+
+theorem gridCoordsAdj_subdiskData (γ a u b r : ℝ) (hr : 0 < r) (hr1 : r < 1) (A : Finset 𝓓(unitDiscOpens, ℝ))
+    (B : Finset (ℝ≥0∞ →ᵇ ℝ)) (d : ℝ≥0) (q : JointSample) :
+    gridCoordsAdj B d u q (subdiskData γ a u b r hr hr1 A q.1) =
+      finCoords A B (interiorSubdiskChartField γ a u b r (LQGMetric.pairJInv ⊤ q.1.1.1, q.1.2),
+        gridExitLawAt d a u b r hr hr1 q.1.2 q.2) :=
+  Prod.ext rfl (funext fun g => (integral_map (measurable_gridExit_of_gap d _).aemeasurable
+    g.1.continuous.measurable.aestronglyMeasurable).symm)
+
+theorem limitCoordsAdj_subdiskData (γ a u b r : ℝ) (hr : 0 < r) (hr1 : r < 1) (A : Finset 𝓓(unitDiscOpens, ℝ))
+    (B : Finset (ℝ≥0∞ →ᵇ ℝ)) (q : JointSample) :
+    limitCoordsAdj B u q (subdiskData γ a u b r hr hr1 A q.1) =
+      finCoords A B (interiorSubdiskChartField γ a u b r (LQGMetric.pairJInv ⊤ q.1.1.1, q.1.2),
+        limitExitLawAt a u b r hr hr1 q.1.2 q.2) :=
+  Prod.ext rfl (funext fun g => (integral_map (measurable_exitTime_of_gap _).aemeasurable
+    g.1.continuous.measurable.aestronglyMeasurable).symm)
+
+/-- The reciprocal mesh `(toNNReal m)⁻¹` is eventually positive and tends to `0` when `m → ∞`. -/
+theorem tendsto_inv_toNNReal {m : ℕ → ℝ} (hm : Tendsto m atTop atTop) :
+    (∀ᶠ n in atTop, 0 < (Real.toNNReal (m n))⁻¹) ∧ Tendsto (fun n => (Real.toNNReal (m n))⁻¹) atTop (𝓝 0) := by
+  refine ⟨(hm.eventually_gt_atTop 0).mono fun n h => ?_, ?_⟩
+  · exact inv_pos.2 (Real.toNNReal_pos.2 h)
+  · rw [← NNReal.tendsto_coe]
+    simp only [NNReal.coe_inv, Real.coe_toNNReal', NNReal.coe_zero]
+    exact tendsto_inv_atTop_zero.comp (tendsto_atTop_mono (fun n => le_max_left _ _) hm)
+
+/-! ### Stage B: the joint convergence -/
+
+/-- **Joint convergence of the subdisk coordinates of two windows.** The finite coordinates of the two pairs
+(subdisk chart field, grid exit law of the interpolated walk law at the marked point from the subdisk) converge jointly
+in law to those of the two pairs (subdisk chart field, exit time law of the limiting path law at the marked point from
+the subdisk), under a joint limit `ν''` that is almost surely a linear time change of the Liouville Brownian law field.
+The mesh of the grid is `(m_{ε_n})⁻¹`, which tends to `0` by `hmε`. -/
+theorem tendsto_integral_subdisk_joint {𝒮 : SpaceFillingSLEModel} (γ : ℝ) (hγ : 0 < γ) (hγ2 : γ < 2)
+    (Ω : Type) [MeasurableSpace Ω] (S : MatedCRTEnv Ω) (hS : S.IsValid 𝒮 γ)
+    (η' : Ω → C(ℝ, ℂ)) (hη' : Measurable η') (hae : ∀ᵐ ω ∂S.P, ⇑(η' ω) = S.η ω)
+    (H : Ω → LQGMetric.DistC) (hH : Measurable H)
+    (hrep : ∀ᵐ ω ∂S.P, ∀ φ : LQGMetric.TestC, S.hC ω φ = H ω φ)
+    (E : Ω → LQGData) (hE : Measurable E) (ε : ℕ → ℝ) (hε0 : ∀ n, 0 < ε n) (_hε : Tendsto ε atTop (𝓝 0))
+    (hmε : Tendsto (fun n => S.mε (ε n)) atTop atTop)
+    (ν'' : Measure JointSample) (hν'' : IsProbabilityMeasure ν'')
+    (hconv : ∀ f : JointSample →ᵇ ℝ,
+      Tendsto (fun n => ∫ ω, f (((LQGMetric.pairJ ⊤ (H ω), E ω), η' ω), interpWalkLaw S η' (ε n) ω) ∂S.P)
+        atTop (𝓝 (∫ q, f q ∂ν'')))
+    (hspeed : ∀ᵐ q ∂ν'', ∃ c : ℝ≥0, c ≠ 0 ∧
+      ∀ z, q.2 z = LatticeProb.timeScalePathKernel c (lbmPathLawField γ q.1.1.1) z)
+    (a u b a' u' b' : ℝ) (_ : a < u) (_ : u < b) (_ : b < a') (_ : a' < u') (_ : u' < b')
+    (r : ℝ) (hr : 0 < r) (hr1 : r < 1)
+    (A A' : Finset 𝓓(unitDiscOpens, ℝ)) (B B' : Finset (ℝ≥0∞ →ᵇ ℝ))
+    (Φ : ((A → ℝ) × (B → ℝ)) × ((A' → ℝ) × (B' → ℝ)) →ᵇ ℝ) :
+    Tendsto (fun n => ∫ ω, Φ
+        (finCoords A B (interiorSubdiskChartField γ a u b r (H ω, η' ω),
+            gridExitLawAt (Real.toNNReal (S.mε (ε n)))⁻¹ a u b r hr hr1 (η' ω) (interpWalkLaw S η' (ε n) ω)),
+          finCoords A' B' (interiorSubdiskChartField γ a' u' b' r (H ω, η' ω),
+            gridExitLawAt (Real.toNNReal (S.mε (ε n)))⁻¹ a' u' b' r hr hr1 (η' ω)
+              (interpWalkLaw S η' (ε n) ω))) ∂S.P)
+      atTop (𝓝 (∫ q, Φ
+        (finCoords A B (interiorSubdiskChartField γ a u b r (LQGMetric.pairJInv ⊤ q.1.1.1, q.1.2),
+            limitExitLawAt a u b r hr hr1 q.1.2 q.2),
+          finCoords A' B' (interiorSubdiskChartField γ a' u' b' r (LQGMetric.pairJInv ⊤ q.1.1.1, q.1.2),
+            limitExitLawAt a' u' b' r hr hr1 q.1.2 q.2)) ∂ν'')) := by
+  classical
+  have hPP := hS.isProbabilityMeasure
+  have hνν := hν''
+  have : PolishSpace C(ℝ, ℂ) := LatticeProb.polishSpace_continuousMap ℝ ℂ
+  have : PolishSpace C(ℂ, ℂ) := LatticeProb.polishSpace_continuousMap ℂ ℂ
+  have : PolishSpace C(ℂ, ℝ) := LatticeProb.polishSpace_continuousMap ℂ ℝ
+  have : PolishSpace PathLawFamily :=
+    LatticeProb.polishSpace_continuousMap ℂ (ProbabilityMeasure (ContinuousPath ℂ))
+  -- the first marginal and the joint samples at level `ε n`
+  let data : Ω → JointSampleData := fun ω => ((LQGMetric.pairJ ⊤ (H ω), E ω), η' ω)
+  have hdata : Measurable data := ((measurable_pairJ_top.comp hH).prodMk hE).prodMk hη'
+  have : SecondCountableTopology JointSample := inferInstance
+  have : SecondCountableTopology (SubdiskData A × SubdiskData A') := inferInstance
+  have : OpensMeasurableSpace (JointSample × (SubdiskData A × SubdiskData A')) := inferInstance
+  let Zn : ℕ → Ω → JointSample := fun n ω => (data ω, interpWalkLaw S η' (ε n) ω)
+  have hZ : ∀ n, AEMeasurable (Zn n) S.P := fun n =>
+    hdata.aemeasurable.prodMk (aemeasurable_interpWalkLaw hS hη' hae (hε0 n))
+  have hνP : ∀ n, IsProbabilityMeasure (S.P.map (Zn n)) := fun n =>
+    (Measure.isProbabilityMeasure_map_iff (hZ n)).2 inferInstance
+  have hmarg : ν''.map Prod.fst = S.P.map data :=
+    FirstPass.Derived.map_fst_eq_map_of_tendsto_integral hdata hconv
+  have hνμ : ∀ n, (S.P.map (Zn n)).map Prod.fst = S.P.map data := fun n => by
+    rw [AEMeasurable.map_map_of_aemeasurable measurable_fst.aemeasurable (hZ n)]
+    rfl
+  have hconv' : ∀ f : JointSample →ᵇ ℝ,
+      Tendsto (fun n => ∫ q, f q ∂(S.P.map (Zn n))) atTop (𝓝 (∫ q, f q ∂ν'')) := fun f => by
+    have heq : ∀ n, ∫ q, f q ∂(S.P.map (Zn n)) = ∫ ω, f (Zn n ω) ∂S.P := fun n =>
+      integral_map (hZ n) f.continuous.aestronglyMeasurable
+    simp only [heq]
+    exact hconv f
+  -- the adjoined coordinates and the functionals
+  let F : JointSampleData → SubdiskData A × SubdiskData A' := fun x =>
+    (subdiskData γ a u b r hr hr1 A x, subdiskData γ a' u' b' r hr hr1 A' x)
+  have hF : Measurable F :=
+    (measurable_subdiskData γ a u b r hr hr1 A).prodMk (measurable_subdiskData γ a' u' b' r hr hr1 A')
+  let G : JointSample → JointSample × (SubdiskData A × SubdiskData A') := fun q => (q, F q.1)
+  have hG : Measurable G := measurable_id.prodMk (hF.comp measurable_fst)
+  obtain ⟨hdpos, hmesh⟩ := tendsto_inv_toNNReal hmε
+  let d : ℕ → ℝ≥0 := fun n => (Real.toNNReal (S.mε (ε n)))⁻¹
+  let fs : ℕ → JointSample × (SubdiskData A × SubdiskData A') →
+      ((A → ℝ) × (B → ℝ)) × ((A' → ℝ) × (B' → ℝ)) := fun n w =>
+    (gridCoordsAdj B (d n) u w.1 w.2.1, gridCoordsAdj B' (d n) u' w.1 w.2.2)
+  let f : JointSample × (SubdiskData A × SubdiskData A') →
+      ((A → ℝ) × (B → ℝ)) × ((A' → ℝ) × (B' → ℝ)) := fun w =>
+    (limitCoordsAdj B u w.1 w.2.1, limitCoordsAdj B' u' w.1 w.2.2)
+  have hfsm : ∀ n, Measurable (fs n) := fun n =>
+    ((measurable_gridCoordsAdj B (d n) u).comp (measurable_fst.prodMk (measurable_fst.comp measurable_snd))).prodMk
+      ((measurable_gridCoordsAdj B' (d n) u').comp (measurable_fst.prodMk (measurable_snd.comp measurable_snd)))
+  have hfm : Measurable f :=
+    ((measurable_limitCoordsAdj B u).comp (measurable_fst.prodMk (measurable_fst.comp measurable_snd))).prodMk
+      ((measurable_limitCoordsAdj B' u').comp (measurable_fst.prodMk (measurable_snd.comp measurable_snd)))
+  -- weak convergence of the adjoined laws
+  let μs : ℕ → ProbabilityMeasure (JointSample × (SubdiskData A × SubdiskData A')) := fun n =>
+    ⟨(S.P.map (Zn n)).map G, (Measure.isProbabilityMeasure_map_iff hG.aemeasurable).2 (hνP n)⟩
+  let μ₀ : ProbabilityMeasure (JointSample × (SubdiskData A × SubdiskData A')) :=
+    ⟨ν''.map G, (Measure.isProbabilityMeasure_map_iff hG.aemeasurable).2 hν''⟩
+  have hmapG : ∀ (p : Measure JointSample) (f' : (JointSample × (SubdiskData A × SubdiskData A')) →ᵇ ℝ),
+      ∫ x, f' x ∂(p.map G) = ∫ q, f' (q, F q.1) ∂p := fun p f' =>
+    integral_map hG.aemeasurable f'.continuous.aestronglyMeasurable
+  have hweak : Tendsto μs atTop (𝓝 μ₀) := by
+    refine ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.2 fun f' => ?_
+    show Tendsto (fun n => ∫ x, f' x ∂((S.P.map (Zn n)).map G)) atTop (𝓝 (∫ x, f' x ∂(ν''.map G)))
+    simp only [hmapG]
+    exact tendsto_integral_comp_prodMk_of_map_fst_eq hνμ hmarg hconv' hF f'
+  -- almost every limiting path crosses both subdisks
+  have hcr := (ae_jointLimit_interiorSubdisk_crossing_of_speed hγ hγ2 hS hη' hH hrep hE hconv hspeed
+    a u b r hr hr1).and
+    (ae_jointLimit_interiorSubdisk_crossing_of_speed hγ hγ2 hS hη' hH hrep hE hconv hspeed a' u' b' r hr hr1)
+  obtain ⟨N, hNsub, hNm, hN0⟩ := exists_measurable_superset_of_null (ae_iff.1 hcr)
+  let good : Set (JointSample × (SubdiskData A × SubdiskData A')) := {x | x.1 ∉ N ∧ x.2 = F x.1.1}
+  have hgoodm : MeasurableSet good :=
+    (measurable_fst hNm.compl).inter
+      ((measurable_snd.prodMk (hF.comp (measurable_fst.comp measurable_fst)))
+        (isClosed_diagonal.measurableSet))
+  have hgood : ∀ᵐ x ∂(μ₀ : Measure (JointSample × (SubdiskData A × SubdiskData A'))), x ∈ good := by
+    refine (ae_map_iff hG.aemeasurable hgoodm).2 ?_
+    filter_upwards [measure_eq_zero_iff_ae_notMem.1 hN0] with q hq
+    exact ⟨hq, rfl⟩
+  have hc : ∀ᵐ x ∂(μ₀ : Measure (JointSample × (SubdiskData A × SubdiskData A'))),
+      Tendsto (fun p : ℕ × (JointSample × (SubdiskData A × SubdiskData A')) => fs p.1 p.2)
+        (atTop ×ˢ 𝓝 x) (𝓝 (f x)) := by
+    filter_upwards [hgood] with x hx
+    obtain ⟨hxN, hxF⟩ := hx
+    have hq : (∀ᵐ p ∂(x.1.2 (x.1.1.2 u) : Measure (ContinuousPath ℂ)),
+        ContinuousPath.exitTime {w | 0 ≤ interiorSubdiskGap a u b r hr hr1 x.1.1.2 w} p ≤
+          ContinuousPath.exitTime (gapDomain (interiorSubdiskGap a u b r hr hr1 x.1.1.2)) p) ∧
+        (∀ᵐ p ∂(x.1.2 (x.1.1.2 u') : Measure (ContinuousPath ℂ)),
+        ContinuousPath.exitTime {w | 0 ≤ interiorSubdiskGap a' u' b' r hr hr1 x.1.1.2 w} p ≤
+          ContinuousPath.exitTime (gapDomain (interiorSubdiskGap a' u' b' r hr hr1 x.1.1.2)) p) :=
+      not_not.1 fun h => hxN (hNsub h)
+    rw [tendsto_iff_seq_tendsto]
+    intro s hs
+    have hn : Tendsto (fun k => (s k).1) atTop atTop := tendsto_fst.comp hs
+    have hw : Tendsto (fun k => (s k).2) atTop (𝓝 x) := tendsto_snd.comp hs
+    have hD1 : x.2.1.2 = interiorSubdiskGap a u b r hr hr1 x.1.1.2 := by rw [hxF]; rfl
+    have hD2 : x.2.2.2 = interiorSubdiskGap a' u' b' r hr hr1 x.1.1.2 := by rw [hxF]; rfl
+    refine Tendsto.prodMk_nhds ?_ ?_
+    · refine tendsto_gridCoordsAdj B u (d := fun k => d (s k).1) (hn.eventually hdpos) (hmesh.comp hn)
+        (w := fun k => ((s k).2.1, (s k).2.2.1)) (w₀ := (x.1, x.2.1))
+        (((continuous_fst.tendsto x).comp hw).prodMk_nhds
+          (((continuous_fst.comp continuous_snd).tendsto x).comp hw)) ?_
+      show ∀ᵐ p ∂(x.1.2 (x.1.1.2 u) : Measure (ContinuousPath ℂ)),
+        ContinuousPath.exitTime {z | 0 ≤ x.2.1.2 z} p ≤ ContinuousPath.exitTime (gapDomain x.2.1.2) p
+      rw [hD1]
+      exact hq.1
+    · refine tendsto_gridCoordsAdj B' u' (d := fun k => d (s k).1) (hn.eventually hdpos) (hmesh.comp hn)
+        (w := fun k => ((s k).2.1, (s k).2.2.2)) (w₀ := (x.1, x.2.2))
+        (((continuous_fst.tendsto x).comp hw).prodMk_nhds
+          (((continuous_snd.comp continuous_snd).tendsto x).comp hw)) ?_
+      show ∀ᵐ p ∂(x.1.2 (x.1.1.2 u') : Measure (ContinuousPath ℂ)),
+        ContinuousPath.exitTime {z | 0 ≤ x.2.2.2 z} p ≤ ContinuousPath.exitTime (gapDomain x.2.2.2) p
+      rw [hD2]
+      exact hq.2
+  have hmain := tendsto_integral_comp_of_ae_tendsto (μ := μ₀) (μs := μs) hweak hfsm hfm hc Φ
+  -- identification of the two sides
+  have hΓm : ∀ n, Measurable fun q : JointSample => Φ (fs n (G q)) := fun n =>
+    Φ.continuous.measurable.comp ((hfsm n).comp hG)
+  have hlhs : ∀ n, ∫ x, Φ (fs n x) ∂(μs n : Measure (JointSample × (SubdiskData A × SubdiskData A'))) =
+      ∫ ω, Φ
+        (finCoords A B (interiorSubdiskChartField γ a u b r (H ω, η' ω),
+            gridExitLawAt (Real.toNNReal (S.mε (ε n)))⁻¹ a u b r hr hr1 (η' ω) (interpWalkLaw S η' (ε n) ω)),
+          finCoords A' B' (interiorSubdiskChartField γ a' u' b' r (H ω, η' ω),
+            gridExitLawAt (Real.toNNReal (S.mε (ε n)))⁻¹ a' u' b' r hr hr1 (η' ω)
+              (interpWalkLaw S η' (ε n) ω))) ∂S.P := fun n => by
+    show ∫ x, Φ (fs n x) ∂((S.P.map (Zn n)).map G) = _
+    have hfn : AEStronglyMeasurable (fun x => Φ (fs n x))
+        (Measure.map G (Measure.map (Zn n) S.P)) :=
+      (Φ.continuous.measurable.comp (hfsm n)).aestronglyMeasurable
+    rw [integral_map hG.aemeasurable hfn, integral_map (hZ n) (hΓm n).aestronglyMeasurable]
+    refine integral_congr_ae (ae_of_all _ fun ω => ?_)
+    show Φ (gridCoordsAdj B (d n) u (Zn n ω) (subdiskData γ a u b r hr hr1 A (Zn n ω).1),
+      gridCoordsAdj B' (d n) u' (Zn n ω) (subdiskData γ a' u' b' r hr hr1 A' (Zn n ω).1)) = _
+    rw [gridCoordsAdj_subdiskData, gridCoordsAdj_subdiskData]
+    show Φ (finCoords A B (interiorSubdiskChartField γ a u b r
+          (LQGMetric.pairJInv ⊤ (LQGMetric.pairJ ⊤ (H ω)), η' ω),
+        gridExitLawAt (d n) a u b r hr hr1 (η' ω) (interpWalkLaw S η' (ε n) ω)),
+      finCoords A' B' (interiorSubdiskChartField γ a' u' b' r
+          (LQGMetric.pairJInv ⊤ (LQGMetric.pairJ ⊤ (H ω)), η' ω),
+        gridExitLawAt (d n) a' u' b' r hr hr1 (η' ω) (interpWalkLaw S η' (ε n) ω))) = _
+    rw [LQGMetric.pairJInv_pairJ]
+  have hrhs : ∫ x, Φ (f x) ∂(μ₀ : Measure (JointSample × (SubdiskData A × SubdiskData A'))) =
+      ∫ q, Φ
+        (finCoords A B (interiorSubdiskChartField γ a u b r (LQGMetric.pairJInv ⊤ q.1.1.1, q.1.2),
+            limitExitLawAt a u b r hr hr1 q.1.2 q.2),
+          finCoords A' B' (interiorSubdiskChartField γ a' u' b' r (LQGMetric.pairJInv ⊤ q.1.1.1, q.1.2),
+            limitExitLawAt a' u' b' r hr hr1 q.1.2 q.2)) ∂ν'' := by
+    show ∫ x, Φ (f x) ∂(ν''.map G) = _
+    have hfn : AEStronglyMeasurable (fun x => Φ (f x)) (Measure.map G ν'') :=
+      (Φ.continuous.measurable.comp hfm).aestronglyMeasurable
+    rw [integral_map hG.aemeasurable hfn]
+    refine integral_congr_ae (ae_of_all _ fun q => ?_)
+    show Φ (limitCoordsAdj B u q (subdiskData γ a u b r hr hr1 A q.1),
+      limitCoordsAdj B' u' q (subdiskData γ a' u' b' r hr hr1 A' q.1)) = _
+    rw [limitCoordsAdj_subdiskData, limitCoordsAdj_subdiskData]
+  have h2 := hmain.congr hlhs
+  rw [hrhs] at h2
+  exact h2
 
 end MatedCRT
