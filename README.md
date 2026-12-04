@@ -62,6 +62,9 @@ Both theorems are proved in
 | Theorem 1.4 | `MatedCRT.FirstPass.Derived.closed_1_4_quantumConeScaling_coneDimension_canonical_of_coupling_jordan_pastFuture` |
 | Theorem 1.6 | `MatedCRT.FirstPass.Derived.closed_1_6_quantumConeScaling_coneDimension_canonical_of_coupling_jordan_pastFuture` |
 
+The names keep `jordan` from an earlier form of the second hypothesis; the hypothesis is now the interior interval
+input `hI` (see [What is assumed](#what-is-assumed)).
+
 Each has the shape
 
 ```lean
