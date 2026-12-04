@@ -87,4 +87,34 @@ theorem interiorMarkedDiscCode_eval_interval {a u b ε t : ℝ} {η : C(ℝ, ℂ
     inv_mul_cancel₀ hc, one_mul]
   exact openWindowDiscMap_openWindowDiscInv h.1 ht.2
 
+
+/-- The interior image is the exact physical set used by the mesh exit test. -/
+theorem interiorMarkedDiscImage_eq {a u b r : ℝ} {η : C(ℝ, ℂ)} (h : interiorWindowGood a u b η)
+    (hr1 : r ≤ 1) :
+    (interiorMarkedDiscCode a u b η ∘ discToPlane) '' ball 0 r =
+      windowDomain η a u b ∩ (fun z => interiorWindowRotation a u b η * openWindowDiscInv a u b η z) ⁻¹'
+        ball 0 r := by
+  let c := interiorWindowRotation a u b η
+  have hc : c ≠ 0 := unitRotation_ne_zero _
+  have hnorm' : ‖c⁻¹‖ = 1 := norm_inv_unitRotation _
+  ext z
+  constructor
+  · rintro ⟨w, hw, rfl⟩
+    have hw' : c⁻¹ * w ∈ ball (0 : ℂ) 1 := by
+      rw [mem_ball_zero_iff, norm_mul, hnorm', one_mul]
+      exact mem_ball_zero_iff.mp (ball_subset_ball hr1 hw)
+    change interiorMarkedDiscCode a u b η (discToPlane w) ∈ _
+    rw [interiorMarkedDiscCode_comp_discToPlane]
+    refine ⟨(isNormalizedOpenDiscMap_openWindowDiscMap h.1).isOpenDiscMap.apply_mem hw', ?_⟩
+    change c * openWindowDiscInv a u b η (openWindowDiscMap a u b η (c⁻¹ * w)) ∈ ball 0 r
+    rw [openWindowDiscInv_openWindowDiscMap h.1 hw', ← mul_assoc, mul_inv_cancel₀ hc, one_mul]
+    exact hw
+  · rintro ⟨hz, hw⟩
+    refine ⟨c * openWindowDiscInv a u b η z, hw, ?_⟩
+    change interiorMarkedDiscCode a u b η (discToPlane (c * openWindowDiscInv a u b η z)) = z
+    rw [interiorMarkedDiscCode_comp_discToPlane]
+    change openWindowDiscMap a u b η (c⁻¹ * (c * openWindowDiscInv a u b η z)) = z
+    rw [← mul_assoc, inv_mul_cancel₀ hc, one_mul]
+    exact openWindowDiscMap_openWindowDiscInv h.1 hz
+
 end MatedCRT

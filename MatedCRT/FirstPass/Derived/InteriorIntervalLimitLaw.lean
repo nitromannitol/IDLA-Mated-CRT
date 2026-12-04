@@ -1,4 +1,5 @@
 import MatedCRT.FirstPass.Derived.InteriorIntervalSubchart
+import MatedCRT.FirstPass.Derived.InteriorIntervalSpeedDecoder
 import MatedCRT.FirstPass.Derived.WindowChartBGJointConvergence
 import Mathlib.MeasureTheory.Measure.GiryMonad
 
@@ -13,7 +14,7 @@ allows the lifetime law to be read from a path-law family and a starting mark.
 set_option autoImplicit false
 
 open Filter MarkovProcess MeasureTheory Metric ProbabilityTheory Set
-open scoped ENNReal Topology
+open scoped ENNReal NNReal Topology
 
 namespace MatedCRT
 
@@ -206,5 +207,37 @@ theorem lintegral_interiorLimitExitLaw (ρ : ProbabilityMeasure ℂ)
       intro w
       exact Kernel.lintegral_deterministic_prod (measurable_fst.comp measurable_fst)
         interiorLimitDrawPath (q₀, w) hH
+
+
+/-- Once the Green scalar is identified with the mean of the raw mixed
+experiment, the same decoder recovers any positive admissible rescaling. -/
+theorem interiorLimitExitSpeed_eq_of_rawMean (ρ : ProbabilityMeasure ℂ)
+    (D : C(ℂ, ℝ)) (Φ : C(ℂ, ℂ)) {K₀ K : PathLawFamily}
+    {median c : ℝ≥0} {A : ℝ≥0∞} (hm : 0 < median) (hc : 0 < c)
+    (hA : 0 < A) (hAf : A < ⊤)
+    (hscale : ∀ z, K z = LatticeProb.timeScalePathKernel (c * median) K₀ z)
+    (hAraw : A = ∫⁻ t, t ∂(interiorLimitExitLaw ρ (D, Φ, K₀) : Measure ℝ≥0∞)) :
+    interiorExitSpeed median A (interiorLimitExitLaw ρ (D, Φ, K) : Measure ℝ≥0∞) = (c : ℝ) := by
+  apply interiorExitSpeed_eq_of_mean hm hc hA hAf
+  have hid : Measurable (fun t : ℝ≥0∞ => t) := measurable_id
+  rw [lintegral_interiorLimitExitLaw ρ D Φ K hid, hAraw,
+    lintegral_interiorLimitExitLaw ρ D Φ K₀ hid]
+  have hU := isOpen_gapDomain D
+  have hm₀ := (ContinuousPath.measurable_exitTime (gapDomain D) hU).lintegral_kernel
+    (κ := interiorLimitDrawPath)
+  have hprod : Measurable (Prod.mk (D, Φ, K₀) : ℂ → LimitExitInput × ℂ) := measurable_prodMk_left
+  have hmeas : Measurable (fun w =>
+      ∫⁻ p, ContinuousPath.exitTime (gapDomain D) p ∂(K₀ (Φ w) : Measure (ContinuousPath ℂ))) :=
+    hm₀.comp hprod
+  calc
+    _ = ∫⁻ w, (∫⁻ p, ContinuousPath.exitTime (gapDomain D) p
+        ∂(K₀ (Φ w) : Measure (ContinuousPath ℂ))) / (↑(c * median) : ℝ≥0∞) ∂(ρ : Measure ℂ) := by
+      apply lintegral_congr
+      intro w
+      rw [hscale]
+      exact lintegral_exitTime_map_timeScalePath hU _ (mul_ne_zero hc.ne' hm.ne')
+    _ = _ := by
+      simp only [ENNReal.coe_mul, div_eq_mul_inv]
+      exact lintegral_mul_const _ hmeas
 
 end MatedCRT

@@ -2,6 +2,7 @@ import MatedCRT.FirstPass.Derived.InteriorIntervalDomainStability
 import MatedCRT.FirstPass.Derived.InteriorIntervalGridExit
 import MatedCRT.FirstPass.Derived.InteriorIntervalExitLaw
 import MatedCRT.FirstPass.Derived.StopAtExitCmpContinuity
+import MatedCRT.Proofs.Sec3.ConvergenceHarmonicFunctions.CellWindow
 import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17Core3B
 
 /-!
@@ -184,5 +185,43 @@ theorem tendsto_interiorPathGridExitLaw {φ : ℂ → ℂ} {f : ℕ → ℂ → 
   have ht := tendsto_interiorPathGridExit hφ hf hchart hd hmesh (hlim ω) hτ (hτ ▸ hω.2)
   rw [← hτ] at ht
   exact (g.continuous.tendsto _).comp ht
+
+
+/-- The grid lifetime of the interpolated original walk is its embedded exit
+step divided by the original deterministic speed. -/
+theorem interiorPathGridExit_interpPathCM {ε m : ℝ} (hm : 0 < m) (η : ℝ → ℂ)
+    (U : Set ℂ) (x : ℕ → ℤ) :
+    interiorPathGridExit (Real.toNNReal m)⁻¹ U (interpPathCM (vertexPoint ε η) hm.le x) =
+      (embeddedExitTime ε η U x : ℝ≥0∞) / ENNReal.ofReal m := by
+  classical
+  have hpos (n : ℕ) : interpPathCM (vertexPoint ε η) hm.le x ((n : ℝ≥0) * (Real.toNNReal m)⁻¹) =
+      vertexPoint ε η (x n) := by
+    have ht : (n : ℝ≥0) * (Real.toNNReal m)⁻¹ = ((n : ℝ) / m).toNNReal := by
+      apply NNReal.eq
+      rw [NNReal.coe_mul, NNReal.coe_inv, Real.coe_toNNReal _ hm.le,
+        Real.coe_toNNReal _ (div_nonneg (Nat.cast_nonneg n) hm.le), NNReal.coe_natCast, div_eq_mul_inv]
+    rw [ht]
+    exact interpolatedWalk_natCast_div hm η x n
+  let A : Set ℤ :=
+    {j | interpPathCM (vertexPoint ε η) hm.le x ((j.toNat : ℝ≥0) * (Real.toNNReal m)⁻¹) ∈ U}
+  have heq : (fun n : ℕ => (n : ℤ) ∉ A) = fun n => vertexPoint ε η (x n) ∉ U := by
+    funext n
+    change (interpPathCM (vertexPoint ε η) hm.le x ((((n : ℤ).toNat : ℕ) : ℝ≥0) *
+      (Real.toNNReal m)⁻¹) ∉ U) = (vertexPoint ε η (x n) ∉ U)
+    rw [Int.toNat_natCast, hpos n]
+  have hstep : vExitTime A (fun n : ℕ => (n : ℤ)) = embeddedExitTime ε η U x := by
+    have hpoint (n : ℕ) : (n : ℤ) ∉ A ↔ x n ∉ {j | vertexPoint ε η j ∈ U} :=
+      Iff.of_eq (congrFun heq n)
+    have hsome : (∃ n : ℕ, (n : ℤ) ∉ A) ↔ ∃ n : ℕ, x n ∉ {j | vertexPoint ε η j ∈ U} :=
+      exists_congr hpoint
+    unfold embeddedExitTime vExitTime
+    by_cases hex : ∃ n : ℕ, (n : ℤ) ∉ A
+    · rw [dite_eq_left hex, dite_eq_left (hsome.mp hex)]
+      congr 1
+      exact Nat.find_congr' fun {n} => hpoint n
+    · rw [dite_eq_right hex, dite_eq_right fun h => hex (hsome.mpr h)]
+  change (vExitTime A (fun n : ℕ => (n : ℤ)) : ℝ≥0∞) * _ = _
+  rw [hstep, div_eq_mul_inv, ENNReal.ofReal, ENNReal.coe_inv]
+  exact (Real.toNNReal_pos.mpr hm).ne'
 
 end MatedCRT
