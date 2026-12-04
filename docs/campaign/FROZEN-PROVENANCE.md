@@ -150,3 +150,45 @@ Reading (MQ-li-14):
 - uniformity in rho: from the printed dependence beta = beta(gamma) (Lemma 3.11, Q3) and the gamma-only choice in its proof (Q4); no sentence of the proof states the order explicitly.
 - Printed-text discrepancies (reading 3; typos in the cited source, not IDLA errata): (i) the PDF prints the (3.38) exponent as t/dist(η(x),∂D) − 2, with no log; the log is marked as corrected in Q2, and the final bound 1 − A(t/dist)^{−ξ} is unaffected. (ii) The k-range is printed with floor and ceiling inside the log; Q2 keeps the printed form. (iii) Q2 prints B_{r/2}(0) where the centre η(x) is meant.
 - Truth: MQ-li-7 (a) and MQ-li-9 give TRUE only if β(γ) is uniform in ρ; the verdict of row 83 stays PENDING TRUTH CHECK for the operator.
+
+## Theorems 1.4 and 1.6: the interior interval input in place of the Jordan frontier (2026-12-04)
+
+Departure from the frozen statements of Theorems 1.4 and 1.6, approved with replacement packet 03 (approved 2026-12-04
+06:26 UTC). The premise `hJ : WindowFrontierJordanGenuineCurve` asks that the frontier of every window be a Jordan
+curve; this does not hold for `6 ≤ κ' < 8`, where the windows of space-filling SLE have pinch points. It is replaced by
+the interior interval input `hI : WindowInteriorIntervalInput (ProbeMi.canonicalSLEModel ν)`
+(`MatedCRT/FirstPass/Derived/WindowInteriorIntervalInput.lean`): on each of the two half-lines, almost surely the window
+`(∓3, ∓2, ∓1)` has an open conformal chart marked at two interior visits, and at every mesh size its mesh code is a
+measurable function of the curve-decorated quantum surface of that half-line. The other premises `ν`, `hcpl`,
+`hDMS : DMSIntrinsicPastFutureIndependenceLaw ν` and the conclusions are unchanged.
+
+Token diff of each frozen declaration (`MatedCRT/FirstPass/Derived/CanonicalCountedFormsCouplingJordan.lean`):
+
+- `closed_1_4_quantumConeScaling_coneDimension_canonical_of_coupling_jordan_pastFuture`:
+  `(hJ : WindowFrontierJordanGenuineCurve)` → `(hI : WindowInteriorIntervalInput (ProbeMi.canonicalSLEModel ν))`.
+  No other token of the statement changes.
+- `closed_1_6_quantumConeScaling_coneDimension_canonical_of_coupling_jordan_pastFuture`: the same binder change.
+
+The proofs go through `bg20LocalSpeedRecoveryInput_canonical_of_interval`
+(`InteriorIntervalCanonicalBridge.lean`), which proves `BG20LocalSpeedRecoveryInput (ProbeMi.canonicalSLEModel ν)` from
+`hcpl`, `hI` and `hDMS`, and the counted forms through local speed recovery (`CanonicalCountedFormsLocalSpeed.lean`).
+The observation of each window is the pair of the chart field of a subdisc of its open chart and the law of the exit
+time of the limiting walk from that subdisc; the time-change constant is the ratio of the median exit times under the
+Liouville Brownian kernel and under that law.
+
+The comparator and the canonical bundle follow (separate commit `eb7b82a3`): the third binder of both comparator
+theorems (`MatedCRTAudit/MainTheorems/Challenge.lean`, `Solution.lean`) is
+`(hLoc : BG20LocalSpeedRecoveryInput (ProbeMi.canonicalSLEModel ν))` in place of
+`(hchart : BG20ChartFieldInput (ProbeMi.canonicalSLEModel ν))`, with `hcpl` and `hTutteLP` unchanged; the third field of
+`CanonicalHypotheses ν` is `localSpeedRecovery : BG20LocalSpeedRecoveryInput (ProbeMi.canonicalSLEModel ν)` in place of
+`chartField : BG20ChartFieldInput (ProbeMi.canonicalSLEModel ν)`, and likewise the field of `ReferenceInputs 𝒮`;
+`canonicalHypotheses_of_coupling_jordan_pastFuture` takes `hI` in place of `hJ`. The chart field input was supplied only
+by the Jordan frontier, so it is no longer a premise of any of these statements. The three zero-cone constructors of
+`CanonicalHypotheses` moved from `GMS21CanonicalTutteLP.lean` to `GMS21CanonicalHypothesesOfZeroCone.lean` (names
+unchanged; binder `hLoc` in place of `hchart`). The single-coupling bundle
+`closed_1_4_and_1_6_canonical_of_couplingBundle` (`CanonicalOfCouplingBundle.lean`) keeps its statement and now calls the
+`_envelope_polygonal` forms directly.
+
+Evidence: full build 20906 jobs with no warning in a new or changed file; `MatedCRTAudit` builds; every `#print axioms`
+of `MatedCRT/Audit/CanonicalAxioms.lean` and of the eight new checks in `DerivedCountedAxioms.lean` reports `propext`,
+`Classical.choice`, `Quot.sound` (the CI count of reports is now 294).

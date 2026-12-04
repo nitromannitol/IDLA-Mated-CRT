@@ -1552,3 +1552,29 @@ Paths relative to `MatedCRT/FirstPass/Derived/`.
 - `#print axioms` of `canonicalHypotheses_of_coupling_jordan_pastFuture` (`MatedCRT/Audit/CanonicalAxioms.lean:41`) and of
   `ZeroConePolygonal.zeroConePolygonalConfiguration_holds` (`MatedCRT/Audit/DerivedCountedAxioms.lean:133`): the audit requires
   propext, Classical.choice, Quot.sound. The CI audit has 283 reports.
+
+### Theorems 1.4 and 1.6 from the interior interval input (2026-12-04)
+
+Paths relative to `MatedCRT/FirstPass/Derived/`. The departure from the frozen statements is recorded in
+FROZEN-PROVENANCE.md; the entries above that name `hJ : WindowFrontierJordanGenuineCurve` for the two main theorems and for
+`canonicalHypotheses_of_coupling_jordan_pastFuture` describe the state before this date.
+- `WindowInteriorIntervalInput.lean`: the approved input `WindowInteriorIntervalInput 𝒮` (with `InteriorMeshCode`,
+  `interiorWindowTimes`, `interiorWindowMark`, `interiorWindowGood`, `interiorIntervalObs`, `InteriorWindowOnHalf`).
+- `InteriorInterval*.lean`: the open chart of a window marked at two interior visits, its Borel and re-embedding
+  invariant chart field (`InteriorIntervalMarkedField.lean`), the subdisc chart and its field
+  (`InteriorIntervalSubdiskChart.lean`), the kernel identity of the chart Liouville Brownian law on the subdisc
+  (`InteriorIntervalSubdiskKernel.lean`), the median-ratio decoder of the time-change constant from the exit-time law of
+  the subdisc (`InteriorIntervalSubdiskDecoder.lean`), the comparison in probability of the recorded exit law with the grid
+  exit law of the interpolated walk (`InteriorIntervalExitLawComparison*.lean`), the joint convergence of the subdisc
+  coordinates of two windows (`InteriorIntervalSubdiskJoint.lean`), their independence on the joint limit
+  (`InteriorIntervalSubdiskIndependence.lean`), and `bg20LocalSpeedRecoveryInput_canonical_of_interval`
+  (`InteriorIntervalCanonicalBridge.lean`): `BG20LocalSpeedRecoveryInput (ProbeMi.canonicalSLEModel ν)` from `hcpl`, `hI`
+  and `hDMS`.
+- `CanonicalCountedFormsLocalSpeed.lean`: `tutteLP_canonical_of_coupling` and the counted forms through
+  `BG20LocalSpeedRecoveryInput` (`hN9_of_bg20LocalSpeedRecovery` in place of `hN9_of_bg20ChartField`).
+- `CanonicalCountedFormsCouplingJordan.lean`: the two main theorems take `hI` in place of `hJ`.
+- `CanonicalHypothesesOfCouplingJordan.lean`, `MatedCRT/Assembly/Canonical.lean`, `MatedCRT/Assembly/Reference.lean`,
+  `GMS21CanonicalHypothesesOfZeroCone.lean` and the comparator pair: the third field or binder is the local speed recovery.
+- `#print axioms` of the two main theorems (`MatedCRT/Audit/CanonicalAxioms.lean`) and of the bridge, of
+  `tutteLP_canonical_of_coupling` and of the six new counted forms (`MatedCRT/Audit/DerivedCountedAxioms.lean`): the audit
+  requires propext, Classical.choice, Quot.sound. The CI audit has 294 reports.

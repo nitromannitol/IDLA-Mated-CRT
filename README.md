@@ -252,7 +252,7 @@ the corrected text and the reason. Examples:
   intentional `sorry`s at the statements.
 - **Standard axioms only.** Six modules under [`MatedCRT/Audit/`](MatedCRT/Audit/)
   print the axioms of the main theorems, of the numbered results and of their ingredients:
-  283 reports in all. `CanonicalAxioms.lean` covers the two main theorems. CI fails on any report other than `propext`,
+  294 reports in all. `CanonicalAxioms.lean` covers the two main theorems. CI fails on any report other than `propext`,
   `Classical.choice` and `Quot.sound`, and on a wrong number of reports.
 - **Independent check.** The comparator pair
   [`MatedCRTAudit/MainTheorems/`](MatedCRTAudit/MainTheorems/) restates Theorems 1.4 and 1.6 at the

@@ -1,16 +1,17 @@
 # REDUCTIONS: the current reduction of each numbered result
 
-Status 2026-11-30. This ledger records the state of 2026-11-05 to 2026-11-13. For Theorems 1.4 and 1.6 it is
+Status 2026-12-04. This ledger records the state of 2026-11-05 to 2026-11-13. For Theorems 1.4 and 1.6 it is
 superseded: both are proved at the canonical model from three inputs, `hcpl` (the mating-of-trees coupling),
-`hJ : WindowFrontierJordanGenuineCurve` and `hDMS : DMSIntrinsicPastFutureIndependenceLaw ν`, by
+`hI : WindowInteriorIntervalInput (ProbeMi.canonicalSLEModel ν)` and `hDMS : DMSIntrinsicPastFutureIndependenceLaw ν`, by
 `closed_1_4/1_6_quantumConeScaling_coneDimension_canonical_of_coupling_jordan_pastFuture`
-(FirstPass/Derived/CanonicalCountedFormsCouplingJordan.lean:43, :59). The comparator form takes
+(FirstPass/Derived/CanonicalCountedFormsCouplingJordan.lean). Until 2026-12-04 the second input was
+`hJ : WindowFrontierJordanGenuineCurve`; the departure is recorded in FROZEN-PROVENANCE.md. The comparator form takes
 `CanonicalHypotheses ν` (Assembly/Canonical.lean) instead: the coupling, the Lévy-Prokhorov comparison `tutteLP`
-and the chart forms `chartField`. `canonicalHypotheses_of_coupling_jordan_pastFuture`
-(FirstPass/Derived/CanonicalHypothesesOfCouplingJordan.lean:40) builds it from the same three inputs, with `tutteLP`
-from `tutteLP_canonical_of_theorem310_quenchedZeroCone` (FirstPass/Derived/GMS21CanonicalTutteLPQuenched.lean:99)
-and `chartField` from `bg20ChartFieldInput_canonical_of_chartSteps_cellSide`
-(FirstPass/Derived/CanonicalCountedFormsChartSteps.lean:76).
+and the local speed recovery `localSpeedRecovery`. `canonicalHypotheses_of_coupling_jordan_pastFuture`
+(FirstPass/Derived/CanonicalHypothesesOfCouplingJordan.lean) builds it from the same three inputs, with `tutteLP`
+from `tutteLP_canonical_of_coupling` (FirstPass/Derived/CanonicalCountedFormsLocalSpeed.lean)
+and `localSpeedRecovery` from `bg20LocalSpeedRecoveryInput_canonical_of_interval`
+(FirstPass/Derived/InteriorIntervalCanonicalBridge.lean).
 
 GMS annulus input audit (2026-11-07): `GMSAnnulusDisconnectionStmt` admits
 the estimate for every `S.IsValid 𝒮 γ` environment. It is the published
