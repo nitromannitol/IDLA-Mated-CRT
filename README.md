@@ -193,6 +193,12 @@ is proved here. They enter as hypotheses of the theorems, not as axioms.
   window `(∓3, ∓2, ∓1)` of the space-filling curve has an open conformal chart marked at two
   interior visits. The mesh code of that window is a measurable function of the curve-decorated
   quantum surface of that half-line.
+  Source: Duplantier–Miller–Sheffield, arXiv:1409.7055, Theorem 1.9 and (1.9), pp. 26–27, for the
+  cuts of the quantum cone and of the wedges along the curve at a fixed time, with Miller–Sheffield,
+  *Imaginary geometry IV*, arXiv:1302.4738, Theorem 1.11, for the flow lines with both forces `−γ²/2`;
+  the chart is the Riemann map of the interior component of the window containing `η(∓2)`, sending
+  `0` to `η(∓2)`, whose inverse sends the first rational interior visit other than `η(∓2)` to the
+  positive real axis.
   Lean: `WindowInteriorIntervalInput`
   ([`MatedCRT/FirstPass/Derived/WindowInteriorIntervalInput.lean`](MatedCRT/FirstPass/Derived/WindowInteriorIntervalInput.lean)),
   hypothesis `hI`.
