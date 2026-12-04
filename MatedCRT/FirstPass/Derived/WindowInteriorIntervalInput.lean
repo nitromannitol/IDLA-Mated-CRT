@@ -54,4 +54,3 @@ def WindowInteriorIntervalInput (𝒮 : SpaceFillingSLEModel) : Prop :=
   InteriorWindowOnHalf 𝒮 1 2 3 (Ici 0)
 
 end MatedCRT
-
