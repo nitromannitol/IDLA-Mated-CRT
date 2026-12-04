@@ -1,6 +1,9 @@
 import MatedCRT.FirstPass.Derived.InteriorIntervalLimitCrossing
 import MatedCRT.FirstPass.Derived.InteriorIntervalPathExit
 import MatedCRT.FirstPass.Derived.InteriorIntervalGridExit
+import MatedCRT.FirstPass.Derived.InteriorIntervalSubdiskKernel
+import MatedCRT.FirstPass.Derived.WindowChartBGIndependence
+import MatedCRT.FirstPass.Derived.FixedMarginalAdjoin
 
 /-!
 # Grid exit laws for varying gap functions
@@ -13,9 +16,10 @@ Skorokhod representation.
 
 set_option autoImplicit false
 
-open Filter MarkovProcess MeasureTheory Metric Set
+open Filter MarkovProcess MeasureTheory ProbabilityTheory Metric Set
 open _root_.HarmonicBalls
-open scoped ENNReal NNReal Topology BoundedContinuousFunction
+open scoped ENNReal NNReal Topology BoundedContinuousFunction Distributions
+open MatedCRT.FirstPass.Derived (LQGData)
 
 namespace MatedCRT
 
@@ -200,5 +204,98 @@ theorem tendsto_gridExitLaw_of_gap {D : C(ℂ, ℝ)} {Dₙ : ℕ → C(ℂ, ℝ)
         g.continuous.measurable.aestronglyMeasurable]
   simp only [hl, hn]
   exact tendsto_integral_gridExit_of_gap hD (Eventually.of_forall hd) hmesh hP hcross g
+
+/-! ### Stage B: the coordinates of one window -/
+
+/-- The grid exit law at mesh `d` of the path law `K (η u)` from the subdisk `{interiorSubdiskGap > 0}`. -/
+noncomputable def gridExitLawAt (d : ℝ≥0) (a u b r : ℝ) (hr : 0 < r) (hr1 : r < 1) (η : C(ℝ, ℂ))
+    (K : PathLawFamily) : ProbabilityMeasure ℝ≥0∞ :=
+  (K (η u)).map (interiorPathGridExit d (gapDomain (interiorSubdiskGap a u b r hr hr1 η)))
+
+/-- The exit time law of the path law `K (η u)` from the subdisk `{interiorSubdiskGap > 0}`. -/
+noncomputable def limitExitLawAt (a u b r : ℝ) (hr : 0 < r) (hr1 : r < 1) (η : C(ℝ, ℂ))
+    (K : PathLawFamily) : ProbabilityMeasure ℝ≥0∞ :=
+  (K (η u)).map (ContinuousPath.exitTime (gapDomain (interiorSubdiskGap a u b r hr hr1 η)))
+
+/-- The coordinates adjoined for one window: the chart field coordinates and the gap function of the subdisk. -/
+abbrev SubdiskData (A : Finset 𝓓(unitDiscOpens, ℝ)) : Type := (A → ℝ) × C(ℂ, ℝ)
+
+/-- The adjoined coordinates of the subdisk of the window `(a, u, b)`, read off (field coordinates, `E`, curve). -/
+noncomputable def subdiskData (γ a u b r : ℝ) (hr : 0 < r) (hr1 : r < 1) (A : Finset 𝓓(unitDiscOpens, ℝ))
+    (x : JointSampleData) : SubdiskData A :=
+  (fun i => interiorSubdiskChartField γ a u b r (LQGMetric.pairJInv ⊤ x.1.1, x.2) i,
+    interiorSubdiskGap a u b r hr hr1 x.2)
+
+theorem measurable_subdiskData (γ a u b r : ℝ) (hr : 0 < r) (hr1 : r < 1) (A : Finset 𝓓(unitDiscOpens, ℝ)) :
+    Measurable (subdiskData γ a u b r hr hr1 A) := by
+  have hf : Measurable fun x : JointSampleData =>
+      interiorSubdiskChartField γ a u b r (LQGMetric.pairJInv ⊤ x.1.1, x.2) :=
+    (measurable_interiorSubdiskChartField γ a u b hr hr1).comp
+      (((LQGMetric.measurable_pairJInv ⊤).comp (measurable_fst.comp measurable_fst)).prodMk measurable_snd)
+  exact (Measurable.of_eval fun (i : A) => (measurable_pi_apply (i : 𝓓(unitDiscOpens, ℝ))).comp hf).prodMk
+    ((measurable_interiorSubdiskGap a u b r hr hr1).comp measurable_snd)
+
+/-- The finite coordinates of the grid exit law at mesh `d` from the start `q.2 (q.1.2 u)`, read off the sample `q`
+and the adjoined coordinates `y`. -/
+noncomputable def gridCoordsAdj {A : Finset 𝓓(unitDiscOpens, ℝ)} (B : Finset (ℝ≥0∞ →ᵇ ℝ)) (d : ℝ≥0) (u : ℝ)
+    (q : JointSample) (y : SubdiskData A) : (A → ℝ) × (B → ℝ) :=
+  (y.1, fun g => ∫ p, g.1 (interiorPathGridExit d (gapDomain y.2) p) ∂(q.2 (q.1.2 u) : Measure (ContinuousPath ℂ)))
+
+/-- The finite coordinates of the exit time law from the start `q.2 (q.1.2 u)`. -/
+noncomputable def limitCoordsAdj {A : Finset 𝓓(unitDiscOpens, ℝ)} (B : Finset (ℝ≥0∞ →ᵇ ℝ)) (u : ℝ)
+    (q : JointSample) (y : SubdiskData A) : (A → ℝ) × (B → ℝ) :=
+  (y.1, fun g => ∫ p, g.1 (ContinuousPath.exitTime (gapDomain y.2) p) ∂(q.2 (q.1.2 u) : Measure (ContinuousPath ℂ)))
+
+/-- The integrals of a bounded continuous function of a Borel functional of `(D, path)` under varying path laws are
+Borel. -/
+theorem measurable_integral_comp_exit {P : Type*} [MeasurableSpace P]
+    {μf : P → ProbabilityMeasure (ContinuousPath ℂ)} {Df : P → C(ℂ, ℝ)}
+    (hμ : Measurable μf) (hD : Measurable Df) {Fn : C(ℂ, ℝ) × ContinuousPath ℂ → ℝ≥0∞} (hFn : Measurable Fn)
+    (g : ℝ≥0∞ →ᵇ ℝ) :
+    Measurable fun p => ∫ x, g (Fn (Df p, x)) ∂(μf p : Measure (ContinuousPath ℂ)) := by
+  let κ : Kernel P (ContinuousPath ℂ) :=
+    ⟨fun p => (μf p : Measure (ContinuousPath ℂ)), measurable_subtype_coe.comp hμ⟩
+  have : IsMarkovKernel κ := ⟨fun p => by
+    show IsProbabilityMeasure (μf p : Measure (ContinuousPath ℂ))
+    infer_instance⟩
+  have hG : Measurable fun q : P × ContinuousPath ℂ => g (Fn (Df q.1, q.2)) :=
+    g.continuous.measurable.comp (hFn.comp ((hD.comp measurable_fst).prodMk measurable_snd))
+  exact (hG.stronglyMeasurable.integral_kernel_prod_right' (κ := κ)).measurable
+
+/-- The path law at the marked point is Borel in the sample. -/
+theorem measurable_marked_law (u : ℝ) :
+    Measurable fun q : JointSample => (q.2 (q.1.2 u) : ProbabilityMeasure (ContinuousPath ℂ)) :=
+  (continuous_eval.comp (continuous_snd.prodMk
+    ((continuous_eval_const u).comp (continuous_snd.comp continuous_fst)))).measurable
+
+theorem measurable_gridCoordsAdj {A : Finset 𝓓(unitDiscOpens, ℝ)} (B : Finset (ℝ≥0∞ →ᵇ ℝ)) (d : ℝ≥0) (u : ℝ) :
+    Measurable fun w : JointSample × SubdiskData A => gridCoordsAdj B d u w.1 w.2 := by
+  refine Measurable.prodMk (measurable_fst.comp measurable_snd) (Measurable.of_eval fun g => ?_)
+  exact measurable_integral_comp_exit (μf := fun w : JointSample × SubdiskData A => (w.1.2 (w.1.1.2 u) :
+      ProbabilityMeasure (ContinuousPath ℂ))) ((measurable_marked_law u).comp measurable_fst)
+    (measurable_snd.comp measurable_snd) (measurable_interiorPathGridExit d) g.1
+
+theorem measurable_limitCoordsAdj {A : Finset 𝓓(unitDiscOpens, ℝ)} (B : Finset (ℝ≥0∞ →ᵇ ℝ)) (u : ℝ) :
+    Measurable fun w : JointSample × SubdiskData A => limitCoordsAdj B u w.1 w.2 := by
+  refine Measurable.prodMk (measurable_fst.comp measurable_snd) (Measurable.of_eval fun g => ?_)
+  exact measurable_integral_comp_exit (μf := fun w : JointSample × SubdiskData A => (w.1.2 (w.1.1.2 u) :
+      ProbabilityMeasure (ContinuousPath ℂ))) ((measurable_marked_law u).comp measurable_fst)
+    (measurable_snd.comp measurable_snd) measurable_exitTime_gapDomain g.1
+
+/-- **Convergence of the coordinates of one window.** -/
+theorem tendsto_gridCoordsAdj {A : Finset 𝓓(unitDiscOpens, ℝ)} (B : Finset (ℝ≥0∞ →ᵇ ℝ)) (u : ℝ)
+    {d : ℕ → ℝ≥0} (hd : ∀ᶠ n in atTop, 0 < d n) (hmesh : Tendsto d atTop (𝓝 0))
+    {w : ℕ → JointSample × SubdiskData A} {w₀ : JointSample × SubdiskData A} (hw : Tendsto w atTop (𝓝 w₀))
+    (hcross : ∀ᵐ p ∂(w₀.1.2 (w₀.1.1.2 u) : Measure (ContinuousPath ℂ)),
+      ContinuousPath.exitTime {z | 0 ≤ w₀.2.2 z} p ≤ ContinuousPath.exitTime (gapDomain w₀.2.2) p) :
+    Tendsto (fun k => gridCoordsAdj B (d k) u (w k).1 (w k).2) atTop (𝓝 (limitCoordsAdj B u w₀.1 w₀.2)) := by
+  refine Tendsto.prodMk_nhds (((continuous_fst.comp continuous_snd).tendsto w₀).comp hw) ?_
+  refine tendsto_pi_nhds.2 fun g => ?_
+  have hD : Tendsto (fun k => (w k).2.2) atTop (𝓝 w₀.2.2) :=
+    ((continuous_snd.comp continuous_snd).tendsto w₀).comp hw
+  have hP : Tendsto (fun k => (w k).1.2 ((w k).1.1.2 u)) atTop (𝓝 (w₀.1.2 (w₀.1.1.2 u))) :=
+    ((continuous_eval.comp ((continuous_snd.comp continuous_fst).prodMk
+      ((continuous_eval_const u).comp (continuous_snd.comp (continuous_fst.comp continuous_fst))))).tendsto w₀).comp hw
+  exact tendsto_integral_gridExit_of_gap hD hd hmesh hP hcross g.1
 
 end MatedCRT
