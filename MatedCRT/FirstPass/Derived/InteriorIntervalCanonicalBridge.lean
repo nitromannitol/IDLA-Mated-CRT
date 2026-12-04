@@ -1,4 +1,5 @@
-import MatedCRT.FirstPass.Derived.CanonicalCountedFormsCouplingJordan
+import MatedCRT.FirstPass.Derived.CanonicalCountedFormsLocalSpeed
+import MatedCRT.FirstPass.Derived.SheffieldWangEnvelopeHolds
 import MatedCRT.FirstPass.Derived.CanonicalCountedFormsChartSteps
 import MatedCRT.FirstPass.Derived.InteriorIntervalSubdiskIndependence
 import MatedCRT.FirstPass.Derived.InteriorIntervalSubdiskKernel

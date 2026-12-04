@@ -21,6 +21,8 @@ import MatedCRT.FirstPass.Derived.ZeroConePolygonalConfigurationHolds
 import MatedCRT.FirstPass.Derived.ZeroConePolygonalConfigurationOfCoupling
 import MatedCRT.FirstPass.S2y.ConeFieldScalingHolds
 import MatedCRT.FirstPass.S6r.ShortWindowHolds
+import MatedCRT.FirstPass.Derived.InteriorIntervalCanonicalBridge
+import MatedCRT.FirstPass.Derived.CanonicalCountedFormsLocalSpeed
 
 /-!
 # Axiom audit of the derived counted forms
@@ -140,3 +142,15 @@ Each line must print only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms MatedCRT.Lemma68Window.annulusIterateConeTransfer_holds
 -- The prevalence of good radii in short windows, with no hypothesis.
 #print axioms MatedCRT.Lemma68Window.shortWindowGoodRadiusPrevalence_holds
+
+-- The local speed recovery input at the canonical model from the interior interval input.
+#print axioms MatedCRT.FirstPass.Derived.bg20LocalSpeedRecoveryInput_canonical_of_interval
+-- The Tutte-type estimate at the canonical model from the couplings.
+#print axioms MatedCRT.FirstPass.Derived.tutteLP_canonical_of_coupling
+-- The counted forms through the local speed recovery input.
+#print axioms MatedCRT.FirstPass.Derived.closed_1_4_quantumConeScaling_coneDimension_markovLimit_noHN5_noHN8_tutteLP_localSpeed
+#print axioms MatedCRT.FirstPass.Derived.closed_1_6_quantumConeScaling_coneDimension_markovLimit_noHN5_noHN8_tutteLP_localSpeed
+#print axioms MatedCRT.FirstPass.Derived.closed_1_4_quantumConeScaling_coneDimension_markovLimit_canonical_of_coupling_tutteLP_localSpeed
+#print axioms MatedCRT.FirstPass.Derived.closed_1_6_quantumConeScaling_coneDimension_markovLimit_canonical_of_coupling_tutteLP_localSpeed
+#print axioms MatedCRT.FirstPass.Derived.closed_1_4_quantumConeScaling_coneDimension_canonical_of_coupling_tutteLP_localSpeed
+#print axioms MatedCRT.FirstPass.Derived.closed_1_6_quantumConeScaling_coneDimension_canonical_of_coupling_tutteLP_localSpeed

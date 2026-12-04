@@ -66,7 +66,7 @@ Each has the shape
 
 ```lean
 theorem closed_1_4_..._pastFuture (ν : ℝ → Measure SLEPathCode)
-    (hcpl : ...) (hJ : WindowFrontierJordanGenuineCurve)
+    (hcpl : ...) (hI : WindowInteriorIntervalInput (ProbeMi.canonicalSLEModel ν))
     (hDMS : DMSIntrinsicPastFutureIndependenceLaw ν) :
     ConvergenceOfIDLAStmt (ProbeMi.canonicalSLEModel ν)
 ```
@@ -186,17 +186,13 @@ is proved here. They enter as hypotheses of the theorems, not as axioms.
   Source: Duplantier–Miller–Sheffield, *Liouville quantum gravity as a mating of trees*,
   arXiv:1409.7055, Theorem 1.9; the curve is that of Miller–Sheffield, *Imaginary geometry IV*,
   Theorem 1.16. Lean: the record `IsMatingOfTreesCoupling` of Lattice-Probability, hypothesis `hcpl`.
-- **Jordan frontiers of the windows.** Take the correlated Brownian pair above and times
-  `a < u < b`. Almost surely there is a continuous proper surjection `g : ℝ → ℂ`. It merges
-  exactly the times identified by the pair, and `g(u)` is an interior point of `g([a, b])`. The
-  boundary of the component of that interior containing `g(u)` is a Jordan curve.
-  Sources: Duplantier–Miller–Sheffield, Theorem 1.9, (1.8) and Lemmas 8.9 and 8.15.
-  Gwynne–Holden–Miller–Sun, arXiv:1510.04687, Theorem 1.1.
-  Berestycki–Gwynne, arXiv:2003.10320, p. 62, the proof of Lemma 7.21 (p. 64) and Section 2.2.2.
-  Gwynne–Sung, Ann. Probab., p. 672. Kerékjártó, in the form of Bonino, Proc. Amer. Math. Soc.,
-  Section 3. Lean: `WindowFrontierJordanGenuineCurve`
-  ([`MatedCRT/FirstPass/Derived/WindowFrontierJordanGenuineCurve.lean`](MatedCRT/FirstPass/Derived/WindowFrontierJordanGenuineCurve.lean)),
-  hypothesis `hJ`.
+- **Interior interval input of the windows.** On each of the two half-lines, almost surely the
+  window `(∓3, ∓2, ∓1)` of the space-filling curve has an open conformal chart marked at two
+  interior visits. The mesh code of that window is a measurable function of the curve-decorated
+  quantum surface of that half-line.
+  Lean: `WindowInteriorIntervalInput`
+  ([`MatedCRT/FirstPass/Derived/WindowInteriorIntervalInput.lean`](MatedCRT/FirstPass/Derived/WindowInteriorIntervalInput.lean)),
+  hypothesis `hI`.
 - **Stationarity and past–future independence.** In every coupling as above, the quantum cone
   decorated by the curve has the same law after recentring at any time `t`. The parts traced
   before time `0` and after time `0`, taken as curve-decorated wedges, are independent.

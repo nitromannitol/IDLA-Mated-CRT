@@ -1,13 +1,17 @@
-import MatedCRT.FirstPass.Derived.CanonicalCountedFormsCouplingJordan
+import MatedCRT.FirstPass.Derived.CanonicalCountedFormsEnvelopePolygonal
+import MatedCRT.FirstPass.Derived.SheffieldWangEnvelopeHolds
+import MatedCRT.FirstPass.Derived.ZeroConePolygonalConfigurationHolds
+import MatedCRT.FirstPass.Derived.ZeroConeLemmaA4LawFinal
 import MatedCRT.FirstPass.Derived.WindowFrontierJordanOfCoupling
 import MatedCRT.FirstPass.Derived.DMSIndependenceLawOfCoupling
 
 /-!
 # Theorems 1.4 and 1.6 at the canonical model from one coupling per `γ`
 
-`CanonicalCountedFormsCouplingJordan.lean` proves Theorems 1.4 and 1.6 at the canonical space-filling SLE model
-`ProbeMi.canonicalSLEModel ν` from three premises: the mating-of-trees couplings `hcpl` with code law `ν (16 / γ²)`, the
-Jordan frontier of the windows `hJ`, and the past/future independence law `hDMS ν`. Each of the last two follows
+`CanonicalCountedFormsEnvelopePolygonal.lean` proves Theorems 1.4 and 1.6 at the canonical space-filling SLE model
+`ProbeMi.canonicalSLEModel ν` from three premises, once the polygonal configuration and the envelope bounds are
+proved: the mating-of-trees couplings `hcpl` with code law `ν (16 / γ²)`, the Jordan frontier of the windows `hJ`, and
+the past/future independence law `hDMS ν`. Each of the last two follows
 from one coupling per `γ` (`windowFrontierJordanGenuineCurve_of_coupling`,
 `dmsIntrinsicPastFutureIndependenceLaw_of_coupling`), so a single coupling per `γ` on the sample space `ℝ` carrying
 the code law, the Jordan windows of its area-parametrized curve and one pair of versions of the cone field and the curve
@@ -67,13 +71,22 @@ theorem closed_1_4_and_1_6_canonical_of_couplingBundle (ν : ℝ → Measure SLE
       ⟨P γ hγ0 hγ2, X γ hγ0 hγ2, X₀ γ hγ0 hγ2, hIG₀ γ hγ0 hγ2, B γ hγ0 hγ2, B' γ hγ0 hγ2, B₀ γ hγ0 hγ2,
         B₀' γ hγ0 hγ2, U γ hγ0 hγ2, ηL γ hγ0 hγ2, η γ hγ0 hγ2, η₀ γ hγ0 hγ2, bm γ hγ0 hγ2, D γ hγ0 hγ2,
         hJord γ hγ0 hγ2⟩
+  have hpoly : ∀ (γ : ℝ) (hγ : γ ∈ Ioo (0 : ℝ) 2) {P : Measure ℝ} {X X₀ hIG₀ : ℝ → Field}
+      {B B' B₀ B₀' : ℝ≥0 → ℝ → ℝ} {U : ℝ → ℝ} {ηL η η₀ : ℝ → C(ℝ, ℂ)} {bm : ℝ → Path2}
+      (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm),
+      ZeroConePolygonalConfiguration D hγ :=
+    fun γ hγ {_ _ _ _ _ _ _ _ _ _ _ _ _} D =>
+      ZeroConePolygonal.zeroConePolygonalConfiguration_of_lemmaA4Law D hγ
+        (zeroConeUniformRootLemmaA4Law_holds γ hγ)
   have hDMS : DMSIntrinsicPastFutureIndependenceLaw ν :=
     dmsIntrinsicPastFutureIndependenceLaw_of_coupling fun γ hγ0 hγ2 =>
       ⟨ℝ, inferInstance, P γ hγ0 hγ2, X γ hγ0 hγ2, X₀ γ hγ0 hγ2, hIG₀ γ hγ0 hγ2, B γ hγ0 hγ2, B' γ hγ0 hγ2,
         B₀ γ hγ0 hγ2, B₀' γ hγ0 hγ2, U γ hγ0 hγ2, ηL γ hγ0 hγ2, η γ hγ0 hγ2, η₀ γ hγ0 hγ2, bm γ hγ0 hγ2,
         D γ hγ0 hγ2, hcode γ hγ0 hγ2, H γ hγ0 hγ2, η' γ hγ0 hγ2, hHm γ hγ0 hγ2, hHae γ hγ0 hγ2,
         hη'm γ hγ0 hγ2, hη'ae γ hγ0 hγ2, hstat γ hγ0 hγ2, hindep γ hγ0 hγ2⟩
-  exact ⟨closed_1_4_quantumConeScaling_coneDimension_canonical_of_coupling_jordan_pastFuture ν hcpl hJ hDMS,
-    closed_1_6_quantumConeScaling_coneDimension_canonical_of_coupling_jordan_pastFuture ν hcpl hJ hDMS⟩
+  exact ⟨closed_1_4_quantumConeScaling_coneDimension_canonical_of_coupling_envelope_polygonal ν hcpl hpoly
+      sheffieldWangEnvelope_holds hJ hDMS,
+    closed_1_6_quantumConeScaling_coneDimension_canonical_of_coupling_envelope_polygonal ν hcpl hpoly
+      sheffieldWangEnvelope_holds hJ hDMS⟩
 
 end MatedCRT.FirstPass.Derived
