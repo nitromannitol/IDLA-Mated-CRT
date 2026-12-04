@@ -8,7 +8,7 @@ import MatedCRT.FirstPass.Derived.MepsScalingOfLower
 import MatedCRT.FirstPass.Derived.CoreGffLowerOfLemma69
 import MatedCRT.FirstPass.S6j.ExitTimeLowerTail
 import MatedCRT.FirstPass.Derived.RandomWalkToLBMStmtOfBG20
-import MatedCRT.FirstPass.Derived.HN9OfChartField
+import MatedCRT.FirstPass.Derived.HN9OfLocalSpeedRecovery
 import MatedCRT.Steps.Sec2.BoundedExitTimeRV
 import MatedCRT.FirstPass.Derived.CanonicalHasReferenceEnvironments
 import MatedCRT.FirstPass.Derived.WholePlaneClockFixedStartOfLocalLimit
@@ -34,8 +34,8 @@ import MatedCRT.Proofs.Sec2.ConeFamilyFunctional.Main
 
 `ReferenceInputs 𝒮 ν` collects, for a model `𝒮`, a normalized space-filling SLE law `ν` of `𝒮`, the SLE closure
 inputs, valid environments on `ℝ` (`HasReferenceEnvironments 𝒮`), the uniform-start invariance principle
-(`GMS21UniformStartInput 𝒮`) and the chart forms of Berestycki-Gwynne, Lemmas 7.20 and 7.21
-(`BG20ChartFieldInput 𝒮`). From these, seven fields of `RemainingHypotheses 𝒮` (`MatedCRT/Assembly/Remaining.lean`)
+(`GMS21UniformStartInput 𝒮`) and the local speed recovery of Berestycki-Gwynne, Lemma 7.18 from Lemmas 7.20-7.22
+(`BG20LocalSpeedRecoveryInput 𝒮`). From these, seven fields of `RemainingHypotheses 𝒮` (`MatedCRT/Assembly/Remaining.lean`)
 are theorems: Theorem 2.11 (`randomWalkToLBM`), Lemmas 2.14 and 2.16 (`greenKernelUpperBound`,
 `greenKernelLowerBound`), the scaling of the expected exit time (`mepsScaling`), the corrected Lemma 3.2
 (`discreteHolderContinuityCorrected`), Lemma 3.4 (`integralConvergenceGreenFunction`) and the lower surplus estimate
@@ -43,7 +43,7 @@ of Lemma 5.3 (`meanValueSurplusLower`), and so are the interior and boundary ste
 (`dirichletInterior`, `dirichletBoundary`) and the measurable selection of Lemma 4.6 (`odometerMeasurableSelection`;
 see below):
 
-* Theorem 2.11: `randomWalkToLBMStmt_of_markovLimit_bg20ChartField`;
+* Theorem 2.11: `randomWalkToLBMStmt_of_markovLimit_bg20LocalSpeedRecovery`;
 * Lemmas 2.14 and 2.16: `FirstPass.Derived.greenKernelUpperBoundStmt_of_reference` and
   `FirstPass.Derived.greenKernelLowerBoundStmt_of_reference`, with the full one-sided mating-rigid set
   `exists_matingRigidLEOn_full_derived`;
@@ -123,7 +123,7 @@ theorem coneHarmonicBallLocalityStep_holds : ConeHarmonicBallLocalityStep := by
     exact iff_of_true hω (Set.mem_univ _)
 
 /-- A model `𝒮` with normalized space-filling SLE law `ν`, the SLE closure inputs, valid environments on `ℝ`, the
-uniform-start invariance principle and the chart forms of Berestycki-Gwynne, Lemmas 7.20 and 7.21. -/
+uniform-start invariance principle and the local speed recovery of Berestycki-Gwynne, Lemma 7.18 from Lemmas 7.20-7.22. -/
 structure ReferenceInputs (𝒮 : SpaceFillingSLEModel) (ν : ℝ → Measure SLEPathCode) : Prop where
   /-- `𝒮` has the normalized space-filling SLE law `ν`. -/
   law : HasNormalizedSLELaw 𝒮 ν
@@ -133,8 +133,8 @@ structure ReferenceInputs (𝒮 : SpaceFillingSLEModel) (ν : ℝ → Measure SL
   uniformStart : GMS21UniformStartInput 𝒮
   /-- Valid environments of `𝒮` on `ℝ` for every `0 < γ < 2`. -/
   referenceEnvironments : HasReferenceEnvironments 𝒮
-  /-- The chart forms of Berestycki-Gwynne, Lemmas 7.20 and 7.21. -/
-  chartField : BG20ChartFieldInput 𝒮
+  /-- The local speed recovery of Berestycki-Gwynne, Lemma 7.18 from Lemmas 7.20-7.22. -/
+  localSpeedRecovery : BG20LocalSpeedRecoveryInput 𝒮
 
 /-- `ReferenceInputs 𝒮 ν`: the hypotheses of the main theorems for every model, with no further field. -/
 structure ReferenceHypotheses (𝒮 : SpaceFillingSLEModel) (ν : ℝ → Measure SLEPathCode) : Prop
@@ -158,8 +158,8 @@ theorem greenKernelLowerBound (H : ReferenceInputs 𝒮 ν) : GreenKernelLowerBo
 
 /-- **Theorem 2.11** (Berestycki-Gwynne, Theorem 1.2) from `ReferenceInputs`. -/
 theorem randomWalkToLBM (H : ReferenceInputs 𝒮 ν) : RandomWalkToLBMStmt 𝒮 :=
-  randomWalkToLBMStmt_of_markovLimit_bg20ChartField H.law H.sleModelClosure H.uniformStart H.referenceEnvironments
-    H.chartField
+  randomWalkToLBMStmt_of_markovLimit_bg20LocalSpeedRecovery H.law H.sleModelClosure H.uniformStart
+    H.referenceEnvironments H.localSpeedRecovery
 
 /-- **Lemma 2.18** from `ReferenceInputs`, through Lemma 2.14. -/
 theorem exitTimeUpperBound (H : ReferenceInputs 𝒮 ν) : ExitTimeUpperBoundStmt 𝒮 :=
@@ -319,7 +319,7 @@ theorem referenceInputs_canonical (ν : ℝ → Measure SLEPathCode) (H : Canoni
     referenceEnvironments := Sec1.hasReferenceEnvironments_canonical_of_coupling_wholePlane_fixedStart ν
       H.matingOfTreesCoupling hfix
       (Sec1.wholePlane_fixedStart_strictMono_of_oneStart FirstPass.Derived.gaussianClock_oneStart hfix)
-    chartField := H.chartField }
+    localSpeedRecovery := H.localSpeedRecovery }
 
 /-- `ReferenceHypotheses` at the canonical model from `CanonicalHypotheses ν`. -/
 theorem referenceHypotheses_canonical (ν : ℝ → Measure SLEPathCode) (H : CanonicalHypotheses ν) :

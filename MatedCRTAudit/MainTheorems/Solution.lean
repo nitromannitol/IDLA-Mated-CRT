@@ -1,6 +1,6 @@
 import MatedCRT.Draft.Section1
 import MatedCRT.FirstPass.SLERef.CanonicalModel
-import MatedCRT.FirstPass.Derived.HN9OfChartField
+import MatedCRT.FirstPass.Derived.HN9OfLocalSpeedRecovery
 import MatedCRT.FirstPass.Derived.GMS21UniformStartOfSelectedProkhorov
 import MatedCRT.Assembly.Canonical
 
@@ -35,9 +35,9 @@ theorem convergence_of_idla (ν : ℝ → Measure SLEPathCode)
         ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
           S₀.P.map (fun ω => (η₀ ω, S₀.mult (1 / (n : ℝ)) ω))
             (uniformStartSelectedLPData (1 / (n : ℝ)) ρ R κ)ᶜ ≤ ENNReal.ofReal θ)
-    (hchart : BG20ChartFieldInput (ProbeMi.canonicalSLEModel ν)) :
+    (hLoc : BG20LocalSpeedRecoveryInput (ProbeMi.canonicalSLEModel ν)) :
     ConvergenceOfIDLAStmt (ProbeMi.canonicalSLEModel ν) :=
-  convergenceOfIDLA_canonical ν ⟨hcpl, hTutteLP, hchart⟩
+  convergenceOfIDLA_canonical ν ⟨hcpl, hTutteLP, hLoc⟩
 
 /-- **Theorem 1.6** (convergence of the divisible sandpile) at the canonical space-filling SLE model,
 from the three premises. -/
@@ -54,8 +54,8 @@ theorem convergence_of_div_sandpile (ν : ℝ → Measure SLEPathCode)
         ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
           S₀.P.map (fun ω => (η₀ ω, S₀.mult (1 / (n : ℝ)) ω))
             (uniformStartSelectedLPData (1 / (n : ℝ)) ρ R κ)ᶜ ≤ ENNReal.ofReal θ)
-    (hchart : BG20ChartFieldInput (ProbeMi.canonicalSLEModel ν)) :
+    (hLoc : BG20LocalSpeedRecoveryInput (ProbeMi.canonicalSLEModel ν)) :
     ConvergenceOfDivSandpileStmt (ProbeMi.canonicalSLEModel ν) :=
-  convergenceOfDivSandpile_canonical ν ⟨hcpl, hTutteLP, hchart⟩
+  convergenceOfDivSandpile_canonical ν ⟨hcpl, hTutteLP, hLoc⟩
 
 end MatedCRTAudit.MainTheorems

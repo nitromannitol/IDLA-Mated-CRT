@@ -1,7 +1,6 @@
 import MatedCRT.FirstPass.Derived.GMS21GammaConeAnnulusTransfer
 import MatedCRT.FirstPass.Derived.CanonicalReferenceEnvironmentsOfCoupling
 import MatedCRT.FirstPass.Derived.ZeroConeClockedCellCode
-import MatedCRT.Assembly.Canonical
 import LatticeProb.LQG.MatedCRT.Canon.ConeSampleMeasurable
 
 /-!
@@ -30,9 +29,6 @@ continuous as `n → ∞`.
 * `exists_isZeroConeBoundaryPair`: every coupling has a measurable version of the boundary-length pair of its zero-cone
   curve.
 * `tutteLP_canonical_of_zeroConeAnnulusLPForm_localConfig`: the premise `tutteLP` of `CanonicalHypotheses ν`.
-* `canonicalHypotheses_of_zeroConeAnnulusLPForm_localConfig`, `convergenceOfIDLA_canonical_of_zeroCone`,
-  `convergenceOfDivSandpile_canonical_of_zeroCone`: `CanonicalHypotheses ν` and Theorems 1.4 and 1.6 at the canonical
-  model from the couplings, the two forms above and the chart forms `BG20ChartFieldInput`.
 -/
 
 set_option autoImplicit false
@@ -130,60 +126,5 @@ theorem tutteLP_canonical_of_zeroConeAnnulusLPForm_localConfig (ν : ℝ → Mea
     ℝ, inferInstance, S₀, hS₀, η', hη'm, hη', ?_⟩
   exact tendsto_uniformStartSelectedLPData_of_zeroConeAnnulusLPForm hγ0 hγ2 hS₀ hη'm hη' D hγI hG
     (hZ γ hγI D) (h33 γ hγI D G hG)
-
-/-- **`CanonicalHypotheses ν` from the couplings, the zero cone and the chart forms.** The premise `tutteLP` is
-`tutteLP_canonical_of_zeroConeAnnulusLPForm_localConfig`. -/
-theorem canonicalHypotheses_of_zeroConeAnnulusLPForm_localConfig (ν : ℝ → Measure SLEPathCode)
-    (hcpl : ∀ γ : ℝ, 0 < γ → γ < 2 →
-      ∃ (P : Measure ℝ) (X X₀ hIG₀ : ℝ → Field) (B B' B₀ B₀' : ℝ≥0 → ℝ → ℝ) (U : ℝ → ℝ)
-        (ηL η η₀ : ℝ → C(ℝ, ℂ)) (bm : ℝ → Path2),
-        IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm ∧
-        P.map (fun ω => slePathCode (ηL ω)) = ν (16 / γ ^ 2))
-    (hZ : ∀ (γ : ℝ) (hγ : γ ∈ Ioo (0 : ℝ) 2) {P : Measure ℝ} {X X₀ hIG₀ : ℝ → Field}
-      {B B' B₀ B₀' : ℝ≥0 → ℝ → ℝ} {U : ℝ → ℝ} {ηL η η₀ : ℝ → C(ℝ, ℂ)} {bm : ℝ → Path2}
-      (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm), ZeroConeAnnulusLPForm D hγ)
-    (h33 : ∀ (γ : ℝ) (hγ : γ ∈ Ioo (0 : ℝ) 2) {P : Measure ℝ} {X X₀ hIG₀ : ℝ → Field}
-      {B B' B₀ B₀' : ℝ≥0 → ℝ → ℝ} {U : ℝ → ℝ} {ηL η η₀ : ℝ → C(ℝ, ℂ)} {bm : ℝ → Path2}
-      (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm), CouplingLocalConfigUMAC D hγ)
-    (hchart : BG20ChartFieldInput (ProbeMi.canonicalSLEModel ν)) :
-    CanonicalHypotheses ν :=
-  ⟨hcpl, tutteLP_canonical_of_zeroConeAnnulusLPForm_localConfig ν hcpl hZ h33, hchart⟩
-
-/-- **Theorem 1.4** (convergence of IDLA) at the canonical model from the couplings, the form on annuli of Lemma 3.5
-for the zero cone, Lemma 3.3 and the chart forms of Berestycki–Gwynne. -/
-theorem convergenceOfIDLA_canonical_of_zeroCone (ν : ℝ → Measure SLEPathCode)
-    (hcpl : ∀ γ : ℝ, 0 < γ → γ < 2 →
-      ∃ (P : Measure ℝ) (X X₀ hIG₀ : ℝ → Field) (B B' B₀ B₀' : ℝ≥0 → ℝ → ℝ) (U : ℝ → ℝ)
-        (ηL η η₀ : ℝ → C(ℝ, ℂ)) (bm : ℝ → Path2),
-        IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm ∧
-        P.map (fun ω => slePathCode (ηL ω)) = ν (16 / γ ^ 2))
-    (hZ : ∀ (γ : ℝ) (hγ : γ ∈ Ioo (0 : ℝ) 2) {P : Measure ℝ} {X X₀ hIG₀ : ℝ → Field}
-      {B B' B₀ B₀' : ℝ≥0 → ℝ → ℝ} {U : ℝ → ℝ} {ηL η η₀ : ℝ → C(ℝ, ℂ)} {bm : ℝ → Path2}
-      (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm), ZeroConeAnnulusLPForm D hγ)
-    (h33 : ∀ (γ : ℝ) (hγ : γ ∈ Ioo (0 : ℝ) 2) {P : Measure ℝ} {X X₀ hIG₀ : ℝ → Field}
-      {B B' B₀ B₀' : ℝ≥0 → ℝ → ℝ} {U : ℝ → ℝ} {ηL η η₀ : ℝ → C(ℝ, ℂ)} {bm : ℝ → Path2}
-      (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm), CouplingLocalConfigUMAC D hγ)
-    (hchart : BG20ChartFieldInput (ProbeMi.canonicalSLEModel ν)) :
-    ConvergenceOfIDLAStmt (ProbeMi.canonicalSLEModel ν) :=
-  convergenceOfIDLA_canonical ν (canonicalHypotheses_of_zeroConeAnnulusLPForm_localConfig ν hcpl hZ h33 hchart)
-
-/-- **Theorem 1.6** (convergence of the divisible sandpile) at the canonical model from the couplings, the form on
-annuli of Lemma 3.5 for the zero cone, Lemma 3.3 and the chart forms of Berestycki–Gwynne. -/
-theorem convergenceOfDivSandpile_canonical_of_zeroCone (ν : ℝ → Measure SLEPathCode)
-    (hcpl : ∀ γ : ℝ, 0 < γ → γ < 2 →
-      ∃ (P : Measure ℝ) (X X₀ hIG₀ : ℝ → Field) (B B' B₀ B₀' : ℝ≥0 → ℝ → ℝ) (U : ℝ → ℝ)
-        (ηL η η₀ : ℝ → C(ℝ, ℂ)) (bm : ℝ → Path2),
-        IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm ∧
-        P.map (fun ω => slePathCode (ηL ω)) = ν (16 / γ ^ 2))
-    (hZ : ∀ (γ : ℝ) (hγ : γ ∈ Ioo (0 : ℝ) 2) {P : Measure ℝ} {X X₀ hIG₀ : ℝ → Field}
-      {B B' B₀ B₀' : ℝ≥0 → ℝ → ℝ} {U : ℝ → ℝ} {ηL η η₀ : ℝ → C(ℝ, ℂ)} {bm : ℝ → Path2}
-      (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm), ZeroConeAnnulusLPForm D hγ)
-    (h33 : ∀ (γ : ℝ) (hγ : γ ∈ Ioo (0 : ℝ) 2) {P : Measure ℝ} {X X₀ hIG₀ : ℝ → Field}
-      {B B' B₀ B₀' : ℝ≥0 → ℝ → ℝ} {U : ℝ → ℝ} {ηL η η₀ : ℝ → C(ℝ, ℂ)} {bm : ℝ → Path2}
-      (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm), CouplingLocalConfigUMAC D hγ)
-    (hchart : BG20ChartFieldInput (ProbeMi.canonicalSLEModel ν)) :
-    ConvergenceOfDivSandpileStmt (ProbeMi.canonicalSLEModel ν) :=
-  convergenceOfDivSandpile_canonical ν
-    (canonicalHypotheses_of_zeroConeAnnulusLPForm_localConfig ν hcpl hZ h33 hchart)
 
 end MatedCRT

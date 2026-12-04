@@ -206,16 +206,18 @@ The results in the table marked `H` take `CanonicalHypotheses ν`
 (`MatedCRT/Assembly/Canonical.lean`). It has three fields. The first is the coupling. The second is
 the comparison, in Lévy–Prokhorov distance, of the stopped walk and the stopped space-filling SLE,
 from the proof of Theorem 3.4, case 1, of Gwynne–Miller–Sheffield, arXiv:1705.11161. The third is
-the chart forms of Berestycki–Gwynne, arXiv:2003.10320, Lemmas 7.20 and 7.21.
+the local speed recovery of Berestycki–Gwynne, arXiv:2003.10320, Lemma 7.18 in the form of Lemmas 7.20–7.22:
+two independent observations of the joint limit that each determine the time-change constant
+(`BG20LocalSpeedRecoveryInput`).
 
 Theorems 1.4 and 1.6 in the table do not take the last two fields. The declarations
 `convergenceOfIDLA_canonical` and `convergenceOfDivSandpile_canonical` state the two theorems at the
 canonical model. Their hypothesis is `CanonicalHypotheses ν`.
 
-The three inputs above also build `CanonicalHypotheses ν`. This is the theorem
+The three inputs `hcpl`, `hI` and `hDMS` above also build `CanonicalHypotheses ν`. This is the theorem
 `FirstPass.Derived.canonicalHypotheses_of_coupling_jordan_pastFuture`. Its second field comes from
-`tutteLP_canonical_of_theorem310_quenchedZeroCone` and its third from
-`FirstPass.Derived.bg20ChartFieldInput_canonical_of_chartSteps_cellSide`. So every numbered result in
+`FirstPass.Derived.tutteLP_canonical_of_coupling` and its third, the local speed recovery, from
+`FirstPass.Derived.bg20LocalSpeedRecoveryInput_canonical_of_interval`. So every numbered result in
 the table holds from the same three inputs as Theorems 1.4 and 1.6.
 
 ## Corrections
@@ -254,8 +256,11 @@ the corrected text and the reason. Examples:
   `Classical.choice` and `Quot.sound`, and on a wrong number of reports.
 - **Independent check.** The comparator pair
   [`MatedCRTAudit/MainTheorems/`](MatedCRTAudit/MainTheorems/) restates Theorems 1.4 and 1.6 at the
-  canonical model. Its hypotheses are the three fields of `CanonicalHypotheses`, not the three
-  inputs above; the three inputs give these fields, as described in [What is assumed](#what-is-assumed).
+  canonical model. Its hypotheses are the three fields of `CanonicalHypotheses`: `hcpl`, `hTutteLP` and
+  `hLoc`, the local speed recovery of Berestycki–Gwynne, arXiv:2003.10320, Lemma 7.18 in the form of
+  Lemmas 7.20–7.22 (two independent observations of the joint limit that each determine the time-change
+  constant). They are not the three inputs above; the three inputs give these fields, as described in
+  [What is assumed](#what-is-assumed).
   The challenge imports the statement and definition modules, so it is not a
   mathlib-only restatement. [leanprover/comparator](https://github.com/leanprover/comparator)
   checks that the statements of challenge and solution agree and that only the three standard

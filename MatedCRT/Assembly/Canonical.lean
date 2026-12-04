@@ -1,4 +1,5 @@
 import MatedCRT.FirstPass.Derived.CanonicalCountedFormsOfCouplingClock
+import MatedCRT.FirstPass.Derived.CanonicalCountedFormsLocalSpeed
 
 /-!
 # Theorems 1.4 and 1.6 from the remaining premises
@@ -16,9 +17,9 @@ Lattice-Probability.  The premises are:
 * `tutteLP`: the comparison of the stopped curves of the walk and of the space-filling SLE from every selected start,
   in Lévy-Prokhorov distance (the comparison established in the proof of Gwynne-Miller-Sheffield, arXiv:1705.11161,
   Theorem 3.4, case 1), for one valid environment of a model with law `ν`;
-* `chartField`: `BG20ChartFieldInput`, the chart forms of Berestycki-Gwynne, arXiv:2003.10320, Lemmas 7.20 (the
-  coordinate change of Liouville Brownian motion, Berestycki, arXiv:1301.3356, Theorem 1.3) and 7.21 (independence of
-  the two windows, from Duplantier-Miller-Sheffield, Theorem 1.9).
+* `localSpeedRecovery`: `BG20LocalSpeedRecoveryInput`, the local speed recovery of Berestycki-Gwynne,
+  arXiv:2003.10320, Lemma 7.18, in the form of Lemmas 7.20-7.22: two independent observations of the joint limit that
+  each determine the time-change constant.
 
 ## Main statements
 
@@ -39,7 +40,7 @@ namespace MatedCRT
 
 /-- The premises of the comparator form of Theorems 1.4 and 1.6 at the canonical space-filling SLE model
 `ProbeMi.canonicalSLEModel ν`. `FirstPass.Derived.canonicalHypotheses_of_coupling_jordan_pastFuture` builds them from
-`hcpl`, `hJ : WindowFrontierJordanGenuineCurve` and `hDMS : DMSIntrinsicPastFutureIndependenceLaw ν`. -/
+`hcpl`, `hI : WindowInteriorIntervalInput (ProbeMi.canonicalSLEModel ν)` and `hDMS : DMSIntrinsicPastFutureIndependenceLaw ν`. -/
 structure CanonicalHypotheses (ν : ℝ → Measure SLEPathCode) : Prop where
   /-- For every `0 < γ < 2`, a mating-of-trees coupling on `ℝ` whose Lebesgue-parametrized curve has code law
   `ν (16 / γ²)` (Duplantier-Miller-Sheffield, Theorem 1.9). -/
@@ -58,20 +59,20 @@ structure CanonicalHypotheses (ν : ℝ → Measure SLEPathCode) : Prop where
       ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
         S₀.P.map (fun ω => (η₀ ω, S₀.mult (1 / (n : ℝ)) ω))
           (uniformStartSelectedLPData (1 / (n : ℝ)) ρ R κ)ᶜ ≤ ENNReal.ofReal θ
-  /-- The chart forms of Berestycki-Gwynne, Lemmas 7.20 and 7.21, at the canonical model. -/
-  chartField : BG20ChartFieldInput (ProbeMi.canonicalSLEModel ν)
+  /-- The local speed recovery of Berestycki-Gwynne, Lemma 7.18, from Lemmas 7.20-7.22, at the canonical model. -/
+  localSpeedRecovery : BG20LocalSpeedRecoveryInput (ProbeMi.canonicalSLEModel ν)
 
 /-- **Theorem 1.4** (convergence of IDLA) at the canonical space-filling SLE model, from `CanonicalHypotheses ν`. -/
 theorem convergenceOfIDLA_canonical (ν : ℝ → Measure SLEPathCode) (H : CanonicalHypotheses ν) :
     ConvergenceOfIDLAStmt (ProbeMi.canonicalSLEModel ν) :=
-  FirstPass.Derived.closed_1_4_quantumConeScaling_coneDimension_canonical_of_coupling_tutteLP_chartField ν
-    H.matingOfTreesCoupling H.tutteLP H.chartField
+  FirstPass.Derived.closed_1_4_quantumConeScaling_coneDimension_canonical_of_coupling_tutteLP_localSpeed ν
+    H.matingOfTreesCoupling H.tutteLP H.localSpeedRecovery
 
 /-- **Theorem 1.6** (convergence of the divisible sandpile) at the canonical space-filling SLE model, from
 `CanonicalHypotheses ν`. -/
 theorem convergenceOfDivSandpile_canonical (ν : ℝ → Measure SLEPathCode) (H : CanonicalHypotheses ν) :
     ConvergenceOfDivSandpileStmt (ProbeMi.canonicalSLEModel ν) :=
-  FirstPass.Derived.closed_1_6_quantumConeScaling_coneDimension_canonical_of_coupling_tutteLP_chartField ν
-    H.matingOfTreesCoupling H.tutteLP H.chartField
+  FirstPass.Derived.closed_1_6_quantumConeScaling_coneDimension_canonical_of_coupling_tutteLP_localSpeed ν
+    H.matingOfTreesCoupling H.tutteLP H.localSpeedRecovery
 
 end MatedCRT

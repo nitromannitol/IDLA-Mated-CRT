@@ -1,6 +1,6 @@
 import MatedCRT.Draft.Section1
 import MatedCRT.FirstPass.SLERef.CanonicalModel
-import MatedCRT.FirstPass.Derived.HN9OfChartField
+import MatedCRT.FirstPass.Derived.HN9OfLocalSpeedRecovery
 import MatedCRT.FirstPass.Derived.GMS21UniformStartOfSelectedProkhorov
 
 /-!
@@ -21,8 +21,9 @@ repository does not prove, in the form of the fields of `MatedCRT.CanonicalHypot
 * `hTutteLP`: the comparison, in Lévy-Prokhorov distance, of the stopped curves of the walk and of
   the space-filling SLE from every selected start (the proof of Gwynne-Miller-Sheffield,
   arXiv:1705.11161, Theorem 3.4, case 1);
-* `hchart`: the chart forms of Berestycki-Gwynne, arXiv:2003.10320, Lemmas 7.20 and 7.21
-  (`BG20ChartFieldInput`).
+* `hLoc`: the local speed recovery of Berestycki-Gwynne, arXiv:2003.10320, Lemma 7.18 in the form of
+  Lemmas 7.20-7.22: two independent observations of the joint limit that each determine the time-change constant
+  (`BG20LocalSpeedRecoveryInput`).
 
 This file imports the statement module `MatedCRT.Draft.Section1`, the canonical model and the modules
 that define the vocabulary of the premises; it is not a mathlib-only restatement. The two proofs are
@@ -51,7 +52,7 @@ theorem convergence_of_idla (ν : ℝ → Measure SLEPathCode)
         ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
           S₀.P.map (fun ω => (η₀ ω, S₀.mult (1 / (n : ℝ)) ω))
             (uniformStartSelectedLPData (1 / (n : ℝ)) ρ R κ)ᶜ ≤ ENNReal.ofReal θ)
-    (hchart : BG20ChartFieldInput (ProbeMi.canonicalSLEModel ν)) :
+    (hLoc : BG20LocalSpeedRecoveryInput (ProbeMi.canonicalSLEModel ν)) :
     ConvergenceOfIDLAStmt (ProbeMi.canonicalSLEModel ν) :=
   sorry
 
@@ -70,7 +71,7 @@ theorem convergence_of_div_sandpile (ν : ℝ → Measure SLEPathCode)
         ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
           S₀.P.map (fun ω => (η₀ ω, S₀.mult (1 / (n : ℝ)) ω))
             (uniformStartSelectedLPData (1 / (n : ℝ)) ρ R κ)ᶜ ≤ ENNReal.ofReal θ)
-    (hchart : BG20ChartFieldInput (ProbeMi.canonicalSLEModel ν)) :
+    (hLoc : BG20LocalSpeedRecoveryInput (ProbeMi.canonicalSLEModel ν)) :
     ConvergenceOfDivSandpileStmt (ProbeMi.canonicalSLEModel ν) :=
   sorry
 
